@@ -5,6 +5,6 @@ test:
 	.venv/bin/pytest --cov=esimtm
 
 lint:
-	.venv/bin/ruff check src tests tools
+	.venv/bin/ruff check src tests tools eval
 
 .PHONY: venv test lint
