@@ -1,0 +1,35 @@
+# Broken on purpose: tool b's 26.04 minimum is above its tested_max. See valid-minimal.toml for the working version.
+schema = 0
+
+[esim]
+version = "2.6"
+commit = "d86c1891b4e1aced7ce84b910d6fba17025bd87c"
+ubuntu_supported = ["24.04", "26.04"]
+
+[tools.a]
+description = "tool a"
+binaries = ["a"]
+version_cmd = ["a", "--version"]
+version_regex = 'a (\d+\.\d+)'
+install_backend = "apt"
+depends_on = []
+min_version = "1.0"
+tested_max = "2.x"
+too_new_from = "3"
+
+[tools.a.limit_sources]
+min_version = "esim"
+tested_max = "esimtm-choice"
+
+[tools.b]
+description = "tool b"
+binaries = ["b"]
+version_cmd = ["b", "-V"]
+version_regex = 'b version (\d+)'
+install_backend = "delegate"
+depends_on = ["a"]
+min_version = { "24.04" = "5", "26.04" = "7" }
+tested_max = "6.x"
+
+[tools.b.limit_sources]
+min_version = "esim"
