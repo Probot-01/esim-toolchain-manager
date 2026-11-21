@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "ls -1 /usr/lib/x86_64-linux-gnu/ngspice /usr/lib/ngspice 2>&1"
+  ],
+  "rc": 2,
+  "stdout": "ls: cannot access '/usr/lib/ngspice': No such file or directory\n/usr/lib/x86_64-linux-gnu/ngspice:\nanalog.cm\ndigital.cm\nivlng.so\nivlng.vpi\nspice2poly.cm\ntable.cm\ntlines.cm\nxtradev.cm\nxtraevt.cm\n",
+  "stderr": ""
+}

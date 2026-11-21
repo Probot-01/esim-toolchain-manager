@@ -89,3 +89,14 @@ matched:
 - `full-24.04/cat_HOME_.nghdl_config.ini.json`: `[NGHDL]` NGHDL_HOME
   `/home/esim/nghdl-simulator`, plus `[COSIM]` IVERILOG/VVP/IVERILOG_LIB.
   Matches `nghdl/install-nghdl.sh` createConfigFile().
+
+## Variants
+
+`tools/capture_fixtures.py VARIANT` also captures a few one-off states: a base
+image plus one setup step. They answer specific manifest questions (D11).
+
+| Directory | Base + setup | Shows |
+|---|---|---|
+| `empty-24.04+apt-ngspice/` | empty-24.04 + `apt-get install ngspice` | apt ngspice 42: no ivlng, no ghdl.cm; code models in `/usr/lib/x86_64-linux-gnu/ngspice` |
+| `empty-26.04+apt-ngspice/` | empty-26.04 + `apt-get install ngspice` | apt ngspice 45.2: ivlng.so/.vpi but no ghdl.cm; same directory |
+| `full-24.04+F3/` | full-24.04 + eval fault F3 (ghdl-mcode) | the real mcode `ghdl --version`: backend on line 3; the compile smoke still passes |

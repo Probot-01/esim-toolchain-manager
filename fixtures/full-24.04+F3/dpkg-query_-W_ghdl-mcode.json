@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "ghdl-mcode"
+  ],
+  "rc": 0,
+  "stdout": "ghdl-mcode\t4.1.0+dfsg-0ubuntu2.1\n",
+  "stderr": ""
+}

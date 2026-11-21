@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "dpkg -L ngspice | grep -E '\\.cm$|ivlng|\\.vpi$'"
+  ],
+  "rc": 0,
+  "stdout": "/usr/lib/x86_64-linux-gnu/ngspice/analog.cm\n/usr/lib/x86_64-linux-gnu/ngspice/digital.cm\n/usr/lib/x86_64-linux-gnu/ngspice/spice2poly.cm\n/usr/lib/x86_64-linux-gnu/ngspice/table.cm\n/usr/lib/x86_64-linux-gnu/ngspice/xtradev.cm\n/usr/lib/x86_64-linux-gnu/ngspice/xtraevt.cm\n",
+  "stderr": ""
+}

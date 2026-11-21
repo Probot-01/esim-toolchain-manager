@@ -23,8 +23,8 @@ New decisions get the next number; superseded ones stay, marked as such.
 ## D4 — Division of work
 
 - Status: accepted, 2026-11-21
-- Saad writes `versions`, `planner` and the CLI. Claude drafts the other
-  modules, and Saad walks through each one at checkpoints.
+- Saad writes `versions`, `planner` and the CLI. The other modules are drafted
+  separately, and Saad walks through each one at checkpoints.
 
 ## D5 — Supported platforms
 
@@ -56,6 +56,36 @@ New decisions get the next number; superseded ones stay, marked as such.
 
 - Status: accepted, 2026-11-21
 - No pull request to upstream eSim before the screening submission.
+
+## D11 — Manifest defaults
+
+- Status: accepted, 2026-11-21 (Saad accepted the proposed defaults)
+- Resolves every open question in `manifests/esim-2.6.toml`:
+  1. Identify eSim's ngspice by provenance (under `NGHDL_HOME/install_dir`,
+     with ghdl.cm + ivlng in its code-model dir), never by version string.
+  2. ngspice: min 44 (eSim's figure), tested max 45.x, 46+ is TOO_NEW (warning).
+  3. apt ngspice was measured: 24.04 (42) ships neither ivlng nor ghdl.cm;
+     26.04 (45.2) ships ivlng but not ghdl.cm. Both put code models in
+     `/usr/lib/x86_64-linux-gnu/ngspice` (fixtures `empty-2{4,6}.04+apt-ngspice/`).
+  4. KiCad version: `kicad-cli version` first, dpkg-query as fallback.
+  5. KiCad 10+: TOO_NEW warning only (eval F7 passes every oracle flow).
+  6. Verilator: min 5 (eSim), tested max 5.032.
+  7. GHDL: min 4.1, tested max 5.0.1; the gcc backend depends on gcc.
+  8. Icarus: the requirement is the libvvp capability next to the iverilog
+     that `[COSIM]` resolves; no minimum version; tested max 14.0.
+  9. make, gcc: presence only.
+  10. Python: no version check; eSim's venv must import PyQt6.QtWidgets,
+      QtSvg and Qsci.
+  11. Ubuntu 23.04 and 25.04 are detect-only (D5), so no package data is kept
+      for them.
+  12. Each tool's `limit_sources` says whether each limit comes from eSim
+      (`esim`) or from us (`esimtm-choice`).
+
+## D12 — Commit attribution
+
+- Status: accepted, 2026-11-21
+- Commit messages carry no co-author or session trailers. Commits use Saad's
+  own git identity.
 
 ## eSim reference
 

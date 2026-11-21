@@ -106,17 +106,76 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, errors="replace", **kw)
 
 
+# Variants: a reference image plus a setup step, with a short command list of
+# their own. They answer specific manifest questions. Fixtures go to fixtures/<variant>/.
+APT_NGSPICE = [
+    ["ngspice", "--version"],
+    ["dpkg-query", "-W", "ngspice"],
+    ["readlink", "-f", "/usr/bin/ngspice"],
+]
+APT_NGSPICE_SHELL: list[tuple[str, list[str]]] = [
+    (
+        "dpkg-L-ngspice-code-models",
+        ["bash", "-c", r"dpkg -L ngspice | grep -E '\.cm$|ivlng|\.vpi$'"],
+    ),
+    (
+        "ls-apt-ngspice-code-model-dir",
+        ["bash", "-c", "ls -1 /usr/lib/x86_64-linux-gnu/ngspice /usr/lib/ngspice 2>&1"],
+    ),
+]
+VARIANTS: dict[str, dict] = {
+    # Does apt's ngspice ship eSim's code models (ivlng, ghdl.cm)? Needs network for apt.
+    "empty-24.04+apt-ngspice": {
+        "image": "empty-24.04",
+        "setup": "sudo apt-get install -y -qq ngspice > /dev/null",
+        "commands": APT_NGSPICE,
+        "shell": APT_NGSPICE_SHELL,
+    },
+    "empty-26.04+apt-ngspice": {
+        "image": "empty-26.04",
+        "setup": "sudo apt-get install -y -qq ngspice > /dev/null",
+        "commands": APT_NGSPICE,
+        "shell": APT_NGSPICE_SHELL,
+    },
+    # eval fault F3: ghdl-mcode installed, wrapper picks mcode. Needs the deb cache
+    # (eval/README.md) mounted at /oracle/debs.
+    "full-24.04+F3": {
+        "image": "full-24.04",
+        "setup": "bash /oracle/eval/faults/F3.sh",
+        "commands": [["ghdl", "--version"], ["dpkg-query", "-W", "ghdl-mcode"]],
+        "shell": SHELL,
+        "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro", "-v", "{debcache}:/oracle/debs:ro"],
+    },
+}
+
+
 def capture(image: str) -> int:
-    ref = f"esimtm/{image}:{ESIM_TAG}"
-    started = run(["docker", "run", "-d", "--rm", "-e", "LC_ALL=C", ref, "sleep", "infinity"])
+    variant = VARIANTS.get(image)
+    base = variant["image"] if variant else image
+    ref = f"esimtm/{base}:{ESIM_TAG}"
+    mounts = []
+    if variant:
+        debcache = str(Path.home() / "esimtm-debcache")
+        mounts = [m.format(debcache=debcache) for m in variant.get("mounts", [])]
+    started = run(
+        ["docker", "run", "-d", "--rm", "-e", "LC_ALL=C", *mounts, ref, "sleep", "infinity"]
+    )
     if started.returncode != 0:
         print(f"!! cannot start {ref}: {started.stderr.strip()}", file=sys.stderr)
         return 1
     cid = started.stdout.strip()
     out_dir = FIXTURES / image
     out_dir.mkdir(parents=True, exist_ok=True)
-    plain = COMMON + (FULL_EXTRA if image.startswith("full-") else [])
-    commands = [(slug(argv), argv) for argv in plain] + SHELL
+    if variant:
+        setup = run(["docker", "exec", cid, "bash", "-c", variant["setup"]], timeout=900)
+        if setup.returncode != 0:
+            print(f"!! setup failed for {image}: {setup.stderr.strip()[-300:]}", file=sys.stderr)
+            run(["docker", "rm", "-f", cid])
+            return 1
+        commands = [(slug(a), a) for a in variant["commands"]] + variant["shell"]
+    else:
+        plain = COMMON + (FULL_EXTRA if image.startswith("full-") else [])
+        commands = [(slug(argv), argv) for argv in plain] + SHELL
     try:
         for name, argv in commands:
             res = run(
@@ -139,9 +198,14 @@ def capture(image: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("images", nargs="*", metavar="IMAGE", help=f"one of {', '.join(IMAGES)}")
+    ap.add_argument(
+        "images",
+        nargs="*",
+        metavar="IMAGE",
+        help=f"one of {', '.join(IMAGES + list(VARIANTS))} (default: the base images)",
+    )
     args = ap.parse_args(argv)
-    unknown = [i for i in args.images if i not in IMAGES]
+    unknown = [i for i in args.images if i not in IMAGES and i not in VARIANTS]
     if unknown:
         ap.error(f"unknown image(s): {', '.join(unknown)}")
     return max((capture(img) for img in args.images or IMAGES), default=0)
