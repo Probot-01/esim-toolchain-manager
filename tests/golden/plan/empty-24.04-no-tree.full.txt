@@ -1,0 +1,33 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+6 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. install gcc [apt, sudo, network], download: 83.6 MB
+     why: gcc not found (looked at: PATH (gcc))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends build-essential g++
+  2. install kicad [apt, sudo, network], download: unknown (from ppa:kicad/kicad-9.0-releases, added first)
+     why: kicad not found (looked at: PATH (kicad-cli), PATH (kicad))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends software-properties-common
+     $ sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends kicad kicad-footprints kicad-libraries kicad-symbols kicad-templates
+  3. install make [apt, sudo, network], download: 179.8 kB
+     why: make not found (looked at: PATH (make))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends make
+  4. install python-pyqt6 [apt, sudo, network], download: 249.8 MB
+     why: python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends python3-full python3-venv python3-virtualenv python3-pip xterm xz-utils unzip rsync git build-essential python3-psutil python3-setuptools python3-matplotlib python3-numpy python3-scipy python3-pyqt6 python3-pyqt6.qtsvg pyqt6-dev-tools python3-pyqt6.qsci
+     $ python3 -m venv --system-site-packages /home/esim/.esim/env
+  5. install verilator [apt, sudo, network], download: 27.4 MB
+     why: verilator not found (looked at: PATH (verilator))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends verilator
+  6. install ghdl [apt, sudo, network], download: 103.9 MB
+     why: ghdl not found (looked at: PATH (ghdl))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm
+     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc
+
+Needs you (esimtm will not do these on its own):
+  - iverilog: MISSING: eSim's installer builds this, but no eSim tree was found. Download eSim
+    2.6, then run `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.
+  - ngspice-nghdl: MISSING: eSim's installer builds this, but no eSim tree was found. Download
+    eSim 2.6, then run `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.

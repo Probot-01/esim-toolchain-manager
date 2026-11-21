@@ -36,6 +36,30 @@ config_file = "~/.esim/config.ini"                      # IE:38-39, written by I
 nghdl_config_file = "~/.nghdl/config.ini"               # IN:82-83, written by IN:432-459
 
 # --------------------------------------------------------------------------
+# Install profiles (D15). eSim's own installer has none: install-eSim.sh runs
+# every step for every user (IE:46-59, INSTALL_STEPS). esimtm groups the tools
+# by the eSim flows that need them, using the flow tags of eSim's doctor
+# (TC:41-49, and each Check's `flows`):
+#   analog   draw a schematic and simulate it: KiCad (kicad-cli netlist export,
+#            src/kicadtoNgspice/KicadNetlister.py:34) and eSim's ngspice
+#            (SIMULATION, TC:166).
+#   digital  adds the mixed-signal flows: GHDL for NGHDL (TC:307), Verilator
+#            for NgVeri (TC:261), Icarus for the Verifier and d_cosim
+#            (TC:219, TC:230, TC:242), make and gcc for both (TC:271, TC:280).
+#   full     adds eSim's own Python venv with PyQt6, which the GUI needs
+#            (IE:844-849, IE:869-884).
+# A profile names the tools that must end up OK. The planner adds a tool's
+# dependencies only when that tool needs an action. eSim ships its ngspice
+# only through nghdl/install-nghdl.sh (IE:1014-1018), and that script also
+# installs Verilator, GHDL and Icarus (IN:175-202, IN:366-430). So installing
+# analog on an empty machine also brings those in; on a machine where ngspice
+# is fine, analog ignores them (eval F3 breaks only the nghdl flow).
+[profiles]
+analog = ["kicad", "ngspice-nghdl"]
+digital = ["kicad", "ngspice-nghdl", "ghdl", "verilator", "iverilog", "make", "gcc"]
+full = ["kicad", "ngspice-nghdl", "ghdl", "verilator", "iverilog", "make", "gcc", "python-pyqt6"]
+
+# --------------------------------------------------------------------------
 [tools.ngspice-nghdl]
 description = "eSim's own ngspice build (nghdl-simulator) with XSPICE, d_cosim/ivlng and ghdl.cm"
 binaries = ["ngspice"]                                  # TC:153 via CC:88-99

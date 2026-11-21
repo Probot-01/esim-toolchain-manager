@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "python3-full",
+    "python3-venv",
+    "python3-virtualenv",
+    "python3-pip",
+    "xterm",
+    "xz-utils",
+    "unzip",
+    "rsync",
+    "git",
+    "build-essential",
+    "python3-psutil",
+    "python3-setuptools",
+    "python3-matplotlib",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-pyqt6",
+    "python3-pyqt6.qtsvg",
+    "pyqt6-dev-tools",
+    "python3-pyqt6.qsci"
+  ],
+  "rc": 0,
+  "stdout": "'http://archive.ubuntu.com/ubuntu/pool/universe/p/pyqt6/python3-pyqt6.qtsvg_6.6.1-2build4_amd64.deb' python3-pyqt6.qtsvg_6.6.1-2build4_amd64.deb 32116 MD5Sum:4e795de216a6f0ec385b833c7adc8ed5\n",
+  "stderr": ""
+}

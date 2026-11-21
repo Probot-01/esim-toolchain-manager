@@ -1,0 +1,236 @@
+"""``esimtm plan`` and ``esimtm install``: compute a plan, and carry it out.
+
+install, step by step:
+  1. refuse (exit 4) on a platform that is not an install target, as root
+     without --allow-root, or without a terminal to confirm on unless --yes;
+  2. look at the machine (the same snapshot as ``status``) and make the plan;
+  3. print it; with --dry-run stop here (exit 0);
+  4. ask for confirmation unless --yes;
+  5. run the actions in order, logging the start and end of each to the
+     action log. After an action with a fallback (GHDL), look again and use
+     the fallback if the tool is still not OK, as eSim's installer does
+     (install-nghdl.sh:250-258);
+  6. on a failed step: stop, roll back this run's config edits, print the
+     exact failing command, exit 3;
+  7. otherwise look at the machine again and report: exit 0 if every tool in
+     the profile is OK now, 1 if not.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shlex
+import sys
+import time
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, TextIO
+
+from esimtm.log import ActionLog, log_dir
+from esimtm.manifest import Manifest
+from esimtm.planner import Action, Plan, make_plan, plan_json, render_plan, venv_command
+
+if TYPE_CHECKING:  # pragma: no cover
+    from esimtm.cli import Host, Snapshot
+
+EXIT_OK, EXIT_PROBLEMS, EXIT_ROLLED_BACK, EXIT_REFUSED = 0, 1, 3, 4
+COMMAND_TIMEOUT = 600.0
+
+
+def build_plan(manifest: Manifest, host: Host, snap: Snapshot, profile: str, esim_home) -> Plan:
+    release = host.platform.os.version_id if host.platform.os else None
+    return make_plan(
+        manifest,
+        snap.states,
+        snap.observations,
+        snap.location,
+        profile,
+        release,
+        host.fs,
+        host.runner,
+        esim_home,
+    )
+
+
+def cmd_plan(args: argparse.Namespace, manifest: Manifest, host: Host, snap: Snapshot,
+             out: TextIO) -> int:  # fmt: skip
+    plan = build_plan(manifest, host, snap, args.profile, args.esim_home)
+    if args.json:
+        doc = {"schema_version": 1, "command": "plan", "plan": plan_json(plan), "exit_code": 0}
+        print(json.dumps(doc, indent=2, sort_keys=True), file=out)
+    else:
+        out.write(render_plan(plan, host.columns))
+    return EXIT_OK
+
+
+def _refusal(args: argparse.Namespace, host: Host) -> str | None:
+    p = host.platform
+    if not p.can_install:
+        where = f"{p.os.pretty_name or p.os.id + ' ' + p.os.version_id}" if p.os else "this OS"
+        return (
+            f"install is not supported on {where} ({p.support.value}); esimtm installs on"
+            " Ubuntu 24.04 and 26.04 only. `esimtm status` still works here."
+        )
+    if p.root and not args.allow_root:
+        return (
+            "refusing to run as root: eSim's files belong in your own home directory"
+            " (run as your user; esimtm calls sudo where needed), or pass --allow-root"
+        )
+    if not args.yes and not args.dry_run and not host.tty:
+        return "no terminal to confirm on: rerun with --yes to install without asking"
+    return None
+
+
+class PlanRunner:
+    """Carries out a plan. Kept separate so tests can drive it step by step."""
+
+    def __init__(self, host: Host, out: TextIO, snapshot: Callable[[], Snapshot]):
+        # imported here: `esimtm plan` never needs the code that changes the machine
+        from esimtm.executors.apt import Apt
+        from esimtm.executors.config_edit import ConfigEditor
+        from esimtm.executors.delegate import Delegate
+
+        self.host, self.out, self.snapshot = host, out, snapshot
+        directory = log_dir(host.env)
+        self.log = ActionLog(directory)
+        self.apt = Apt(host.runner, self.emit)
+        self.editor = ConfigEditor(directory / "backups")
+        self.delegate = Delegate(host.runner, host.fs, host.env, directory / "logs", self.emit)
+        self.ran: list[dict[str, Any]] = []
+
+    def emit(self, line: str) -> None:
+        print(f"    | {line}", file=self.out)
+
+    def _run(self, argv: tuple[str, ...]) -> None:
+        from esimtm.executors import ExecError
+
+        if self.apt.is_apt(argv):
+            self.apt.run(argv)
+            return
+        res = self.host.runner.stream(argv, self.emit, timeout=COMMAND_TIMEOUT)
+        if not res.ok:
+            raise ExecError(f"exit code {res.rc}", argv, res)
+
+    def _action(self, action: Action) -> None:
+        if action.backend == "apt":
+            self.apt.execute(action)
+        elif action.backend == "delegate":
+            self.delegate.execute(action)
+        elif action.backend == "config":
+            backup = self.editor.apply(action.edit)
+            self.emit(f"edited {action.edit.path}" + (f" (backup: {backup})" if backup else ""))
+            for argv in action.after:
+                self._run(argv)
+        if action.venv and not self.host.fs.is_executable(f"{action.venv}/bin/python3"):
+            self._run(venv_command(action.venv))
+        if action.fallback:
+            states = self.snapshot().states
+            if any(not states[t].state.healthy for t in action.tools):
+                self.emit(f"still not OK; trying {', '.join(action.fallback)}")
+                self.apt.install(action.fallback)
+
+    def run(self, plan: Plan):
+        """Run every action; the ExecError that stopped it, or None."""
+        from esimtm.executors import ExecError
+
+        for i, action in enumerate(plan.actions, 1):
+            print(f"[{i}/{len(plan.actions)}] {action.kind.value} {', '.join(action.tools)}",
+                  file=self.out, flush=True)  # fmt: skip
+            start = time.monotonic()
+            record = {"event": "action", "n": i, "kind": action.kind.value,
+                      "tools": list(action.tools), "backend": action.backend}  # fmt: skip
+            self.log.write({**record, "phase": "start", "steps": action.steps()})
+            try:
+                self._action(action)
+            except ExecError as exc:
+                restored = self.editor.rollback()
+                self.log.write({**record, "phase": "end", "ok": False, "error": exc.message,
+                                "command": list(exc.command),
+                                "rolled_back": [str(p) for p in restored]})  # fmt: skip
+                self.ran.append({**record, "ok": False, "seconds": time.monotonic() - start})
+                exc.rolled_back = restored  # type: ignore[attr-defined]
+                return exc
+            seconds = round(time.monotonic() - start, 1)
+            self.log.write({**record, "phase": "end", "ok": True, "seconds": seconds})
+            self.ran.append({**record, "ok": True, "seconds": seconds})
+        return None
+
+
+def cmd_install(
+    args: argparse.Namespace,
+    manifest: Manifest,
+    host: Host,
+    snapshot: Callable[[], Snapshot],
+    out: TextIO,
+    render_after: Callable[[Snapshot], str],
+    ask: Callable[[str], str] = input,
+) -> tuple[int, Snapshot | None]:
+    """Returns (exit code, the snapshot taken after installing, if any)."""
+    refusal = _refusal(args, host)
+    if refusal:
+        print(f"esimtm: {refusal}", file=sys.stderr)
+        return EXIT_REFUSED, None
+    before = snapshot()
+    plan = build_plan(manifest, host, before, args.profile, args.esim_home)
+    if not args.json:
+        out.write(render_plan(plan, host.columns))
+    required = plan.required
+
+    def verdict(snap: Snapshot) -> int:
+        bad = [t for t in required if not snap.states[t].state.healthy]
+        return EXIT_PROBLEMS if bad else EXIT_OK
+
+    if args.dry_run:
+        if args.json:
+            doc = {"schema_version": 1, "command": "install", "dry_run": True,
+                   "plan": plan_json(plan), "exit_code": EXIT_OK}  # fmt: skip
+            print(json.dumps(doc, indent=2, sort_keys=True), file=out)
+        return EXIT_OK, None
+    if not plan.actions:
+        print("\nNothing to install.", file=out)
+        return verdict(before), before
+    if not args.yes:
+        answer = ask(f"\nRun these {len(plan.actions)} action(s)? [y/N] ")
+        if answer.strip().lower() not in ("y", "yes"):
+            print("Cancelled; nothing was changed.", file=out)
+            return EXIT_REFUSED, None
+
+    print("", file=out)
+    runner = PlanRunner(host, out, snapshot)
+    failure = runner.run(plan)
+    if failure is not None:
+        print(f"\nesimtm: install failed: {failure.message}", file=out)
+        if failure.command:
+            print(f"  failing command: {shlex.join(failure.command)}", file=out)
+        restored = getattr(failure, "rolled_back", [])
+        if restored:
+            print(f"  rolled back: {', '.join(str(p) for p in restored)}", file=out)
+        print("  Nothing after this step was run.", file=out)
+        if args.json:
+            print(json.dumps(_install_doc(plan, runner, EXIT_ROLLED_BACK, failure),
+                             indent=2, sort_keys=True), file=out)  # fmt: skip
+        return EXIT_ROLLED_BACK, None
+
+    after = snapshot()
+    code = verdict(after)
+    if args.json:
+        print(json.dumps(_install_doc(plan, runner, code, None, after), indent=2,
+                         sort_keys=True), file=out)  # fmt: skip
+    else:
+        out.write("\nAfter installing:\n\n" + render_after(after))
+    return code, after
+
+
+def _install_doc(plan, runner, code, failure, after=None) -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "command": "install",
+        "dry_run": False,
+        "plan": plan_json(plan),
+        "ran": runner.ran,
+        "failed": (
+            {"message": failure.message, "command": list(failure.command)} if failure else None
+        ),
+        "after": {n: s.state.name for n, s in after.states.items()} if after else None,
+        "exit_code": code,
+    }

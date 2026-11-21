@@ -1,0 +1,89 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "purge",
+            "-y",
+            "ghdl",
+            "ghdl-mcode"
+          ],
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "ghdl-llvm"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "nothing to download",
+        "fallback": [
+          "ghdl-gcc"
+        ],
+        "kind": "switch-variant",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "ghdl-llvm"
+        ],
+        "ppa": null,
+        "purge": [
+          "ghdl",
+          "ghdl-mcode"
+        ],
+        "reason": "/usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)",
+        "tools": [
+          "ghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "held": [],
+    "needs_network": true,
+    "needs_sudo": true,
+    "profile": "full",
+    "refresh_package_lists": [
+      "sudo",
+      "env",
+      "DEBIAN_FRONTEND=noninteractive",
+      "NEEDRESTART_MODE=l",
+      "apt-get",
+      "-o",
+      "DPkg::Lock::Timeout=120",
+      "update"
+    ],
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

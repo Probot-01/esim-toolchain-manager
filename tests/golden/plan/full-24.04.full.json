@@ -1,0 +1,24 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [],
+    "held": [],
+    "needs_network": false,
+    "needs_sudo": false,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

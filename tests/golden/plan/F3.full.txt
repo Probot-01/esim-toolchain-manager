@@ -1,0 +1,11 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. switch-variant ghdl [apt, sudo, network], download: nothing to download
+     why: /usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...`
+          fails with mcode)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ghdl ghdl-mcode
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm
+     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc

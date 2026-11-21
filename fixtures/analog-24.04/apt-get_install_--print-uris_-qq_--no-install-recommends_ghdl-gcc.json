@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "ghdl-gcc"
+  ],
+  "rc": 0,
+  "stdout": "'http://archive.ubuntu.com/ubuntu/pool/universe/g/ghdl/ghdl-gcc_4.1.0%2bdfsg-0ubuntu2.1_amd64.deb' ghdl-gcc_4.1.0+dfsg-0ubuntu2.1_amd64.deb 14423950 MD5Sum:7f8a4f800e7ee9e5cdd32589fd4c31ac\n",
+  "stderr": ""
+}

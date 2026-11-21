@@ -1,0 +1,9 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+No automatic actions.
+
+Needs you (esimtm will not do these on its own):
+  - iverilog: WRONG_VARIANT: eSim's installer builds this, but no eSim tree was found
+    (/home/esim/eSim/nghdl/install-nghdl.sh not found). Download eSim 2.6, then run
+    `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.

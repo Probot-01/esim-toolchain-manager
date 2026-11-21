@@ -1,0 +1,4 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+Nothing to do: every tool in the profile is OK.

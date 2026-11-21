@@ -19,7 +19,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-from collections.abc import Iterable, Mapping, Sequence
+import threading
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -112,6 +113,56 @@ class Runner:
             return Result(args, RC_NOT_EXECUTABLE, "", f"{args[0]}: {exc.strerror or exc}\n")
         return Result(args, proc.returncode, _decode(proc.stdout), _decode(proc.stderr))
 
+    def stream(
+        self,
+        argv: Sequence[str],
+        on_line: Callable[[str], None],
+        timeout: float | None = None,
+        env: Mapping[str, str] | None = None,
+        cwd: str | os.PathLike[str] | None = None,
+    ) -> Result:
+        """Run a long command, passing each output line (stdout and stderr merged) to
+        ``on_line`` as it arrives. The Result's stdout holds the whole output."""
+        args = tuple(str(a) for a in argv)
+        if not args:
+            raise ValueError("empty argv")
+        limit = self.default_timeout if timeout is None else timeout
+        try:
+            proc = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                env=self._environment(env),
+                cwd=cwd,
+                stdin=subprocess.DEVNULL,
+                shell=False,
+            )
+        except FileNotFoundError:
+            return Result(args, RC_NOT_FOUND, "", f"{args[0]}: command not found\n")
+        except OSError as exc:
+            return Result(args, RC_NOT_EXECUTABLE, "", f"{args[0]}: {exc.strerror or exc}\n")
+        timed_out = threading.Event()
+
+        def kill() -> None:
+            timed_out.set()
+            proc.kill()
+
+        timer = threading.Timer(limit, kill)
+        timer.start()
+        lines: list[str] = []
+        try:
+            assert proc.stdout is not None
+            for raw in proc.stdout:
+                line = _decode(raw)
+                lines.append(line)
+                on_line(line.rstrip("\n"))
+            proc.wait()
+        finally:
+            timer.cancel()
+        if timed_out.is_set():
+            return Result(args, RC_TIMEOUT, "".join(lines), "", True)
+        return Result(args, proc.returncode, "".join(lines), "")
+
 
 def load_fixture(path: str | os.PathLike[str]) -> Result:
     """One fixture file ({argv, rc, stdout, stderr}) as a Result."""
@@ -175,3 +226,17 @@ class FakeRunner:
             return self._results[key]
         except KeyError:
             raise UnknownCommand(key) from None
+
+    def stream(
+        self,
+        argv: Sequence[str],
+        on_line: Callable[[str], None],
+        timeout: float | None = None,
+        env: Mapping[str, str] | None = None,
+        cwd: str | os.PathLike[str] | None = None,
+    ) -> Result:
+        """Like run(), then replays the recorded output line by line."""
+        result = self.run(argv, timeout, env, cwd)
+        for line in result.output.splitlines():
+            on_line(line)
+        return result

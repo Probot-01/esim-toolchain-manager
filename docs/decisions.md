@@ -116,6 +116,27 @@ New decisions get the next number; superseded ones stay, marked as such.
 - `versions` is the first under this rule. Its walkthrough is
   `docs/walkthrough-versions.md`.
 
+## D15 — Install profiles
+
+- Status: accepted, 2026-11-21
+- eSim’s installer has no profiles: install-eSim.sh runs every step for every
+  user. esimtm groups the tools by the eSim flows that need them, using the
+  flow tags of eSim’s own doctor (ToolchainCheck.py:41-49):
+  - **analog**: kicad, ngspice-nghdl (draw a schematic, export the netlist,
+    simulate).
+  - **digital**: analog plus ghdl, verilator, iverilog, make, gcc (NGHDL,
+    NgVeri, the Verifier and d_cosim).
+  - **full**: digital plus python-pyqt6 (eSim’s venv with PyQt6, for the GUI).
+- A profile names the tools that must end up OK. A tool’s dependencies are
+  added to a plan only when that tool needs an action.
+- Consequence: eSim ships its ngspice only through nghdl/install-nghdl.sh,
+  and that script also installs Verilator, GHDL and Icarus. So `install
+  --profile analog` on an empty machine brings in the digital tools too. On
+  a machine where ngspice is fine, analog ignores them (eval F3 breaks only
+  the nghdl flow, not simulation).
+- The lists live in `manifests/esim-2.6.toml` under `[profiles]`, with the
+  citations.
+
 ## eSim reference
 
 Pinned upstream checkout used as the reference for paths, versions and

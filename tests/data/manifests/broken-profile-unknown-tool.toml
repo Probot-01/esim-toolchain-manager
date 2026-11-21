@@ -1,0 +1,19 @@
+# broken: a profile names a tool that does not exist
+schema = 0
+
+[esim]
+version = "2.6"
+commit = "x"
+ubuntu_supported = ["24.04"]
+
+[profiles]
+analog = ["a", "nope"]
+
+[tools.a]
+description = "a"
+binaries = ["a"]
+version_cmd = ["a", "--version"]
+version_regex = 'a (\d+)'
+install_backend = "apt"
+depends_on = []
+limit_sources = { check = "esimtm-choice" }

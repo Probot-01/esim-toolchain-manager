@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "build-essential",
+    "g++"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

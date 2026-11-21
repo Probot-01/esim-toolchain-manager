@@ -15,6 +15,7 @@ Checks, in order:
   7. min_version <= tested_max < too_new_from (per release, when min is a table)
   8. depends_on / backend_depends name tools that exist
   9. no dependency cycles (Kahn's algorithm). The order found is the install order.
+ 10. ``profiles`` (optional) name non-empty lists of tools that exist
 """
 
 from __future__ import annotations
@@ -103,6 +104,7 @@ class Manifest:
     tools: Mapping[str, Tool]
     install_order: tuple[str, ...]
     source: str
+    profiles: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
 
 def _cut(version: str, width: int) -> str:
@@ -267,7 +269,23 @@ def loads(text: str, source: str = "<string>") -> Manifest:
         ubuntu_unsupported=tuple(esim.get("ubuntu_unsupported", ())),
         raw=_freeze(esim),
     )
-    return Manifest(SCHEMA, info, MappingProxyType(tools), _install_order(tools), source)
+    order = _install_order(tools)
+    return Manifest(SCHEMA, info, MappingProxyType(tools), order, source, _profiles(data, tools))
+
+
+def _profiles(data: Mapping[str, Any], tools: Mapping[str, Tool]) -> Mapping[str, tuple[str, ...]]:
+    raw = data.get("profiles", {})
+    if not isinstance(raw, Mapping):
+        raise ManifestError("[profiles] must be a table")
+    out = {}
+    for name, members in raw.items():
+        if not isinstance(members, list) or not members:
+            raise ManifestError(f"profiles.{name} must be a non-empty list of tools")
+        unknown = [m for m in members if m not in tools]
+        if unknown:
+            raise ManifestError(f"profiles.{name} names unknown tool(s) {unknown}")
+        out[name] = tuple(members)
+    return MappingProxyType(out)
 
 
 def load_manifest(path: str | Path = DEFAULT_MANIFEST) -> Manifest:

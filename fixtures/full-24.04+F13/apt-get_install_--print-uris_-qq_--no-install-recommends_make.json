@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "make"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

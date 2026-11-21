@@ -1,0 +1,27 @@
+Plan for profile 'analog' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl
+
+6 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. install gcc [apt, sudo, network], download: 83.6 MB
+     why: gcc not found (looked at: PATH (gcc))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends build-essential g++
+  2. install kicad [apt, sudo, network], download: unknown (from ppa:kicad/kicad-9.0-releases, added first)
+     why: kicad not found (looked at: PATH (kicad-cli), PATH (kicad))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends software-properties-common
+     $ sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends kicad kicad-footprints kicad-libraries kicad-symbols kicad-templates
+  3. install make [apt, sudo, network], download: 179.8 kB
+     why: make not found (looked at: PATH (make))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends make
+  4. install verilator [apt, sudo, network], download: 27.4 MB
+     why: verilator not found (looked at: PATH (verilator))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends verilator
+  5. install ghdl [apt, sudo, network], download: 103.9 MB
+     why: ghdl not found (looked at: PATH (ghdl))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm
+     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc
+  6. install iverilog, ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     why: iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl:
+          ngspice-nghdl not found (looked at: PATH (ngspice))
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install

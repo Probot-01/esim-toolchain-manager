@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "make"
+  ],
+  "rc": 0,
+  "stdout": "'http://archive.ubuntu.com/ubuntu/pool/main/m/make-dfsg/make_4.3-4.1build2_amd64.deb' make_4.3-4.1build2_amd64.deb 179752 MD5Sum:c7d04f7402e6979c2f3d3f1ebed316f6\n",
+  "stderr": ""
+}

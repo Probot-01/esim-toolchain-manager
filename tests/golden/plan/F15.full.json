@@ -1,0 +1,71 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "make"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "nothing to download",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "make"
+        ],
+        "ppa": null,
+        "purge": [],
+        "reason": "make not found (looked at: PATH (make))",
+        "tools": [
+          "make"
+        ],
+        "venv": null
+      }
+    ],
+    "held": [],
+    "needs_network": true,
+    "needs_sudo": true,
+    "profile": "full",
+    "refresh_package_lists": [
+      "sudo",
+      "env",
+      "DEBIAN_FRONTEND=noninteractive",
+      "NEEDRESTART_MODE=l",
+      "apt-get",
+      "-o",
+      "DPkg::Lock::Timeout=120",
+      "update"
+    ],
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

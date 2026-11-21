@@ -1,0 +1,12 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo:
+  1. fix-path ngspice-nghdl [config, sudo]
+     why: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+          no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+          ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+          NGHDL_HOME; no rebuild needed
+     $ edit /home/esim/.nghdl/config.ini: set [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (backed up first)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ngspice
+     $ sudo ln -sf /home/esim/nghdl-simulator/install_dir/bin/ngspice /usr/bin/ngspice

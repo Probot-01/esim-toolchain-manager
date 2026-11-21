@@ -1,0 +1,46 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [],
+    "held": [
+      {
+        "after": [],
+        "automatic": false,
+        "backend": "manual",
+        "commands": [],
+        "config_edit": null,
+        "cwd": null,
+        "download": "none",
+        "fallback": [],
+        "kind": "approval-needed",
+        "needs_network": false,
+        "needs_sudo": false,
+        "packages": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "TOO_NEW: needs your approval to downgrade. kicad 10.0.8 is newer than tested (9.x); it may work, but esimtm has not verified it. esimtm will not downgrade it on its own.",
+        "tools": [
+          "kicad"
+        ],
+        "venv": null
+      }
+    ],
+    "needs_network": false,
+    "needs_sudo": false,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

@@ -3,20 +3,25 @@
     esimtm [--json] [--manifest PATH] status [--deep]
     esimtm [--json] [--manifest PATH] doctor
     esimtm [--json] log [--tail N]
+    esimtm [--json] plan --profile {analog,digital,full} [--esim-home TREE]
+    esimtm [--json] install --profile P [--yes] [--dry-run] [--allow-root] [--esim-home TREE]
     esimtm --version
 
 ``status`` shows one row per tool: state, version, path and the reason.
 ``doctor`` adds eSim's own doctor (ToolchainCheck, through the adapter) next
 to each verdict, marks where the two disagree, and gives a next step for
 every problem. ``log`` shows the most recent entries of the action log.
+``plan`` shows what ``install`` would do for a profile; ``install`` does it
+(esimtm.installer).
 ``--json`` prints the stable JSON described in docs/json-schema.md instead.
 
 Exit codes:
   0  every tool is OK (TOO_NEW counts as OK: it is a warning)
   1  problems found
   2  usage error (bad arguments, unreadable or invalid manifest)
-  3  an install step failed and was rolled back  (reserved for install)
-  4  refused, e.g. install on an unsupported platform (reserved for install)
+  3  an install step failed; this run's config edits were rolled back
+  4  refused: install on an unsupported platform, as root without --allow-root,
+     without a terminal and without --yes, or declined at the prompt
 
 Everything a command looks at comes in through a ``Host`` (filesystem,
 runner, environment, platform facts, terminal), so tests run the real CLI
@@ -36,6 +41,7 @@ from dataclasses import dataclass, field
 from typing import Any, TextIO
 
 from esimtm import __version__, classifier
+from esimtm.advice import next_step
 from esimtm.classifier import State, ToolState
 from esimtm.doctor_adapter import Adapter, run_doctor
 from esimtm.esim_locator import Location, locate
@@ -43,7 +49,7 @@ from esimtm.hostfs import FakeFS, HostFS
 from esimtm.log import ActionLog
 from esimtm.manifest import DEFAULT_MANIFEST, Manifest, ManifestError, load_manifest
 from esimtm.platform import PlatformInfo, detect
-from esimtm.probes import probe_all
+from esimtm.probes import Observation, probe_all
 from esimtm.runner import FakeRunner, Runner
 
 SCHEMA_VERSION = 1
@@ -87,6 +93,7 @@ class Snapshot:
     states: dict[str, ToolState]
     adapter: Adapter | None = None
     notes: list[str] = field(default_factory=list)
+    observations: dict[str, Observation] = field(default_factory=dict)
 
     @property
     def problems(self) -> list[ToolState]:
@@ -105,50 +112,7 @@ def take_snapshot(manifest: Manifest, host: Host, with_doctor: bool) -> Snapshot
     release = host.platform.os.version_id if host.platform.os else None
     findings = adapter.findings if adapter else None
     states = classifier.classify(manifest, observations, findings, release)
-    return Snapshot(manifest, host.platform, location, states, adapter)
-
-
-# ------------------------------------------------------------------ next steps
-def next_step(state: ToolState) -> str:
-    """One thing to do about a problem, in plain words. Empty for a healthy tool."""
-    s, tool = state.state, state.tool
-    if s.healthy:
-        return ""
-    if tool == "ghdl" and s is State.WRONG_VARIANT:
-        return (
-            "Use the llvm or gcc backend: `sudo apt install ghdl-llvm` (or ghdl-gcc), then"
-            " `sudo apt purge ghdl-mcode`, and remove any ghdl in /usr/local/bin."
-        )
-    if tool == "ghdl" and s is State.BROKEN:
-        return "Install the gcc backend, which compiles on 24.04: `sudo apt install ghdl-gcc`."
-    if tool == "ngspice-nghdl":
-        if "Restore NGHDL_HOME" in state.reason:
-            return (
-                "Add `NGHDL_HOME = <your nghdl-simulator dir>` under [NGHDL] in"
-                " ~/.nghdl/config.ini. No rebuild is needed."
-            )
-        if s is State.SHADOWED:
-            return "Point /usr/bin/ngspice back at eSim's build: `sudo apt purge ngspice`."
-        return "Run eSim's simulator installer: `nghdl/install-nghdl.sh --install`."
-    if tool == "iverilog" and s is not State.SHADOWED:
-        return "Build Icarus with libvvp through eSim's `nghdl/install-nghdl.sh --install`."
-    if tool == "python-pyqt6":
-        if s is State.MISSING:
-            return "Install eSim (it creates ~/.esim/env): `Ubuntu/install-eSim.sh --install`."
-        return (
-            "Install the missing Qt modules: `sudo apt install python3-pyqt6"
-            " python3-pyqt6.qtsvg python3-pyqt6.qsci`."
-        )
-    if s is State.SHADOWED:
-        return (
-            f"Remove or rename {state.evidence.path or 'the first copy on PATH'},"
-            " or put /usr/bin ahead of it on PATH."
-        )
-    if s is State.UNKNOWN_VERSION:
-        return f"Check `{state.evidence.path} --version` by hand; esimtm cannot read it."
-    if tool == "kicad":
-        return "Install KiCad 9: eSim's installer adds the KiCad 9 PPA on 24.04."
-    return f"Install it from Ubuntu: `sudo apt install {tool}`."
+    return Snapshot(manifest, host.platform, location, states, adapter, observations=observations)
 
 
 # ---------------------------------------------------------------------- text
@@ -416,6 +380,17 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("doctor", help="status plus eSim's own doctor, side by side, with next steps")
     log = sub.add_parser("log", help="show recent action-log entries")
     log.add_argument("--tail", type=int, default=10, metavar="N", help="entries (default 10)")
+    profiles = ("analog", "digital", "full")
+    plan = sub.add_parser("plan", help="show what install would do for a profile")
+    install = sub.add_parser("install", help="install or repair the tools of a profile")
+    for p in (plan, install):
+        p.add_argument(
+            "--profile", choices=profiles, required=True, help="see docs/decisions.md D15"
+        )
+        p.add_argument("--esim-home", metavar="TREE", help="eSim tree to build ngspice from")
+    install.add_argument("--yes", action="store_true", help="do not ask for confirmation")
+    install.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    install.add_argument("--allow-root", action="store_true", help="allow running as root")
     return parser
 
 
@@ -445,7 +420,9 @@ def _cmd_log(args: argparse.Namespace, host: Host, out: TextIO) -> int:
     return EXIT_OK
 
 
-def _log_run(host: Host, argv: list[str], command: str, snap: Snapshot) -> None:
+def _log_run(
+    host: Host, argv: list[str], command: str, snap: Snapshot, exit_code: int | None = None
+) -> None:
     record = {
         "argv": argv,
         "command": command,
@@ -453,8 +430,12 @@ def _log_run(host: Host, argv: list[str], command: str, snap: Snapshot) -> None:
         "esim": snap.location.status.value
         + (f" {snap.location.active.version}" if snap.location.active else ""),
         "tools": {name: s.state.name for name, s in snap.states.items()},
-        "exit_code": snap.exit_code,
+        "exit_code": snap.exit_code if exit_code is None else exit_code,
     }
+    _log_event(host, record)
+
+
+def _log_event(host: Host, record: dict) -> None:
     try:
         ActionLog.for_env(host.env).write(record)
     except OSError as exc:  # a log we cannot write must not hide the answer
@@ -480,6 +461,9 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         print(f"esimtm: invalid manifest: {exc}", file=sys.stderr)
         return EXIT_USAGE
 
+    if args.command in ("plan", "install"):
+        return _cmd_plan_install(args, args_list, manifest, host, out)
+
     snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
     if args.command == "status" and args.deep:
         snap.notes.append("--deep (smoke tests) is not available yet; showing the normal status.")
@@ -493,3 +477,24 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         out.write(render(snap, host.columns, host.color))
     _log_run(host, args_list, args.command, snap)
     return snap.exit_code
+
+
+def _cmd_plan_install(args, args_list, manifest: Manifest, host: Host, out: TextIO) -> int:
+    from esimtm import installer  # imported here: the status path does not need it
+
+    def snapshot() -> Snapshot:
+        return take_snapshot(manifest, host, with_doctor=False)
+
+    if args.command == "plan":
+        snap = snapshot()
+        code = installer.cmd_plan(args, manifest, host, snap, out)
+        _log_run(host, args_list, "plan", snap, code)
+        return code
+    code, after = installer.cmd_install(
+        args, manifest, host, snapshot, out, lambda s: render_status(s, host.columns, host.color)
+    )
+    if after is not None:
+        _log_run(host, args_list, "install", after, code)
+    else:
+        _log_event(host, {"argv": args_list, "command": "install", "exit_code": code})
+    return code

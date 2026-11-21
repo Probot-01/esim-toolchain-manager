@@ -1,0 +1,46 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [],
+    "held": [
+      {
+        "after": [],
+        "automatic": false,
+        "backend": "manual",
+        "commands": [],
+        "config_edit": null,
+        "cwd": null,
+        "download": "none",
+        "fallback": [],
+        "kind": "manual",
+        "needs_network": false,
+        "needs_sudo": false,
+        "packages": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "WRONG_VARIANT: /usr/local/bin/ghdl is not from any package, so esimtm will not remove it. Remove or rename it, then rerun. (/usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode))",
+        "tools": [
+          "ghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "needs_network": false,
+    "needs_sudo": false,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

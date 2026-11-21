@@ -1,0 +1,71 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [
+      {
+        "after": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "purge",
+            "-y",
+            "ngspice"
+          ],
+          [
+            "sudo",
+            "ln",
+            "-sf",
+            "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+            "/usr/bin/ngspice"
+          ]
+        ],
+        "automatic": true,
+        "backend": "config",
+        "commands": [],
+        "config_edit": {
+          "key": "NGHDL_HOME",
+          "path": "/home/esim/.nghdl/config.ini",
+          "section": "NGHDL",
+          "value": "/home/esim/nghdl-simulator"
+        },
+        "cwd": null,
+        "download": "none",
+        "fallback": [],
+        "kind": "fix-path",
+        "needs_network": false,
+        "needs_sudo": true,
+        "packages": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed",
+        "tools": [
+          "ngspice-nghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "held": [],
+    "needs_network": false,
+    "needs_sudo": true,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

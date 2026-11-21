@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "kicad",
+    "kicad-footprints",
+    "kicad-libraries",
+    "kicad-symbols",
+    "kicad-templates"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

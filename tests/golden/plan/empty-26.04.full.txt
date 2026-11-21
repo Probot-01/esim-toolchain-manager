@@ -1,0 +1,29 @@
+Plan for profile 'full' on Ubuntu 26.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+7 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. install gcc [apt, sudo, network], download: 95.4 MB
+     why: gcc not found (looked at: PATH (gcc))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends build-essential g++
+  2. install kicad [apt, sudo, network], download: 203.8 MB
+     why: kicad not found (looked at: PATH (kicad-cli), PATH (kicad))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends kicad kicad-footprints kicad-libraries kicad-symbols kicad-templates
+  3. install make [apt, sudo, network], download: 196.6 kB
+     why: make not found (looked at: PATH (make))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends make
+  4. install python-pyqt6 [apt, sudo, network], download: 283.1 MB
+     why: python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends python3-full python3-venv python3-virtualenv python3-pip xterm xz-utils unzip rsync git build-essential python3-psutil python3-setuptools python3-matplotlib python3-numpy python3-scipy python3-pyqt6 python3-pyqt6.qtsvg pyqt6-dev-tools python3-pyqt6.qsci
+     $ python3 -m venv --system-site-packages /home/esim/.esim/env
+  5. install verilator [apt, sudo, network], download: 114.0 MB
+     why: verilator not found (looked at: PATH (verilator))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends verilator
+  6. install ghdl [apt, sudo, network], download: 100.9 MB
+     why: ghdl not found (looked at: PATH (ghdl))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm
+     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc
+  7. install iverilog, ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     why: iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl:
+          ngspice-nghdl not found (looked at: PATH (ngspice))
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install

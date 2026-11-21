@@ -1,0 +1,8 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+No automatic actions.
+
+Needs you (esimtm will not do these on its own):
+  - verilator: SHADOWED: Remove or rename /usr/local/bin/verilator, or put /usr/bin ahead of it
+    on PATH.

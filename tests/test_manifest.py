@@ -75,6 +75,7 @@ BROKEN = [
     ("broken-no-schema", None, None, "'schema' missing"),
     ("broken-esim-key", None, None, "esim.commit missing"),
     ("broken-not-toml", None, None, "not valid TOML"),
+    ("broken-profile-unknown-tool", None, None, "unknown tool(s) ['nope']"),
 ]
 
 
@@ -131,3 +132,22 @@ def test_series_wildcard_bounds():
     bad = base.replace('too_new_from = "3"', 'too_new_from = "2.9"', 1)
     with pytest.raises(ManifestError, match="must be above tested_max"):
         loads(bad)
+
+
+def test_profiles():
+    m = load_manifest()
+    assert m.profiles["analog"] == ("kicad", "ngspice-nghdl")
+    assert set(m.profiles["full"]) == set(m.tools)
+    assert set(m.profiles["analog"]) < set(m.profiles["digital"]) < set(m.profiles["full"])
+    assert load_manifest(DATA / "valid-minimal.toml").profiles == {}
+
+
+@pytest.mark.parametrize(
+    ("extra", "words"),
+    [("profiles = 3\n", "[profiles] must be a table"), ("[profiles]\nx = []\n", "non-empty list")],
+)
+def test_bad_profiles(extra, words):
+    base = (DATA / "valid-minimal.toml").read_text()
+    text = base.replace("schema = 0\n", "schema = 0\n" + extra, 1)
+    with pytest.raises(ManifestError, match=__import__("re").escape(words)):
+        loads(text)

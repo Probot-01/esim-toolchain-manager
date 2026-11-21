@@ -1,0 +1,46 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [],
+    "held": [
+      {
+        "after": [],
+        "automatic": false,
+        "backend": "manual",
+        "commands": [],
+        "config_edit": null,
+        "cwd": null,
+        "download": "none",
+        "fallback": [],
+        "kind": "manual",
+        "needs_network": false,
+        "needs_sudo": false,
+        "packages": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "BROKEN: eSim's installer builds this, but no eSim tree was found (/home/esim/eSim/nghdl/install-nghdl.sh not found). Download eSim 2.6, then run `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.",
+        "tools": [
+          "ngspice-nghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "needs_network": false,
+    "needs_sudo": false,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

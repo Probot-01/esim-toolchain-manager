@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "build-essential",
+    "g++"
+  ],
+  "rc": 0,
+  "stdout": "'http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.6.1%2breally5.4.5-1ubuntu0.4_amd64.deb' xz-utils_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb 267426 MD5Sum:4a1d8d9cf1eafa53acb076ed9deaacc7\n'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-13/libstdc%2b%2b-13-dev_13.3.0-6ubuntu2%7e24.04.1_amd64.deb' libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb 2419834 MD5Sum:d4c7bf2ddf49cb3f973620bf04f750ca\n'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-13/g%2b%2b-13-x86-64-linux-gnu_13.3.0-6ubuntu2%7e24.04.1_amd64.deb' g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb 12161938 MD5Sum:90ea28b82bebea013965566f3474a3ce\n'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-13/g%2b%2b-13_13.3.0-6ubuntu2%7e24.04.1_amd64.deb' g++-13_13.3.0-6ubuntu2~24.04.1_amd64.deb 16048 MD5Sum:003839ff9b40a2c140c43bd5c0e1186e\n'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/g%2b%2b-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb' g++-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb 964 MD5Sum:3feff3bd101dbaed66782d86fecb82e0\n'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/g%2b%2b_13.2.0-7ubuntu1_amd64.deb' g++_4%3a13.2.0-7ubuntu1_amd64.deb 1100 MD5Sum:4ad944aa44dc1e47976a60d89b854334\n'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/libdpkg-perl_1.22.6ubuntu6.6_all.deb' libdpkg-perl_1.22.6ubuntu6.6_all.deb 268420 MD5Sum:526b0493d9c5630bfdbd7c4d4a78527a\n'http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5.1ubuntu0.1_amd64.deb' bzip2_1.0.8-5.1ubuntu0.1_amd64.deb 34560 MD5Sum:6762f5891da4dd16039c864e04869eb2\n'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.7.6-7build3_amd64.deb' patch_2.7.6-7build3_amd64.deb 104048 MD5Sum:0811ba01ef5177331e81b6032df3259f\n'http://archive.ubuntu.com/ubuntu/pool/main/l/lto-disabled-list/lto-disabled-list_47_all.deb' lto-disabled-list_47_all.deb 12400 MD5Sum:3092b6a4881d38d0ee08ce8766cbcabb\n'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg-dev_1.22.6ubuntu6.6_all.deb' dpkg-dev_1.22.6ubuntu6.6_all.deb 1074218 MD5Sum:ef8b3f3482ae7d713f255f18c3b2c614\n'http://archive.ubuntu.com/ubuntu/pool/main/b/build-essential/build-essential_12.10ubuntu1_amd64.deb' build-essential_12.10ubuntu1_amd64.deb 4928 MD5Sum:4d68ffae811efe26d2bbb7dea480f0e7\n",
+  "stderr": ""
+}

@@ -14,6 +14,7 @@ Usage (from the repo root, on a host with Docker):
     python3 tools/capture_fixtures.py                  # all images
     python3 tools/capture_fixtures.py full-24.04       # just one
     python3 tools/capture_fixtures.py --extras IMAGE   # add the Phase 3 probe commands
+    python3 tools/capture_fixtures.py --plan-sizes IMAGE  # apt download sizes for plans
 
 Stdlib only.
 """
@@ -238,7 +239,21 @@ def extras(ex) -> list[tuple[str, list[str], str | None]]:
     return [(slug(argv), argv, wd) for argv, wd in cmds]
 
 
-def capture(image: str, extras_only: bool = False) -> int:
+def plan_sizes(image: str) -> list[tuple[str, list[str], None]]:
+    """``apt-get install --print-uris`` for every package list the planner may size."""
+    sys.path.insert(0, str(REPO / "src"))
+    from esimtm.manifest import load_manifest
+    from esimtm.planner import apt_package_sets
+
+    release = image.split("+")[0].split("-")[-1]
+    argvs = [
+        ["apt-get", "install", "--print-uris", "-qq", "--no-install-recommends", *pkgs]
+        for pkgs in apt_package_sets(load_manifest(), release)
+    ]
+    return [(slug(a), a, None) for a in argvs]
+
+
+def capture(image: str, extras_only: bool = False, sizes_only: bool = False) -> int:
     variant = VARIANTS.get(image)
     base = variant["image"] if variant else image
     ref = f"esimtm/{base}:{ESIM_TAG}"
@@ -275,6 +290,8 @@ def capture(image: str, extras_only: bool = False) -> int:
     try:
         if extras_only:
             commands = extras(ex)
+        if sizes_only:
+            commands = plan_sizes(image)
         for name, argv, workdir in commands:
             res = ex(argv, workdir)
             record = {
@@ -304,11 +321,17 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="capture only the Phase 3 probe commands (exact absolute paths), adding files",
     )
+    ap.add_argument(
+        "--plan-sizes",
+        action="store_true",
+        help="capture only apt-get --print-uris for the planner's package lists",
+    )
     args = ap.parse_args(argv)
     unknown = [i for i in args.images if i not in IMAGES and i not in VARIANTS]
     if unknown:
         ap.error(f"unknown image(s): {', '.join(unknown)}")
-    return max((capture(img, args.extras) for img in args.images or IMAGES), default=0)
+    runs = (capture(img, args.extras, args.plan_sizes) for img in args.images or IMAGES)
+    return max(runs, default=0)
 
 
 if __name__ == "__main__":

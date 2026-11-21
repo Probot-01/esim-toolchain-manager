@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "ghdl-llvm"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

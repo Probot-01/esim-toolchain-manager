@@ -1,0 +1,9 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+No automatic actions.
+
+Needs you (esimtm will not do these on its own):
+  - ghdl: WRONG_VARIANT: /usr/local/bin/ghdl is not from any package, so esimtm will not remove
+    it. Remove or rename it, then rerun. (/usr/local/bin/ghdl uses the mcode backend; NGHDL
+    needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode))

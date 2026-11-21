@@ -1,0 +1,271 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "build-essential",
+            "g++"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "83.6 MB",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "build-essential",
+          "g++"
+        ],
+        "ppa": null,
+        "purge": [],
+        "reason": "gcc not found (looked at: PATH (gcc))",
+        "tools": [
+          "gcc"
+        ],
+        "venv": null
+      },
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "software-properties-common"
+          ],
+          [
+            "sudo",
+            "add-apt-repository",
+            "-y",
+            "ppa:kicad/kicad-9.0-releases"
+          ],
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "kicad",
+            "kicad-footprints",
+            "kicad-libraries",
+            "kicad-symbols",
+            "kicad-templates"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "unknown (from ppa:kicad/kicad-9.0-releases, added first)",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "kicad",
+          "kicad-footprints",
+          "kicad-libraries",
+          "kicad-symbols",
+          "kicad-templates"
+        ],
+        "ppa": "ppa:kicad/kicad-9.0-releases",
+        "purge": [],
+        "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
+        "tools": [
+          "kicad"
+        ],
+        "venv": null
+      },
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "make"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "179.8 kB",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "make"
+        ],
+        "ppa": null,
+        "purge": [],
+        "reason": "make not found (looked at: PATH (make))",
+        "tools": [
+          "make"
+        ],
+        "venv": null
+      },
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "verilator"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "27.4 MB",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "verilator"
+        ],
+        "ppa": null,
+        "purge": [],
+        "reason": "verilator not found (looked at: PATH (verilator))",
+        "tools": [
+          "verilator"
+        ],
+        "venv": null
+      },
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "apt",
+        "commands": [
+          [
+            "sudo",
+            "env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "NEEDRESTART_MODE=l",
+            "apt-get",
+            "-o",
+            "DPkg::Lock::Timeout=120",
+            "install",
+            "-y",
+            "--no-install-recommends",
+            "ghdl-llvm"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": null,
+        "download": "103.9 MB",
+        "fallback": [
+          "ghdl-gcc"
+        ],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [
+          "ghdl-llvm"
+        ],
+        "ppa": null,
+        "purge": [],
+        "reason": "ghdl not found (looked at: PATH (ghdl))",
+        "tools": [
+          "ghdl"
+        ],
+        "venv": null
+      },
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "delegate",
+        "commands": [
+          [
+            "./install-nghdl.sh",
+            "--install"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": "/home/esim/eSim/nghdl",
+        "download": "unknown (eSim builds ngspice and Icarus from source)",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl: ngspice-nghdl not found (looked at: PATH (ngspice))",
+        "tools": [
+          "iverilog",
+          "ngspice-nghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "held": [],
+    "needs_network": true,
+    "needs_sudo": true,
+    "profile": "analog",
+    "refresh_package_lists": [
+      "sudo",
+      "env",
+      "DEBIAN_FRONTEND=noninteractive",
+      "NEEDRESTART_MODE=l",
+      "apt-get",
+      "-o",
+      "DPkg::Lock::Timeout=120",
+      "update"
+    ],
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl"
+    ]
+  },
+  "schema_version": 1
+}

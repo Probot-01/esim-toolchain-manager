@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "--print-uris",
+    "-qq",
+    "--no-install-recommends",
+    "python3-pyqt6",
+    "python3-pyqt6.qtsvg",
+    "pyqt6-dev-tools",
+    "python3-pyqt6.qsci"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

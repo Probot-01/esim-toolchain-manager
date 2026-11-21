@@ -1,0 +1,10 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. reinstall ghdl [apt, sudo, network], download: nothing to download
+     why: /usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm:
+          error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object
+          file: No such file or directory
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc
