@@ -126,11 +126,15 @@ def test_colour_only_on_a_tty_without_no_color(tmp_path):
     assert "\033[" not in run_cli(["status"], host)[1]
 
 
-def test_deep_is_accepted_but_not_available(tmp_path, capsys):
-    code, text = run_cli(["status", "--deep"], host_for("full-24.04", tmp_path))
-    assert code == 0 and "not available yet" in capsys.readouterr().err
-    data = json.loads(run_cli(["--json", "status", "--deep"], host_for("full-24.04", tmp_path))[1])
-    assert "not available yet" in data["notes"][0]
+def test_deep_runs_the_checks(tmp_path):
+    from check_fakes import CheckRunner
+
+    h = host_for("full-24.04", tmp_path, clock=lambda: 0.0)
+    h.runner = CheckRunner(h.runner)
+    code, text = run_cli(["status", "--deep"], h)
+    assert code == 0 and "Use-emulating checks:" in text
+    data = json.loads(run_cli(["--json", "status", "--deep"], h)[1])
+    assert len(data["checks"]) == 7 and data["notes"] == []
 
 
 def test_bad_manifest_is_a_usage_error(tmp_path, capsys):

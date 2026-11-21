@@ -10,6 +10,7 @@ from dataclasses import replace
 
 import machines
 import pytest
+from check_fakes import CheckRunner
 from corpus import ENV, results, world
 from test_cli import platform_of
 
@@ -26,6 +27,13 @@ from esimtm.planner import (
 )
 from esimtm.platform import PlatformInfo, Support, parse_os_release
 from esimtm.runner import FakeRunner, Result, load_fixture
+
+
+@pytest.fixture(autouse=True)
+def _no_checks_after_install(request, monkeypatch):
+    """Most tests here are about the plan's commands; the checks have their own tests."""
+    if "with_checks" not in request.keywords:
+        monkeypatch.setattr(cli, "run_deep_checks", lambda snap, host, tools=None: snap)
 
 
 def make_host(fs, run, tmp_path, image="full-24.04", **kw):
@@ -238,3 +246,23 @@ def test_plan_command_is_logged(tmp_path):
     host = make_host(fs, run, tmp_path)
     cli.main(["plan", "--profile", "full"], host, io.StringIO())
     assert ActionLog.for_env(host.env).read()[-1]["command"] == "plan"
+
+
+class F3RepairChecks(CheckRunner):
+    def run(self, argv, timeout=None, env=None, cwd=None):
+        if tuple(argv) == apt_purge(("ghdl", "ghdl-mcode")):
+            self.add(load_fixture(machines.FIXTURES / "full-24.04" / "usr_bin_ghdl_--version.json"))
+        return super().run(argv, timeout, env, cwd)
+
+
+@pytest.mark.with_checks
+@pytest.mark.parametrize(("fail", "code"), [((), 0), ({"ghdl"}, 1)])
+def test_checks_run_after_install(tmp_path, fail, code):
+    fs, _ = machines.f3()
+    run = F3RepairChecks(f3_repair_runner(), fail)
+    got, text = install(
+        make_host(fs, run, tmp_path, clock=lambda: 0.0), "--profile", "full", "--yes"
+    )
+    assert got == code and "Use-emulating checks:" in text
+    if fail:
+        assert "ghdl           BROKEN" in text and "check ghdl failed" in text

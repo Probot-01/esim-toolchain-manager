@@ -1,0 +1,40 @@
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE   VERSION  PATH
+gcc            OK      13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK      9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK      4.3      /usr/bin/make
+               package make
+python-pyqt6   BROKEN  3.12.3   ~/.esim/env/bin/python3
+               eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg:
+               ModuleNotFoundError: No module named 'PyQt6.QtSvg'
+verilator      OK      5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK      4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK      14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK      45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 7 OK, 1 with problems: python-pyqt6 BROKEN.
+
+Use-emulating checks:
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.0s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.0s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.0s  exported a kicadxml netlist with R1
+python      python-pyqt6   FAIL       0.0s  the venv cannot import PyQt6.QtSvg: ModuleNotFoundError:
+                                            No module named 'PyQt6.QtSvg'
+Run `esimtm doctor` for next steps.

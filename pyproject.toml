@@ -21,11 +21,15 @@ esimtm = "esimtm.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+esimtm = ["verify/data/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q -m 'not docker'"
 markers = [
     "docker: needs Docker and the esimtm reference images; skipped unless run with -m docker",
+    "with_checks: run the use-emulating checks after install (tests/test_install.py)",
     "esim_tree: needs the pinned eSim checkout at ~/refs/eSim; skipped when it is absent",
 ]
 

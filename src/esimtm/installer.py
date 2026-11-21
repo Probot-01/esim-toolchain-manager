@@ -215,6 +215,9 @@ def cmd_install(
         return EXIT_ROLLED_BACK, None
 
     after = snapshot()
+    from esimtm.cli import run_deep_checks  # the use-emulating checks, for the profile's tools
+
+    run_deep_checks(after, host, required)
     code = verdict(after)
     emit_json(_install_doc(plan, runner, code, None, after))
     if not args.json:

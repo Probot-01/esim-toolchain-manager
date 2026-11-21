@@ -1,6 +1,7 @@
 """The esimtm command line.
 
     esimtm [--json] [--manifest PATH] status [--deep]
+    esimtm [--json] [--manifest PATH] verify [--profile P]
     esimtm [--json] [--manifest PATH] doctor
     esimtm [--json] log [--tail N]
     esimtm [--json] plan --profile {analog,digital,full} [--esim-home TREE]
@@ -8,6 +9,9 @@
     esimtm --version
 
 ``status`` shows one row per tool: state, version, path and the reason.
+``status --deep`` also runs the use-emulating checks (esimtm.verify): a
+failing check makes its tool BROKEN, with the check's message. ``verify``
+runs only the checks and shows each one.
 ``doctor`` adds eSim's own doctor (ToolchainCheck, through the adapter) next
 to each verdict, marks where the two disagree, and gives a next step for
 every problem. ``log`` shows the most recent entries of the action log.
@@ -36,6 +40,7 @@ import os
 import shutil
 import sys
 import textwrap
+import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, TextIO
@@ -71,6 +76,7 @@ class Host:
     width: int | None = None  # None: ask the terminal
     tty: bool = False
     smoke: bool = True
+    clock: Callable[[], float] = time.monotonic  # for check durations
 
     @classmethod
     def real(cls) -> Host:
@@ -94,6 +100,7 @@ class Snapshot:
     adapter: Adapter | None = None
     notes: list[str] = field(default_factory=list)
     observations: dict[str, Observation] = field(default_factory=dict)
+    checks: list = field(default_factory=list)  # verify.CheckResult, when run
 
     @property
     def problems(self) -> list[ToolState]:
@@ -247,8 +254,27 @@ def _summary(snap: Snapshot) -> str:
     return text + "."
 
 
+def run_deep_checks(snap: Snapshot, host: Host, tools=None) -> Snapshot:
+    """Run the use-emulating checks and fold failures into the states (BROKEN)."""
+    from esimtm import verify
+
+    results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+    snap.states = verify.apply_checks(snap.states, results)
+    snap.checks = results
+    return snap
+
+
+def _checks_section(snap: Snapshot, width: int) -> list[str]:
+    if not snap.checks:
+        return []
+    from esimtm import verify
+
+    return ["", "Use-emulating checks:", verify.render_checks(snap.checks, width).rstrip("\n")]
+
+
 def render_status(snap: Snapshot, width: int, color: bool) -> str:
     lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap)]
+    lines += _checks_section(snap, width)
     if snap.problems:
         lines.append("Run `esimtm doctor` for next steps.")
     return "\n".join(lines) + "\n"
@@ -340,6 +366,10 @@ def snapshot_json(snap: Snapshot, command: str, manifest_label: str) -> dict[str
         "notes": list(snap.notes),
         "exit_code": snap.exit_code,
     }
+    if snap.checks:
+        from esimtm import verify
+
+        data["checks"] = [verify.check_json(r) for r in snap.checks]
     if command == "doctor":
         adapter = snap.adapter
         data["doctor"] = {
@@ -376,7 +406,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", metavar="COMMAND")
     status = sub.add_parser("status", help="show every tool's state")
-    status.add_argument("--deep", action="store_true", help="smoke tests (not available yet)")
+    status.add_argument("--deep", action="store_true", help="also run the use-emulating checks")
+    verify = sub.add_parser("verify", help="run the use-emulating checks (esimtm.verify)")
+    verify.add_argument(
+        "--profile",
+        choices=("analog", "digital", "full"),
+        help="only the checks of this profile's tools",
+    )
     sub.add_parser("doctor", help="status plus eSim's own doctor, side by side, with next steps")
     log = sub.add_parser("log", help="show recent action-log entries")
     log.add_argument("--tail", type=int, default=10, metavar="N", help="entries (default 10)")
@@ -465,8 +501,10 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         return _cmd_plan_install(args, args_list, manifest, host, out)
 
     snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
+    if args.command == "verify":
+        return _cmd_verify(args, args_list, manifest, host, out)
     if args.command == "status" and args.deep:
-        snap.notes.append("--deep (smoke tests) is not available yet; showing the normal status.")
+        run_deep_checks(snap, host)
     if args.json:
         print(json.dumps(snapshot_json(snap, args.command, manifest_label), indent=2,
                          sort_keys=True), file=out)  # fmt: skip
@@ -497,4 +535,27 @@ def _cmd_plan_install(args, args_list, manifest: Manifest, host: Host, out: Text
         _log_run(host, args_list, "install", after, code)
     else:
         _log_event(host, {"argv": args_list, "command": "install", "exit_code": code})
+    return code
+
+
+def _cmd_verify(args, args_list, manifest: Manifest, host: Host, out: TextIO) -> int:
+    from esimtm import verify
+
+    snap = take_snapshot(manifest, host, with_doctor=False)
+    tools = manifest.profiles[args.profile] if args.profile else None
+    results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+    failed = [r for r in results if r.ran and not r.ok]
+    missing = [r for r in results if not r.ran and args.profile]
+    code = EXIT_PROBLEMS if failed or missing else EXIT_OK
+    if args.json:
+        doc = {"schema_version": SCHEMA_VERSION, "command": "verify", "profile": args.profile,
+               "checks": [verify.check_json(r) for r in results], "exit_code": code}  # fmt: skip
+        print(json.dumps(doc, indent=2, sort_keys=True), file=out)
+    else:
+        out.write(verify.render_checks(results, host.columns))
+        passed = sum(1 for r in results if r.ok)
+        out.write(f"\n{passed} of {len(results)} checks passed.\n")
+    snap.checks = results
+    snap.states = verify.apply_checks(snap.states, results)
+    _log_run(host, args_list, "verify", snap, code)
     return code
