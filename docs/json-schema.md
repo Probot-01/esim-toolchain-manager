@@ -104,3 +104,16 @@ afterwards), `ppa`, `config_edit` (`{path, section, key, value}` or null),
 
 The action log also gets `{"event": "action", "phase": "start"|"end", ...}`
 records for every action `install` runs.
+
+## `verify` and `status --deep`
+
+`esimtm --json verify [--profile P]` prints
+`{"schema_version": 1, "command": "verify", "profile": P or null, "checks": [...], "exit_code": N}`.
+`status --deep` (text or JSON) adds the same `checks` list to the status
+document, and a failed check makes its tool `BROKEN` (reason "check <name>
+failed: ...", the earlier state kept in `also`).
+
+Each check: `check` (`ngspice`, `codemodels`, `ghdl`, `verilator`, `icarus`,
+`kicad`, `python`), `tool`, `ok`, `ran` (false: the tool is not installed,
+nothing ran), `message`, `seconds`, `command` (the last argv run), `rc`,
+`tail` (the last lines of its output).

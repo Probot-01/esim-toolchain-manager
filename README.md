@@ -26,6 +26,10 @@ python3 -m esimtm --help
 ```sh
 python3 -m esimtm status            # every tool's state, version, path and reason
 python3 -m esimtm doctor            # the same, next to eSim's own doctor, with next steps
+python3 -m esimtm status --deep     # also use each tool the way eSim does (about 2 s)
+python3 -m esimtm verify            # just those checks, one line each
+python3 -m esimtm plan --profile analog        # what install would do (analog, digital, full)
+python3 -m esimtm install --profile analog     # do it (asks first; --yes, --dry-run)
 python3 -m esimtm log --tail 5      # recent entries of ~/.esim-tm/actions.jsonl
 python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
 ```

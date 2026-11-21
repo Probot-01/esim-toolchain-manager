@@ -2,7 +2,7 @@
 
 esimtm is an eSim-aware toolchain manager for eSim's external tools on
 Ubuntu, written for FOSSEE eSim Task 5. This draft describes the code as it
-stands at the end of Phase 6 (branch `phase-5-6-install`). Anything not yet
+stands at the end of Phase 7 (branch `phase-7-verify`). Anything not yet
 implemented is marked **planned**.
 
 ## 1. Problem and goals
@@ -109,7 +109,7 @@ machine (`FakeRunner` + `FakeFS`) or the real one.
 | `executors/delegate.py` | done | eSim's own `nghdl/install-nghdl.sh --install`, after its prerequisites; output logged. |
 | `executors/config_edit.py` | done | One-key ini edits with backup, atomic replace and rollback. |
 | `installer.py` | done | `plan` and `install`: refusals, confirmation, running the plan, rollback, the final status. |
-| smoke tests (`status --deep`) | **planned** (Phase 7) | Use the tools the way eSim does (an ngspice batch run, a GHDL elaboration...). |
+| `verify/` | done | Seven use-emulating checks (`esimtm verify`, `status --deep`, after install), on esimtm's own inputs in `verify/data/`. |
 
 ## 4. Data flow for `esimtm status`
 
@@ -272,7 +272,35 @@ About half of each install from nothing is eSim's own simulator build
 Each repair ended with the oracle (eSim's real flows), and every flow
 passed.
 
-## 9. Testing strategy
+## 9. Use-emulating checks
+
+A probe asks a tool for its version; a check makes it do eSim's job, on tiny
+inputs of esimtm's own (`src/esimtm/verify/data/`, never eSim's Examples or
+the oracle's inputs), in a temporary directory, 30 s per command:
+
+| Check | What it does |
+|---|---|
+| ngspice | batch RC transient; v(out) from `wrdata` within 1% of 5(1-e^-t/τ) at 1 and 2 ms |
+| codemodels | `codemodel ghdl.cm` in the resolved build (judged from the output: `codemodel` exits 0 even on failure); load `ivlng.so` (ivlng.vpi cannot be loaded alone) |
+| ghdl | `ghdl -a`, `gcc -c stub.c`, `ghdl -e -Wl,stub.o`: how NGHDL links ghdlserver.o; mcode cannot |
+| verilator | NgVeri's flags, then `make -f Vcounter.mk Vcounter__ALL.a` |
+| icarus | iverilog + vvp under eSim's `LD_LIBRARY_PATH`; load libvvp |
+| kicad | `kicad-cli sch export netlist --format kicadxml` on a one-resistor schematic |
+| python | the venv's PyQt6 imports |
+
+`esimtm verify` shows them; `status --deep` turns a failed check into BROKEN
+with the check's message; `install` runs the profile's checks afterwards.
+All seven take about 2 s on the reference image (`status --deep` 1-3 s).
+
+**Gate 7** (`eval/gate7/results.md`): H0, H1 and F1-F15, each in a fresh
+container. Every check passes on H0, H1 and the three faults that break no
+flow (F7, F9, F14); on each of the 12 flow-breaking faults the matching check
+fails (F1 and F10 remove the tool, so the check reports it could not run).
+With `--deep`, esimtm reports a non-OK tool on all 12, matching the oracle's
+broken flows; eSim's doctor flags 6 of the 12. The check code was then
+tagged `checks-frozen`; later changes go to `docs/check-changes.md`.
+
+## 10. Testing strategy
 
 - **Recorded machines.** `tools/capture_fixtures.py` records command output
   from the reference images. That includes the exact commands the probes
@@ -300,7 +328,7 @@ passed.
 Images: `docker/*.Dockerfile`, pinned to eSim commit
 `d86c1891b4e1aced7ce84b910d6fba17025bd87c` (2.6).
 
-## 10. Limitations
+## 11. Limitations
 
 - Repairs that need a file deleted that no package owns (eval F2's
   `/usr/local/bin/ghdl`, F6's Verilator 4) are left to the user, by design.
@@ -308,9 +336,8 @@ Images: `docker/*.Dockerfile`, pinned to eSim commit
   installed before a failure stay installed, as with apt itself.
 - Installing ngspice and Icarus needs an eSim tree (found, or given with
   `--esim-home`), because they come from eSim's own installer.
-- Smoke tests are limited to a GHDL compile. ngspice, d_cosim and NgVeri are
-  judged statically, so a subtly corrupt binary that still answers
-  `--version` would be missed (Phase 7).
+- The checks exercise each tool on a tiny input. They are not eSim's full
+  flows: a fault that only shows on large designs would pass them.
 - The truncation check catches a cut-short code model, not a corrupted one
   of full length.
 - One eval fault is emulated: F6's Verilator 4 is a shim that prints a real
@@ -320,9 +347,8 @@ Images: `docker/*.Dockerfile`, pinned to eSim commit
 - Inside Docker on a WSL2 host, the WSL kernel is visible, so containers
   report "WSL".
 
-## 11. Next phases
+## 12. Next phases
 
-7. Use-emulating smoke tests behind `status --deep`.
 8-11. Further evaluation on the fault matrix, documentation, the optional
    video, submission.
 
