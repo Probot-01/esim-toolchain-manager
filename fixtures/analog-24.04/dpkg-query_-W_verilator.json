@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "verilator"
+  ],
+  "rc": 0,
+  "stdout": "verilator\t5.020-1\n",
+  "stderr": ""
+}

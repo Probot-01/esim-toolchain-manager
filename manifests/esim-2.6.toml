@@ -1,0 +1,295 @@
+# esimtm manifest v0 for eSim 2.6. Defaults accepted by Saad on 2026-11-21 (docs/decisions.md D11).
+#
+# What eSim 2.6 needs from the system, tool by tool. Each value has a comment
+# saying where it comes from. Citations are file:line in the pinned eSim
+# checkout (~/refs/eSim at d86c1891b4e1aced7ce84b910d6fba17025bd87c):
+#   IE  = Ubuntu/install-eSim.sh
+#   IN  = nghdl/install-nghdl.sh
+#   TC  = src/maker/ToolchainCheck.py
+#   CC  = src/maker/CosimConfig.py
+# "fixture:" cites a file under fixtures/. "eval:" cites eval/ results.
+# "plan:" is a project decision (docs/decisions.md or the plan), not eSim code.
+#
+# Each tool has a `limit_sources` table saying who set each limit:
+#   "esim"          eSim's own code or docs state it (the comment cites where)
+#   "esimtm-choice" eSim states nothing; we picked it (D11) from what we tested
+# Severity: below min_version = failure. Above tested_max (at or past too_new_from)
+# = TOO_NEW, a warning only.
+#
+# Ubuntu 23.04 and 25.04 are detect-only (D5): esimtm reports on them but does not
+# install there. So no package lists or versions are recorded for them.
+#
+# Version regexes are Python `re` patterns, used with re.search(..., re.MULTILINE)
+# over stdout+stderr of version_cmd. Group 1 is the version.
+# tests/test_manifest_fixtures.py runs each one against a captured fixture.
+
+schema = 0
+
+[esim]
+version = "2.6"                                         # VERSION:1 ; setup.py:12 has "2.6.0"
+commit = "d86c1891b4e1aced7ce84b910d6fba17025bd87c"     # docs/decisions.md "eSim reference"
+installer = "Ubuntu/install-eSim.sh --install"         # IE:5
+ubuntu_supported = ["24.04", "26.04"]                   # IE:723-724, IE:730-731 ; IE:741 "24.04 LTS / 26.04 LTS recommended"; D5 (install support)
+ubuntu_detect_only = ["23.04", "25.04"]                 # eSim: best effort, IE:717-722 (23.04 EOL), IE:726-729 ; esimtm: detect only (D5)
+ubuntu_unsupported = ["22.04"]                          # IE:733-738 (Verilator 4 + KiCad 6 too old)
+config_file = "~/.esim/config.ini"                      # IE:38-39, written by IE:755-768
+nghdl_config_file = "~/.nghdl/config.ini"               # IN:82-83, written by IN:432-459
+
+# --------------------------------------------------------------------------
+[tools.ngspice-nghdl]
+description = "eSim's own ngspice build (nghdl-simulator) with XSPICE, d_cosim/ivlng and ghdl.cm"
+binaries = ["ngspice"]                                  # TC:153 via CC:88-99
+# Resolution order: $ESIM_NGSPICE, then <NGHDL_HOME>/install_dir/bin/ngspice, then PATH.
+resolve = ["env:ESIM_NGSPICE", "nghdl:NGHDL_HOME/install_dir/bin/ngspice", "path:ngspice"]  # CC:91-99
+system_symlink = "/usr/bin/ngspice"                     # IN:356 (ln -sf to the nghdl build)
+version_cmd = ["ngspice", "--version"]                  # TC:157
+version_regex = 'ngspice-(\d+(?:\.\d+)*)'               # TC:157 picks the line containing "ngspice"; fixture: full-24.04/HOME_nghdl-simulator_install_dir_bin_ngspice_--version.json ("** ngspice-45 : Circuit level ...")
+min_version = "44"                                      # CC:9, CC:391, TC:192 ("ngspice >= 44" for ivlng/d_cosim). The doctor never enforces it: docs/doctor-gaps.md G4 (eval F8: apt 42 shown [OK])
+bundled_version = "45.2"                                # IN:111, IN:294 (tarball is ngspice-45.2 + nghdl delta)
+reported_version = "45"                                 # the NGHDL build prints "ngspice-45", not 45.2; fixture: full-24.04/ngspice_--version.json
+tested_max = "45.x"                                     # D11: the 45.x series (the only one eSim ships)
+too_new_from = "46"                                     # D11: TOO_NEW warning, not a failure. flatpak/README2.md:11 builds ngspice-46, untested here
+# Is this eSim's NGHDL build, or an apt (or other) ngspice? Decide by PROVENANCE,
+# never by the version string (D11). 26.04's apt ngspice is also 45.x, and the
+# NGHDL build reports a bare "45".
+#   eSim's build = the resolved binary (after realpath) is under <NGHDL_HOME>/install_dir/
+#                  AND <prefix>/lib/ngspice has ghdl.cm and ivlng.so/ivlng.vpi.
+# Fixtures: full-24.04/readlink_-f_usr_bin_ngspice.json (-> /home/esim/nghdl-simulator/install_dir/bin/ngspice),
+#           full-24.04/ls_-1_HOME_nghdl-simulator_install_dir_lib_ngspice.json (ghdl.cm, ivlng.so, ivlng.vpi).
+provenance_root = "nghdl:NGHDL_HOME/install_dir"        # CC:94-98
+provenance_code_models = ["ghdl.cm", "ivlng.so", "ivlng.vpi"]  # TC:185-204 ; full-24.04 fixture above
+# What apt's ngspice ships (D11 item 3, measured with `apt-get install ngspice`):
+#   24.04 (42+ds-3build1): analog digital spice2poly table xtradev xtraevt .cm. NO ivlng, NO ghdl.cm.
+#   26.04 (45.2+ds-1):     the same plus tlines.cm and ivlng.so/ivlng.vpi. NO ghdl.cm.
+#   Both install them in /usr/lib/x86_64-linux-gnu/ngspice, NOT <prefix>/lib/ngspice
+#   (/usr/lib/ngspice does not exist), so CC:125-129 finds no code-model dir for apt
+#   ngspice on either release.
+# Fixtures: empty-24.04+apt-ngspice/dpkg-L-ngspice-code-models.json, empty-26.04+apt-ngspice/dpkg-L-ngspice-code-models.json,
+#           empty-2{4,6}.04+apt-ngspice/ls-apt-ngspice-code-model-dir.json, .../ngspice_--version.json ("ngspice-42" / "ngspice-45.2").
+apt_candidate = { "24.04" = "42+ds-3build1", "26.04" = "45.2+ds-1" }  # docs/environment.md ; fixtures above
+apt_ships_ivlng = { "24.04" = false, "26.04" = true }   # fixtures above
+apt_ships_ghdl_cm = { "24.04" = false, "26.04" = false }  # fixtures above (ghdl.cm is NGHDL's own, IN:294-296)
+apt_code_model_dir = "/usr/lib/x86_64-linux-gnu/ngspice"  # fixtures above
+code_models_dir = "<prefix>/lib/ngspice"                # CC:125-129
+required_code_models = ["ivlng*", "ghdl.cm"]            # TC:185-204 (ivlng for d_cosim, ghdl.cm for NGHDL)
+install_backend = "delegate"                            # IE:1006-1050 runs nghdl's installer; "NGHDL is NOT optional" IE:1014-1018
+delegate_script = "nghdl/install-nghdl.sh --install"    # IE:1036
+build_configure = ["--enable-xspice", "--disable-debug", "--disable-maintainer-mode"]  # IN:339-345
+conflicts_apt = ["ngspice"]                             # IN:353 (apt ngspice is purged and replaced by the symlink)
+depends_on = ["verilator", "ghdl", "make", "gcc", "iverilog"]  # IN:533-536 order; Verilator include dir IN:317-318
+smoke_test = "TODO-smoke-ngspice"                       # placeholder (smoke tests come in a later phase)
+
+[tools.ngspice-nghdl.limit_sources]
+min_version = "esim"                                    # CC:9, TC:192
+tested_max = "esimtm-choice"                            # D11
+too_new_from = "esimtm-choice"                          # D11
+provenance = "esimtm-choice"                            # D11 (built from CC:94-98 and TC:185-204)
+
+[tools.ngspice-nghdl.packages]
+# No apt package provides this ngspice. These are the build dependencies.
+build_deps = ["make", "autoconf", "g++", "flex", "bison", "patch", "git", "gperf", "xz-utils",
+              "zlib1g-dev", "libreadline-dev", "libxaw7", "libxaw7-dev"]   # IN:181-185
+"24.04" = ["libcanberra-gtk-module", "libcanberra-gtk3-module"]              # IN:120-121
+"26.04" = ["libcanberra-gtk3-module"]                                        # IN:117-118 (gtk2 variant gone)
+
+# --------------------------------------------------------------------------
+[tools.kicad]
+description = "KiCad schematic editor; eSim drives kicad-cli for netlists"
+binaries = ["kicad", "kicad-cli"]                       # kicad-cli: src/kicadtoNgspice/KicadNetlister.py:34
+# Version source (D11): kicad-cli first, so non-apt installs work too; the dpkg
+# version only as a fallback. eSim itself reads dpkg (IE:891, IE:926).
+version_cmd = ["kicad-cli", "version"]                  # KicadNetlister.py:34-35 (eSim's own kicad-cli lookup)
+version_regex = '^(\d+\.\d+(?:\.\d+)?)'                 # fixtures: analog-24.04/kicad-cli_version.json ("9.0.9"), full-24.04/kicad-cli_version.json
+fallback_version_cmd = ["dpkg-query", "-W", "-f=${Version}", "kicad"]  # IE:891
+fallback_version_regex = '(?:^|\t)(\d+(?:\.\d+)*)'      # works on `-f=${Version}` output and on plain `-W` output; fixture: analog-24.04/dpkg-query_-W_kicad.json ("kicad<TAB>9.0.9~ubuntu24.04.1"); IE:891 uses the major only
+min_version = { "24.04" = "9", "26.04" = "9", "25.04" = "8", "23.04" = "7" }  # IE:720, IE:724, IE:728, IE:731 (KICAD_MIN_MAJOR)
+tested_max = "9.x"                                      # D11: the newest series eSim installs (IE:724, IE:731)
+too_new_from = "10"                                     # D11: TOO_NEW warning only. eval F7: real KiCad 10.0.8 still passes every oracle flow (eval/oracle_truth.md, "Dropped faults")
+install_backend = "apt"                                 # IE:886-930
+depends_on = []
+smoke_test = "TODO-smoke-kicad"                         # placeholder (smoke tests come in a later phase)
+
+[tools.kicad.limit_sources]
+min_version = "esim"                                    # IE:720-731
+tested_max = "esimtm-choice"                            # D11
+too_new_from = "esimtm-choice"                          # D11, eval F7
+version_source = "esimtm-choice"                        # D11
+
+[tools.kicad.packages]
+names = ["kicad", "kicad-footprints", "kicad-libraries", "kicad-symbols", "kicad-templates"]  # IE:922-923 (--no-install-recommends)
+"24.04" = { source = "ppa:kicad/kicad-9.0-releases" }   # IE:724, IE:905-917
+"26.04" = { source = "universe" }                       # IE:731, IE:918
+helper_packages = ["software-properties-common"]       # IE:903 (for add-apt-repository)
+
+# --------------------------------------------------------------------------
+[tools.verilator]
+description = "Verilog to C++ compiler for NgVeri code models"
+binaries = ["verilator"]                                # TC:249
+version_cmd = ["verilator", "--version"]                # TC:257
+version_regex = '^Verilator (\d+\.\d+)'                 # fixture: analog-24.04/verilator_--version.json ("Verilator 5.020 2024-01-01 ...")
+min_version = "5"                                       # IE:735-736 (22.04 refused: "needs Verilator 5"); IN:19. Doctor does not enforce it: docs/doctor-gaps.md G4 (eval F6)
+tested_max = "5.032"                                    # D11: highest tested = 26.04 apt (docs/environment.md)
+install_backend = "apt"                                 # IN:188-189 (installed by the nghdl delegate)
+depends_on = []
+smoke_test = "TODO-smoke-verilator"                     # placeholder (smoke tests come in a later phase)
+
+[tools.verilator.limit_sources]
+min_version = "esim"                                    # IE:735-736
+tested_max = "esimtm-choice"                            # D11
+
+[tools.verilator.packages]
+"24.04" = ["verilator"]                                 # IN:189 ; candidate 5.020-1 (docs/environment.md)
+"26.04" = ["verilator"]                                 # IN:189 ; candidate 5.032-1
+
+# --------------------------------------------------------------------------
+[tools.ghdl]
+description = "VHDL compiler for NGHDL. Backend must be llvm or gcc, never mcode"
+binaries = ["ghdl"]                                     # TC:285
+version_cmd = ["ghdl", "--version"]                     # TC:286
+version_regex = '^GHDL (\d+\.\d+\.\d+)'                 # fixture: analog-24.04/ghdl_--version.json ("GHDL 4.1.0 (Ubuntu ...")
+backend_regex = '(?i)\b(llvm|gcc|mcode)\b[^\n]*code generator'  # fixtures: analog-24.04/ghdl_--version.json (" llvm 18.1.8 code generator"), full-24.04/ghdl_--version.json (" GCC 13.3.0 code generator"), full-24.04+F3/ghdl_--version.json (" static elaboration, mcode JIT code generator")
+# The package list says nothing reliable about the backend: full-24.04 still has
+# ghdl-llvm installed, but the /usr/bin/ghdl wrapper picks gcc (IN:227-228).
+# Read the backend from `ghdl --version`, and read the WHOLE output: TC:286-287
+# tests only line 1, but the backend is on line 3 (docs/doctor-gaps.md G1,
+# confirmed by eval F2/F3).
+# `ghdl --version` working does not prove GHDL can compile. In analog-24.04
+# (ghdl-llvm only) the compile smoke fails: "ghdl1-llvm: ... libLLVM-18.so.18.1:
+# cannot open shared object file" (fixture: analog-24.04/ghdl-compile-smoke.json).
+# mcode, on the other hand, passes that smoke test (fixture: full-24.04+F3/ghdl-compile-smoke.json).
+# It only fails at `ghdl -e -Wl,...`, so the backend check is still needed.
+allowed_backends = ["llvm", "gcc"]                      # IN:30-33 ; TC:294-300
+forbidden_backends = ["mcode"]                          # IN:219-221, IN:229-236, IN:243-247
+min_version = "4.1"                                     # D11: oldest tested = 24.04 apt 4.1.0 (docs/environment.md)
+tested_max = "5.0.1"                                    # D11: newest tested = 26.04 apt (docs/environment.md)
+compile_smoke = "ghdl -a t.vhdl && ghdl -e t"           # IN:204-213 (24.04 ghdl-llvm can fail to compile, IN:199-202)
+install_backend = "apt"                                 # IN:216-267 (installed by the nghdl delegate)
+depends_on = []
+backend_depends = { gcc = ["gcc"] }                     # D11: ghdl-gcc links with the system gcc; IN:258 installs ghdl-gcc as the 24.04 fallback
+smoke_test = "TODO-smoke-ghdl"                          # placeholder (smoke tests come in a later phase)
+
+[tools.ghdl.limit_sources]
+min_version = "esimtm-choice"                           # D11 (eSim states none)
+tested_max = "esimtm-choice"                            # D11
+allowed_backends = "esim"                               # IN:30-33
+backend_depends = "esimtm-choice"                       # D11
+
+[tools.ghdl.packages]
+preferred = ["ghdl-llvm"]                               # IN:222
+fallback = ["ghdl-gcc"]                                 # IN:223-224, IN:254-258 (used when the llvm smoke test fails)
+never = ["ghdl", "ghdl-mcode"]                          # IN:219-221 ("ghdl" meta pulls mcode), IN:229 purges ghdl-mcode
+"24.04" = ["ghdl-llvm"]                                 # candidate 4.1.0+dfsg-0ubuntu2.1 (docs/environment.md); gcc fallback is needed here, IN:255-257, eval F4
+"26.04" = ["ghdl-llvm"]                                 # candidate 5.0.1+dfsg-1ubuntu1
+
+# --------------------------------------------------------------------------
+[tools.iverilog]
+description = "Icarus Verilog (iverilog + vvp) with libvvp, for the Verifier and d_cosim"
+binaries = ["iverilog", "vvp"]                          # TC:210, TC:221
+resolve = ["env:ESIM_IVERILOG", "nghdl:[COSIM] IVERILOG", "bundled:library/bin/iverilog/bin", "path:iverilog"]  # CC:246-264
+version_cmd = ["iverilog", "-V"]                        # TC:214
+version_regex = 'Icarus Verilog version (\d+\.\d+)'     # fixture: full-24.04/HOME_nghdl-simulator_iverilog_bin_iverilog_-V.json ("Icarus Verilog version 14.0 (devel) (de415b2)")
+vvp_version_cmd = ["vvp", "-V"]                         # TC:228 (run with LD_LIBRARY_PATH=<prefix>/lib, TC:222-224, CC:373-376)
+vvp_version_regex = 'Icarus Verilog runtime version (\d+\.\d+)'  # printed on STDERR. fixture: full-24.04/env_LD_LIBRARY_PATH=...vvp_-V.json
+# Without LD_LIBRARY_PATH, the NGHDL vvp fails: "libvvp.so.1: cannot open shared
+# object file" (fixture: full-24.04/HOME_nghdl-simulator_iverilog_bin_vvp_-V.json).
+# On a working install iverilog is NOT on PATH (`which -a iverilog` rc 1). It is
+# found only through ~/.nghdl/config.ini [COSIM] IVERILOG (IN:450-457).
+# The requirement is a CAPABILITY, not a version (D11): libvvp* must sit in the lib
+# dir that belongs to the iverilog that [COSIM] resolves ([COSIM] IVERILOG_LIB, else
+# <iverilog prefix>/lib), exactly as CC:314-349 / CC:355-358 look it up.
+requirement = "libvvp"                                  # CC:341-349, CC:355-358 ; IN:21-23 (apt iverilog lacks it, eval F5)
+min_version = "none"                                    # D11: no version minimum; the libvvp capability decides
+source_ref = "de415b2f03c1b41ab5b46faa9632716d98c1cd86"  # IN:97 (pinned upstream commit, "post-v12")
+install_prefix = "~/nghdl-simulator/iverilog"           # IN:93
+reported_version = "14.0 (devel)"                       # the pinned ref reports itself as 14.0 devel, not 12.x (fixture above)
+apt_candidate = { "24.04" = "12.0-2build2", "26.04" = "12.0-3" }  # docs/environment.md (no libvvp, IN:21-23)
+tested_max = "14.0"                                     # D11: the source-built ref (de415b2) is the only tested one
+install_backend = "delegate"                            # IN:366-430 (source build, configure --enable-libvvp IN:404)
+apt_fallback = ["iverilog"]                             # IN:428 (Verifier works, d_cosim does not)
+depends_on = ["make", "gcc"]                            # IN:403-414 (autoconf.sh, configure, make)
+smoke_test = "TODO-smoke-iverilog"                      # placeholder (smoke tests come in a later phase)
+
+[tools.iverilog.limit_sources]
+requirement = "esim"                                    # CC:341-358
+min_version = "esimtm-choice"                           # D11 ("none")
+tested_max = "esimtm-choice"                            # D11
+
+# --------------------------------------------------------------------------
+[tools.make]
+description = "GNU make, for code-model builds"
+binaries = ["make"]                                     # TC:263-264
+check = "presence"                                      # D11: presence only, no version minimum (eSim states none)
+version_cmd = ["make", "--version"]                     # TC:268 (reported, not compared)
+version_regex = '^GNU Make (\d+\.\d+(?:\.\d+)?)'        # fixture: analog-24.04/make_--version.json ("GNU Make 4.3")
+min_version = "none"                                    # D11
+install_backend = "apt"                                 # IN:182 ; IE:839 (build-essential)
+depends_on = []
+smoke_test = "TODO-smoke-make"                          # placeholder (smoke tests come in a later phase)
+
+[tools.make.limit_sources]
+check = "esimtm-choice"                                 # D11
+
+[tools.make.packages]
+"24.04" = ["make"]                                      # IN:182
+"26.04" = ["make"]                                      # IN:182
+
+# --------------------------------------------------------------------------
+[tools.gcc]
+description = "C/C++ compiler for code models and the ghdlserver"
+binaries = ["gcc"]                                      # TC:273
+check = "presence"                                      # D11: presence only, no version minimum (eSim states none; IN:111-113 notes GCC 14/15 build fine)
+version_cmd = ["gcc", "--version"]                      # TC:277 (reported, not compared)
+version_regex = '^gcc \(.*\) (\d+\.\d+\.\d+)'           # fixture: analog-24.04/gcc_--version.json ("gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+min_version = "none"                                    # D11
+install_backend = "apt"                                 # IE:839 (build-essential), IN:182 (g++)
+depends_on = []
+smoke_test = "TODO-smoke-gcc"                           # placeholder (smoke tests come in a later phase)
+
+[tools.gcc.limit_sources]
+check = "esimtm-choice"                                 # D11
+
+[tools.gcc.packages]
+"24.04" = ["build-essential", "g++"]                    # IE:839, IN:182
+"26.04" = ["build-essential", "g++"]                    # IE:839, IN:182
+
+# --------------------------------------------------------------------------
+[tools.python-pyqt6]
+description = "eSim's Python venv (~/.esim/env, with system site-packages) and apt PyQt6"
+binaries = ["python3"]                                  # IE:845-849
+venv = "~/.esim/env"                                    # IE:844-849 ("$config_dir/env")
+venv_system_site_packages = true                        # IE:846, IE:848 (so apt Qt is visible)
+# D11: no Python version check. The check is that the venv's python imports what
+# eSim needs, the same imports as the oracle's gui flow (eval/oracle.sh flow_gui;
+# eval F13 shows a missing QtSvg stops the GUI while the doctor says all OK,
+# docs/doctor-gaps.md G7).
+check = "venv-imports"                                  # D11
+import_checks = ["PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci"]  # IE:878-883 ; eval/oracle.sh flow_gui
+# eSim itself treats Qsci as optional (IE:882-883: "the code editor will be
+# unavailable"), so failing without it is our choice (D11).
+version_cmd = ["python3", "--version"]                  # reported only, never compared (D11)
+version_regex = '^Python (\d+\.\d+\.\d+)'               # fixture: full-24.04/HOME_.esim_env_bin_python3_--version.json ("Python 3.12.3")
+min_version = "none"                                    # D11 (setup.py has no python_requires; eSim uses the apt python3 of each release)
+# The empty images have no python3 at all (python3_--version.json rc 127).
+# esimtm's own Python >= 3.11 cannot be assumed on a minimal Ubuntu.
+# Versions in the full-24.04 venv: PyQt6 6.6.1 (apt python3-pyqt6 6.6.1-2build4),
+# watchdog 7.1.1, hdlparse 1.0.7, sandpiper-saas 1.1.0, volare 0.20.6
+# (fixture: full-24.04/HOME_.esim_env_bin_python3_-m_pip_list_--format=json.json).
+pip_pins = ["watchdog>=3.0",
+            "https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf",
+            "sandpiper-saas>=1.1.0,<2",
+            "volare>=0.20.6,<0.21"]                     # IE:88-93 (each optional, failure only warns IE:862-866)
+install_backend = "apt"                                 # IE:830-867 (apt + venv + pip pins), IE:869-884 (Qt)
+depends_on = []
+smoke_test = "TODO-smoke-pyqt6"                         # placeholder (smoke tests come in a later phase)
+
+[tools.python-pyqt6.limit_sources]
+check = "esimtm-choice"                                 # D11
+import_checks = "esim"                                  # IE:878-881 (QtWidgets, QtSvg)
+qsci_required = "esimtm-choice"                         # D11 (eSim: optional, IE:882-883)
+
+[tools.python-pyqt6.packages]
+base = ["python3-full", "python3-venv", "python3-virtualenv", "python3-pip", "xterm", "xz-utils",
+        "unzip", "rsync", "git", "build-essential", "python3-psutil", "python3-setuptools",
+        "python3-matplotlib", "python3-numpy", "python3-scipy"]          # IE:837-841
+qt = ["python3-pyqt6", "python3-pyqt6.qtsvg", "pyqt6-dev-tools"]       # IE:71 (QT_PKGS), IE:871
+qscintilla = ["python3-pyqt6.qsci"]                     # IE:72, IE:872-873

@@ -1,0 +1,4 @@
+empty-24.04	11s	220 MB
+empty-26.04	12s	244 MB
+analog-24.04	129s	2368 MB
+full-24.04	461s	6537 MB

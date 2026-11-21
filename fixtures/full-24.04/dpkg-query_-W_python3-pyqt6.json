@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "python3-pyqt6"
+  ],
+  "rc": 0,
+  "stdout": "python3-pyqt6\t6.6.1-2build4\n",
+  "stderr": ""
+}

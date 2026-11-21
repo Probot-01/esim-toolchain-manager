@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "ngspice"
+  ],
+  "rc": 0,
+  "stdout": "ngspice:\n  Installed: (none)\n  Candidate: 42+ds-3build1\n  Version table:\n     42+ds-3build1 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n",
+  "stderr": ""
+}

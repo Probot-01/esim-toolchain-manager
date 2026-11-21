@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "python3-pyqt6"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "dpkg-query: no packages found matching python3-pyqt6\n"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "cd \"$(mktemp -d)\" && printf 'entity t is end t;\\narchitecture a of t is begin end a;\\n' > t.vhdl && ghdl -a t.vhdl && ghdl -e t"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: ghdl: command not found\n"
+}

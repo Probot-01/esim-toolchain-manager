@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "kicad"
+  ],
+  "rc": 0,
+  "stdout": "kicad:\n  Installed: 9.0.9~ubuntu24.04.1\n  Candidate: 9.0.9~ubuntu24.04.1\n  Version table:\n *** 9.0.9~ubuntu24.04.1 500\n        500 https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu noble/main amd64 Packages\n        100 /var/lib/dpkg/status\n     7.0.11+dfsg-1build4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n",
+  "stderr": ""
+}

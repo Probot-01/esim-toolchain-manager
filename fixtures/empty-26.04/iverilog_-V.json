@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "iverilog",
+    "-V"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: iverilog: not found\n"
+}

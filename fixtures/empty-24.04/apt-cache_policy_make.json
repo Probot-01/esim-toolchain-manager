@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "make"
+  ],
+  "rc": 0,
+  "stdout": "make:\n  Installed: (none)\n  Candidate: 4.3-4.1build2\n  Version table:\n     4.3-4.1build2 500\n        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n",
+  "stderr": ""
+}

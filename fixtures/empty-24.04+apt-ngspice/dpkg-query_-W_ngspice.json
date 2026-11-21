@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "ngspice"
+  ],
+  "rc": 0,
+  "stdout": "ngspice\t42+ds-3build1\n",
+  "stderr": ""
+}

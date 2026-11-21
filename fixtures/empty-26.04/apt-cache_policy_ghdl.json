@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "ghdl"
+  ],
+  "rc": 0,
+  "stdout": "ghdl:\n  Installed: (none)\n  Candidate: 5.0.1+dfsg-1ubuntu1\n  Version table:\n     5.0.1+dfsg-1ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages\n",
+  "stderr": ""
+}

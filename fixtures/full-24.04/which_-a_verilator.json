@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "verilator"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/verilator\n/bin/verilator\n",
+  "stderr": ""
+}

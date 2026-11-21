@@ -1,0 +1,149 @@
+{
+  "runs": 3,
+  "truth": {
+    "H0": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "H1": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F1": {
+      "simulation": "fail",
+      "nghdl": "fail",
+      "dcosim": "fail",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F2": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F3": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F4": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F5": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "fail",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F6": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "fail",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F7": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F8": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "fail",
+      "ngveri": "fail",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F9": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F10": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "fail",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F11": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "fail",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F12": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F13": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "fail"
+    },
+    "F14": {
+      "simulation": "pass",
+      "nghdl": "pass",
+      "dcosim": "pass",
+      "ngveri": "pass",
+      "kicad": "pass",
+      "gui": "pass"
+    },
+    "F15": {
+      "simulation": "pass",
+      "nghdl": "fail",
+      "dcosim": "pass",
+      "ngveri": "fail",
+      "kicad": "pass",
+      "gui": "pass"
+    }
+  },
+  "flaky": [],
+  "dropped": [
+    "F7",
+    "F9",
+    "F14"
+  ],
+  "healthy_failures": [],
+  "apply_failed": []
+}

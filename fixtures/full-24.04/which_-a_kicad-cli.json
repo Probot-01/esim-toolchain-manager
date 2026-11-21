@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "kicad-cli"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/kicad-cli\n/bin/kicad-cli\n",
+  "stderr": ""
+}

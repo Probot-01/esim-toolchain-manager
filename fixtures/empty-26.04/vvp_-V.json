@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "vvp",
+    "-V"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: vvp: not found\n"
+}
