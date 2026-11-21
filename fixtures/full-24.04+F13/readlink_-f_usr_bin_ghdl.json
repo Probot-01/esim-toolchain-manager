@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/usr/bin/ghdl"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/ghdl\n",
+  "stderr": ""
+}

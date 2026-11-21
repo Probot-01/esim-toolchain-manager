@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/nghdl-simulator/iverilog/lib"
+  ],
+  "rc": 0,
+  "stdout": "ivl\nlibvpi.a\nlibvvp.so\nlibvvp.so.1\nlibvvp.so.1.14.0\npkgconfig\n",
+  "stderr": ""
+}

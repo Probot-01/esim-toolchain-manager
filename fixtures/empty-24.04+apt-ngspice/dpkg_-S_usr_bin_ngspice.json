@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/ngspice"
+  ],
+  "rc": 0,
+  "stdout": "ngspice: /usr/bin/ngspice\n",
+  "stderr": ""
+}

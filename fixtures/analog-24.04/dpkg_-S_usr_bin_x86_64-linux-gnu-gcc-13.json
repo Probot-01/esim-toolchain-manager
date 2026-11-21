@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/x86_64-linux-gnu-gcc-13"
+  ],
+  "rc": 0,
+  "stdout": "gcc-13-x86-64-linux-gnu: /usr/bin/x86_64-linux-gnu-gcc-13\n",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "flatpak",
+    "info",
+    "org.fossee.eSim"
+  ],
+  "rc": 126,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: flatpak: cannot execute: Is a directory\n"
+}

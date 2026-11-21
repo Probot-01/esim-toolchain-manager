@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/usr/bin/esim"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "cat: /usr/bin/esim: No such file or directory\n"
+}

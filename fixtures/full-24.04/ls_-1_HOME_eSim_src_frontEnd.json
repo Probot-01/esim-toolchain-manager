@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/eSim/src/frontEnd"
+  ],
+  "rc": 0,
+  "stdout": "Application.py\nDockArea.py\nFullScreen.py\nPreferencesDialog.py\nProjectExplorer.py\nSnapshotStore.py\nTerminalUi.py\nTerminalUi.ui\nTimeExplorer.py\nWorkspace.py\n__init__.py\n__pycache__\ndialogs.py\nelevation.py\nicon_paths.py\nimages\nlauncher_windows.py\nmotion.py\npathmagic.py\nstyle_dark.qss\nstyle_light.qss\ntests\ntheme_utils.py\ntokens.py\ntooltips.py\nwidgets.py\n",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/bin/gcc"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/x86_64-linux-gnu-gcc-13\n",
+  "stderr": ""
+}

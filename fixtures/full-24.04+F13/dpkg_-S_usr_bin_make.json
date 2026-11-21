@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/make"
+  ],
+  "rc": 0,
+  "stdout": "make: /usr/bin/make\n",
+  "stderr": ""
+}

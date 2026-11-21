@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/usr/lib/x86_64-linux-gnu/ngspice"
+  ],
+  "rc": 2,
+  "stdout": "",
+  "stderr": "ls: cannot access '/usr/lib/x86_64-linux-gnu/ngspice': No such file or directory\n"
+}

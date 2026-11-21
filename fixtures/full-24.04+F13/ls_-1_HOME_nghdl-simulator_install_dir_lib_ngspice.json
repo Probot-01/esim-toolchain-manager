@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/nghdl-simulator/install_dir/lib/ngspice"
+  ],
+  "rc": 0,
+  "stdout": "Ngveri.cm\nanalog.cm\ndigital.cm\nghdl.cm\nivlng.so\nivlng.vpi\nspice2poly.cm\ntable.cm\ntlines.cm\nxtradev.cm\nxtraevt.cm\n",
+  "stderr": ""
+}

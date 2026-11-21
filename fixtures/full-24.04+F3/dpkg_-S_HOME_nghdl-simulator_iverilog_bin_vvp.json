@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/home/esim/nghdl-simulator/iverilog/bin/vvp"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "dpkg-query: no path found matching pattern /home/esim/nghdl-simulator/iverilog/bin/vvp\n"
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/home/esim/eSim/VERSION"
+  ],
+  "rc": 0,
+  "stdout": "2.6\n",
+  "stderr": ""
+}

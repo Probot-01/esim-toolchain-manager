@@ -1,0 +1,20 @@
+
+eSim - Electronic circuit simulation
+
+          ID: org.fossee.eSim
+         Ref: app/org.fossee.eSim/x86_64/master
+        Arch: x86_64
+      Branch: master
+     Version: 2.6
+     License: GPL-3.0-or-later
+      Origin: esim-origin
+  Collection:
+Installation: user
+   Installed: 1.2 GB
+     Runtime: org.freedesktop.Platform/x86_64/24.08
+         Sdk: org.freedesktop.Sdk/x86_64/24.08
+
+      Commit: 0000000000000000000000000000000000000000000000000000000000000000
+     Subject: Export org.fossee.eSim
+        Date: 2026-11-01 00:00:00 +0000
+    Location: /home/esim/.local/share/flatpak/app/org.fossee.eSim/x86_64/master/0000

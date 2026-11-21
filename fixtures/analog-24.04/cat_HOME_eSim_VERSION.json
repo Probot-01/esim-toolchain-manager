@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/home/esim/eSim/VERSION"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "cat: /home/esim/eSim/VERSION: No such file or directory\n"
+}

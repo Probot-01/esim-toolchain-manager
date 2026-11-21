@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/ghdl",
+    "-a",
+    "t.vhdl"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": ""
+}

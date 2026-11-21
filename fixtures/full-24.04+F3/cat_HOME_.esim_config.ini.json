@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/home/esim/.esim/config.ini"
+  ],
+  "rc": 0,
+  "stdout": "[eSim]\neSim_HOME = /home/esim/eSim\nLICENSE = %(eSim_HOME)s/LICENSE\nKicadLib = %(eSim_HOME)s/library/kicadLibrary\nIMAGES = %(eSim_HOME)s/images\nVERSION = %(eSim_HOME)s/VERSION\nMODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json\n",
+  "stderr": ""
+}

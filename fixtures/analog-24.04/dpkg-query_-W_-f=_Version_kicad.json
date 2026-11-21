@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "-f=${Version}",
+    "kicad"
+  ],
+  "rc": 0,
+  "stdout": "9.0.9~ubuntu24.04.1",
+  "stderr": ""
+}

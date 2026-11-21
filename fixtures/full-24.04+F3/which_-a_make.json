@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "make"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/make\n/bin/make\n",
+  "stderr": ""
+}

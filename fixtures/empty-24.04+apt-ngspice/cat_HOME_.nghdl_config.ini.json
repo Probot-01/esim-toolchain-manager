@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/home/esim/.nghdl/config.ini"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "cat: /home/esim/.nghdl/config.ini: No such file or directory\n"
+}

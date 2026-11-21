@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/bin/make"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/make\n",
+  "stderr": ""
+}

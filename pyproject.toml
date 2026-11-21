@@ -26,6 +26,8 @@ testpaths = ["tests"]
 addopts = "-q -m 'not docker'"
 markers = [
     "docker: needs Docker and the esimtm reference images; skipped unless run with -m docker",
+    "version_stub: needs version parsing/comparison; uses tests/version_stub.py until esimtm.versions is written (D4)",
+    "esim_tree: needs the pinned eSim checkout at ~/refs/eSim; skipped when it is absent",
 ]
 
 [tool.ruff]

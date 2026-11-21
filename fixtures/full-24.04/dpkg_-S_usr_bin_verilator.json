@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/verilator"
+  ],
+  "rc": 0,
+  "stdout": "verilator: /usr/bin/verilator\n",
+  "stderr": ""
+}

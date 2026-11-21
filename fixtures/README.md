@@ -35,6 +35,23 @@ NGHDL ngspice `--version`, a listing of its code-model dir, the NGHDL
 its lib dir listing, `readlink -f /usr/bin/ngspice`, and the eSim venv's
 `python3 --version` and `pip list --format=json`.
 
+### Phase 3 extras (`--extras`)
+
+`python3 tools/capture_fixtures.py --extras IMAGE` adds the exact commands
+esimtm's probes run, with the same absolute paths, discovered inside the
+container: `which -a` for every tool, `readlink -f` on every hit, `dpkg -S`
+on every real path, each tool's version command by absolute path, the GHDL
+compile smoke as two steps (`<ghdl> -a t.vhdl`, `<ghdl> -e t`, run in a
+directory holding `t.vhdl`), `vvp -V` with `LD_LIBRARY_PATH` as eSim sets it,
+the eSim venv's three PyQt6 imports, `cat /usr/bin/esim`, `VERSION`, both
+config files, `flatpak info org.fossee.eSim`, the kicad
+`dpkg-query -f=${Version}` fallback, and listings of the code-model, libvvp
+and `src/frontEnd` dirs. Captured 2026-11-21 for the four images and the
+variants below, plus `full-24.04+F13` (eval fault F13, QtSvg removed).
+These only add files; every earlier fixture came out byte-identical.
+`tests/corpus.py` rebuilds a fake machine (filesystem and command answers)
+from a directory of them.
+
 ## Things these fixtures show (traps for esimtm)
 
 1. **`ghdl --version` working does not mean GHDL works.** In analog-24.04

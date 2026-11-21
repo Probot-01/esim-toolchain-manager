@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/home/esim/nghdl-simulator/iverilog/bin/iverilog"
+  ],
+  "rc": 0,
+  "stdout": "/home/esim/nghdl-simulator/iverilog/bin/iverilog\n",
+  "stderr": ""
+}

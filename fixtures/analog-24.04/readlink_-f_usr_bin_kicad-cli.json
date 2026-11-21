@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/usr/bin/kicad-cli"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/kicad-cli\n",
+  "stderr": ""
+}

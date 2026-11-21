@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/ghdl"
+  ],
+  "rc": 0,
+  "stdout": "ghdl-common: /usr/bin/ghdl\n",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/eSim/src/frontEnd"
+  ],
+  "rc": 2,
+  "stdout": "",
+  "stderr": "ls: cannot access '/home/esim/eSim/src/frontEnd': No such file or directory\n"
+}

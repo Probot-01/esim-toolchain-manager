@@ -13,6 +13,7 @@ than a Docker error. ``argv`` records the command itself, without that wrapper.
 Usage (from the repo root, on a host with Docker):
     python3 tools/capture_fixtures.py                  # all images
     python3 tools/capture_fixtures.py full-24.04       # just one
+    python3 tools/capture_fixtures.py --extras IMAGE   # add the Phase 3 probe commands
 
 Stdlib only.
 """
@@ -146,10 +147,98 @@ VARIANTS: dict[str, dict] = {
         "shell": SHELL,
         "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro", "-v", "{debcache}:/oracle/debs:ro"],
     },
+    # eval fault F13: PyQt6.QtSvg removed from the eSim venv. Only --extras is
+    # captured for it (the venv import checks).
+    "full-24.04+F13": {
+        "image": "full-24.04",
+        "setup": "bash /oracle/eval/faults/F13.sh",
+        "commands": [],
+        "shell": [],
+        "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro"],
+    },
 }
 
+# --------------------------------------------------------------------------
+# Phase 3 extras (--extras): the exact commands esimtm's probes run, with the
+# same absolute paths, so tests can replay a probe session without aliasing.
+# Paths are discovered inside the container (which -a, readlink -f), so this
+# list is built per container, not written out by hand.
+APT_CODE_MODEL_DIR = "/usr/lib/x86_64-linux-gnu/ngspice"
+VERSION_ARGS = {
+    "ngspice": ["--version"],
+    "kicad-cli": ["version"],
+    "verilator": ["--version"],
+    "ghdl": ["--version"],
+    "iverilog": ["-V"],
+    "vvp": ["-V"],
+    "make": ["--version"],
+    "gcc": ["--version"],
+}
+VENV_PYTHON = f"{HOME}/.esim/env/bin/python3"
+IMPORT_CHECKS = ["PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci"]
+SMOKE_DIR = "/tmp/esimtm-ghdl-smoke"
+SMOKE_VHDL = "entity t is end t;\\narchitecture a of t is begin end a;\\n"
 
-def capture(image: str) -> int:
+
+def extras(ex) -> list[tuple[str, list[str], str | None]]:
+    """(slug, argv, workdir) for every Phase 3 probe command. ``ex`` runs argv in the container."""
+    cmds: list[tuple[list[str], str | None]] = [
+        (["cat", "/usr/bin/esim"], None),
+        (["cat", f"{HOME}/eSim/VERSION"], None),
+        (["cat", f"{HOME}/.esim/config.ini"], None),
+        (["cat", f"{HOME}/.nghdl/config.ini"], None),
+        (["flatpak", "info", "org.fossee.eSim"], None),
+        (["dpkg-query", "-W", "-f=${Version}", "kicad"], None),
+        (["ls", "-1", APT_CODE_MODEL_DIR], None),
+        (["ls", "-1", f"{NGHDL_HOME}/install_dir/lib/ngspice"], None),
+        (["ls", "-1", f"{NGHDL_HOME}/iverilog/lib"], None),
+        (["ls", "-1", f"{HOME}/eSim/src/frontEnd"], None),
+    ]
+    paths: list[str] = []
+    firsts: dict[str, str] = {}
+    for b in WHICH:
+        argv = ["which", "-a", b]
+        cmds.append((argv, None))
+        found = ex(argv).stdout.split()
+        paths += [p for p in found if p not in paths]
+        if found:
+            firsts[b] = found[0]
+    nghdl = {
+        "ngspice": f"{NGHDL_HOME}/install_dir/bin/ngspice",
+        "iverilog": f"{NGHDL_HOME}/iverilog/bin/iverilog",
+        "vvp": f"{NGHDL_HOME}/iverilog/bin/vvp",
+    }
+    for name, path in nghdl.items():
+        if ex(["test", "-x", path]).returncode == 0:
+            paths.append(path)
+            args = VERSION_ARGS[name]
+            if name == "vvp":
+                lib = f"LD_LIBRARY_PATH={NGHDL_HOME}/iverilog/lib"
+                cmds.append((["env", lib, path, *args], None))
+            else:
+                cmds.append(([path, *args], None))
+    reals: list[str] = []
+    for path in paths:
+        cmds.append((["readlink", "-f", path], None))
+        real = ex(["readlink", "-f", path]).stdout.strip()
+        if real and real not in reals:
+            reals.append(real)
+    cmds += [(["dpkg", "-S", real], None) for real in reals]
+    for b, first in firsts.items():
+        if b in VERSION_ARGS and b != "vvp":
+            cmds.append(([first, *VERSION_ARGS[b]], None))
+    if "vvp" in firsts:
+        cmds.append((["env", "LD_LIBRARY_PATH=", firsts["vvp"], "-V"], None))
+    if "ghdl" in firsts:
+        ex(["bash", "-c", f"mkdir -p {SMOKE_DIR} && printf '{SMOKE_VHDL}' > {SMOKE_DIR}/t.vhdl"])
+        cmds.append(([firsts["ghdl"], "-a", "t.vhdl"], SMOKE_DIR))
+        cmds.append(([firsts["ghdl"], "-e", "t"], SMOKE_DIR))
+    if ex(["test", "-x", VENV_PYTHON]).returncode == 0:
+        cmds += [([VENV_PYTHON, "-c", f"import {m}"], None) for m in IMPORT_CHECKS]
+    return [(slug(argv), argv, wd) for argv, wd in cmds]
+
+
+def capture(image: str, extras_only: bool = False) -> int:
     variant = VARIANTS.get(image)
     base = variant["image"] if variant else image
     ref = f"esimtm/{base}:{ESIM_TAG}"
@@ -166,22 +255,28 @@ def capture(image: str) -> int:
     cid = started.stdout.strip()
     out_dir = FIXTURES / image
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    def ex(argv: list[str], workdir: str | None = None) -> subprocess.CompletedProcess:
+        where = ["-w", workdir] if workdir else []
+        wrapped = ["bash", "-c", 'exec "$@"', "bash", *argv]
+        return run(["docker", "exec", "-e", "LC_ALL=C", *where, cid, *wrapped], timeout=120)
+
     if variant:
         setup = run(["docker", "exec", cid, "bash", "-c", variant["setup"]], timeout=900)
         if setup.returncode != 0:
             print(f"!! setup failed for {image}: {setup.stderr.strip()[-300:]}", file=sys.stderr)
             run(["docker", "rm", "-f", cid])
             return 1
-        commands = [(slug(a), a) for a in variant["commands"]] + variant["shell"]
+        commands = [(slug(a), a, None) for a in variant["commands"]]
+        commands += [(n, a, None) for n, a in variant["shell"]]
     else:
         plain = COMMON + (FULL_EXTRA if image.startswith("full-") else [])
-        commands = [(slug(argv), argv) for argv in plain] + SHELL
+        commands = [(slug(argv), argv, None) for argv in plain] + [(n, a, None) for n, a in SHELL]
     try:
-        for name, argv in commands:
-            res = run(
-                ["docker", "exec", "-e", "LC_ALL=C", cid, "bash", "-c", 'exec "$@"', "bash", *argv],
-                timeout=120,
-            )
+        if extras_only:
+            commands = extras(ex)
+        for name, argv, workdir in commands:
+            res = ex(argv, workdir)
             record = {
                 "argv": argv,
                 "rc": res.returncode,
@@ -204,11 +299,16 @@ def main(argv: list[str] | None = None) -> int:
         metavar="IMAGE",
         help=f"one of {', '.join(IMAGES + list(VARIANTS))} (default: the base images)",
     )
+    ap.add_argument(
+        "--extras",
+        action="store_true",
+        help="capture only the Phase 3 probe commands (exact absolute paths), adding files",
+    )
     args = ap.parse_args(argv)
     unknown = [i for i in args.images if i not in IMAGES and i not in VARIANTS]
     if unknown:
         ap.error(f"unknown image(s): {', '.join(unknown)}")
-    return max((capture(img) for img in args.images or IMAGES), default=0)
+    return max((capture(img, args.extras) for img in args.images or IMAGES), default=0)
 
 
 if __name__ == "__main__":

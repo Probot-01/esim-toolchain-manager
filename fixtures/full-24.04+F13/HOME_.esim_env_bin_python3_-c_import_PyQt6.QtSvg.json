@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/esim/.esim/env/bin/python3",
+    "-c",
+    "import PyQt6.QtSvg"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'PyQt6.QtSvg'\n"
+}

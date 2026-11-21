@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/usr/bin/esim"
+  ],
+  "rc": 0,
+  "stdout": "#!/bin/bash\n: \"${LIBGL_ALWAYS_SOFTWARE:=1}\"; export LIBGL_ALWAYS_SOFTWARE\n: \"${QT_OPENGL:=software}\"; export QT_OPENGL\n: \"${EGL_LOG_LEVEL:=fatal}\"; export EGL_LOG_LEVEL\nexec \"/home/esim/.esim/env/bin/python3\" \"/home/esim/eSim/src/frontEnd/Application.py\" \"$@\"\n",
+  "stderr": ""
+}

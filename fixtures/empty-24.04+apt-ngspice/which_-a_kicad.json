@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "kicad"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+}

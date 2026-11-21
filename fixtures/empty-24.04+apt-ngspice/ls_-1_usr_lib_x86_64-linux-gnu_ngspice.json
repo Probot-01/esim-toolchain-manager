@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/usr/lib/x86_64-linux-gnu/ngspice"
+  ],
+  "rc": 0,
+  "stdout": "analog.cm\ndigital.cm\nspice2poly.cm\ntable.cm\nxtradev.cm\nxtraevt.cm\n",
+  "stderr": ""
+}
