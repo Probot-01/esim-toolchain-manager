@@ -15,7 +15,7 @@ Task 5 of the FOSSEE eSim screening. **Status: early development.**
 On a fresh Ubuntu, first: `sudo apt install python3-venv make`.
 
 ```sh
-make venv && make test
+make venv && make test      # make cov: branch coverage + htmlcov/; make lint
 python3 -m esimtm --help
 ```
 

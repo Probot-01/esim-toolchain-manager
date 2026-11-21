@@ -23,7 +23,10 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not docker'"
+markers = [
+    "docker: needs Docker and the esimtm reference images; skipped unless run with -m docker",
+]
 
 [tool.ruff]
 line-length = 100
