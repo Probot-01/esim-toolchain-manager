@@ -1,0 +1,46 @@
+eSim simulation-toolchain check
+===============================
+[OK] ngspice (eSim/nghdl-simulator build)
+        path : /home/esim/nghdl-simulator/install_dir/bin/ngspice
+        found: ** ngspice-45 : Circuit level simulation program
+[OK] ngspice code-model dir (lib/ngspice)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice
+        found: Ngveri.cm, analog.cm, digital.cm, ghdl.cm, spice2poly.cm, table.cm, tlines.cm, xtradev.cm, xtraevt.cm
+[OK] ivlng adapter (d_cosim Verilog bridge)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng*
+        found: found
+[OK] ghdl.cm code model (NGHDL bridge)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm
+        found: found
+[OK] iverilog (Icarus Verilog compiler)
+        path : /home/esim/nghdl-simulator/iverilog/bin/iverilog
+        found: Icarus Verilog version 14.0 (devel) (de415b2)
+[OK] vvp (Icarus Verilog runtime)
+        path : /home/esim/nghdl-simulator/iverilog/bin/vvp
+        found: Icarus Verilog runtime version 14.0 (devel) (de415b2)
+[OK] libvvp (dlopen-ed by ngspice ivlng)
+        path : /home/esim/nghdl-simulator/iverilog/lib/libvvp*
+        found: found in /home/esim/nghdl-simulator/iverilog/lib
+[OK] Verilator (Verilog -> C++ for NgVeri)
+        path : /usr/bin/verilator
+        found: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+[MISSING] make (code-model builds)
+        path : PATH
+        fix  : Ubuntu: `sudo apt install make`. Windows: reinstall eSim with the HDL-toolchain component (provides MSYS2 mingw32-make).
+[OK] gcc (C compiler for code models/ghdlserver)
+        path : /usr/bin/gcc
+        found: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+[OK] GHDL (VHDL compiler, llvm/gcc backend)
+        path : /usr/bin/ghdl
+        found: GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]
+[OK] nghdl config (~/.nghdl/config.ini)
+        path : /home/esim/.nghdl/config.ini
+        found: present
+[OK] nghdl release tree (icm build dir)
+        path : /home/esim/nghdl-simulator/release/src/xspice/icm
+        found: present
+
+1 problem(s) found. Affected flows:
+  - NGHDL / GHDL VHDL co-simulation
+  - NgVeri Verilator code-model build
+doctor_rc=1

@@ -74,3 +74,18 @@ def test_regex_matches_fixture(tool, key, rel, expected):
     match = re.search(pattern, fixture_text(rel), re.MULTILINE)
     assert match, f"{tool}.{key} did not match {rel}"
     assert match.group(1) == expected
+
+
+# `ghdl --version` from ghdl-mcode 4.1.0, as seen in eval fault cases F2/F3. The
+# backend is on line 3, which eSim's doctor never reads (docs/doctor-gaps.md G1).
+GHDL_MCODE = (
+    "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]\n"
+    " Compiled with GNAT Version: 13.3.0\n"
+    " static elaboration, mcode JIT code generator\n"
+)
+
+
+def test_backend_regex_detects_mcode():
+    pattern = load_manifest()["tools"]["ghdl"]["backend_regex"]
+    assert re.search(pattern, GHDL_MCODE, re.MULTILINE).group(1) == "mcode"
+    assert "mcode" not in GHDL_MCODE.splitlines()[0].lower()  # why the doctor misses it

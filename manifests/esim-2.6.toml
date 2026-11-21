@@ -111,7 +111,7 @@ description = "VHDL compiler for NGHDL. Backend must be llvm or gcc, never mcode
 binaries = ["ghdl"]                                     # TC:285
 version_cmd = ["ghdl", "--version"]                     # TC:286
 version_regex = '^GHDL (\d+\.\d+\.\d+)'                 # fixture: analog-24.04/ghdl_--version.json ("GHDL 4.1.0 (Ubuntu ...")
-backend_regex = '(?i)^\s*(llvm|gcc|mcode)\b.*code generator'  # fixtures: analog-24.04/ghdl_--version.json (" llvm 18.1.8 code generator"), full-24.04/ghdl_--version.json (" GCC 13.3.0 code generator", upper case). TODO(verify) the mcode wording
+backend_regex = '(?i)\b(llvm|gcc|mcode)\b[^\n]*code generator'  # fixtures: analog-24.04/ghdl_--version.json (" llvm 18.1.8 code generator"), full-24.04/ghdl_--version.json (" GCC 13.3.0 code generator", upper case); ghdl-mcode 4.1.0 prints " static elaboration, mcode JIT code generator" (eval faults F2/F3, docs/doctor-gaps.md G1)
 # The package list says nothing reliable about the backend: full-24.04 still has
 # ghdl-llvm installed, but the /usr/bin/ghdl wrapper picks gcc (IN:227-228).
 # Read the backend from `ghdl --version`.
@@ -122,7 +122,9 @@ allowed_backends = ["llvm", "gcc"]                      # IN:30-33 ; TC:294-300
 forbidden_backends = ["mcode"]                          # IN:219-221, IN:229-236, IN:243-247
 # NOTE: TC:286-287 checks for "mcode" in the FIRST line of `ghdl --version` only
 # (_run_version, TC:94-100, has no match= here), but the backend is on line 3.
-# esimtm should check the whole output, as IN:243 does. TODO(verify) with a ghdl-mcode fixture.
+# esimtm should check the whole output, as IN:243 does. CONFIRMED by eval faults
+# F2/F3: the doctor says GHDL [OK] while NGHDL fails at `ghdl -e -Wl,...`
+# (docs/doctor-gaps.md G1).
 min_version = "4.1"                                     # TODO(verify): eSim states no minimum; 4.1.0 is the 24.04 package
 tested_max = "5.0.1"                                    # TODO(verify): 26.04 candidate (docs/environment.md)
 compile_smoke = "ghdl -a t.vhdl && ghdl -e t"           # IN:204-213 (24.04 ghdl-llvm can fail to compile, IN:199-202)

@@ -1,0 +1,45 @@
+eSim simulation-toolchain check
+===============================
+[OK] ngspice (eSim/nghdl-simulator build)
+        path : /home/esim/nghdl-simulator/install_dir/bin/ngspice
+        found: ** ngspice-45 : Circuit level simulation program
+[OK] ngspice code-model dir (lib/ngspice)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice
+        found: Ngveri.cm, analog.cm, digital.cm, ghdl.cm, spice2poly.cm, table.cm, tlines.cm, xtradev.cm, xtraevt.cm
+[OK] ivlng adapter (d_cosim Verilog bridge)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng*
+        found: found
+[OK] ghdl.cm code model (NGHDL bridge)
+        path : /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm
+        found: found
+[OK] iverilog (Icarus Verilog compiler)
+        path : /usr/bin/iverilog
+        found: Icarus Verilog version 12.0 (stable) ()
+[OK] vvp (Icarus Verilog runtime)
+        path : /usr/bin/vvp
+        found: Icarus Verilog runtime version 12.0 (stable) ()
+[MISSING] libvvp (dlopen-ed by ngspice ivlng)
+        path : /usr/lib/x86_64-linux-gnu/libvvp*
+        fix  : libvvp missing: this iverilog was built without --enable-libvvp (apt/Bleyer builds are). d_cosim cannot run. Ubuntu: re-run install-eSim.sh. Windows: reinstall eSim.
+[OK] Verilator (Verilog -> C++ for NgVeri)
+        path : /usr/bin/verilator
+        found: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+[OK] make (code-model builds)
+        path : /usr/bin/make
+        found: GNU Make 4.3
+[OK] gcc (C compiler for code models/ghdlserver)
+        path : /usr/bin/gcc
+        found: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+[OK] GHDL (VHDL compiler, llvm/gcc backend)
+        path : /usr/bin/ghdl
+        found: GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]
+[OK] nghdl config (~/.nghdl/config.ini)
+        path : /home/esim/.nghdl/config.ini
+        found: present
+[OK] nghdl release tree (icm build dir)
+        path : /home/esim/nghdl-simulator/release/src/xspice/icm
+        found: present
+
+1 problem(s) found. Affected flows:
+  - NgVeri d_cosim (Icarus) co-simulation
+doctor_rc=1
