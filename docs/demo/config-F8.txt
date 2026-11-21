@@ -1,0 +1,165 @@
+2df96c0482772434da4a604ed1b29bb3f8aa68e1cc2e3b5a84e4bf5093290f4c  /home/esim/.nghdl/config.ini
+380818ba14867226c0c792ec70df1965c968bc1bbe64b26fcd557a2e9c91d8bf  /home/esim/.esim/config.ini
+=== esimtm config show ===
+~/.esim/config.ini
+  [eSim]
+    eSim_HOME = /home/esim/eSim
+    LICENSE = %(eSim_HOME)s/LICENSE  ->  /home/esim/eSim/LICENSE
+    KicadLib = %(eSim_HOME)s/library/kicadLibrary  ->  /home/esim/eSim/library/kicadLibrary
+    IMAGES = %(eSim_HOME)s/images  ->  /home/esim/eSim/images
+    VERSION = %(eSim_HOME)s/VERSION  ->  /home/esim/eSim/VERSION
+    MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json  ->  /home/esim/eSim/library/ngspicetoModelica/Mapping.json
+
+~/.nghdl/config.ini
+  [NGHDL]
+    DIGITAL_MODEL = %(NGHDL_HOME)s/src/xspice/icm  ->  %(nghdl_home)s is not set in this section
+    RELEASE = %(NGHDL_HOME)s/release  ->  %(nghdl_home)s is not set in this section
+  [SRC]
+    SRC_HOME = /home/esim/eSim/nghdl
+    LICENSE = %(SRC_HOME)s/LICENSE  ->  /home/esim/eSim/nghdl/LICENSE
+  [COSIM]
+    IVERILOG = /home/esim/nghdl-simulator/iverilog/bin/iverilog
+    VVP = /home/esim/nghdl-simulator/iverilog/bin/vvp
+    IVERILOG_LIB = /home/esim/nghdl-simulator/iverilog/lib
+
+Paths eSim will use (its own lookup order):
+  gcc            /usr/bin/gcc  (path)
+  kicad          /usr/bin/kicad-cli  (path)
+  make           /usr/bin/make  (path)
+  python-pyqt6   ~/.esim/env/bin/python3  (venv)
+  verilator      /usr/bin/verilator  (path)
+  ghdl           /usr/bin/ghdl  (path)
+  iverilog       ~/nghdl-simulator/iverilog/bin/iverilog  (cosim:IVERILOG)
+  vvp            ~/nghdl-simulator/iverilog/bin/vvp  (cosim:VVP)
+  libdir         ~/nghdl-simulator/iverilog/lib  (has libvvp)
+  ngspice-nghdl  /usr/bin/ngspice  (path)
+
+Findings:
+  problem: ~/.nghdl/config.ini: [NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)
+    fix: esimtm config apply
+exit=1
+=== esimtm status ===
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE          VERSION  PATH
+gcc            OK             13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK             9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK             4.3      /usr/bin/make
+               package make
+python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK             5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK             4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
+               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+               NGHDL_HOME; no rebuild needed
+
+8 tools: 7 OK, 1 with problems: ngspice-nghdl WRONG_VARIANT.
+Run `esimtm doctor` for next steps.
+exit=1
+=== esimtm config apply --dry-run ===
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+exit=0
+=== esimtm config apply --yes ===
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+
+Snapshot 20261121T234506Z saved in /tmp/esimtm/snapshots/20261121T234506Z.
+Wrote ~/.nghdl/config.ini.
+ngspice-nghdl: WRONG_VARIANT -> SHADOWED
+Tools with problems remain; `esimtm doctor` gives the next steps.
+Undo with: esimtm config rollback 20261121T234506Z
+exit=0
+[NGHDL]
+NGHDL_HOME = /home/esim/nghdl-simulator
+DIGITAL_MODEL = %(NGHDL_HOME)s/src/xspice/icm
+RELEASE = %(NGHDL_HOME)s/release
+[SRC]
+SRC_HOME = /home/esim/eSim/nghdl
+LICENSE = %(SRC_HOME)s/LICENSE
+
+[COSIM]
+IVERILOG = /home/esim/nghdl-simulator/iverilog/bin/iverilog
+VVP = /home/esim/nghdl-simulator/iverilog/bin/vvp
+IVERILOG_LIB = /home/esim/nghdl-simulator/iverilog/lib
+=== esimtm status ===
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE     VERSION  PATH
+gcc            OK        13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK        9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK        4.3      /usr/bin/make
+               package make
+python-pyqt6   OK        3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK        5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK        4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK        14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  SHADOWED  45       ~/nghdl-simulator/install_dir/bin/ngspice
+               `ngspice` on PATH is /usr/bin/ngspice -> /usr/bin/ngspice (package ngspice), not
+               eSim's build /home/esim/nghdl-simulator/install_dir/bin/ngspice. eSim itself still
+               uses its build
+
+8 tools: 7 OK, 1 with problems: ngspice-nghdl SHADOWED.
+Run `esimtm doctor` for next steps.
+exit=1
+=== esimtm config rollback --list ===
+20261121T234506Z  before config apply  (~/.esim/config.ini, ~/.nghdl/config.ini)
+exit=0
+=== esimtm config rollback --yes ===
+Snapshot 20261121T234506Z (before config apply, 2026-11-21T23:45:06Z):
+  ~/.esim/config.ini: unchanged
+  ~/.nghdl/config.ini: restore
+~/.nghdl/config.ini: restored
+The current files were saved first as 20261121T234508Z (`esimtm config rollback 20261121T234508Z` undoes this).
+exit=0
+BYTE-IDENTICAL
+2df96c0482772434da4a604ed1b29bb3f8aa68e1cc2e3b5a84e4bf5093290f4c  /home/esim/.nghdl/config.ini
+380818ba14867226c0c792ec70df1965c968bc1bbe64b26fcd557a2e9c91d8bf  /home/esim/.esim/config.ini
+--- root-owned file from an old sudo run
+    fix: sudo chown -R "$USER": ~/.nghdl
+
+2 snapshot(s); newest 20261121T234508Z (`esimtm config rollback --list`).
+exit=1
+=== esimtm config apply --yes ===
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+exit=4
+--- as root
+exit=4
+=== esimtm log --tail 6 ===
+2026-11-21T23:45:04Z  exit 0  esimtm config apply --dry-run
+2026-11-21T23:45:07Z  exit 0  esimtm config apply --yes  snapshot 20261121T234506Z
+2026-11-21T23:45:07Z  exit 1  esimtm status  problems: ngspice-nghdl=SHADOWED
+2026-11-21T23:45:08Z  exit 0  esimtm config rollback --yes
+2026-11-21T23:45:09Z  exit 1  esimtm config show
+2026-11-21T23:45:10Z  exit 4  esimtm config apply --yes
+exit=0
+--- stderr
+esimtm: /home/esim/.nghdl/config.ini belongs to uid 0, not to you. Fix it with:
+  sudo chown -R "$USER": ~/.nghdl
+esimtm: refusing to run as root: these files belong to your user, and writing them as root leaves them root-owned (run as your user, or pass --allow-root)

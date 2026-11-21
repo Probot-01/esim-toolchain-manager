@@ -5,6 +5,7 @@
     esimtm [--json] log [--tail N]
     esimtm [--json] plan --profile {analog,digital,full} [--esim-home TREE]
     esimtm [--json] install --profile P [--yes] [--dry-run] [--allow-root] [--esim-home TREE]
+    esimtm [--json] config {show,apply,rollback} ...   (esimtm.config)
     esimtm --version
 
 ``status`` shows one row per tool: state, version, path and the reason.
@@ -391,6 +392,9 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     install.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     install.add_argument("--allow-root", action="store_true", help="allow running as root")
+    from esimtm import config  # the config subcommands live with their code
+
+    config.add_parser(sub)
     return parser
 
 
@@ -415,8 +419,10 @@ def _cmd_log(args: argparse.Namespace, host: Host, out: TextIO) -> int:
     for r in records:
         bad = [f"{t}={s}" for t, s in r.get("tools", {}).items() if s not in ("OK", "TOO_NEW")]
         detail = "all OK" if not bad else "problems: " + ", ".join(bad)
+        if "tools" not in r:  # a config command: no probe states in the record
+            detail = f"snapshot {r['snapshot']}" if r.get("snapshot") else ""
         line = f"{r.get('ts', '?')}  exit {r.get('exit_code', '?')}  esimtm "
-        print(line + " ".join(r.get("argv", [])) + f"  {detail}", file=out)
+        print(line + " ".join(r.get("argv", [])) + (f"  {detail}" if detail else ""), file=out)
     return EXIT_OK
 
 
@@ -461,6 +467,13 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         print(f"esimtm: invalid manifest: {exc}", file=sys.stderr)
         return EXIT_USAGE
 
+    if args.command == "config":
+        from esimtm import config
+
+        def config_snapshot() -> Snapshot:
+            return take_snapshot(manifest, host, with_doctor=False)
+
+        return config.run(args, args_list, host, config_snapshot, out)
     if args.command in ("plan", "install"):
         return _cmd_plan_install(args, args_list, manifest, host, out)
 

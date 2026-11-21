@@ -137,6 +137,26 @@ New decisions get the next number; superseded ones stay, marked as such.
 - The lists live in `manifests/esim-2.6.toml` under `[profiles]`, with the
   citations.
 
+## D16 — What `config apply` may change
+
+- Status: proposed, 2026-11-22 (Phase 8)
+- `config apply` writes only `~/.nghdl/config.ini`, and only what eSim's
+  installer would have written for parts that are on disk: `NGHDL_HOME`
+  when it is missing or names no build, `DIGITAL_MODEL` and `RELEASE` when
+  missing, and `[COSIM]` pointed at eSim's own Icarus build when eSim's
+  iverilog has no libvvp or a `[COSIM]` path is gone. A value the user set
+  that still works is never replaced.
+- `~/.esim/config.ini` is only checked: eSim runs from the launcher's tree,
+  so a stale `eSim_HOME` breaks no flow (eval F9). It changes only with an
+  explicit `--set eSim.eSim_HOME=TREE`.
+- Every write is preceded by a snapshot of both files and followed by a new
+  probe; a tool that was healthy and is not any more makes esimtm restore
+  the snapshot (exit 3).
+- Files esimtm may not write are reported with the `chown` that fixes them;
+  esimtm never uses sudo for config files, and refuses to run as root
+  without `--allow-root`.
+- Walkthrough: `docs/walkthrough-config.md`.
+
 ## eSim reference
 
 Pinned upstream checkout used as the reference for paths, versions and

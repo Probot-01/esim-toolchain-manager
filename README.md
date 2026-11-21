@@ -27,6 +27,9 @@ python3 -m esimtm --help
 python3 -m esimtm status            # every tool's state, version, path and reason
 python3 -m esimtm doctor            # the same, next to eSim's own doctor, with next steps
 python3 -m esimtm log --tail 5      # recent entries of ~/.esim-tm/actions.jsonl
+python3 -m esimtm config show       # eSim's two config files, problems, the paths eSim uses
+python3 -m esimtm config apply      # repair ~/.nghdl/config.ini (snapshot first)
+python3 -m esimtm config rollback   # put the files back as the newest snapshot has them
 python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
 ```
 

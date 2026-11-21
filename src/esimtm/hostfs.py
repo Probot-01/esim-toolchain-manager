@@ -6,7 +6,10 @@ ask them through a ``HostFS`` (the real filesystem) or a ``FakeFS`` (an
 in-memory tree), so every check can be unit-tested against a described
 machine instead of the one running the tests.
 
-Nothing here writes. Paths are absolute POSIX strings.
+Nothing here writes. Paths are absolute POSIX strings. The one module that
+writes (esimtm.config) asks ``real_path`` where a path lives on this disk:
+the path itself for ``HostFS``, None for a ``FakeFS`` (a described machine
+has nowhere to write), and the mounted directory for an ``OverlayFS``.
 """
 
 from __future__ import annotations
@@ -22,6 +25,9 @@ MAX_LINKS = 40
 
 class HostFS:
     """The real filesystem."""
+
+    def real_path(self, path: str) -> str | None:
+        return path
 
     def exists(self, path: str) -> bool:
         return os.path.lexists(path)
@@ -90,6 +96,9 @@ class FakeFS:
 
     def add(self, path: str, content: str | bytes | None = None) -> None:
         self.files[_norm(path)] = content
+
+    def real_path(self, path: str) -> str | None:
+        return None  # nothing on this disk to write to
 
     def link(self, path: str, target: str) -> None:
         self.links[_norm(path)] = target
@@ -169,6 +178,73 @@ class FakeFS:
         if content is None:
             return None
         return len(content.encode() if isinstance(content, str) else content)
+
+
+class OverlayFS:
+    """A FakeFS machine with a few of its directories mounted from real ones.
+
+    ``mounts`` maps a directory of the described machine (``/home/esim/.nghdl``)
+    to a real directory (a test's tmp_path). Paths under a mount are read from
+    disk and can be written; everything else comes from ``base``. The config
+    tests use it: the tools are described, the config files are real.
+    """
+
+    def __init__(self, base: FakeFS, mounts: Mapping[str, str]):
+        self.base = base
+        self.mounts = {_norm(k): os.fspath(v) for k, v in mounts.items()}
+        self.host = HostFS()
+
+    def real_path(self, path: str) -> str | None:
+        p = _norm(path)
+        for virtual, real in self.mounts.items():
+            if p == virtual or p.startswith(virtual + "/"):
+                return real + p[len(virtual) :]
+        return None
+
+    def _pick(self, path: str) -> tuple[HostFS | FakeFS, str]:
+        real = self.real_path(path)
+        return (self.host, real) if real is not None else (self.base, path)
+
+    def exists(self, path: str) -> bool:
+        fs, p = self._pick(path)
+        return fs.exists(p)
+
+    def is_file(self, path: str) -> bool:
+        fs, p = self._pick(path)
+        return fs.is_file(p)
+
+    def is_dir(self, path: str) -> bool:
+        fs, p = self._pick(path)
+        return fs.is_dir(p)
+
+    def is_executable(self, path: str) -> bool:
+        fs, p = self._pick(path)
+        return fs.is_executable(p)
+
+    def realpath(self, path: str) -> str:
+        return _norm(path) if self.real_path(path) is not None else self.base.realpath(path)
+
+    def listdir(self, path: str) -> tuple[str, ...] | None:
+        fs, p = self._pick(path)
+        names = fs.listdir(p)
+        mounted = {
+            posixpath.basename(v) for v in self.mounts if posixpath.dirname(v) == _norm(path)
+        }
+        if fs is self.base and mounted:
+            names = tuple(sorted({*(names or ()), *mounted}))
+        return names
+
+    def read_text(self, path: str) -> str | None:
+        fs, p = self._pick(path)
+        return fs.read_text(p)
+
+    def read_bytes(self, path: str, limit: int = 4096) -> bytes | None:
+        fs, p = self._pick(path)
+        return fs.read_bytes(p, limit)
+
+    def size(self, path: str) -> int | None:
+        fs, p = self._pick(path)
+        return fs.size(p)
 
 
 def _norm(path: str) -> str:

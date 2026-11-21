@@ -104,3 +104,36 @@ afterwards), `ppa`, `config_edit` (`{path, section, key, value}` or null),
 
 The action log also gets `{"event": "action", "phase": "start"|"end", ...}`
 records for every action `install` runs.
+
+## `config show`, `config apply`, `config rollback`
+
+Each prints one object with `schema_version` 1, `command` (`"config show"`,
+`"config apply"` or `"config rollback"`) and `exit_code`
+(`src/esimtm/config.py` lists the codes). Human-readable progress goes to
+stderr when `--json` is given.
+
+`config show`:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `files[]` | list of objects | `name` (`esim` or `nghdl`), `path`, `exists`, `parse_error` (string or null), `entries[]` |
+| `files[].entries[]` | list of objects | `section`, `key`, `raw` (as written), `value` (as eSim reads it, or null), `error` |
+| `findings[]` | list of objects | `file`, `code`, `level` (`problem` or `note`), `message`, `fix` (string or null) |
+| `effective[]` | list of objects | per tool: `tool`, `path`, `source`; for iverilog also `vvp`, `vvp_source`, `libdir`, `libvvp` |
+| `snapshots` | list of strings | snapshot ids, oldest first |
+
+`config apply`: `dry_run`, `changes[]` (`file`, `section`, `key`, `old`,
+`new`, `reason`), `snapshot` (the id saved before writing, or null),
+`regressions` (tools a change made unhealthy; the snapshot was then
+restored), `findings[]` (as above, after writing), `state_changes` (tool to
+`[before, after]` state names).
+
+`config rollback`: `snapshots[]` (with `--list`: `id`, `created`, `reason`,
+`directory`, `files[]` of `name`, `path`, `existed`, `sha256`, `mode`),
+`restored` (the id restored, or null), `saved` (the id of the snapshot of
+the files as they were just before restoring), `files[]` (`path`,
+`identical`: the file now matches the snapshot byte for byte).
+
+The action log gets one record per config command: `command`, `argv`,
+`exit_code`, and for `apply` the `changes` and `snapshot`, for `rollback`
+`restored` and `saved`.
