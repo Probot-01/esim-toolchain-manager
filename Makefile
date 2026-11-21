@@ -21,7 +21,11 @@ gate3:
 demo:
 	.venv/bin/python eval/demo.py
 
+# Gate 7: the use-emulating checks on H0, H1 and every eval fault; eval/gate7/results.md.
+gate7:
+	.venv/bin/python eval/gate7.py
+
 lint:
 	.venv/bin/ruff check src tests tools eval
 
-.PHONY: venv test cov test-docker gate3 demo lint
+.PHONY: venv test cov test-docker gate3 gate7 demo lint

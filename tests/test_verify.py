@@ -190,3 +190,16 @@ def test_checks_against_real_files_with_the_real_runner(tmp_path):
     obs["ngspice-nghdl"] = replace(obs["ngspice-nghdl"], binary=str(ng))
     (r,) = verify.run_checks(obs, Runner(), HostFS(), ["ngspice-nghdl"])[:1]
     assert not r.ok and "no readable vout.txt" in r.message
+
+
+def test_crash_and_error_line_messages():
+    from esimtm.runner import Result
+
+    assert verify._failure("loading x", Result(("a",), -7, "", "")) == (
+        "loading x crashed with SIGBUS (the file is damaged or truncated)"
+    )
+    assert verify._failure("x", Result(("a",), -99, "", "")) == "x crashed with signal 99"
+    res = Result(("a",), 3, "", "ghdl1-llvm: error while loading libLLVM\nexec error\nbye\n")
+    expected = "ghdl -a failed (rc 3): ghdl1-llvm: error while loading libLLVM"
+    assert verify._failure("ghdl -a", res) == expected
+    assert verify._last_line(Result(("a",), 1, "", "")) == "rc 1"

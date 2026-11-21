@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import math
 import shutil
+import signal
 import sys
 import tempfile
 import time
@@ -77,7 +78,23 @@ def _tail(text: str) -> str:
 
 
 def _last_line(res: Result) -> str:
-    return next((ln for ln in reversed(res.output.splitlines()) if ln.strip()), f"rc {res.rc}")
+    """The most telling output line: the first that mentions an error, else the last."""
+    lines = [ln.strip() for ln in res.output.splitlines() if ln.strip()]
+    for line in lines:
+        if "error" in line.lower():
+            return line
+    return lines[-1] if lines else f"rc {res.rc}"
+
+
+def _failure(what: str, res: Result) -> str:
+    if res.rc < 0:  # killed by a signal: a crash, not an error message
+        try:
+            name = signal.Signals(-res.rc).name
+        except ValueError:
+            name = f"signal {-res.rc}"
+        hint = " (the file is damaged or truncated)" if name == "SIGBUS" else ""
+        return f"{what} crashed with {name}{hint}"
+    return f"{what} failed (rc {res.rc}): {_last_line(res)}"
 
 
 class _Session:
@@ -97,7 +114,7 @@ class _Session:
         if res.timed_out:
             raise CheckFailed(f"{what} timed out after {TIMEOUT:.0f} s", res)
         if not res.ok:
-            raise CheckFailed(f"{what} failed (rc {res.rc}): {_last_line(res)}", res)
+            raise CheckFailed(_failure(what, res), res)
         return res
 
 
