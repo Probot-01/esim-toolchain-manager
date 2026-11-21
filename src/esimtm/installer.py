@@ -172,6 +172,7 @@ def cmd_install(
         return EXIT_REFUSED, None
     before = snapshot()
     plan = build_plan(manifest, host, before, args.profile, args.esim_home)
+    text = sys.stderr if args.json else out  # with --json, stdout carries only the JSON
     if not args.json:
         out.write(render_plan(plan, host.columns))
     required = plan.required
@@ -180,43 +181,43 @@ def cmd_install(
         bad = [t for t in required if not snap.states[t].state.healthy]
         return EXIT_PROBLEMS if bad else EXIT_OK
 
-    if args.dry_run:
+    def emit_json(doc: dict[str, Any]) -> None:
         if args.json:
-            doc = {"schema_version": 1, "command": "install", "dry_run": True,
-                   "plan": plan_json(plan), "exit_code": EXIT_OK}  # fmt: skip
             print(json.dumps(doc, indent=2, sort_keys=True), file=out)
+
+    if args.dry_run:
+        emit_json({"schema_version": 1, "command": "install", "dry_run": True,
+                   "plan": plan_json(plan), "exit_code": EXIT_OK})  # fmt: skip
         return EXIT_OK, None
     if not plan.actions:
-        print("\nNothing to install.", file=out)
-        return verdict(before), before
+        print("\nNothing to install.", file=text)
+        code = verdict(before)
+        emit_json(_install_doc(plan, None, code, None, before))
+        return code, before
     if not args.yes:
         answer = ask(f"\nRun these {len(plan.actions)} action(s)? [y/N] ")
         if answer.strip().lower() not in ("y", "yes"):
-            print("Cancelled; nothing was changed.", file=out)
+            print("Cancelled; nothing was changed.", file=text)
             return EXIT_REFUSED, None
 
-    print("", file=out)
-    runner = PlanRunner(host, out, snapshot)
+    print("", file=text)
+    runner = PlanRunner(host, text, snapshot)
     failure = runner.run(plan)
     if failure is not None:
-        print(f"\nesimtm: install failed: {failure.message}", file=out)
+        print(f"\nesimtm: install failed: {failure.message}", file=text)
         if failure.command:
-            print(f"  failing command: {shlex.join(failure.command)}", file=out)
+            print(f"  failing command: {shlex.join(failure.command)}", file=text)
         restored = getattr(failure, "rolled_back", [])
         if restored:
-            print(f"  rolled back: {', '.join(str(p) for p in restored)}", file=out)
-        print("  Nothing after this step was run.", file=out)
-        if args.json:
-            print(json.dumps(_install_doc(plan, runner, EXIT_ROLLED_BACK, failure),
-                             indent=2, sort_keys=True), file=out)  # fmt: skip
+            print(f"  rolled back: {', '.join(str(p) for p in restored)}", file=text)
+        print("  Nothing after this step was run.", file=text)
+        emit_json(_install_doc(plan, runner, EXIT_ROLLED_BACK, failure))
         return EXIT_ROLLED_BACK, None
 
     after = snapshot()
     code = verdict(after)
-    if args.json:
-        print(json.dumps(_install_doc(plan, runner, code, None, after), indent=2,
-                         sort_keys=True), file=out)  # fmt: skip
-    else:
+    emit_json(_install_doc(plan, runner, code, None, after))
+    if not args.json:
         out.write("\nAfter installing:\n\n" + render_after(after))
     return code, after
 
@@ -227,7 +228,7 @@ def _install_doc(plan, runner, code, failure, after=None) -> dict[str, Any]:
         "command": "install",
         "dry_run": False,
         "plan": plan_json(plan),
-        "ran": runner.ran,
+        "ran": runner.ran if runner else [],
         "failed": (
             {"message": failure.message, "command": list(failure.command)} if failure else None
         ),

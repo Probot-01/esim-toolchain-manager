@@ -231,3 +231,10 @@ def test_merge_keeps_a_single_delegate_untouched():
     a = planner.Action(Kind.INSTALL, ("make",), "apt", "r")
     d = planner.Action(Kind.INSTALL, ("iverilog",), "delegate", "r")
     assert planner._merge_delegates([a, d]) == [a, d]
+
+
+def test_apt_package_sets_cover_every_apt_list_the_planner_sizes():
+    sets = planner.apt_package_sets(M, "24.04")
+    assert ("make",) in sets and ("ghdl-llvm",) in sets and ("ghdl-gcc",) in sets
+    assert any("python3-pyqt6.qtsvg" in s and "python3-full" not in s for s in sets)
+    assert len(sets) == len(set(sets))
