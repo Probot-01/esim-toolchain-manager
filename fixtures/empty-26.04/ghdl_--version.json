@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "ghdl",
+    "--version"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: ghdl: not found\n"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "make"
+  ],
+  "rc": 0,
+  "stdout": "make\t4.3-4.1build2\n",
+  "stderr": ""
+}

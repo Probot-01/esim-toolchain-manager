@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "iverilog"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "dpkg-query: no packages found matching iverilog\n"
+}

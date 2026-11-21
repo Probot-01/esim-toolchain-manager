@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "iverilog"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "iverilog"
+  ],
+  "rc": 0,
+  "stdout": "iverilog:\n  Installed: (none)\n  Candidate: 12.0-3\n  Version table:\n     12.0-3 500\n        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "verilator",
+    "--version"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: verilator: not found\n"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "ngspice"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+}

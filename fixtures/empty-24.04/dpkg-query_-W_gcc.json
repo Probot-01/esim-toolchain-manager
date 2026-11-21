@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "gcc"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "dpkg-query: no packages found matching gcc\n"
+}

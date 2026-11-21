@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "ghdl-mcode"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": "dpkg-query: no packages found matching ghdl-mcode\n"
+}

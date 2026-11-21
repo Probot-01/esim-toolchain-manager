@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "ghdl"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+}

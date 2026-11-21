@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "ghdl"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/ghdl\n/bin/ghdl\n",
+  "stderr": ""
+}

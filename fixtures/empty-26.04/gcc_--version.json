@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "gcc",
+    "--version"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: gcc: not found\n"
+}

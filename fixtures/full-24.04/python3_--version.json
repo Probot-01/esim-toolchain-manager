@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "--version"
+  ],
+  "rc": 0,
+  "stdout": "Python 3.12.3\n",
+  "stderr": ""
+}

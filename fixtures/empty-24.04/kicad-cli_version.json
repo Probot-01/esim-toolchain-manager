@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "kicad-cli",
+    "version"
+  ],
+  "rc": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: exec: kicad-cli: not found\n"
+}

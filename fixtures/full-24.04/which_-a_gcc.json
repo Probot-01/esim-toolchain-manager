@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "gcc"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/gcc\n/bin/gcc\n",
+  "stderr": ""
+}

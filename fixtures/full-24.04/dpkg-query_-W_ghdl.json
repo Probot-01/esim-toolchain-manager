@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "ghdl"
+  ],
+  "rc": 0,
+  "stdout": "ghdl\t\n",
+  "stderr": ""
+}

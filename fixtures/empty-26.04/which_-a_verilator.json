@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "which",
+    "-a",
+    "verilator"
+  ],
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+}

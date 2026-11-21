@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "gcc"
+  ],
+  "rc": 0,
+  "stdout": "gcc\t4:13.2.0-7ubuntu1\n",
+  "stderr": ""
+}
