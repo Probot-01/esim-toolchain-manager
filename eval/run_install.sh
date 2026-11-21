@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# eval/run_install.sh IMAGE PROFILE [FAULT]: one real install run, in a fresh container.
+#
+# In a new esimtm/IMAGE:d86c189 container (docker run --rm, never reused), as user esim:
+#   1. apt-install python3 if the image has none (esimtm needs it; no probe looks at it)
+#   2. apply eval/faults/FAULT.sh, if given (repair runs)
+#   3. if the image has no eSim, copy the pinned eSim tree (as a user who downloaded
+#      eSim would have it) to ~/eSim and pass --esim-home ~/eSim
+#   4. esimtm install --profile PROFILE --yes        (timed)
+#   5. esimtm status
+#   6. esimtm install --profile PROFILE --yes again   (must plan zero actions)
+#   7. esimtm --json log: each action must be logged exactly once
+#   8. for repair runs, eval/oracle.sh (the ground truth) on the flows the fault breaks
+# and prints one JSON summary line, prefixed "RESULT ". Everything else is the
+# full output, for the record.
+#
+# Needs Docker, the images, ~/refs/eSim at the pinned SHA and the deb cache
+# (eval/README.md). Usage: eval/run_install.sh empty-24.04 analog
+set -u
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo=$(dirname "$here")
+IMAGE=$1
+PROFILE=$2
+FAULT=${3:-}
+REFS=${ESIM_REFS:-$HOME/refs/eSim}
+DEBCACHE=${DEBCACHE:-$HOME/esimtm-debcache}
+ORACLE_FLOWS=${ORACLE_FLOWS:-}
+
+docker run --rm \
+    -v "$repo:/esimtm:ro" -v "$REFS:/oracle/eSim:ro" -v "$here:/oracle/eval:ro" \
+    -v "$DEBCACHE:/oracle/debs:ro" \
+    -e PYTHONPATH=/esimtm/src -e PYTHONDONTWRITEBYTECODE=1 -e COLUMNS=100 \
+    -e FAULT="$FAULT" -e PROFILE="$PROFILE" -e ORACLE_FLOWS="$ORACLE_FLOWS" \
+    "esimtm/$IMAGE:d86c189" bash -c '
+set -u
+command -v python3 >/dev/null || { sudo apt-get update -qq >/dev/null \
+    && sudo apt-get install -y -qq --no-install-recommends python3 >/dev/null; }
+if [ -n "$FAULT" ]; then
+    bash /esimtm/eval/faults/$FAULT.sh > /tmp/fault.log 2>&1 || { echo "RESULT {\"fault_apply_failed\": true}"; exit 3; }
+fi
+tree_arg=()
+if [ ! -f "$HOME/eSim/src/frontEnd/Application.py" ]; then
+    mkdir -p "$HOME/eSim"
+    tar -C /oracle/eSim --exclude=.git -cf - . | tar -C "$HOME/eSim" -xf -
+    tree_arg=(--esim-home "$HOME/eSim")
+fi
+echo "=== install 1"
+s=$SECONDS
+python3 -m esimtm install --profile "$PROFILE" --yes "${tree_arg[@]}"; rc1=$?
+t1=$((SECONDS - s))
+echo "=== status"
+python3 -m esimtm status; rc_status=$?
+echo "=== install 2"
+s=$SECONDS
+python3 -m esimtm install --profile "$PROFILE" --yes "${tree_arg[@]}" > /tmp/second.txt; rc2=$?
+t2=$((SECONDS - s))
+cat /tmp/second.txt
+grep -q "Nothing to install." /tmp/second.txt && second_noop=true || second_noop=false
+python3 -m esimtm --json log --tail 1000 > /tmp/log.json
+oracle="{}"
+if [ -n "$FAULT" ] || [ -n "$ORACLE_FLOWS" ]; then
+    echo "=== oracle"
+    oracle=$(bash /oracle/eval/oracle.sh 2>/tmp/oracle.err) || true
+    echo "$oracle"
+fi
+python3 - "$rc1" "$t1" "$rc_status" "$rc2" "$t2" "$second_noop" "$oracle" <<PY
+import json, sys, collections
+rc1, t1, rcs, rc2, t2, noop, oracle = sys.argv[1:]
+log = json.load(open("/tmp/log.json"))["entries"]
+starts = [tuple(r["tools"]) for r in log if r.get("event") == "action" and r.get("phase") == "start"]
+ends = [r for r in log if r.get("event") == "action" and r.get("phase") == "end"]
+counts = collections.Counter(starts)
+installs = [r for r in log if r.get("command") == "install"]
+try:
+    oracle = json.loads(oracle)
+except ValueError:
+    oracle = {"unparsed": oracle[-300:]}
+print("RESULT " + json.dumps({
+    "install_rc": int(rc1), "install_seconds": int(t1), "status_rc": int(rcs),
+    "second_rc": int(rc2), "second_seconds": int(t2), "second_noop": noop == "true",
+    "actions": [{"tools": list(t), "times_logged": n} for t, n in counts.items()],
+    "each_action_once": all(n == 1 for n in counts.values()),
+    "action_seconds": {",".join(r["tools"]): r.get("seconds") for r in ends},
+    "after": installs[0]["tools"] if installs else None,
+    "oracle": {k: v for k, v in oracle.items() if k != "values"},
+}))
+PY
+'
