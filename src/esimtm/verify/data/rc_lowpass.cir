@@ -1,0 +1,11 @@
+* esimtm verify: RC low-pass step response (R = 1 kOhm, C = 1 uF, tau = 1 ms)
+V1 in 0 PULSE(0 5 0 1n 1n 1 2)
+R1 in out 1k
+C1 out 0 1u
+.control
+tran 1u 3m
+linearize v(out)
+wrdata vout.txt v(out)
+quit
+.endc
+.end
