@@ -17,7 +17,7 @@ _spec.loader.exec_module(gate3)
 
 EXPECTED = gate3.load_expected()
 
-pytestmark = [pytest.mark.docker, pytest.mark.version_stub]
+pytestmark = pytest.mark.docker
 
 
 def test_expected_table_names_only_manifest_tools():

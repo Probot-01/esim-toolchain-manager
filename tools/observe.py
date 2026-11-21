@@ -6,10 +6,8 @@ detection, the eSim locator, the probes, eSim's own doctor (through the
 adapter, when an eSim tree is found) and the classifier. Gate 3 runs it
 inside the reference containers (eval/gate3.py).
 
-    python3 tools/observe.py [--version-stub] [--no-doctor] [--no-smoke]
+    python3 tools/observe.py [--no-doctor] [--no-smoke]
 
---version-stub  read/compare versions with tests/version_stub.py while
-                esimtm.versions is unwritten (D4). Ignored once it works.
 Stdlib only; needs Python >= 3.11 and esimtm importable (it adds ../src).
 """
 
@@ -31,13 +29,7 @@ from esimtm.platform import detect  # noqa: E402
 from esimtm.probes import probe_all  # noqa: E402
 
 
-def observe(use_stub: bool, doctor: bool = True, smoke: bool = True) -> dict:
-    stubbed = False
-    if use_stub:
-        sys.path.insert(0, str(REPO / "tests"))
-        import version_stub
-
-        stubbed = version_stub.install(classifier)
+def observe(doctor: bool = True, smoke: bool = True) -> dict:
     manifest = load_manifest()
     plat = detect()
     loc = locate(expected_version=manifest.esim.version)
@@ -51,7 +43,6 @@ def observe(use_stub: bool, doctor: bool = True, smoke: bool = True) -> dict:
     )
     return {
         "release": plat.os.version_id if plat.os else None,
-        "version_stub": stubbed,
         "esim": {
             "status": loc.status.value,
             "tree": loc.tree,
@@ -80,11 +71,10 @@ def observe(use_stub: bool, doctor: bool = True, smoke: bool = True) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--version-stub", action="store_true")
     ap.add_argument("--no-doctor", action="store_true")
     ap.add_argument("--no-smoke", action="store_true")
     args = ap.parse_args(argv)
-    result = observe(args.version_stub, not args.no_doctor, not args.no_smoke)
+    result = observe(not args.no_doctor, not args.no_smoke)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 

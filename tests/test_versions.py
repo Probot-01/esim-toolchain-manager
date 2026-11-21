@@ -1,9 +1,5 @@
-"""Specification for esimtm.versions (written by Saad, D4; see docs/versions-guide.md).
-
-The whole module is xfail until versions.py is implemented. Run
-    .venv/bin/pytest tests/test_versions.py -rxX
-to watch the XFAIL lines turn into XPASS (then drop the module-level mark).
-"""
+"""Specification for esimtm.versions (see docs/versions-guide.md and
+docs/walkthrough-versions.md)."""
 
 import json
 import tomllib
@@ -12,8 +8,6 @@ from pathlib import Path
 import pytest
 
 from esimtm.versions import UNKNOWN, Version, compare, debian_compare, parse_version
-
-pytestmark = pytest.mark.xfail(strict=False, reason="versions not implemented yet (Saad, D4)")
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures"
@@ -182,3 +176,22 @@ def test_unknown_is_a_falsy_singleton():
     # Already true today (the sentinel is part of the interface, not the logic).
     assert not UNKNOWN and repr(UNKNOWN) == "UNKNOWN"
     assert type(UNKNOWN)() is UNKNOWN
+
+
+def test_bad_pattern_or_no_group_is_unknown():
+    assert parse_version("ngspice-45", "(") is UNKNOWN  # does not compile
+    assert parse_version("ngspice-45", r"ngspice-\d+") is UNKNOWN  # no group 1
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        ("9.0~alpha", "9.0~beta", -1),  # alpha < beta < rc < release (D14 docstring)
+        ("9.0-beta2", "9.0~rc1", -1),
+        ("9.0a1", "9.0b1", -1),
+        ("14.0 (devel)", "14.0", 0),  # other trailing text is ignored
+        ("garbage", "0", 0),  # no numbers at all reads as 0
+    ],
+)
+def test_compare_decided_cases(a, b, expected):
+    assert compare(a, b) == expected and compare(b, a) == -expected

@@ -87,7 +87,7 @@ New decisions get the next number; superseded ones stay, marked as such.
 - Commit messages carry no co-author or session trailers. Commits use Saad's
   own git identity.
 
-## D13 � Observation layer: states and their order
+## D13 — Observation layer: states and their order
 
 - Status: proposed (Phase 3), 2026-11-21. Open for Saad to confirm.
 - One state per tool, most serious first: BROKEN > WRONG_VARIANT > SHADOWED >
@@ -106,7 +106,15 @@ New decisions get the next number; superseded ones stay, marked as such.
   in the file (`hostfs.elf_intact`). Anything subtler is left to the Phase 5
   smoke tests.
 - Versions are read and compared only through `classifier.parse_version` and
-  `classifier.compare_versions`, which call `esimtm.versions` (D4).
+  `classifier.compare_versions`, which call `esimtm.versions` (D14).
+
+## D14 — Division of work (replaces D4)
+
+- Status: accepted, 2026-11-21
+- Modules are implemented first and walked through by the author at each
+  checkpoint. This now covers `versions`, the planner and the CLI too.
+- `versions` is the first under this rule. Its walkthrough is
+  `docs/walkthrough-versions.md`.
 
 ## eSim reference
 

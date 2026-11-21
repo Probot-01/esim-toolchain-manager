@@ -19,10 +19,9 @@ others are kept in ``also``:
 Each result carries a reason a person can act on and the evidence behind
 it (path, real path, version, owning package).
 
-Version parsing and comparison belong to ``esimtm.versions`` (Saad, D4).
+Version parsing and comparison belong to ``esimtm.versions``.
 The classifier reaches them only through ``parse_version`` and
-``compare_versions`` below: one seam, so tests can swap in a stub while that
-module is unwritten, and use the real one as soon as it lands.
+``compare_versions`` below, so there is one place where that module is used.
 """
 
 from __future__ import annotations
@@ -58,12 +57,12 @@ PRECEDENCE = tuple(State)  # declaration order above is the precedence order
 
 # --------------------------------------------------------------------- the seam
 def parse_version(text: str | None, regex: str):
-    """The version in ``text``, or versions.UNKNOWN. Delegates to esimtm.versions (D4)."""
+    """The version in ``text``, or versions.UNKNOWN. Delegates to esimtm.versions."""
     return versions.parse_version(text, regex)
 
 
 def compare_versions(a: str, b: str) -> int:
-    """-1, 0 or 1. Delegates to esimtm.versions.compare (D4)."""
+    """-1, 0 or 1. Delegates to esimtm.versions.compare."""
     return versions.compare(a, b)
 
 

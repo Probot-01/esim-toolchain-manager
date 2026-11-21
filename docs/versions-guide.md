@@ -1,27 +1,14 @@
-# Writing `esimtm.versions`: a guide
+# `esimtm.versions`: the rules
 
-`src/esimtm/versions.py` is yours to write (decision D4). The interface is
-already there with docstrings and `NotImplementedError` bodies, so other
-modules can import it. `tests/test_versions.py` is the specification. It is
-marked xfail for the whole module, so the suite stays green until you're
-done.
-
-```sh
-.venv/bin/pytest tests/test_versions.py -rxX     # XFAIL = not yet, XPASS = working
-```
-
-When everything shows XPASS, delete the `pytestmark = pytest.mark.xfail(...)`
-line at the top of the test file. From then on, a regression fails the build.
-Then switch `manifest.py`'s temporary numeric compare over to `compare()`
-(look for `_numeric_key` there).
-
-The plan's target is 95%+ branch coverage of this module:
+The rules `src/esimtm/versions.py` implements (decision D14).
+`tests/test_versions.py` is the specification; `docs/walkthrough-versions.md`
+traces worked examples through the code.
 
 ```sh
 .venv/bin/pytest tests/test_versions.py --cov=esimtm.versions --cov-branch --cov-report=term-missing
 ```
 
-## What is already defined (keep it)
+## The two types
 
 - `Version(text)`: a frozen dataclass. `text` is exactly what the regex
   captured. Equality is by `text`, which is what the tests compare.
@@ -63,9 +50,11 @@ versions. The rules:
 The suite also checks antisymmetry: `compare(b, a) == -compare(a, b)` for
 every row.
 
-Things to decide (and say in a docstring): what counts as a pre-release tag
-(the tests use `rc`, `alpha`, `beta`, with or without `~`/`-`), and how
-`alpha < beta < rc` should order if you support all three.
+Decided: the pre-release tags are `alpha` (or `a`), `beta` (or `b`), `pre`
+and `rc`, with or without `~`, `-`, `.` or `_` in front, and an optional
+number after. They order `alpha < beta < pre = rc < release`, then by
+number. Any other text after the release numbers (`14.0 (devel)`) is
+ignored.
 
 ## `debian_compare(a, b) -> -1 | 0 | 1`: exactly like dpkg
 
@@ -126,8 +115,8 @@ python3 eval/dpkg_differential.py            # --count, --seed to change the mix
 
 ## Where it plugs in
 
-`manifest.py` uses a small internal numeric compare for its `min <= max`
-check until this module lands. After that it should call `compare()`.
-Probes (Phase 3) call `parse_version` with each tool's
-`version_regex`, then `compare` against `min_version` / `tested_max` /
-`too_new_from`. Package-level checks use `debian_compare`.
+`manifest.py` calls `compare()` for its `min <= tested_max < too_new_from`
+check (`45.x` there means the whole 45 series). The classifier calls
+`parse_version` with each tool's `version_regex`, then `compare` against
+`min_version` / `tested_max` / `too_new_from`, through its two seam
+functions. Package-level checks use `debian_compare`.

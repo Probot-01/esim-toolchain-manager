@@ -122,3 +122,12 @@ def test_none_min_and_numeric_wildcards_are_accepted():
     text = base.replace('tested_max = "2.x"', 'tested_max = "14.0 (devel)"', 1)
     text = text.replace('too_new_from = "3"', 'too_new_from = "15"', 1)
     assert loads(text).tools["a"].tested_max == "14.0 (devel)"
+
+
+def test_series_wildcard_bounds():
+    base = (DATA / "valid-minimal.toml").read_text()
+    ok = base.replace('min_version = "1.0"', 'min_version = "2.5"', 1)
+    assert loads(ok).tools["a"].min_version == "2.5"  # inside the 2.x series
+    bad = base.replace('too_new_from = "3"', 'too_new_from = "2.9"', 1)
+    with pytest.raises(ManifestError, match="must be above tested_max"):
+        loads(bad)

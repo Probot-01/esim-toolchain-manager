@@ -1,9 +1,5 @@
 """classifier: a truth table with one machine per state, and doctor gaps G1-G7.
 
-Every test here that needs versions read or compared is marked
-``version_stub``: until esimtm.versions is written (Saad, D4) the classifier's
-seam points at tests/version_stub.py; once it works, the same tests use it.
-
 The doctor's verdicts come from the real ``esim --doctor`` reports saved in
 eval/doctor/<case>.txt (Phase 1), read with doctor_adapter.parse_report.
 """
@@ -21,8 +17,6 @@ from esimtm.esim_locator import locate
 from esimtm.manifest import load_manifest
 from esimtm.probes import probe_all
 from esimtm.runner import Result, load_fixture
-
-pytestmark = pytest.mark.version_stub
 
 M = load_manifest()
 DOCTOR = Path(__file__).resolve().parent.parent / "eval" / "doctor"

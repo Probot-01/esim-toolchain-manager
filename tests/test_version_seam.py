@@ -1,6 +1,4 @@
-"""The classifier's version seam (not marked version_stub, so nothing is patched)."""
-
-import pytest
+"""The classifier reaches esimtm.versions only through its two seam functions."""
 
 from esimtm import classifier, versions
 
@@ -14,12 +12,6 @@ def test_seam_delegates_to_esimtm_versions(monkeypatch):
     assert seen == [("p", "text", "re"), ("c", "1", "2")]
 
 
-def test_unstubbed_seam_reaches_the_real_module():
-    """Until Saad's versions.py lands this raises; afterwards it must answer."""
-    import version_stub
-
-    if version_stub.real_versions_work():
-        assert classifier.compare_versions("1", "2") == -1
-    else:
-        with pytest.raises(NotImplementedError):
-            classifier.compare_versions("1", "2")
+def test_seam_uses_the_real_module():
+    assert classifier.compare_versions("45.2", "46") == -1
+    assert str(classifier.parse_version("** ngspice-45 : x", r"ngspice-(\d+)")) == "45"

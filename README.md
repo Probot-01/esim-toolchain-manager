@@ -22,7 +22,7 @@ python3 -m esimtm --help
 (Run from the repo root; inside the venv use `.venv/bin/python -m esimtm`.)
 
 To see what esimtm observes on this machine, every tool's state as JSON:
-`python3 tools/observe.py --version-stub`. `make gate3` runs the same in each
+`python3 tools/observe.py`. `make gate3` runs the same in each
 reference Docker image and eval fault (needs the images, `docker/README.md`)
 and writes `eval/gate3/results.md`.
 

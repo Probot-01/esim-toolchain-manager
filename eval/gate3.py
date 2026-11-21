@@ -55,7 +55,7 @@ def run_case(name: str, spec: dict, timeout: int = 900) -> dict:
     if spec.get("fault"):
         mounts += ["-v", f"{DEBCACHE}:/oracle/debs:ro"]
         steps.append(f"bash /esimtm/eval/faults/{spec['fault']}.sh > /tmp/apply.log 2>&1")
-    steps.append("python3 /esimtm/tools/observe.py --version-stub")
+    steps.append("python3 /esimtm/tools/observe.py")
     script = "set -e\n" + "\n".join(steps)
     started = time.monotonic()
     image = f"esimtm/{spec['image']}:{TAG}"

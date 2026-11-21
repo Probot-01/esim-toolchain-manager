@@ -28,6 +28,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from esimtm.versions import compare
+
 SCHEMA = 0
 DEFAULT_MANIFEST = Path(__file__).resolve().parents[2] / "manifests" / "esim-2.6.toml"
 
@@ -103,24 +105,18 @@ class Manifest:
     source: str
 
 
-# A minimal numeric compare, just enough for the min <= max check. It reads the
-# leading dotted digits ("45.2+ds" -> (45, 2)); "x" means "any" ("9.x" -> (9, BIG)).
-# TODO(saad): switch to esimtm.versions.compare once that module lands
-# (docs/versions-guide.md, "Where it plugs in").
-_BIG = 10**9
-_NUMERIC = re.compile(r"^\d+(?:\.(?:\d+|x))*")
+def _cut(version: str, width: int) -> str:
+    """The first ``width`` dotted numbers of ``version`` ("45.2.1", 1 -> "45")."""
+    m = re.match(r"\d+(?:\.\d+)*", version.strip())
+    return ".".join(m.group(0).split(".")[:width]) if m else version
 
 
-def _numeric_key(version: str) -> tuple[int, ...] | None:
-    m = _NUMERIC.match(version.strip())
-    if not m:
-        return None
-    return tuple(_BIG if part == "x" else int(part) for part in m.group(0).split("."))
-
-
-def _lt(a: tuple[int, ...], b: tuple[int, ...]) -> bool:
-    width = max(len(a), len(b))
-    return a + (0,) * (width - len(a)) < b + (0,) * (width - len(b))
+def _tested_below(tested: str, other: str) -> bool:
+    """Is tested_max strictly below ``other``? "45.x" stands for the whole 45 series."""
+    if tested.endswith(".x"):
+        base = tested[:-2]
+        return compare(base, _cut(other, base.count(".") + 1)) < 0
+    return compare(tested, other) < 0
 
 
 def _check_type(value: Any, expected: type | tuple[type, ...], tool: str, key: str) -> None:
@@ -149,22 +145,18 @@ def _check_regexes(name: str, table: Mapping[str, Any]) -> None:
 def _check_limits(name: str, table: Mapping[str, Any]) -> None:
     tested = table.get("tested_max")
     too_new = table.get("too_new_from")
-    tested_key = _numeric_key(tested) if isinstance(tested, str) else None
+    if not isinstance(tested, str):
+        return
     minimum = table.get("min_version")
     mins = minimum.items() if isinstance(minimum, Mapping) else [(None, minimum)]
     for release, value in mins:
         if not isinstance(value, str) or value == NO_VERSION:
             continue
-        min_key = _numeric_key(value)
-        if min_key and tested_key and _lt(tested_key, min_key):
+        if _tested_below(tested, value):
             label = f"min_version[{release}]" if release else "min_version"
             raise ManifestError(f"{value} is above tested_max {tested}", name, label)
-    if isinstance(too_new, str) and tested_key:
-        too_new_key = _numeric_key(too_new)
-        if too_new_key and not _lt(tested_key, too_new_key):
-            raise ManifestError(
-                f"{too_new} must be above tested_max {tested}", name, "too_new_from"
-            )
+    if isinstance(too_new, str) and not _tested_below(tested, too_new):
+        raise ManifestError(f"{too_new} must be above tested_max {tested}", name, "too_new_from")
 
 
 def _tool(name: str, table: Any) -> Tool:
