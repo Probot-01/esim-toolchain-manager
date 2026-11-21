@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import re
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -31,6 +32,25 @@ from types import ModuleType
 
 ADAPTER_UNAVAILABLE = "ADAPTER_UNAVAILABLE"
 MODULE = "maker.ToolchainCheck"
+
+# Report labels (TC:152-339) -> check keys, for reading a saved `esim --doctor` report.
+LABEL_KEYS = {
+    "ngspice (eSim/nghdl-simulator build)": "ngspice",
+    "ngspice code-model dir (lib/ngspice)": "codemodel_dir",
+    "ivlng adapter (d_cosim Verilog bridge)": "ivlng",
+    "ghdl.cm code model (NGHDL bridge)": "ghdl_cm",
+    "iverilog (Icarus Verilog compiler)": "iverilog",
+    "vvp (Icarus Verilog runtime)": "vvp",
+    "libvvp (dlopen-ed by ngspice ivlng)": "libvvp",
+    "Verilator (Verilog -> C++ for NgVeri)": "verilator",
+    "make (code-model builds)": "make",
+    "gcc (C compiler for code models/ghdlserver)": "gcc",
+    "GHDL (VHDL compiler, llvm/gcc backend)": "ghdl",
+    "nghdl config (~/.nghdl/config.ini)": "nghdl_config",
+    "nghdl release tree (icm build dir)": "nghdl_release",
+}
+_HEAD = re.compile(r"^\[(OK|MISSING)\] (.+?)\s*$")
+_FIELD = re.compile(r"^\s+(path|found|fix)\s*: (.*)$")
 
 
 @dataclass(frozen=True)
@@ -108,3 +128,36 @@ def run_doctor(
             else:
                 os.environ["HOME"] = saved_home
     return Adapter(True, findings, "ok", "", str(tree))
+
+
+def parse_report(text: str) -> tuple[Finding, ...]:
+    """Findings from the text of a saved ``esim --doctor`` report (TC:400-426 layout).
+
+    For reports captured elsewhere (eval/doctor/*.txt). Unknown labels keep
+    the label as the key; flows are not printed, so they stay empty.
+    """
+    findings: list[Finding] = []
+    current: dict | None = None
+
+    def flush() -> None:
+        if current:
+            findings.append(Finding(**current))
+
+    for line in text.splitlines():
+        head = _HEAD.match(line)
+        if head:
+            flush()
+            label = head.group(2)
+            current = {
+                "key": LABEL_KEYS.get(label, label),
+                "label": label,
+                "ok": head.group(1) == "OK",
+                "path": "",
+            }
+            continue
+        field_ = _FIELD.match(line)
+        if field_ and current is not None:
+            name = {"path": "path", "found": "detail", "fix": "hint"}[field_.group(1)]
+            current[name] = field_.group(2)
+    flush()
+    return tuple(findings)

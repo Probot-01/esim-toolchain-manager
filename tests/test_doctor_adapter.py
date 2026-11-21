@@ -9,7 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from esimtm.doctor_adapter import ADAPTER_UNAVAILABLE, Finding, run_doctor, to_finding
+from esimtm.doctor_adapter import (
+    ADAPTER_UNAVAILABLE,
+    Finding,
+    parse_report,
+    run_doctor,
+    to_finding,
+)
 
 ESIM_REF = Path.home() / "refs" / "eSim"
 REPO = Path(__file__).resolve().parent.parent
@@ -145,3 +151,15 @@ def test_doctor_inside_full_24_04():
     available, reason, checks = json.loads(proc.stdout.strip().splitlines()[-1])
     assert available, reason
     assert [k for k, _ in checks] == DOCTOR_KEYS and all(ok for _, ok in checks)
+
+
+def test_parse_saved_reports():
+    doctor_dir = REPO / "eval" / "doctor"
+    h0 = parse_report((doctor_dir / "H0.txt").read_text())
+    assert [f.key for f in h0] == DOCTOR_KEYS and all(f.ok for f in h0)
+    ghdl = next(f for f in h0 if f.key == "ghdl")
+    assert ghdl.path == "/usr/bin/ghdl" and ghdl.detail.startswith("GHDL 4.1.0")
+    f8 = {f.key: f for f in parse_report((doctor_dir / "F8.txt").read_text())}
+    assert f8["ngspice"].ok and not f8["ivlng"].ok and "Reinstall" in f8["ivlng"].hint
+    odd = parse_report("noise\n[OK] Something new\n        path : /x\n")
+    assert odd == (Finding("Something new", "Something new", True, "/x"),)
