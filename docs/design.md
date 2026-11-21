@@ -2,7 +2,7 @@
 
 esimtm is an eSim-aware toolchain manager for eSim's external tools on
 Ubuntu, written for FOSSEE eSim Task 5. This draft describes the code as it
-stands at the end of Phase 4 (branch `phase-4-cli`). Anything not yet
+stands at the end of Phase 6 (branch `phase-5-6-install`). Anything not yet
 implemented is marked **planned**.
 
 ## 1. Problem and goals
@@ -17,12 +17,13 @@ tool that manages these dependencies.
 |---|---|
 | Check dependencies and versions | **Done.** `esimtm status` and `esimtm doctor` classify every tool against a version manifest, using eSim's own lookup rules. |
 | A UI with a log | **Done** as a CLI. Text and `--json` output; every command is recorded in a JSON Lines action log (`esimtm log`). |
-| Install | **Planned** (Phases 5 and 6): a planner that orders actions by dependency, plus apt and "delegate to eSim's installer" executors. |
-| Update | **Planned**: the same planner, driven by OUTDATED states. |
-| Configure paths | **Partly done.** esimtm reads `~/.esim/config.ini` and `~/.nghdl/config.ini` exactly as eSim does and reports wrong paths. Writing fixes is **planned**. |
+| Install | **Done.** `esimtm install --profile analog\|digital\|full`: a dependency-ordered plan, run through apt and eSim's own installer (section 8). |
+| Update | **Done as repair.** The same planner acts on OUTDATED, BROKEN and WRONG_VARIANT states (a newer apt candidate, a reinstall, a backend switch). There is no separate "upgrade everything" command. |
+| Configure paths | **Done for the case Phase 1 found.** A lost `NGHDL_HOME` in `~/.nghdl/config.ini` (eval F8) becomes a backed-up, reversible config edit. Other paths are reported, not changed. |
 
-The task asks for at least install and version check. Version checking is
-met now; install is the next milestone (Gate 6 in the plan).
+The task asks for at least install and version check. Both are met. Gate 6:
+in a fresh Ubuntu 24.04 container, one command installs the analog profile,
+`status` is OK for every profile tool, and a second run does nothing.
 
 Goals beyond the task wording:
 1. Agree with eSim. A tool is judged by the path eSim would actually use,
@@ -69,6 +70,10 @@ flowchart TD
     SNAP --> CLS["classifier.py<br/>one state per tool"]
     CLI --> LOG["log.py<br/>actions.jsonl"]
     CLI --> PLAT["platform.py<br/>OS, WSL, root, dpkg lock"]
+    CLI --> INST["installer.py<br/>plan / install"]
+    INST --> PLAN["planner.py<br/>states to ordered actions"]
+    INST --> EXE["executors/<br/>apt, delegate, config_edit"]
+    EXE --> RUN
     PRB --> RUN["runner.py<br/>the only place commands run"]
     PRB --> FS["hostfs.py<br/>read-only filesystem"]
     LOC --> RUN
@@ -98,8 +103,12 @@ machine (`FakeRunner` + `FakeFS`) or the real one.
 | `classifier.py` | done | Combine manifest and observations into one state per tool, with reason and evidence. |
 | `log.py` | done | JSON Lines action log, rotation at 1 MB. |
 | `cli.py` | done | `status`, `doctor`, `log`, `--json`, `--manifest`; exit codes. |
-| `planner.py` | **planned** (Phase 5) | Actions for every tool that is not OK, dependency-ordered, `--dry-run`. |
-| executors (apt, delegate) | **planned** (Phase 6) | apt installs; running eSim's own `install-nghdl.sh` for ngspice and Icarus. |
+| `advice.py` | done | One plain next step per problem state (doctor output, manual plan items). |
+| `planner.py` | done | Per profile: an action for every tool that is not OK, dependencies added, ordered, annotated with backend, sudo, network, download and exact commands. |
+| `executors/apt.py` | done | apt-get update once, PPA, purge, install, non-interactive through sudo, waiting for the dpkg lock. |
+| `executors/delegate.py` | done | eSim's own `nghdl/install-nghdl.sh --install`, after its prerequisites; output logged. |
+| `executors/config_edit.py` | done | One-key ini edits with backup, atomic replace and rollback. |
+| `installer.py` | done | `plan` and `install`: refusals, confirmation, running the plan, rollback, the final status. |
 | smoke tests (`status --deep`) | **planned** (Phase 7) | Use the tools the way eSim does (an ngspice batch run, a GHDL elaboration...). |
 
 ## 4. Data flow for `esimtm status`
@@ -198,7 +207,72 @@ F11, F13). All 88 tool states matched a table written before the run
 (`eval/gate3/results.md`). On the 7 faults the doctor said OK for 6 of
 them; esimtm flagged the right tool in all 7.
 
-## 8. Testing strategy
+## 8. Planning and installing
+
+`esimtm plan --profile P` and `esimtm install --profile P` start from the
+same snapshot as `status`.
+
+**Profiles** (D15, manifest `[profiles]`). eSim's installer has none, so
+esimtm groups the tools by the eSim flows that need them, from the flow tags
+of eSim's doctor:
+- analog: kicad, ngspice-nghdl;
+- digital: analog plus ghdl, verilator, iverilog, make and gcc;
+- full: digital plus the PyQt6 venv.
+
+**State to action** (`planner.action_for`):
+- MISSING, OUTDATED: install.
+- BROKEN: reinstall. A GHDL that cannot compile gets the fallback backend
+  `ghdl-gcc`, as eSim's installer does.
+- WRONG_VARIANT: switch-variant. Purge `ghdl-mcode`; rebuild eSim's
+  Icarus or ngspice with eSim's installer. A lost `NGHDL_HOME` with the
+  build intact is a fix-path instead.
+- SHADOWED, UNKNOWN_VERSION: a manual suggestion. esimtm never deletes a
+  file that no package owns.
+- TOO_NEW: needs the user's approval, never automatic.
+
+A tool with an automatic action pulls in its dependencies that are not OK.
+Actions run in the manifest's install order. ngspice-nghdl and iverilog
+share one run of eSim's `nghdl/install-nghdl.sh`. Each action shows its
+backend, whether it needs sudo or the network, the download size (from
+`apt-get install --print-uris`, which needs no root) and the exact commands.
+
+**Install flow** (`installer.cmd_install`):
+1. Refuse with exit 4: on a platform that is not an install target, as root
+   without `--allow-root`, or without a terminal and without `--yes`.
+2. Show the plan; `--dry-run` stops here. Otherwise ask, unless `--yes`.
+3. Run the actions in order, logging each start and end to the action log:
+   - apt runs non-interactively through sudo
+     (`sudo env DEBIAN_FRONTEND=noninteractive ...`; sudo would otherwise
+     drop the variable, which broke eSim's installer in Phase 1). apt waits
+     up to 120 s for the dpkg lock;
+   - eSim's installer runs as the user, after checking make, gcc and 2 GB
+     free. Its output goes to a log file;
+   - config edits are backed up and atomic.
+4. On a failed step: stop, roll back this run's config edits, print the
+   failing command, exit 3.
+5. Otherwise take a new snapshot. Exit 0 if every profile tool is OK, else 1.
+
+**Results** (`eval/install/results.md`; each run in a fresh container:
+install with `--yes`, `status`, the same install again; the rerun must plan
+nothing, and each action must appear exactly once in the log):
+
+| Run | Profile | Install time | After | Second run |
+|---|---|---|---|---|
+| empty Ubuntu 24.04 (Gate 6) | analog | 4 min 30 s | both profile tools OK | nothing to do |
+| empty Ubuntu 26.04 | analog | 5 min 14 s | both profile tools OK | nothing to do |
+| empty Ubuntu 24.04 | full | 6 min 24 s | all 8 OK | nothing to do |
+| empty 24.04, then oracle | analog | 5 min 12 s | simulation and kicad flows pass | nothing to do |
+| F3 repair (mcode GHDL) | full | 9 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
+| F8 repair (lost NGHDL_HOME) | full | 3 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
+| F13 repair (QtSvg missing) | full | 8 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
+
+About half of each install from nothing is eSim's own simulator build
+(about 130 s); KiCad from its PPA takes most of the rest.
+
+Each repair ended with the oracle (eSim's real flows), and every flow
+passed.
+
+## 9. Testing strategy
 
 - **Recorded machines.** `tools/capture_fixtures.py` records command output
   from the reference images. That includes the exact commands the probes
@@ -213,6 +287,11 @@ them; esimtm flagged the right tool in all 7.
   doctor gap (G1-G7), compared with the saved real doctor reports.
 - **Golden output.** CLI text and JSON for 5 recorded machines
   (`tests/golden/`).
+- **Plans and installs.** Golden plans for 15 machines (the empty images,
+  the healthy image, faults F2-F15 and KiCad 10, `tests/golden/plan/`);
+  executor tests check the exact argv with FakeRunner; install-flow tests
+  cover refusals, confirmation, fallback, failure and rollback. Real installs
+  run in fresh containers (`eval/run_install.sh`, `eval/install_matrix.py`).
 - **Docker gates.** Tests marked `docker` run the real code in fresh
   containers: the doctor adapter in full-24.04, Gate 3 (`make gate3`), and
   the CLI demo (`make demo`, outputs in `docs/demo/`).
@@ -221,10 +300,14 @@ them; esimtm flagged the right tool in all 7.
 Images: `docker/*.Dockerfile`, pinned to eSim commit
 `d86c1891b4e1aced7ce84b910d6fba17025bd87c` (2.6).
 
-## 9. Limitations
+## 10. Limitations
 
-- Nothing is installed or changed yet. install, update and path fixes are
-  planned.
+- Repairs that need a file deleted that no package owns (eval F2's
+  `/usr/local/bin/ghdl`, F6's Verilator 4) are left to the user, by design.
+- Rollback covers esimtm's own config edits. Packages apt already
+  installed before a failure stay installed, as with apt itself.
+- Installing ngspice and Icarus needs an eSim tree (found, or given with
+  `--esim-home`), because they come from eSim's own installer.
 - Smoke tests are limited to a GHDL compile. ngspice, d_cosim and NgVeri are
   judged statically, so a subtly corrupt binary that still answers
   `--version` would be missed (Phase 7).
@@ -237,13 +320,10 @@ Images: `docker/*.Dockerfile`, pinned to eSim commit
 - Inside Docker on a WSL2 host, the WSL kernel is visible, so containers
   report "WSL".
 
-## 10. Next phases
+## 11. Next phases
 
-5. Planner: `esimtm plan [--profile analog|digital|full]` with `--dry-run`.
-6. Executors and `esimtm install`; Gate 6 is a one-command install of the
-   analog profile in a fresh container, idempotent on rerun.
 7. Use-emulating smoke tests behind `status --deep`.
 8-11. Further evaluation on the fault matrix, documentation, the optional
    video, submission.
 
-Decisions are recorded in `docs/decisions.md` (D1-D14).
+Decisions are recorded in `docs/decisions.md` (D1-D15).

@@ -70,3 +70,37 @@ Each `tools[]` entry:
 Each entry is one line of the action log (see `src/esimtm/log.py`):
 `ts` (UTC, `YYYY-MM-DDTHH:MM:SSZ`), `argv`, `command`, `platform`, `esim`,
 `tools` (tool name to state name) and `exit_code`.
+
+## `plan` and `install`
+
+`esimtm --json plan --profile P` prints
+`{"schema_version": 1, "command": "plan", "plan": {...}, "exit_code": 0}`.
+`esimtm --json install ...` prints one object with `command` `"install"`,
+`dry_run`, `plan`, `ran` (one `{n, kind, tools, backend, ok, seconds}` per
+action run), `failed` (`{message, command}` or null), `after` (tool name to
+state name, after installing) and `exit_code`. Human-readable progress goes
+to stderr when `--json` is given.
+
+`plan` object:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `profile` | string | `analog`, `digital` or `full` (D15) |
+| `release` | string or null | the Ubuntu release planned for |
+| `required` | list of strings | the tools the profile needs OK |
+| `refresh_package_lists` | list of strings or null | the `apt-get update` command, run once, when any apt action installs |
+| `actions[]` | list of objects | automatic actions, in the order they run (below) |
+| `held[]` | list of objects | `manual` and `approval-needed` items, never run automatically |
+| `needs_sudo`, `needs_network` | bool | for the automatic actions as a whole |
+
+Each action: `kind` (`install`, `reinstall`, `switch-variant`, `fix-path`,
+`manual`, `approval-needed`), `tools`, `backend` (`apt`, `delegate`,
+`config`, `manual`), `automatic`, `reason`, `commands` (argv lists, in
+order), `after` (argv lists run after a config edit), `cwd`, `packages`,
+`purge`, `fallback` (apt packages tried if the tool is still not OK
+afterwards), `ppa`, `config_edit` (`{path, section, key, value}` or null),
+`venv`, `needs_sudo`, `needs_network`, `download` (text, e.g. `"27.4 MB"`,
+`"nothing to download"` or `"unknown (...)"`).
+
+The action log also gets `{"event": "action", "phase": "start"|"end", ...}`
+records for every action `install` runs.
