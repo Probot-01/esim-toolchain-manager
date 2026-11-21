@@ -1,0 +1,163 @@
+{
+  "command": "status",
+  "esim": {
+    "config_home": "/home/esim/eSim",
+    "home": "/home/esim/eSim",
+    "issues": [],
+    "kind": "native",
+    "launcher_home": "/home/esim/eSim",
+    "status": "found",
+    "version": "2.6"
+  },
+  "esimtm_version": "0.1.0",
+  "exit_code": 1,
+  "manifest": {
+    "esim_version": "2.6",
+    "path": "esim-2.6.toml"
+  },
+  "notes": [],
+  "platform": {
+    "arch": "x86_64",
+    "os_id": "ubuntu",
+    "pretty_name": "Ubuntu 24.04.5 LTS",
+    "support": "install",
+    "version_id": "24.04",
+    "wsl": false
+  },
+  "schema_version": 1,
+  "summary": {
+    "healthy": 7,
+    "problems": [
+      "ghdl"
+    ],
+    "total": 8
+  },
+  "tools": [
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "gcc-13-x86-64-linux-gnu",
+      "path": "/usr/bin/gcc",
+      "realpath": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+      "source": "path",
+      "state": "OK",
+      "tool": "gcc",
+      "version": "13.3.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "kicad",
+      "path": "/usr/bin/kicad-cli",
+      "realpath": "/usr/bin/kicad-cli",
+      "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+      "source": "path",
+      "state": "OK",
+      "tool": "kicad",
+      "version": "9.0.9"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "make",
+      "path": "/usr/bin/make",
+      "realpath": "/usr/bin/make",
+      "reason": "found: /usr/bin/make, 4.3, package make",
+      "source": "path",
+      "state": "OK",
+      "tool": "make",
+      "version": "4.3"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": null,
+      "path": "/home/esim/.esim/env/bin/python3",
+      "realpath": "/home/esim/.esim/env/bin/python3",
+      "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+      "source": "venv",
+      "state": "OK",
+      "tool": "python-pyqt6",
+      "version": "3.12.3"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "verilator",
+      "path": "/usr/bin/verilator",
+      "realpath": "/usr/bin/verilator",
+      "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+      "source": "path",
+      "state": "OK",
+      "tool": "verilator",
+      "version": "5.020"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {
+        "backend": "mcode"
+      },
+      "healthy": false,
+      "next_step": "Use the llvm or gcc backend: `sudo apt install ghdl-llvm` (or ghdl-gcc), then `sudo apt purge ghdl-mcode`, and remove any ghdl in /usr/local/bin.",
+      "package": "ghdl-common",
+      "path": "/usr/bin/ghdl",
+      "realpath": "/usr/bin/ghdl",
+      "reason": "/usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)",
+      "source": "path",
+      "state": "WRONG_VARIANT",
+      "tool": "ghdl",
+      "version": "4.1.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {
+        "libvvp": "yes"
+      },
+      "healthy": true,
+      "next_step": "",
+      "package": null,
+      "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+      "realpath": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+      "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+      "source": "cosim:IVERILOG",
+      "state": "OK",
+      "tool": "iverilog",
+      "version": "14.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {
+        "provenance": "nghdl"
+      },
+      "healthy": true,
+      "next_step": "",
+      "package": null,
+      "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+      "realpath": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+      "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+      "source": "nghdl:NGHDL_HOME",
+      "state": "OK",
+      "tool": "ngspice-nghdl",
+      "version": "45"
+    }
+  ]
+}

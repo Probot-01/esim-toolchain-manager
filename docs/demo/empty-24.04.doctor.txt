@@ -1,0 +1,31 @@
+$ esimtm doctor
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH  REASON
+gcc            MISSING  -        -     gcc not found (looked at: PATH (gcc))
+kicad          MISSING  -        -     kicad not found (looked at: PATH (kicad-cli), PATH (kicad))
+make           MISSING  -        -     make not found (looked at: PATH (make))
+python-pyqt6   MISSING  -        -     python-pyqt6 not found (looked at:
+                                       /home/esim/.esim/env/bin/python3)
+verilator      MISSING  -        -     verilator not found (looked at: PATH (verilator))
+ghdl           MISSING  -        -     ghdl not found (looked at: PATH (ghdl))
+iverilog       MISSING  -        -     iverilog not found (looked at: PATH (iverilog))
+ngspice-nghdl  MISSING  -        -     ngspice-nghdl not found (looked at: PATH (ngspice))
+
+8 tools: 0 OK, 8 with problems: gcc MISSING, kicad MISSING, make MISSING, python-pyqt6 MISSING, verilator MISSING, ghdl MISSING, iverilog MISSING, ngspice-nghdl MISSING.
+
+eSim's own doctor (src/maker/ToolchainCheck.py):
+  not available: no eSim tree found. esimtm's own checks above still apply.
+
+Next steps:
+  - gcc: Install it from Ubuntu: `sudo apt install gcc`.
+  - kicad: Install KiCad 9: eSim's installer adds the KiCad 9 PPA on 24.04.
+  - make: Install it from Ubuntu: `sudo apt install make`.
+  - python-pyqt6: Install eSim (it creates ~/.esim/env): `Ubuntu/install-eSim.sh --install`.
+  - verilator: Install it from Ubuntu: `sudo apt install verilator`.
+  - ghdl: Install it from Ubuntu: `sudo apt install ghdl`.
+  - iverilog: Build Icarus with libvvp through eSim's `nghdl/install-nghdl.sh --install`.
+  - ngspice-nghdl: Run eSim's simulator installer: `nghdl/install-nghdl.sh --install`.
+[exit code 1]

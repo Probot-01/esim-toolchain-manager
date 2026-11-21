@@ -17,7 +17,11 @@ test-docker:
 gate3:
 	.venv/bin/python eval/gate3.py
 
+# The real CLI in the reference containers; text output saved to docs/demo/.
+demo:
+	.venv/bin/python eval/demo.py
+
 lint:
 	.venv/bin/ruff check src tests tools eval
 
-.PHONY: venv test cov test-docker gate3 lint
+.PHONY: venv test cov test-docker gate3 demo lint

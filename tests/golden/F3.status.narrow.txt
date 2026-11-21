@@ -1,0 +1,40 @@
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install
+eSim 2.6 (native, /home/esim/eSim)
+
+gcc: OK
+  version: 13.3.0
+  path: /usr/bin/gcc
+  reason: package gcc-13-x86-64-linux-gnu
+kicad: OK
+  version: 9.0.9
+  path: /usr/bin/kicad-cli
+  reason: package kicad
+make: OK
+  version: 4.3
+  path: /usr/bin/make
+  reason: package make
+python-pyqt6: OK
+  version: 3.12.3
+  path: ~/.esim/env/bin/python3
+  reason: eSim's venv, PyQt6 imports work
+verilator: OK
+  version: 5.020
+  path: /usr/bin/verilator
+  reason: package verilator
+ghdl: WRONG_VARIANT
+  version: 4.1.0
+  path: /usr/bin/ghdl
+  reason: /usr/bin/ghdl uses the mcode backend; NGHDL needs
+    llvm or gcc (`ghdl -e -Wl,...` fails with mcode)
+iverilog: OK
+  version: 14.0
+  path: ~/nghdl-simulator/iverilog/bin/iverilog
+  reason: eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl: OK
+  version: 45
+  path: ~/nghdl-simulator/install_dir/bin/ngspice
+  reason: eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 7 OK, 1 with problems: ghdl WRONG_VARIANT.
+Run `esimtm doctor` for next steps.

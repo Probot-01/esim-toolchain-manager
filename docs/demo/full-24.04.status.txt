@@ -1,0 +1,25 @@
+$ esimtm status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE  VERSION  PATH
+gcc            OK     13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK     9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK     4.3      /usr/bin/make
+               package make
+python-pyqt6   OK     3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK     5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK     4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK     14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 8 OK.
+[exit code 0]

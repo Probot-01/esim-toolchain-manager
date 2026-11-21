@@ -1,0 +1,170 @@
+{
+  "command": "doctor",
+  "doctor": {
+    "available": false,
+    "disagreements": [],
+    "findings": [],
+    "reason": "no eSim tree found"
+  },
+  "esim": {
+    "config_home": null,
+    "home": null,
+    "issues": [],
+    "kind": null,
+    "launcher_home": null,
+    "status": "no-esim",
+    "version": null
+  },
+  "esimtm_version": "0.1.0",
+  "exit_code": 1,
+  "manifest": {
+    "esim_version": "2.6",
+    "path": "esim-2.6.toml"
+  },
+  "notes": [],
+  "platform": {
+    "arch": "x86_64",
+    "os_id": "ubuntu",
+    "pretty_name": "Ubuntu 24.04.5 LTS",
+    "support": "install",
+    "version_id": "24.04",
+    "wsl": false
+  },
+  "schema_version": 1,
+  "summary": {
+    "healthy": 0,
+    "problems": [
+      "gcc",
+      "kicad",
+      "make",
+      "python-pyqt6",
+      "verilator",
+      "ghdl",
+      "iverilog",
+      "ngspice-nghdl"
+    ],
+    "total": 8
+  },
+  "tools": [
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install it from Ubuntu: `sudo apt install gcc`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "gcc not found (looked at: PATH (gcc))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "gcc",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install KiCad 9: eSim's installer adds the KiCad 9 PPA on 24.04.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "kicad",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install it from Ubuntu: `sudo apt install make`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "make not found (looked at: PATH (make))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "make",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install eSim (it creates ~/.esim/env): `Ubuntu/install-eSim.sh --install`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
+      "source": null,
+      "state": "MISSING",
+      "tool": "python-pyqt6",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install it from Ubuntu: `sudo apt install verilator`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "verilator not found (looked at: PATH (verilator))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "verilator",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install it from Ubuntu: `sudo apt install ghdl`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "ghdl not found (looked at: PATH (ghdl))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "ghdl",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Build Icarus with libvvp through eSim's `nghdl/install-nghdl.sh --install`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "iverilog not found (looked at: PATH (iverilog))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "iverilog",
+      "version": null
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Run eSim's simulator installer: `nghdl/install-nghdl.sh --install`.",
+      "package": null,
+      "path": null,
+      "realpath": null,
+      "reason": "ngspice-nghdl not found (looked at: PATH (ngspice))",
+      "source": null,
+      "state": "MISSING",
+      "tool": "ngspice-nghdl",
+      "version": null
+    }
+  ]
+}

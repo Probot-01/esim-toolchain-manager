@@ -1,0 +1,287 @@
+{
+  "command": "doctor",
+  "doctor": {
+    "available": true,
+    "disagreements": [],
+    "findings": [
+      {
+        "detail": "** ngspice-45 : Circuit level simulation program",
+        "flows": [],
+        "hint": "",
+        "key": "ngspice",
+        "label": "ngspice (eSim/nghdl-simulator build)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice"
+      },
+      {
+        "detail": "Ngveri.cm, analog.cm, digital.cm, ghdl.cm, spice2poly.cm, table.cm, tlines.cm, xtradev.cm, xtraevt.cm",
+        "flows": [],
+        "hint": "",
+        "key": "codemodel_dir",
+        "label": "ngspice code-model dir (lib/ngspice)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/install_dir/lib/ngspice"
+      },
+      {
+        "detail": "found",
+        "flows": [],
+        "hint": "",
+        "key": "ivlng",
+        "label": "ivlng adapter (d_cosim Verilog bridge)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng*"
+      },
+      {
+        "detail": "found",
+        "flows": [],
+        "hint": "",
+        "key": "ghdl_cm",
+        "label": "ghdl.cm code model (NGHDL bridge)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm"
+      },
+      {
+        "detail": "Icarus Verilog version 14.0 (devel) (de415b2)",
+        "flows": [],
+        "hint": "",
+        "key": "iverilog",
+        "label": "iverilog (Icarus Verilog compiler)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog"
+      },
+      {
+        "detail": "Icarus Verilog runtime version 14.0 (devel) (de415b2)",
+        "flows": [],
+        "hint": "",
+        "key": "vvp",
+        "label": "vvp (Icarus Verilog runtime)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/vvp"
+      },
+      {
+        "detail": "found in /home/esim/nghdl-simulator/iverilog/lib",
+        "flows": [],
+        "hint": "",
+        "key": "libvvp",
+        "label": "libvvp (dlopen-ed by ngspice ivlng)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/iverilog/lib/libvvp*"
+      },
+      {
+        "detail": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "flows": [],
+        "hint": "",
+        "key": "verilator",
+        "label": "Verilator (Verilog -> C++ for NgVeri)",
+        "ok": true,
+        "path": "/usr/bin/verilator"
+      },
+      {
+        "detail": "GNU Make 4.3",
+        "flows": [],
+        "hint": "",
+        "key": "make",
+        "label": "make (code-model builds)",
+        "ok": true,
+        "path": "/usr/bin/make"
+      },
+      {
+        "detail": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "flows": [],
+        "hint": "",
+        "key": "gcc",
+        "label": "gcc (C compiler for code models/ghdlserver)",
+        "ok": true,
+        "path": "/usr/bin/gcc"
+      },
+      {
+        "detail": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+        "flows": [],
+        "hint": "",
+        "key": "ghdl",
+        "label": "GHDL (VHDL compiler, llvm/gcc backend)",
+        "ok": true,
+        "path": "/usr/bin/ghdl"
+      },
+      {
+        "detail": "present",
+        "flows": [],
+        "hint": "",
+        "key": "nghdl_config",
+        "label": "nghdl config (~/.nghdl/config.ini)",
+        "ok": true,
+        "path": "/home/esim/.nghdl/config.ini"
+      },
+      {
+        "detail": "present",
+        "flows": [],
+        "hint": "",
+        "key": "nghdl_release",
+        "label": "nghdl release tree (icm build dir)",
+        "ok": true,
+        "path": "/home/esim/nghdl-simulator/release/src/xspice/icm"
+      }
+    ],
+    "reason": ""
+  },
+  "esim": {
+    "config_home": "/home/esim/eSim",
+    "home": "/home/esim/eSim",
+    "issues": [],
+    "kind": "native",
+    "launcher_home": "/home/esim/eSim",
+    "status": "found",
+    "version": "2.6"
+  },
+  "esimtm_version": "0.1.0",
+  "exit_code": 1,
+  "manifest": {
+    "esim_version": "2.6",
+    "path": "esim-2.6.toml"
+  },
+  "notes": [],
+  "platform": {
+    "arch": "x86_64",
+    "os_id": "ubuntu",
+    "pretty_name": "Ubuntu 24.04.5 LTS",
+    "support": "install",
+    "version_id": "24.04",
+    "wsl": false
+  },
+  "schema_version": 1,
+  "summary": {
+    "healthy": 7,
+    "problems": [
+      "python-pyqt6"
+    ],
+    "total": 8
+  },
+  "tools": [
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "gcc-13-x86-64-linux-gnu",
+      "path": "/usr/bin/gcc",
+      "realpath": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+      "source": "path",
+      "state": "OK",
+      "tool": "gcc",
+      "version": "13.3.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "kicad",
+      "path": "/usr/bin/kicad-cli",
+      "realpath": "/usr/bin/kicad-cli",
+      "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+      "source": "path",
+      "state": "OK",
+      "tool": "kicad",
+      "version": "9.0.9"
+    },
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "make",
+      "path": "/usr/bin/make",
+      "realpath": "/usr/bin/make",
+      "reason": "found: /usr/bin/make, 4.3, package make",
+      "source": "path",
+      "state": "OK",
+      "tool": "make",
+      "version": "4.3"
+    },
+    {
+      "also": [],
+      "doctor_ok": null,
+      "facts": {},
+      "healthy": false,
+      "next_step": "Install the missing Qt modules: `sudo apt install python3-pyqt6 python3-pyqt6.qtsvg python3-pyqt6.qsci`.",
+      "package": null,
+      "path": "/home/esim/.esim/env/bin/python3",
+      "realpath": "/home/esim/.esim/env/bin/python3",
+      "reason": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'",
+      "source": "venv",
+      "state": "BROKEN",
+      "tool": "python-pyqt6",
+      "version": "3.12.3"
+    },
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {},
+      "healthy": true,
+      "next_step": "",
+      "package": "verilator",
+      "path": "/usr/bin/verilator",
+      "realpath": "/usr/bin/verilator",
+      "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+      "source": "path",
+      "state": "OK",
+      "tool": "verilator",
+      "version": "5.020"
+    },
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {
+        "backend": "gcc"
+      },
+      "healthy": true,
+      "next_step": "",
+      "package": "ghdl-common",
+      "path": "/usr/bin/ghdl",
+      "realpath": "/usr/bin/ghdl",
+      "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+      "source": "path",
+      "state": "OK",
+      "tool": "ghdl",
+      "version": "4.1.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {
+        "libvvp": "yes"
+      },
+      "healthy": true,
+      "next_step": "",
+      "package": null,
+      "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+      "realpath": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+      "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+      "source": "cosim:IVERILOG",
+      "state": "OK",
+      "tool": "iverilog",
+      "version": "14.0"
+    },
+    {
+      "also": [],
+      "doctor_ok": true,
+      "facts": {
+        "provenance": "nghdl"
+      },
+      "healthy": true,
+      "next_step": "",
+      "package": null,
+      "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+      "realpath": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+      "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+      "source": "nghdl:NGHDL_HOME",
+      "state": "OK",
+      "tool": "ngspice-nghdl",
+      "version": "45"
+    }
+  ]
+}

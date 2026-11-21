@@ -1,25 +1,495 @@
-"""Command-line entry point (placeholder; the real CLI comes later)."""
+"""The esimtm command line.
+
+    esimtm [--json] [--manifest PATH] status [--deep]
+    esimtm [--json] [--manifest PATH] doctor
+    esimtm [--json] log [--tail N]
+    esimtm --version
+
+``status`` shows one row per tool: state, version, path and the reason.
+``doctor`` adds eSim's own doctor (ToolchainCheck, through the adapter) next
+to each verdict, marks where the two disagree, and gives a next step for
+every problem. ``log`` shows the most recent entries of the action log.
+``--json`` prints the stable JSON described in docs/json-schema.md instead.
+
+Exit codes:
+  0  every tool is OK (TOO_NEW counts as OK: it is a warning)
+  1  problems found
+  2  usage error (bad arguments, unreadable or invalid manifest)
+  3  an install step failed and was rolled back  (reserved for install)
+  4  refused, e.g. install on an unsupported platform (reserved for install)
+
+Everything a command looks at comes in through a ``Host`` (filesystem,
+runner, environment, platform facts, terminal), so tests run the real CLI
+against fixture machines.
+"""
 
 from __future__ import annotations
 
 import argparse
+import json
+import os
+import shutil
+import sys
+import textwrap
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any, TextIO
 
-from esimtm import __version__
+from esimtm import __version__, classifier
+from esimtm.classifier import State, ToolState
+from esimtm.doctor_adapter import Adapter, run_doctor
+from esimtm.esim_locator import Location, locate
+from esimtm.hostfs import FakeFS, HostFS
+from esimtm.log import ActionLog
+from esimtm.manifest import DEFAULT_MANIFEST, Manifest, ManifestError, load_manifest
+from esimtm.platform import PlatformInfo, detect
+from esimtm.probes import probe_all
+from esimtm.runner import FakeRunner, Runner
+
+SCHEMA_VERSION = 1
+EXIT_OK, EXIT_PROBLEMS, EXIT_USAGE, EXIT_ROLLED_BACK, EXIT_REFUSED = 0, 1, 2, 3, 4
+LIST_LAYOUT_BELOW = 80  # columns
+MIN_REASON_WIDTH = 40  # narrower than this: reasons go under each row
+HEADS = ["TOOL", "STATE", "VERSION", "PATH", "REASON"]
 
 
+@dataclass
+class Host:
+    """The machine a command looks at. ``Host.real()`` is this one."""
+
+    fs: HostFS | FakeFS
+    runner: Runner | FakeRunner
+    env: Mapping[str, str]
+    platform: PlatformInfo
+    doctor: Callable[[str | None], Adapter] = run_doctor
+    width: int | None = None  # None: ask the terminal
+    tty: bool = False
+    smoke: bool = True
+
+    @classmethod
+    def real(cls) -> Host:
+        return cls(HostFS(), Runner(), os.environ, detect(), tty=sys.stdout.isatty())
+
+    @property
+    def columns(self) -> int:
+        return self.width or shutil.get_terminal_size((100, 24)).columns
+
+    @property
+    def color(self) -> bool:
+        return self.tty and "NO_COLOR" not in self.env
+
+
+@dataclass
+class Snapshot:
+    manifest: Manifest
+    platform: PlatformInfo
+    location: Location
+    states: dict[str, ToolState]
+    adapter: Adapter | None = None
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def problems(self) -> list[ToolState]:
+        return [s for s in self.states.values() if not s.state.healthy]
+
+    @property
+    def exit_code(self) -> int:
+        return EXIT_PROBLEMS if self.problems else EXIT_OK
+
+
+def take_snapshot(manifest: Manifest, host: Host, with_doctor: bool) -> Snapshot:
+    """Locate eSim, probe every tool, optionally run eSim's doctor, classify."""
+    location = locate(host.fs, host.runner, host.env, manifest.esim.version)
+    observations = probe_all(manifest, host.fs, host.runner, host.env, location, host.smoke)
+    adapter = host.doctor(location.tree) if with_doctor else None
+    release = host.platform.os.version_id if host.platform.os else None
+    findings = adapter.findings if adapter else None
+    states = classifier.classify(manifest, observations, findings, release)
+    return Snapshot(manifest, host.platform, location, states, adapter)
+
+
+# ------------------------------------------------------------------ next steps
+def next_step(state: ToolState) -> str:
+    """One thing to do about a problem, in plain words. Empty for a healthy tool."""
+    s, tool = state.state, state.tool
+    if s.healthy:
+        return ""
+    if tool == "ghdl" and s is State.WRONG_VARIANT:
+        return (
+            "Use the llvm or gcc backend: `sudo apt install ghdl-llvm` (or ghdl-gcc), then"
+            " `sudo apt purge ghdl-mcode`, and remove any ghdl in /usr/local/bin."
+        )
+    if tool == "ghdl" and s is State.BROKEN:
+        return "Install the gcc backend, which compiles on 24.04: `sudo apt install ghdl-gcc`."
+    if tool == "ngspice-nghdl":
+        if "Restore NGHDL_HOME" in state.reason:
+            return (
+                "Add `NGHDL_HOME = <your nghdl-simulator dir>` under [NGHDL] in"
+                " ~/.nghdl/config.ini. No rebuild is needed."
+            )
+        if s is State.SHADOWED:
+            return "Point /usr/bin/ngspice back at eSim's build: `sudo apt purge ngspice`."
+        return "Run eSim's simulator installer: `nghdl/install-nghdl.sh --install`."
+    if tool == "iverilog" and s is not State.SHADOWED:
+        return "Build Icarus with libvvp through eSim's `nghdl/install-nghdl.sh --install`."
+    if tool == "python-pyqt6":
+        if s is State.MISSING:
+            return "Install eSim (it creates ~/.esim/env): `Ubuntu/install-eSim.sh --install`."
+        return (
+            "Install the missing Qt modules: `sudo apt install python3-pyqt6"
+            " python3-pyqt6.qtsvg python3-pyqt6.qsci`."
+        )
+    if s is State.SHADOWED:
+        return (
+            f"Remove or rename {state.evidence.path or 'the first copy on PATH'},"
+            " or put /usr/bin ahead of it on PATH."
+        )
+    if s is State.UNKNOWN_VERSION:
+        return f"Check `{state.evidence.path} --version` by hand; esimtm cannot read it."
+    if tool == "kicad":
+        return "Install KiCad 9: eSim's installer adds the KiCad 9 PPA on 24.04."
+    return f"Install it from Ubuntu: `sudo apt install {tool}`."
+
+
+# ---------------------------------------------------------------------- text
+_COLORS = {"red": "31", "yellow": "33", "green": "32"}
+
+
+def _state_color(state: State) -> str:
+    if state is State.OK:
+        return "green"
+    if state in (State.TOO_NEW, State.UNKNOWN_VERSION):
+        return "yellow"
+    return "red"
+
+
+def _paint(text: str, color: str, on: bool) -> str:
+    return f"\033[{_COLORS[color]}m{text}\033[0m" if on else text
+
+
+def _header(snap: Snapshot) -> list[str]:
+    osr = snap.platform.os
+    where = (osr.pretty_name or f"{osr.id} {osr.version_id}") if osr else "unknown OS"
+    loc = snap.location
+    if loc.active:
+        esim = f"eSim {loc.active.version or '?'} ({loc.active.kind}, {loc.active.home})"
+    else:
+        esim = "eSim: not found (its tools can still be checked)"
+    lines = [
+        f"esimtm {__version__}, manifest for eSim {snap.manifest.esim.version}",
+        f"{where}, {snap.platform.arch}, support: {snap.platform.support.value}"
+        + (", WSL" if snap.platform.wsl else ""),
+        esim,
+    ]
+    return lines + [f"  note: {f.message}" for f in loc.findings]
+
+
+_SOURCES = {
+    "path": "found on PATH",
+    "nghdl:NGHDL_HOME": "eSim's NGHDL build ([NGHDL] NGHDL_HOME)",
+    "cosim:IVERILOG": "eSim's Icarus build ([COSIM] IVERILOG)",
+    "bundled": "bundled with eSim",
+    "venv": "eSim's venv, PyQt6 imports work",
+}
+
+
+def shown_reason(s: ToolState) -> str:
+    """The reason column: the classifier's reason, or for OK a short "where from"."""
+    if s.state is not State.OK:
+        return s.reason
+    if s.evidence.package:
+        return f"package {s.evidence.package}"
+    source = s.evidence.source or ""
+    return _SOURCES.get(source, source.replace("env:", "$") or "found")
+
+
+def _wrap(text: str, width: int, **kw: str) -> list[str]:
+    return textwrap.wrap(text, width, break_long_words=False, break_on_hyphens=False, **kw)
+
+
+def _short(path: str | None, home: str) -> str:
+    """A path for display: "-" when absent, the home directory shown as "~"."""
+    if not path:
+        return "-"
+    if home and home != "/" and (path == home or path.startswith(home.rstrip("/") + "/")):
+        return "~" + path[len(home.rstrip("/")) :]
+    return path
+
+
+def _rows(snap: Snapshot) -> tuple[list[list[str]], list[State]]:
+    home = snap.location.home_dir
+    rows = [
+        [
+            s.tool,
+            s.state.name,
+            s.evidence.version or "-",
+            _short(s.evidence.path, home),
+            shown_reason(s),
+        ]
+        for s in snap.states.values()
+    ]
+    return rows, [s.state for s in snap.states.values()]
+
+
+def _table(
+    rows: list[list[str]], states: list[State], width: int, color: bool, below: bool
+) -> list[str]:
+    """Aligned columns. The reason wraps in the last column, or (``below``) on its own
+    lines under each row, indented to the STATE column, when the columns leave too little room."""
+    fixed = [max(len(r[i]) for r in [HEADS, *rows]) for i in range(4)]
+    indent = fixed[0] + 2 if below else sum(fixed) + 2 * 4
+    heads = HEADS[:4] + ([] if below else HEADS[4:])
+    out: list[str] = []
+    for row, st in [(heads, None), *zip(rows, states, strict=True)]:
+        cells = [c.ljust(w) for c, w in zip(row[:4], fixed, strict=True)]
+        if st is not None:
+            cells[1] = _paint(cells[1], _state_color(st), color)
+        wrapped = (_wrap(row[4], width - indent) if len(row) > 4 else []) or [""]
+        if below:
+            out.append("  ".join(cells).rstrip())
+            out += [" " * indent + w for w in wrapped if w]
+        else:
+            out.append(("  ".join(cells) + "  " + wrapped[0]).rstrip())
+            out += [" " * indent + w for w in wrapped[1:]]
+    return out
+
+
+def _listing(rows: list[list[str]], states: list[State], width: int, color: bool) -> list[str]:
+    """One block per tool, for terminals under 80 columns."""
+    out: list[str] = []
+    for row, st in zip(rows, states, strict=True):
+        out.append(f"{row[0]}: {_paint(row[1], _state_color(st), color)}")
+        out += [f"  {label}: {value}" for label, value in (("version", row[2]), ("path", row[3]))]
+        out += _wrap(row[4], max(width, 30), initial_indent="  reason: ", subsequent_indent="    ")
+    return out
+
+
+def render_tools(snap: Snapshot, width: int, color: bool) -> list[str]:
+    rows, states = _rows(snap)
+    if width < LIST_LAYOUT_BELOW:
+        return _listing(rows, states, width, color)
+    fixed = sum(max(len(r[i]) for r in [HEADS, *rows]) for i in range(4)) + 8
+    return _table(rows, states, width, color, below=width - fixed < MIN_REASON_WIDTH)
+
+
+def _summary(snap: Snapshot) -> str:
+    total, bad = len(snap.states), snap.problems
+    warn = [s.tool for s in snap.states.values() if s.state is State.TOO_NEW]
+    text = f"{total} tools: {total - len(bad)} OK"
+    if warn:
+        text += f" ({', '.join(warn)} newer than tested)"
+    if bad:
+        text += f", {len(bad)} with problems: " + ", ".join(f"{s.tool} {s.state.name}" for s in bad)
+    return text + "."
+
+
+def render_status(snap: Snapshot, width: int, color: bool) -> str:
+    lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap)]
+    if snap.problems:
+        lines.append("Run `esimtm doctor` for next steps.")
+    return "\n".join(lines) + "\n"
+
+
+def render_doctor(snap: Snapshot, width: int, color: bool) -> str:
+    lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap), ""]
+    adapter = snap.adapter
+    lines.append("eSim's own doctor (src/maker/ToolchainCheck.py):")
+    if adapter is None or not adapter.available:
+        reason = adapter.reason if adapter else "not run"
+        lines.append(f"  not available: {reason}. esimtm's own checks above still apply.")
+    else:
+        failed = [f.key for f in adapter.findings if not f.ok]
+        lines.append(
+            f"  {len(adapter.findings)} checks, {len(failed)} failed"
+            + (": " + ", ".join(failed) if failed else ".")
+        )
+        lines += ["", f"  {'TOOL':<14} {'ESIMTM':<15} {'ESIM DOCTOR':<12} AGREE"]
+        for s in snap.states.values():
+            doc = {True: "OK", False: "problem", None: "no check"}[s.doctor_ok]
+            agree = "-" if s.doctor_ok is None else ("NO" if s.differs_from_doctor else "yes")
+            if agree == "NO":
+                agree = _paint(agree, "red", color)
+            lines.append(f"  {s.tool:<14} {s.state.name:<15} {doc:<12} {agree}")
+    if snap.problems:
+        lines += ["", "Next steps:"]
+        for s in snap.problems:
+            lines += _wrap(
+                f"{s.tool}: {next_step(s)}",
+                max(width - 2, 30),
+                initial_indent="  - ",
+                subsequent_indent="    ",
+            )
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------- JSON
+def snapshot_json(snap: Snapshot, command: str, manifest_label: str) -> dict[str, Any]:
+    """The JSON document of docs/json-schema.md (schema_version 1)."""
+    osr, loc = snap.platform.os, snap.location
+    data: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "esimtm_version": __version__,
+        "command": command,
+        "manifest": {"path": manifest_label, "esim_version": snap.manifest.esim.version},
+        "platform": {
+            "os_id": osr.id if osr else None,
+            "version_id": osr.version_id if osr else None,
+            "pretty_name": osr.pretty_name if osr else None,
+            "support": snap.platform.support.value,
+            "wsl": snap.platform.wsl,
+            "arch": snap.platform.arch,
+        },
+        "esim": {
+            "status": loc.status.value,
+            "kind": loc.active.kind if loc.active else None,
+            "home": loc.active.home if loc.active else None,
+            "version": loc.active.version if loc.active else None,
+            "config_home": loc.config_home,
+            "launcher_home": loc.launcher_home,
+            "issues": [
+                {"issue": f.issue.value, "message": f.message, "path": f.path} for f in loc.findings
+            ],
+        },
+        "tools": [
+            {
+                "tool": s.tool,
+                "state": s.state.name,
+                "healthy": s.state.healthy,
+                "reason": s.reason,
+                "version": s.evidence.version,
+                "path": s.evidence.path,
+                "realpath": s.evidence.realpath,
+                "package": s.evidence.package,
+                "source": s.evidence.source,
+                "facts": dict(s.evidence.extra),
+                "also": [{"state": v.state.name, "reason": v.reason} for v in s.also],
+                "next_step": next_step(s),
+                "doctor_ok": s.doctor_ok,
+            }
+            for s in snap.states.values()
+        ],
+        "summary": {
+            "total": len(snap.states),
+            "healthy": len(snap.states) - len(snap.problems),
+            "problems": [s.tool for s in snap.problems],
+        },
+        "notes": list(snap.notes),
+        "exit_code": snap.exit_code,
+    }
+    if command == "doctor":
+        adapter = snap.adapter
+        data["doctor"] = {
+            "available": bool(adapter and adapter.available),
+            "reason": adapter.reason if adapter else "not run",
+            "findings": [
+                {
+                    "key": f.key,
+                    "label": f.label,
+                    "ok": f.ok,
+                    "path": f.path,
+                    "detail": f.detail,
+                    "hint": f.hint,
+                    "flows": list(f.flows),
+                }
+                for f in (adapter.findings if adapter else ())
+            ],
+            "disagreements": [s.tool for s in snap.states.values() if s.differs_from_doctor],
+        }
+    return data
+
+
+# ---------------------------------------------------------------------- CLI
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="esimtm",
         description="eSim-aware toolchain manager: checks, installs and verifies eSim's tools.",
+        epilog="Exit codes: 0 all OK, 1 problems found, 2 usage error.",
     )
     parser.add_argument("--version", action="version", version=f"esimtm {__version__}")
-    parser.add_subparsers(dest="command", metavar="COMMAND")
+    parser.add_argument("--json", action="store_true", help="print JSON (docs/json-schema.md)")
+    parser.add_argument(
+        "--manifest", metavar="PATH", help=f"tool manifest (default: {DEFAULT_MANIFEST.name})"
+    )
+    sub = parser.add_subparsers(dest="command", metavar="COMMAND")
+    status = sub.add_parser("status", help="show every tool's state")
+    status.add_argument("--deep", action="store_true", help="smoke tests (not available yet)")
+    sub.add_parser("doctor", help="status plus eSim's own doctor, side by side, with next steps")
+    log = sub.add_parser("log", help="show recent action-log entries")
+    log.add_argument("--tail", type=int, default=10, metavar="N", help="entries (default 10)")
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def _platform_summary(p: PlatformInfo) -> str:
+    osr = f"{p.os.id} {p.os.version_id}" if p.os else "unknown"
+    return f"{osr} {p.arch}" + (" wsl" if p.wsl else "")
+
+
+def _cmd_log(args: argparse.Namespace, host: Host, out: TextIO) -> int:
+    if args.tail < 1:
+        print("esimtm: --tail must be at least 1", file=sys.stderr)
+        return EXIT_USAGE
+    log = ActionLog.for_env(host.env)
+    records = log.read(args.tail)
+    if args.json:
+        doc = {"schema_version": SCHEMA_VERSION, "log": str(log.path), "entries": records}
+        print(json.dumps(doc, indent=2, sort_keys=True), file=out)
+        return EXIT_OK
+    if not records:
+        print(f"No entries yet in {log.path}.", file=out)
+        return EXIT_OK
+    for r in records:
+        bad = [f"{t}={s}" for t, s in r.get("tools", {}).items() if s not in ("OK", "TOO_NEW")]
+        detail = "all OK" if not bad else "problems: " + ", ".join(bad)
+        line = f"{r.get('ts', '?')}  exit {r.get('exit_code', '?')}  esimtm "
+        print(line + " ".join(r.get("argv", [])) + f"  {detail}", file=out)
+    return EXIT_OK
+
+
+def _log_run(host: Host, argv: list[str], command: str, snap: Snapshot) -> None:
+    record = {
+        "argv": argv,
+        "command": command,
+        "platform": _platform_summary(host.platform),
+        "esim": snap.location.status.value
+        + (f" {snap.location.active.version}" if snap.location.active else ""),
+        "tools": {name: s.state.name for name, s in snap.states.items()},
+        "exit_code": snap.exit_code,
+    }
+    try:
+        ActionLog.for_env(host.env).write(record)
+    except OSError as exc:  # a log we cannot write must not hide the answer
+        print(f"esimtm: warning: cannot write the action log: {exc}", file=sys.stderr)
+
+
+def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | None = None) -> int:
+    out = out or sys.stdout
+    args_list = sys.argv[1:] if argv is None else list(argv)
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(args_list)  # exits 2 on a usage error
     if args.command is None:
-        parser.print_help()
-    return 0
+        parser.print_help(out)
+        return EXIT_OK
+    host = host or Host.real()
+    if args.command == "log":
+        return _cmd_log(args, host, out)
+
+    manifest_label = args.manifest or DEFAULT_MANIFEST.name
+    try:
+        manifest = load_manifest(args.manifest or DEFAULT_MANIFEST)
+    except ManifestError as exc:
+        print(f"esimtm: invalid manifest: {exc}", file=sys.stderr)
+        return EXIT_USAGE
+
+    snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
+    if args.command == "status" and args.deep:
+        snap.notes.append("--deep (smoke tests) is not available yet; showing the normal status.")
+    if args.json:
+        print(json.dumps(snapshot_json(snap, args.command, manifest_label), indent=2,
+                         sort_keys=True), file=out)  # fmt: skip
+    else:
+        for note in snap.notes:
+            print(f"note: {note}", file=sys.stderr)
+        render = render_doctor if args.command == "doctor" else render_status
+        out.write(render(snap, host.columns, host.color))
+    _log_run(host, args_list, args.command, snap)
+    return snap.exit_code

@@ -1,0 +1,24 @@
+$ esimtm status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH                REASON
+gcc            OK       13.3.0   /usr/bin/gcc        package gcc-13-x86-64-linux-gnu
+kicad          OK       9.0.9    /usr/bin/kicad-cli  package kicad
+make           OK       4.3      /usr/bin/make       package make
+python-pyqt6   MISSING  -        -                   python-pyqt6 not found (looked at:
+                                                     /home/esim/.esim/env/bin/python3)
+verilator      OK       5.020    /usr/bin/verilator  package verilator
+ghdl           BROKEN   4.1.0    /usr/bin/ghdl       /usr/bin/ghdl cannot compile a one-line VHDL
+                                                     entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error
+                                                     while loading shared libraries:
+                                                     libLLVM-18.so.18.1: cannot open shared object
+                                                     file: No such file or directory
+iverilog       MISSING  -        -                   iverilog not found (looked at: PATH (iverilog))
+ngspice-nghdl  MISSING  -        -                   ngspice-nghdl not found (looked at: PATH
+                                                     (ngspice))
+
+8 tools: 4 OK, 4 with problems: python-pyqt6 MISSING, ghdl BROKEN, iverilog MISSING, ngspice-nghdl MISSING.
+Run `esimtm doctor` for next steps.
+[exit code 1]
