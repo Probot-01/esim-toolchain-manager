@@ -21,6 +21,18 @@ python3 -m esimtm --help
 
 (Run from the repo root; inside the venv use `.venv/bin/python -m esimtm`.)
 
+## Usage
+
+```sh
+python3 -m esimtm status            # every tool's state, version, path and reason
+python3 -m esimtm doctor            # the same, next to eSim's own doctor, with next steps
+python3 -m esimtm log --tail 5      # recent entries of ~/.esim-tm/actions.jsonl
+python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
+```
+
+Exit codes: 0 all OK, 1 problems found, 2 usage error. Example output from
+the reference images is in `docs/demo/`. The design is in `docs/design.md`.
+
 To see what esimtm observes on this machine, every tool's state as JSON:
 `python3 tools/observe.py`. `make gate3` runs the same in each
 reference Docker image and eval fault (needs the images, `docker/README.md`)
