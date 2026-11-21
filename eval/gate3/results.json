@@ -1,0 +1,1003 @@
+{
+  "F11": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.2,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+        "state": "OK",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file)",
+        "state": "BROKEN",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "F13": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.4,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+        "state": "OK",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'",
+        "state": "BROKEN",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "F2": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.4,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [
+          "SHADOWED"
+        ],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/usr/local/bin/ghdl",
+        "reason": "/usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)",
+        "state": "WRONG_VARIANT",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "F3": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 18.2,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "/usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)",
+        "state": "WRONG_VARIANT",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "F4": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.3,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory",
+        "state": "BROKEN",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "F6": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.3,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+        "state": "OK",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [
+          "OUTDATED"
+        ],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/usr/local/bin/verilator",
+        "reason": "/usr/local/bin/verilator (not from any package) comes first on PATH and hides /usr/bin/verilator (package verilator)",
+        "state": "SHADOWED",
+        "version": "4.038"
+      }
+    },
+    "version_stub": true
+  },
+  "F8": {
+    "doctor": {
+      "available": true,
+      "failed": [
+        "codemodel_dir",
+        "ivlng",
+        "ghdl_cm",
+        "nghdl_release"
+      ],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 20.2,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+        "state": "OK",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [
+          "OUTDATED"
+        ],
+        "doctor_ok": false,
+        "package": "ngspice",
+        "path": "/usr/bin/ngspice",
+        "reason": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed",
+        "state": "WRONG_VARIANT",
+        "version": "42"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "analog-24.04": {
+    "doctor": {
+      "available": false,
+      "failed": [],
+      "reason": "no eSim tree found"
+    },
+    "esim": {
+      "issues": [],
+      "status": "no-esim",
+      "tree": null,
+      "version": null
+    },
+    "release": "24.04",
+    "seconds": 1.1,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory",
+        "state": "BROKEN",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "iverilog not found (looked at: PATH (iverilog))",
+        "state": "MISSING",
+        "version": null
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "ngspice-nghdl not found (looked at: PATH (ngspice))",
+        "state": "MISSING",
+        "version": null
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
+        "state": "MISSING",
+        "version": null
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  },
+  "empty-24.04": {
+    "doctor": {
+      "available": false,
+      "failed": [],
+      "reason": "no eSim tree found"
+    },
+    "esim": {
+      "issues": [],
+      "status": "no-esim",
+      "tree": null,
+      "version": null
+    },
+    "release": "24.04",
+    "seconds": 17.9,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "gcc not found (looked at: PATH (gcc))",
+        "state": "MISSING",
+        "version": null
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "ghdl not found (looked at: PATH (ghdl))",
+        "state": "MISSING",
+        "version": null
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "iverilog not found (looked at: PATH (iverilog))",
+        "state": "MISSING",
+        "version": null
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
+        "state": "MISSING",
+        "version": null
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "make not found (looked at: PATH (make))",
+        "state": "MISSING",
+        "version": null
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "ngspice-nghdl not found (looked at: PATH (ngspice))",
+        "state": "MISSING",
+        "version": null
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
+        "state": "MISSING",
+        "version": null
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "verilator not found (looked at: PATH (verilator))",
+        "state": "MISSING",
+        "version": null
+      }
+    },
+    "version_stub": true
+  },
+  "empty-26.04": {
+    "doctor": {
+      "available": false,
+      "failed": [],
+      "reason": "no eSim tree found"
+    },
+    "esim": {
+      "issues": [],
+      "status": "no-esim",
+      "tree": null,
+      "version": null
+    },
+    "release": "26.04",
+    "seconds": 19.1,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "gcc not found (looked at: PATH (gcc))",
+        "state": "MISSING",
+        "version": null
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "ghdl not found (looked at: PATH (ghdl))",
+        "state": "MISSING",
+        "version": null
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "iverilog not found (looked at: PATH (iverilog))",
+        "state": "MISSING",
+        "version": null
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
+        "state": "MISSING",
+        "version": null
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "make not found (looked at: PATH (make))",
+        "state": "MISSING",
+        "version": null
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "ngspice-nghdl not found (looked at: PATH (ngspice))",
+        "state": "MISSING",
+        "version": null
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
+        "state": "MISSING",
+        "version": null
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": null,
+        "reason": "verilator not found (looked at: PATH (verilator))",
+        "state": "MISSING",
+        "version": null
+      }
+    },
+    "version_stub": true
+  },
+  "full-24.04": {
+    "doctor": {
+      "available": true,
+      "failed": [],
+      "reason": ""
+    },
+    "esim": {
+      "issues": [],
+      "status": "found",
+      "tree": "/home/esim/eSim",
+      "version": "2.6"
+    },
+    "release": "24.04",
+    "seconds": 1.4,
+    "tools": {
+      "gcc": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "gcc-13-x86-64-linux-gnu",
+        "path": "/usr/bin/gcc",
+        "reason": "found: /usr/bin/gcc, 13.3.0, package gcc-13-x86-64-linux-gnu",
+        "state": "OK",
+        "version": "13.3.0"
+      },
+      "ghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "ghdl-common",
+        "path": "/usr/bin/ghdl",
+        "reason": "found: /usr/bin/ghdl, 4.1.0, package ghdl-common",
+        "state": "OK",
+        "version": "4.1.0"
+      },
+      "iverilog": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/iverilog/bin/iverilog",
+        "reason": "found: /home/esim/nghdl-simulator/iverilog/bin/iverilog, 14.0",
+        "state": "OK",
+        "version": "14.0"
+      },
+      "kicad": {
+        "also": [],
+        "doctor_ok": null,
+        "package": "kicad",
+        "path": "/usr/bin/kicad-cli",
+        "reason": "found: /usr/bin/kicad-cli, 9.0.9, package kicad",
+        "state": "OK",
+        "version": "9.0.9"
+      },
+      "make": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "make",
+        "path": "/usr/bin/make",
+        "reason": "found: /usr/bin/make, 4.3, package make",
+        "state": "OK",
+        "version": "4.3"
+      },
+      "ngspice-nghdl": {
+        "also": [],
+        "doctor_ok": true,
+        "package": null,
+        "path": "/home/esim/nghdl-simulator/install_dir/bin/ngspice",
+        "reason": "found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45",
+        "state": "OK",
+        "version": "45"
+      },
+      "python-pyqt6": {
+        "also": [],
+        "doctor_ok": null,
+        "package": null,
+        "path": "/home/esim/.esim/env/bin/python3",
+        "reason": "found: /home/esim/.esim/env/bin/python3, 3.12.3",
+        "state": "OK",
+        "version": "3.12.3"
+      },
+      "verilator": {
+        "also": [],
+        "doctor_ok": true,
+        "package": "verilator",
+        "path": "/usr/bin/verilator",
+        "reason": "found: /usr/bin/verilator, 5.020, package verilator",
+        "state": "OK",
+        "version": "5.020"
+      }
+    },
+    "version_stub": true
+  }
+}

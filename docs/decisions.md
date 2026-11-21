@@ -87,6 +87,27 @@ New decisions get the next number; superseded ones stay, marked as such.
 - Commit messages carry no co-author or session trailers. Commits use Saad's
   own git identity.
 
+## D13 — Observation layer: states and their order
+
+- Status: proposed (Phase 3), 2026-11-21. Open for Saad to confirm.
+- One state per tool, most serious first: BROKEN > WRONG_VARIANT > SHADOWED >
+  MISSING > UNKNOWN_VERSION > OUTDATED > TOO_NEW > OK. The winner is reported;
+  the others are kept in `also`. TOO_NEW is a warning (D11).
+- Consequence of the order: a Verilator 4 that shadows the apt Verilator 5
+  (eval F6) is SHADOWED, with OUTDATED in `also`; a lone Verilator 4 is
+  OUTDATED. An mcode GHDL shadowing the apt one (F2) is WRONG_VARIANT with
+  SHADOWED in `also`.
+- SHADOWED means: the binary eSim would run came from PATH, is not owned by
+  any package, and a later PATH hit is. For ngspice it also means
+  `/usr/bin/ngspice` is not eSim's build while eSim itself uses its build.
+- eSim's doctor is a second opinion only. Its findings are recorded next to
+  each state (`doctor_ok`) and never change it.
+- A truncated code model is detected cheaply: the ELF section table must fit
+  in the file (`hostfs.elf_intact`). Anything subtler is left to the Phase 5
+  smoke tests.
+- Versions are read and compared only through `classifier.parse_version` and
+  `classifier.compare_versions`, which call `esimtm.versions` (D4).
+
 ## eSim reference
 
 Pinned upstream checkout used as the reference for paths, versions and

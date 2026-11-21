@@ -12,7 +12,12 @@ cov:
 test-docker:
 	.venv/bin/pytest -m docker
 
+# Gate 3: real probes in the reference containers (and eval faults) vs
+# tests/data/gate3_expected.json; writes eval/gate3/results.md.
+gate3:
+	.venv/bin/python eval/gate3.py
+
 lint:
 	.venv/bin/ruff check src tests tools eval
 
-.PHONY: venv test cov test-docker lint
+.PHONY: venv test cov test-docker gate3 lint

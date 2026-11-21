@@ -1,0 +1,93 @@
+{
+  "_comment": [
+    "Gate 3 expected states, written by hand BEFORE the first run (2026-11-21) from what each",
+    "image and fault is known to contain (docker/README.md, fixtures/README.md, eval/README.md).",
+    "Tools not listed under a case are expected OK. 'also' lists the lower-ranked states the",
+    "classifier must keep next to the winning one (checked only where given).",
+    "Faults run in fresh esimtm/full-24.04:d86c189 containers; F4 and F11 are extra",
+    "(doctor gaps G3 and G5), beyond the five the brief named."
+  ],
+  "cases": {
+    "empty-24.04": {
+      "image": "empty-24.04",
+      "default": "MISSING",
+      "tools": {}
+    },
+    "empty-26.04": {
+      "image": "empty-26.04",
+      "default": "MISSING",
+      "tools": {}
+    },
+    "analog-24.04": {
+      "image": "analog-24.04",
+      "default": "OK",
+      "tools": {
+        "ghdl": {"state": "BROKEN", "why": "ghdl-llvm only: libLLVM-18.so.18.1 missing, the compile smoke fails"},
+        "iverilog": {"state": "MISSING"},
+        "ngspice-nghdl": {"state": "MISSING"},
+        "python-pyqt6": {"state": "MISSING", "why": "no eSim venv"}
+      }
+    },
+    "full-24.04": {
+      "image": "full-24.04",
+      "default": "OK",
+      "tools": {}
+    },
+    "F2": {
+      "image": "full-24.04",
+      "fault": "F2",
+      "default": "OK",
+      "tools": {
+        "ghdl": {"state": "WRONG_VARIANT", "also": ["SHADOWED"], "why": "mcode at /usr/local/bin/ghdl hides the apt ghdl (G1, G2)"}
+      }
+    },
+    "F3": {
+      "image": "full-24.04",
+      "fault": "F3",
+      "default": "OK",
+      "tools": {
+        "ghdl": {"state": "WRONG_VARIANT", "why": "the wrapper picks mcode (G1)"}
+      }
+    },
+    "F4": {
+      "image": "full-24.04",
+      "fault": "F4",
+      "default": "OK",
+      "tools": {
+        "ghdl": {"state": "BROKEN", "why": "ghdl-gcc removed, ghdl-llvm cannot load libLLVM (G3)"}
+      }
+    },
+    "F6": {
+      "image": "full-24.04",
+      "fault": "F6",
+      "default": "OK",
+      "tools": {
+        "verilator": {"state": "SHADOWED", "also": ["OUTDATED"], "why": "Verilator 4.038 in /usr/local/bin ahead of apt 5.020 (G4)"}
+      }
+    },
+    "F8": {
+      "image": "full-24.04",
+      "fault": "F8",
+      "default": "OK",
+      "tools": {
+        "ngspice-nghdl": {"state": "WRONG_VARIANT", "also": ["OUTDATED"], "why": "NGHDL_HOME gone, apt ngspice 42 on PATH (G4, G6)"}
+      }
+    },
+    "F11": {
+      "image": "full-24.04",
+      "fault": "F11",
+      "default": "OK",
+      "tools": {
+        "ngspice-nghdl": {"state": "BROKEN", "why": "ivlng.so/.vpi truncated to half (G5)"}
+      }
+    },
+    "F13": {
+      "image": "full-24.04",
+      "fault": "F13",
+      "default": "OK",
+      "tools": {
+        "python-pyqt6": {"state": "BROKEN", "why": "PyQt6.QtSvg missing from the venv (G7)"}
+      }
+    }
+  }
+}
