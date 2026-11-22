@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "kicad-symbols"
+  ],
+  "rc": 0,
+  "stdout": "kicad-symbols:\n  Installed: (none)\n  Candidate: 9.0.7-1\n  Version table:\n     9.0.7-1 500\n        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages\n",
+  "stderr": ""
+}

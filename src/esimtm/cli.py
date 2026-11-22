@@ -5,6 +5,7 @@
     esimtm [--json] log [--tail N]
     esimtm [--json] plan --profile {analog,digital,full} [--esim-home TREE]
     esimtm [--json] install --profile P [--yes] [--dry-run] [--allow-root] [--esim-home TREE]
+    esimtm [--json] check-updates | update [--allow-untested] ...   (esimtm.updates)
     esimtm --version
 
 ``status`` shows one row per tool: state, version, path and the reason.
@@ -391,6 +392,9 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     install.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     install.add_argument("--allow-root", action="store_true", help="allow running as root")
+    from esimtm import updates  # check-updates and update live with their code
+
+    updates.add_parsers(sub)
     return parser
 
 
@@ -463,6 +467,14 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
 
     if args.command in ("plan", "install"):
         return _cmd_plan_install(args, args_list, manifest, host, out)
+
+    if args.command in ("check-updates", "update"):
+        from esimtm import updates
+
+        def update_snapshot() -> Snapshot:
+            return take_snapshot(manifest, host, with_doctor=False)
+
+        return updates.run(args, args_list, manifest, host, update_snapshot, out)
 
     snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
     if args.command == "status" and args.deep:

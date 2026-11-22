@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "python3-pyqt6.qsci"
+  ],
+  "rc": 0,
+  "stdout": "python3-pyqt6.qsci:\n  Installed: (none)\n  Candidate: 2.14.1+dfsg-2\n  Version table:\n     2.14.1+dfsg-2 500\n        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages\n",
+  "stderr": ""
+}

@@ -28,6 +28,8 @@ python3 -m esimtm status            # every tool's state, version, path and reas
 python3 -m esimtm doctor            # the same, next to eSim's own doctor, with next steps
 python3 -m esimtm log --tail 5      # recent entries of ~/.esim-tm/actions.jsonl
 python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
+python3 -m esimtm check-updates     # newer apt versions, against the newest tested
+python3 -m esimtm update            # install those updates, never past the tested maximum
 ```
 
 Exit codes: 0 all OK, 1 problems found, 2 usage error. Example output from

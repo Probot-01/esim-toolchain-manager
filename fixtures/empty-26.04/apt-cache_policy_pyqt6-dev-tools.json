@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "pyqt6-dev-tools"
+  ],
+  "rc": 0,
+  "stdout": "pyqt6-dev-tools:\n  Installed: (none)\n  Candidate: 6.10.2-2build5\n  Version table:\n     6.10.2-2build5 500\n        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages\n",
+  "stderr": ""
+}

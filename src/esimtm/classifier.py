@@ -146,13 +146,22 @@ def _above_tested(version: str, tested: str) -> bool:
     return compare_versions(version, tested) > 0
 
 
+def beyond_tested(tool: Tool, version: str) -> bool:
+    """Is ``version`` past what esimtm has tested for ``tool``? At or above too_new_from
+    when the manifest sets it, else above tested_max. False when neither is set.
+    The TOO_NEW state and ``esimtm update``'s ceiling both use this."""
+    if tool.too_new_from:
+        return compare_versions(version, tool.too_new_from) >= 0
+    return bool(tool.tested_max) and _above_tested(version, tool.tested_max)
+
+
 def _version_verdicts(tool: Tool, version: str, release: str | None) -> list[Verdict]:
     out = []
     minimum = _min_for(tool, release)
     if minimum and compare_versions(version, minimum) < 0:
         out.append(Verdict(State.OUTDATED, f"{tool.name} {version} is below the minimum {minimum}"))
     if tool.too_new_from:
-        if compare_versions(version, tool.too_new_from) >= 0:
+        if beyond_tested(tool, version):
             out.append(
                 Verdict(
                     State.TOO_NEW,
@@ -160,7 +169,7 @@ def _version_verdicts(tool: Tool, version: str, release: str | None) -> list[Ver
                     " it may work, but esimtm has not verified it",
                 )
             )
-    elif tool.tested_max and _above_tested(version, tool.tested_max):
+    elif beyond_tested(tool, version):
         out.append(
             Verdict(
                 State.TOO_NEW,

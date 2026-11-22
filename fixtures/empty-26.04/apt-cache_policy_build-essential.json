@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "build-essential"
+  ],
+  "rc": 0,
+  "stdout": "build-essential:\n  Installed: (none)\n  Candidate: 12.12ubuntu2.26.04.2\n  Version table:\n     12.12ubuntu2.26.04.2 500\n        500 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages\n        500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages\n     12.12ubuntu2 500\n        500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages\n",
+  "stderr": ""
+}

@@ -137,6 +137,21 @@ New decisions get the next number; superseded ones stay, marked as such.
 - The lists live in `manifests/esim-2.6.toml` under `[profiles]`, with the
   citations.
 
+## D17 — Update ceiling
+
+- Status: proposed, 2026-11-22 (Phase 9). D16 is the config decision on the
+  phase-8-config branch.
+- `update` installs a version only if `classifier.beyond_tested` says it is
+  within the manifest's tested maximum, the same test as the TOO_NEW state.
+  The ceiling is applied per version: when apt's candidate is past it but a
+  newer tested version exists, that one is pinned (`pkg=version`).
+- Only apt-managed tools are updated. ngspice and Icarus, built by eSim's
+  nghdl installer, are reported as not-managed.
+- `--only-upgrade` with exact pins; never a downgrade. When a tool is not
+  healthy afterwards, the downgrade command is printed, not run.
+- `--allow-untested` lifts the ceiling for one run.
+- Walkthrough: `docs/walkthrough-updates.md`.
+
 ## eSim reference
 
 Pinned upstream checkout used as the reference for paths, versions and
