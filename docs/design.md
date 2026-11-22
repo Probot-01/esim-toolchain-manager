@@ -1,61 +1,83 @@
-# esimtm: design document (draft v1)
+# esimtm: design document
 
-esimtm is an eSim-aware toolchain manager for eSim's external tools on
-Ubuntu, written for FOSSEE eSim Task 5. This draft describes the code as it
-stands at the end of Phase 7 (branch `phase-7-verify`). Anything not yet
-implemented is marked **planned**.
+esimtm is an eSim-aware toolchain manager. It checks, installs, repairs,
+configures and updates the external tools that [eSim](https://esim.fossee.in/)
+2.6 needs on Ubuntu, and it can show where eSim's own toolchain doctor is
+wrong. It was written for FOSSEE eSim Task 5.
 
-## 1. Problem and goals
+This document describes the code on the `final` branch. Every module, command
+and number below can be checked in the repository. Decisions are recorded
+with their reasons in `docs/decisions.md` (D1-D17), and file:line citations
+into eSim refer to the pinned checkout `d86c1891b4e1aced7ce84b910d6fba17025bd87c`
+(eSim 2.6). Abbreviations used for eSim sources: IE = `Ubuntu/install-eSim.sh`,
+IN = `nghdl/install-nghdl.sh`, TC = `src/maker/ToolchainCheck.py`,
+CC = `src/maker/CosimConfig.py`.
 
-eSim depends on tools it does not ship in one package: KiCad, its own
-ngspice build, GHDL, Verilator, Icarus Verilog, make, gcc and a PyQt6
-environment. A broken toolchain usually shows up late and indirectly, for
-example as a VHDL co-simulation that fails at a link step. Task 5 asks for a
-tool that manages these dependencies.
+Contents
 
-| Task 5 capability | Status in this draft |
-|---|---|
-| Check dependencies and versions | **Done.** `esimtm status` and `esimtm doctor` classify every tool against a version manifest, using eSim's own lookup rules. |
-| A UI with a log | **Done** as a CLI. Text and `--json` output; every command is recorded in a JSON Lines action log (`esimtm log`). |
-| Install | **Done.** `esimtm install --profile analog\|digital\|full`: a dependency-ordered plan, run through apt and eSim's own installer (section 8). |
-| Update | **Done as repair.** The same planner acts on OUTDATED, BROKEN and WRONG_VARIANT states (a newer apt candidate, a reinstall, a backend switch). There is no separate "upgrade everything" command. |
-| Configure paths | **Done for the case Phase 1 found.** A lost `NGHDL_HOME` in `~/.nghdl/config.ini` (eval F8) becomes a backed-up, reversible config edit. Other paths are reported, not changed. |
+1. Task 5 requirements and how they are met
+2. Why eSim's toolchain is hard to manage
+3. Architecture
+4. The manifest
+5. Observing a machine: locator, probes, state model
+6. eSim's own doctor and its gaps
+7. Use-emulating checks
+8. Profiles, planner and executors
+9. Configuration with rollback
+10. Updates
+11. Logging, JSON and exit codes
+12. Evaluation
+13. Testing
+14. Limitations
+15. Future work
 
-The task asks for at least install and version check. Both are met. Gate 6:
-in a fresh Ubuntu 24.04 container, one command installs the analog profile,
-`status` is OK for every profile tool, and a second run does nothing.
+## 1. Task 5 requirements and how they are met
 
-Goals beyond the task wording:
-1. Agree with eSim. A tool is judged by the path eSim would actually use,
-   not by whatever is first on PATH.
-2. Do better than eSim's own doctor (`esim --doctor`) on real faults, and
-   show the evidence.
-3. Run on a fresh Ubuntu. Python stdlib only, so there is nothing to
-   `pip install` (Ubuntu 24.04+ blocks system pip, PEP 668).
+| Requirement | Commands | What they do |
+|---|---|---|
+| **Install** | `esimtm plan --profile P`, `esimtm install --profile P` | Compute a dependency-ordered plan for the analog, digital or full profile and run it with apt and eSim's own installer. Asks first; `--dry-run`, `--yes`. (sections 8, 12.3) |
+| **Update** | `esimtm check-updates`, `esimtm update` | Compare installed, apt-candidate and tested versions; update only within the tested maximum unless `--allow-untested`. `install` also repairs OUTDATED, BROKEN and WRONG_VARIANT tools. (section 10) |
+| **Configure paths** | `esimtm config show`, `config apply`, `config rollback` | Show the paths eSim will use; repair `~/.nghdl/config.ini` (e.g. a lost `NGHDL_HOME`, `[COSIM]` pointing at an Icarus without libvvp); every write is snapshotted and reversible. (section 9) |
+| **Check dependencies** | `esimtm status`, `status --deep`, `doctor`, `verify` | One state per tool, judged the way eSim itself resolves the tool; `--deep` also uses each tool the way eSim does; `doctor` puts eSim's own doctor next to it. (sections 5-7) |
+| **UI with a log** | every command; `esimtm log`, `--json` | Aligned text tables (a list under 80 columns), machine-readable JSON with a schema version, and a JSON Lines action log of every command and install step. (section 11) |
 
-## 2. Why eSim's toolchain is hard to check
+The task asks for at least install and version check. All five are met.
+
+Design goals beyond the task text:
+
+1. **Agree with eSim.** A tool is judged by the binary eSim would run,
+   found the way eSim finds it, not by whatever is first on PATH.
+2. **Be right where eSim's doctor is wrong, and prove it** with eSim's
+   real flows as ground truth (section 12).
+3. **Run on a fresh Ubuntu.** Python standard library only: nothing to
+   `pip install`, which Ubuntu 24.04 blocks for the system Python (PEP 668).
+4. **Never surprise the user.** Plans are shown before anything runs,
+   changes are logged and reversible where possible, and esimtm never
+   deletes a file that no package owns.
+
+## 2. Why eSim's toolchain is hard to manage
 
 - **ngspice must be eSim's own build.** eSim builds `nghdl-simulator`
-  (ngspice 45.2 with XSPICE and an NGHDL delta) and ships the `ghdl.cm` and
-  `ivlng` code models with it. Ubuntu's `ngspice` package has no `ghdl.cm`
-  on any release, and no `ivlng` on 24.04. The build reports itself as plain
-  `ngspice-45`, and 26.04's apt ngspice is also 45.x, so the version string
-  cannot tell them apart. esimtm decides by provenance (where the binary
-  lives and which code models sit next to it).
-- **Icarus Verilog must be built from source with `--enable-libvvp`.**
-  d_cosim loads `libvvp` at run time. apt's iverilog does not ship it. On a
-  working install iverilog is not on PATH at all; eSim finds it through
-  `[COSIM]` in `~/.nghdl/config.ini`.
-- **The GHDL backend matters more than its version.** NGHDL links with
-  `ghdl -e -Wl,...`, which the mcode backend rejects. The backend is printed
-  on line 3 of `ghdl --version`. On 24.04, `ghdl-llvm` answers `--version`
-  but cannot compile (`libLLVM-18.so.18.1` is missing). eSim's installer
-  falls back to `ghdl-gcc` for this reason.
-- **Verilator must be 5.x.** NgVeri's flags need it; 22.04's Verilator 4 is
-  why eSim refuses 22.04.
-- **KiCad 8 or 9**, depending on the Ubuntu release (eSim's
-  `KICAD_MIN_MAJOR`). KiCad 10 still exports netlists in our tests, so it is
-  only a warning (TOO_NEW).
+  (ngspice 45.2 with XSPICE and an NGHDL delta, IN:270-365) and ships the
+  `ghdl.cm` and `ivlng` code models with it. Ubuntu's `ngspice` package has no
+  `ghdl.cm` on any release and no `ivlng` on 24.04. The build calls itself
+  plain `ngspice-45`, and 26.04's apt ngspice is also 45.x, so the version
+  cannot tell them apart. esimtm decides by provenance: where the binary
+  really is and which code models sit next to it.
+- **eSim does not look on PATH first.** It resolves ngspice as
+  `$ESIM_NGSPICE`, then `<NGHDL_HOME>/install_dir/bin/ngspice` from
+  `~/.nghdl/config.ini`, then PATH (CC:88-99), and Icarus through `[COSIM]`
+  entries (CC:246-285). On a working install `iverilog` is not on PATH at all.
+- **Icarus must be built with libvvp.** d_cosim loads `libvvp` at run time;
+  apt's iverilog has none (IN:21-23).
+- **The GHDL backend matters more than its version.** NGHDL links its VHDL
+  server with `ghdl -e -Wl,ghdlserver.o`, which the mcode backend rejects.
+  The backend is named on line 3 of `ghdl --version`. On 24.04 `ghdl-llvm`
+  answers `--version` but cannot compile (`libLLVM-18.so.18.1` is missing),
+  which is why eSim's installer falls back to `ghdl-gcc` (IN:250-258).
+- **Verilator must be 5**, **KiCad 8 or 9** depending on the release
+  (`KICAD_MIN_MAJOR`, IE:720-731), and the GUI needs eSim's venv with
+  PyQt6, QtSvg and QScintilla (IE:869-884).
 - **eSim runs from the tree its launcher points at**, not from `eSim_HOME`
   in `~/.esim/config.ini` (`src/maker/Appconfig.py:9-17`).
 
@@ -63,293 +85,453 @@ Goals beyond the task wording:
 
 ```mermaid
 flowchart TD
-    CLI["cli.py<br/>status / doctor / log, --json"] --> SNAP[take_snapshot]
+    CLI["cli.py<br/>status, doctor, verify, log, --json"] --> SNAP[take_snapshot]
     SNAP --> LOC["esim_locator.py<br/>where is eSim?"]
     SNAP --> PRB["probes.py<br/>observe each tool"]
-    SNAP --> DOC["doctor_adapter.py<br/>eSim's own ToolchainCheck"]
     SNAP --> CLS["classifier.py<br/>one state per tool"]
+    CLI --> DOC["doctor_adapter.py<br/>eSim's ToolchainCheck"]
+    CLI --> VFY["verify/<br/>use-emulating checks"]
+    CLI --> INST["installer.py<br/>plan, install"]
+    CLI --> CFG["config.py<br/>config show / apply / rollback"]
+    CLI --> UPD["updates.py<br/>check-updates, update"]
     CLI --> LOG["log.py<br/>actions.jsonl"]
-    CLI --> PLAT["platform.py<br/>OS, WSL, root, dpkg lock"]
-    CLI --> INST["installer.py<br/>plan / install"]
+    CLI --> PLAT["platform.py<br/>OS, WSL, root"]
     INST --> PLAN["planner.py<br/>states to ordered actions"]
     INST --> EXE["executors/<br/>apt, delegate, config_edit"]
-    EXE --> RUN
+    CFG --> EXE
+    UPD --> EXE
     PRB --> RUN["runner.py<br/>the only place commands run"]
     PRB --> FS["hostfs.py<br/>read-only filesystem"]
-    LOC --> RUN
+    VFY --> RUN
+    EXE --> RUN
     LOC --> FS
     CLS --> VER["versions.py<br/>parse and compare"]
     CLS --> MAN["manifest.py<br/>manifests/esim-2.6.toml"]
-    PRB --> MAN
+    PLAN --> MAN
+    PLAN --> ADV["advice.py<br/>next steps"]
 ```
 
-Every external command goes through `runner.py`, and a test fails if
-`subprocess` appears anywhere else. Every file question goes through
-`hostfs.py`. So the whole pipeline runs unchanged against a recorded
-machine (`FakeRunner` + `FakeFS`) or the real one.
+Two rules hold the design together. **Every external command goes through
+`runner.py`** (a test fails if `subprocess` appears anywhere else in the
+package), and **every file question goes through `hostfs.py`**. So the whole
+pipeline runs unchanged against the real machine or against a recorded one
+(`FakeRunner` + `FakeFS`), which is how the unit tests replay real tool
+output from the reference images.
 
-### Modules
+| Module | Responsibility |
+|---|---|
+| `runner.py` | Run an argv (never a shell) with `LC_ALL=C` and a timeout; start failures become rc 127/126/124; `stream()` for long installs. `FakeRunner` replays fixtures and fails loudly on an unknown command. |
+| `hostfs.py` | `HostFS` and the in-memory `FakeFS` (with symlinks); an ELF integrity check for code models. |
+| `platform.py` | os-release, WSL, root and `SUDO_USER`, dpkg lock, architecture; support level per release. |
+| `manifest.py` | Load and validate `manifests/esim-2.6.toml`, naming the tool and key on any error; install order by Kahn's algorithm; profiles. |
+| `versions.py` | `parse_version`, `compare` (tool versions), `debian_compare` (dpkg's algorithm). |
+| `esim_locator.py` | Native, Flatpak, snap or AppImage eSim; launcher tree vs config tree; stale or mismatched config. |
+| `probes.py` | Resolve each binary in eSim's order; PATH hits with dpkg owners; version output; tool facts. |
+| `classifier.py` | One state per tool with reason and evidence; the version seam into `versions.py`. |
+| `doctor_adapter.py` | Run eSim's `ToolchainCheck` from the found tree, isolated; parse saved doctor reports. |
+| `verify/` | Seven use-emulating checks on esimtm's own inputs (`verify/data/`). |
+| `advice.py` | One plain next step per problem state. |
+| `planner.py` | Profile, states and observations to an ordered plan with exact commands. |
+| `executors/apt.py`, `delegate.py`, `config_edit.py` | The only code that changes the machine: apt, eSim's `install-nghdl.sh`, and reversible ini edits. |
+| `installer.py` | `plan` and `install`: refusals, confirmation, running the plan, rollback, checks afterwards. |
+| `config.py` | `config show / apply / rollback` with snapshots. |
+| `updates.py` | `check-updates` and `update`, capped at the tested maximum. |
+| `log.py` | JSON Lines action log with rotation. |
+| `cli.py` | Argument parsing, text and JSON output, exit codes. |
 
-| Module | Status | Responsibility |
-|---|---|---|
-| `runner.py` | done | Run an argv (never a shell) with `LC_ALL=C` and a timeout; fold start failures into rc 127/126/124. `FakeRunner` replays fixtures and fails loudly on an unknown command. |
-| `hostfs.py` | done | Read-only filesystem: `HostFS` (real) and `FakeFS` (in memory, with symlinks). Cheap ELF integrity check for code models. |
-| `platform.py` | done | os-release, WSL, root and `SUDO_USER`, dpkg lock, architecture; support level per release (install, detect-only, unsupported). |
-| `manifest.py` | done | Load and validate the TOML manifest; fail at load time naming the tool and key; compute the install order (Kahn's algorithm). |
-| `versions.py` | done | `parse_version` (manifest regex over the whole output), `compare` (tool versions), `debian_compare` (dpkg's algorithm). |
-| `esim_locator.py` | done | Find native, Flatpak, snap or AppImage eSim; launcher tree vs config tree; stale or mismatched config. |
-| `probes.py` | done | Resolve each binary in eSim's order, list PATH hits with dpkg owners, run version commands, gather tool facts. |
-| `doctor_adapter.py` | done | Import and run eSim's `ToolchainCheck` from the found tree, isolated; read saved doctor reports. |
-| `classifier.py` | done | Combine manifest and observations into one state per tool, with reason and evidence. |
-| `log.py` | done | JSON Lines action log, rotation at 1 MB. |
-| `cli.py` | done | `status`, `doctor`, `log`, `--json`, `--manifest`; exit codes. |
-| `advice.py` | done | One plain next step per problem state (doctor output, manual plan items). |
-| `planner.py` | done | Per profile: an action for every tool that is not OK, dependencies added, ordered, annotated with backend, sudo, network, download and exact commands. |
-| `executors/apt.py` | done | apt-get update once, PPA, purge, install, non-interactive through sudo, waiting for the dpkg lock. |
-| `executors/delegate.py` | done | eSim's own `nghdl/install-nghdl.sh --install`, after its prerequisites; output logged. |
-| `executors/config_edit.py` | done | One-key ini edits with backup, atomic replace and rollback. |
-| `installer.py` | done | `plan` and `install`: refusals, confirmation, running the plan, rollback, the final status. |
-| `verify/` | done | Seven use-emulating checks (`esimtm verify`, `status --deep`, after install), on esimtm's own inputs in `verify/data/`. |
+**Data flow of `esimtm status`.** `cli.main` loads the manifest (an invalid
+manifest exits 2, naming the tool and key). `esim_locator.locate` reads
+`/usr/bin/esim` and `~/.esim/config.ini` and asks `flatpak info`.
+`probes.probe_all` visits the tools in install order: it resolves each
+binary as eSim does, lists every PATH copy with its real path and `dpkg -S`
+owner, runs the manifest's version command and keeps all of its output, and
+gathers facts (GHDL backend and compile smoke, ngspice provenance and code
+models, libvvp, the venv's PyQt6 imports). `classifier.classify` turns that
+into states. The CLI prints a table (or JSON), writes one log record and
+exits 0 if every tool is OK or TOO_NEW, else 1. `status --deep` also runs
+the checks of section 7.
 
-## 4. Data flow for `esimtm status`
+## 4. The manifest
 
-1. `cli.main` parses arguments and loads the manifest. An invalid manifest
-   exits with code 2 and names the tool and key.
-2. `esim_locator.locate` reads `/usr/bin/esim` and `~/.esim/config.ini`,
-   checks each tree for `src/frontEnd/Application.py`, and reads `VERSION`.
-   It also asks `flatpak info org.fossee.eSim`.
-3. `probes.probe_all` visits the tools in install order. For each one it:
-   - resolves the binary in eSim's order, e.g. for ngspice `$ESIM_NGSPICE`,
-     then `<NGHDL_HOME>/install_dir/bin/ngspice`, then PATH (CosimConfig.py:88-99);
-   - lists every PATH hit with `realpath` and `dpkg -S` owner;
-   - runs the manifest's version command and keeps the whole output;
-   - gathers facts: the GHDL backend and a compile smoke, ngspice provenance
-     and code models, libvvp, and the venv's PyQt6 imports.
-4. `classifier.classify` turns each observation into a state, through the
-   manifest's limits and `versions`.
-5. `cli` renders a table (or JSON) and writes one log record. It exits 0 if
-   every tool is OK or TOO_NEW, else 1.
-
-`esimtm doctor` additionally runs eSim's `ToolchainCheck.run_checks()`
-through the adapter, records its verdict next to each tool, marks
-disagreements, and prints a next step per problem.
-
-## 5. The manifest
-
-`manifests/esim-2.6.toml` describes what eSim 2.6 needs, tool by tool. Each
-value carries a comment citing the eSim source line or fixture it comes
-from. Per tool:
+`manifests/esim-2.6.toml` says what eSim 2.6 needs, tool by tool, and every
+value carries a comment citing the eSim line or captured fixture it comes
+from. Each limit is tagged in `limit_sources` as either stated by eSim
+(`esim`) or chosen by esimtm from what was tested (`esimtm-choice`, D11).
 
 | Key | Meaning |
 |---|---|
-| `binaries`, `version_cmd`, `version_regex` | what to run, and the regex whose group 1 is the version |
-| `min_version` | string, or a table per Ubuntu release (KiCad); `"none"` for no minimum |
-| `tested_max`, `too_new_from` | the newest tested; at or past `too_new_from` is TOO_NEW (`45.x` = the whole 45 series) |
+| `binaries`, `version_cmd`, `version_regex` | what to run; group 1 of the regex is the version (searched over all lines) |
+| `resolve` | eSim's lookup order, for the tools eSim does not take from PATH |
+| `min_version` | a string, or a table per Ubuntu release (KiCad); `"none"` for no minimum |
+| `tested_max`, `too_new_from` | newest tested; at or past `too_new_from` is TOO_NEW (`45.x` means the whole 45 series) |
 | `check` | `version` (default), `presence` (make, gcc) or `venv-imports` (PyQt6) |
 | `install_backend` | `apt`, `delegate` (eSim's installer) or `manual` |
-| `depends_on`, `backend_depends` | install-order edges, checked for unknown names and cycles |
-| `limit_sources` | for each limit, `esim` (eSim states it) or `esimtm-choice` (we chose it, decision D11) |
-| tool-specific keys | e.g. `backend_regex` and `allowed_backends` (ghdl), `provenance_code_models` (ngspice), `requirement = "libvvp"` (iverilog) |
+| `packages` | apt packages per release, PPA, fallback and forbidden packages |
+| `depends_on`, `backend_depends` | install-order edges; unknown names and cycles are rejected |
+| tool-specific keys | e.g. `backend_regex`, `allowed_backends` (GHDL), `provenance_code_models` (ngspice), `requirement = "libvvp"` (Icarus) |
 
-The loader rejects a bad manifest at load time (15 broken examples in
-`tests/data/manifests/`, one per rule).
+`[profiles]` lists the tools of each install profile (section 8). The loader
+checks ten rules and rejects a bad manifest at load time; 16 broken
+example files in `tests/data/manifests/` each break one rule.
 
-## 6. State model
+## 5. Observing a machine
 
-Each tool gets exactly one state, most serious first:
+**Locator.** eSim's tree is the one `/usr/bin/esim` runs. The `eSim_HOME` in
+`~/.esim/config.ini` is reported too, and a mismatch or a config naming a
+deleted tree is flagged (ESIM_HOME_STALE), not treated as an error, because
+eSim runs from the launcher's tree (eval F9 breaks no flow). With no eSim at
+all, esimtm still manages the tools.
 
-| State | Meaning | Example |
+**Probes** gather facts only; they never decide. The important ones: the
+binary eSim would run and where that choice came from (`env:`, `nghdl:`,
+`cosim:`, `bundled`, `path`), every PATH copy with its dpkg owner, the whole
+version output, the GHDL backend and a two-step compile smoke, the ngspice
+code-model directory and whether its `ivlng`/`ghdl.cm` files are intact, the
+lib dir and libvvp of eSim's Icarus, and the eSim venv's imports.
+
+**State model.** Each tool gets exactly one state, most serious first:
+
+| State | Meaning | Example (eval fault) |
 |---|---|---|
-| BROKEN | present, but does not work | ghdl-llvm cannot load libLLVM; a truncated `ivlng.so`; the venv cannot import QtSvg |
-| WRONG_VARIANT | present, but the wrong kind | mcode GHDL; apt ngspice instead of eSim's build; iverilog without libvvp |
-| SHADOWED | the right tool is installed, but another copy runs first | an unowned `/usr/local/bin/verilator` ahead of the apt one |
-| MISSING | not found where eSim looks | |
+| BROKEN | present but does not work | ghdl-llvm cannot load libLLVM (F4); truncated `ivlng.so` (F11); venv cannot import QtSvg (F13) |
+| WRONG_VARIANT | present but the wrong kind | mcode GHDL (F2, F3); apt ngspice instead of eSim's build (F8); iverilog without libvvp (F5) |
+| SHADOWED | the right tool is installed, but another copy runs first | an unowned `/usr/local/bin/verilator` ahead of apt's (F6) |
+| MISSING | not found where eSim looks | F1, F10, F15 |
 | UNKNOWN_VERSION | runs, but its version cannot be read | |
 | OUTDATED | below `min_version` | Verilator 4 |
-| TOO_NEW | past `tested_max` (a warning) | KiCad 10 |
+| TOO_NEW | past the tested maximum (warning only) | KiCad 10 (F7) |
 | OK | | |
 
-When several states apply, the most serious wins and the others are kept in
-`also`. So F6 (Verilator 4 shadowing 5) reports SHADOWED, with OUTDATED in
-`also` (decision D13). Every state carries a reason and evidence: path,
-real path, version and dpkg package.
+When several states apply, the most serious wins and the others are kept
+in `also` (D13). Every state carries a reason in plain words and evidence:
+path, real path, version, package and source.
 
-## 7. Reusing eSim's own doctor, and where it falls short
+## 6. eSim's own doctor and its gaps
 
-eSim 2.6 ships a doctor, `src/maker/ToolchainCheck.py`. esimtm does not
-replace it. It runs it (`doctor_adapter.py`) and shows its verdict next to
-ours. It does not copy it, because Phase 1 measured where it is wrong.
+eSim 2.6 ships a doctor (`esim --doctor`, TC). esimtm does not copy it: it
+runs it through `doctor_adapter.py` (imported from the found tree, with
+`sys.path`, `sys.modules` and `HOME` restored afterwards) and shows its
+verdict next to esimtm's in `esimtm doctor`, marking disagreements. The
+doctor never changes an esimtm verdict: the evaluation measured identical
+results with and without it in 51 of 51 runs.
 
-**Ground truth (Phase 1).** An oracle (`eval/oracle.sh`) runs eSim's real
-flows headless: simulation, NGHDL VHDL co-simulation, d_cosim, NgVeri, the
-KiCad netlist export and the GUI start. It ran on 17 cases (2 healthy, 15
-faults), 3 times each, every case in a fresh `esimtm/full-24.04` container,
-with no flaky results (`eval/oracle_truth.md`). 12 faults break at least one
-flow.
+Phase 1 measured the doctor against ground truth (section 12.1) and found
+seven gaps, each reproduced by a fault (`docs/doctor-gaps.md`):
 
-**eSim's doctor on those 12** (`docs/doctor-gaps.md`): it caught 5, gave a
-misleading cause for 1, and missed 6. It raised no false alarms on the 5
-harmless cases.
-
-| Gap | What the doctor does | Fault | esimtm |
+| Gap | What the doctor does | Fault | What esimtm reports |
 |---|---|---|---|
-| G1 | reads only line 1 of `ghdl --version`, so it never sees mcode | F2, F3 | WRONG_VARIANT |
-| G2 | does not notice a `/usr/local` GHDL shadowing the apt one | F2 | SHADOWED (in `also`) |
-| G3 | never asks GHDL to compile | F4 | BROKEN (compile smoke) |
-| G4 | prints versions but never compares them | F6, F8 | OUTDATED (Verilator 4, ngspice 42) |
-| G5 | checks a code model's name, not its content | F11 | BROKEN (ELF check) |
-| G6 | blames a lost `NGHDL_HOME` on a missing build and says reinstall | F8 | names the config line; no rebuild |
+| G1 | reads only line 1 of `ghdl --version` (TC:94-100, TC:286-287), so it never sees mcode | F2, F3 | WRONG_VARIANT |
+| G2 | does not notice a `/usr/local` GHDL shadowing the apt one | F2 | SHADOWED, kept in `also` |
+| G3 | never asks GHDL to compile | F4 | BROKEN (compile smoke, `-Wl` link check) |
+| G4 | prints versions but never compares them | F6, F8 | OUTDATED, kept in `also` |
+| G5 | checks a code model's name, not its content | F11 | BROKEN (ELF check, dlopen check) |
+| G6 | blames a lost `NGHDL_HOME` on a missing build and says reinstall | F8 | names the config line; `config apply` / `install` restore it, no rebuild |
 | G7 | has no GUI toolkit check | F13 | BROKEN (venv imports) |
 
-**Gate 3** ran the real esimtm in fresh containers: 4 images (empty-24.04,
-empty-26.04, analog-24.04, full-24.04) and 7 faults (F2, F3, F4, F6, F8,
-F11, F13). All 88 tool states matched a table written before the run
-(`eval/gate3/results.md`). On the 7 faults the doctor said OK for 6 of
-them; esimtm flagged the right tool in all 7.
+## 7. Use-emulating checks
 
-## 8. Planning and installing
+A probe asks a tool for its version; a check makes it do eSim's job.
+`src/esimtm/verify/` has one check per tool, each copying eSim's own use of
+it, on tiny inputs written for esimtm (`verify/data/`; never eSim's examples
+or the oracle's inputs), in a temporary directory, 30 s per command:
 
-`esimtm plan --profile P` and `esimtm install --profile P` start from the
-same snapshot as `status`.
+| Check | What it does | eSim use it copies |
+|---|---|---|
+| ngspice | batch RC transient; v(out) from `wrdata` within 1% of 5(1-e^-t/τ) at 1 and 2 ms | every simulation |
+| codemodels | `codemodel ghdl.cm` in the resolved build, judged from ngspice's output (it exits 0 even when loading fails); dlopen `ivlng.so` in a child process | spinit loading the `.cm` files; d_cosim |
+| ghdl | `ghdl -a`, `gcc -c stub.c`, `ghdl -e -Wl,stub.o` | NGHDL linking ghdlserver.o (`nghdl/src/model_generation.py:1221`) |
+| verilator | NgVeri's flags, then `make -f Vcounter.mk Vcounter__ALL.a` | `src/maker/ModelGeneration.py:2099-2160` |
+| icarus | `iverilog` + `vvp` with eSim's `LD_LIBRARY_PATH`; dlopen libvvp | the Verifier, d_cosim |
+| kicad | `kicad-cli sch export netlist --format kicadxml` on a one-resistor schematic | `src/kicadtoNgspice/KicadNetlister.py:285` |
+| python | the venv's PyQt6.QtWidgets, QtSvg and Qsci imports | the GUI |
+
+`esimtm verify` shows each check; `status --deep` turns a failed check into
+BROKEN with the check's message (the earlier state stays in `also`);
+`install` runs the profile's checks at the end. Messages name the cause, for
+example "this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL
+needs for ghdlserver.o" or "loading …/ivlng.so crashed with SIGBUS (the file
+is damaged or truncated)". All seven take about 1.5 s on a healthy machine.
+
+**Gate 7 and the freeze.** Every check passes on the healthy images and on
+the three faults that break nothing, and on each of the 12 flow-breaking
+faults the matching check fails (`eval/gate7/results.md`). The code was then
+tagged `checks-frozen`, before any evaluation; every later change to checks,
+probes or classifier is listed in `docs/check-changes.md` (one so far: a
+no-behaviour-change refactor, confirmed by an identical Gate 7 rerun).
+
+## 8. Profiles, planner and executors
 
 **Profiles** (D15, manifest `[profiles]`). eSim's installer has none, so
-esimtm groups the tools by the eSim flows that need them, from the flow tags
-of eSim's doctor:
-- analog: kicad, ngspice-nghdl;
-- digital: analog plus ghdl, verilator, iverilog, make and gcc;
-- full: digital plus the PyQt6 venv.
+esimtm groups the tools by the eSim flows that need them, using the flow
+tags of eSim's own doctor (TC:41-49):
 
-**State to action** (`planner.action_for`):
-- MISSING, OUTDATED: install.
-- BROKEN: reinstall. A GHDL that cannot compile gets the fallback backend
-  `ghdl-gcc`, as eSim's installer does.
-- WRONG_VARIANT: switch-variant. Purge `ghdl-mcode`; rebuild eSim's
-  Icarus or ngspice with eSim's installer. A lost `NGHDL_HOME` with the
-  build intact is a fix-path instead.
-- SHADOWED, UNKNOWN_VERSION: a manual suggestion. esimtm never deletes a
-  file that no package owns.
-- TOO_NEW: needs the user's approval, never automatic.
+| Profile | Tools that must end up OK | For |
+|---|---|---|
+| analog | kicad, ngspice-nghdl | draw a schematic, simulate it |
+| digital | analog + ghdl, verilator, iverilog, make, gcc | NGHDL, NgVeri, the Verifier, d_cosim |
+| full | digital + python-pyqt6 | eSim's GUI venv |
 
-A tool with an automatic action pulls in its dependencies that are not OK.
-Actions run in the manifest's install order. ngspice-nghdl and iverilog
-share one run of eSim's `nghdl/install-nghdl.sh`. Each action shows its
-backend, whether it needs sudo or the network, the download size (from
-`apt-get install --print-uris`, which needs no root) and the exact commands.
+A tool's dependencies join the plan only when the tool itself needs an
+action. Since eSim's ngspice comes only from `install-nghdl.sh`, which also
+installs Verilator, GHDL and Icarus, `analog` on an empty machine installs
+those too; on a machine where ngspice works, `analog` ignores a broken GHDL.
 
-**Install flow** (`installer.cmd_install`):
-1. Refuse with exit 4: on a platform that is not an install target, as root
-   without `--allow-root`, or without a terminal and without `--yes`.
-2. Show the plan; `--dry-run` stops here. Otherwise ask, unless `--yes`.
-3. Run the actions in order, logging each start and end to the action log:
-   - apt runs non-interactively through sudo
-     (`sudo env DEBIAN_FRONTEND=noninteractive ...`; sudo would otherwise
-     drop the variable, which broke eSim's installer in Phase 1). apt waits
-     up to 120 s for the dpkg lock;
-   - eSim's installer runs as the user, after checking make, gcc and 2 GB
-     free. Its output goes to a log file;
-   - config edits are backed up and atomic.
-4. On a failed step: stop, roll back this run's config edits, print the
-   failing command, exit 3.
-5. Otherwise take a new snapshot. Exit 0 if every profile tool is OK, else 1.
+**Planner** (`planner.action_for`): MISSING and OUTDATED become *install*;
+BROKEN becomes *reinstall* (a GHDL that cannot compile gets `ghdl-gcc`);
+WRONG_VARIANT becomes *switch-variant* (purge `ghdl-mcode`; rebuild eSim's
+ngspice or Icarus with eSim's installer); a lost `NGHDL_HOME` with the build
+intact becomes *fix-path*, a backed-up config edit; SHADOWED and
+UNKNOWN_VERSION become *manual* suggestions; TOO_NEW becomes
+*approval-needed* and is never acted on. Actions follow the manifest's
+install order, and the two tools `install-nghdl.sh` builds share one run.
+Each action lists its backend, whether it needs sudo or the network, the
+download size (from `apt-get install --print-uris`, which needs no root),
+and the exact commands.
 
-**Results** (`eval/install/results.md`; each run in a fresh container:
-install with `--yes`, `status`, the same install again; the rerun must plan
-nothing, and each action must appear exactly once in the log):
+**Executors.** apt runs as `sudo env DEBIAN_FRONTEND=noninteractive
+NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 …` (sudo would drop the
+variable; Phase 1 found debconf then reading the installer's input), with
+one `apt-get update` per run and the KiCad PPA only where the manifest says
+(24.04). eSim's `install-nghdl.sh --install` runs as the user after checking
+make, gcc and 2 GB of free space, with its output saved under
+`~/.esim-tm/logs/`. Config edits are line-based, backed up and atomic.
 
-| Run | Profile | Install time | After | Second run |
-|---|---|---|---|---|
-| empty Ubuntu 24.04 (Gate 6) | analog | 4 min 30 s | both profile tools OK | nothing to do |
-| empty Ubuntu 26.04 | analog | 5 min 14 s | both profile tools OK | nothing to do |
-| empty Ubuntu 24.04 | full | 6 min 24 s | all 8 OK | nothing to do |
-| empty 24.04, then oracle | analog | 5 min 12 s | simulation and kicad flows pass | nothing to do |
-| F3 repair (mcode GHDL) | full | 9 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
-| F8 repair (lost NGHDL_HOME) | full | 3 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
-| F13 repair (QtSvg missing) | full | 8 s | all 8 OK; oracle: all 6 flows pass | nothing to do |
+**Install flow.** Refuse (exit 4) on a release that is not an install
+target, as root without `--allow-root`, or with no terminal and no `--yes`.
+Show the plan; `--dry-run` stops there. Ask, then run the actions in order,
+logging each start and end. On a failed step stop, roll back this run's
+config edits, print the failing command and exit 3. Otherwise probe again,
+run the profile's checks, and exit 0 if every profile tool is OK, else 1.
 
-About half of each install from nothing is eSim's own simulator build
-(about 130 s); KiCad from its PPA takes most of the rest.
+## 9. Configuration with rollback
 
-Each repair ended with the oracle (eSim's real flows), and every flow
-passed.
+`esimtm config show` prints every key of `~/.esim/config.ini` and
+`~/.nghdl/config.ini` (as written and as eSim reads it), the problems in
+each, and the binary eSim will run for each tool with where that came from.
 
-## 9. Use-emulating checks
+`config apply` repairs `~/.nghdl/config.ini` to what eSim's installer would
+have written, for the parts that are on disk (D16): `NGHDL_HOME` when it is
+missing or names no build (eval F8), `DIGITAL_MODEL` and `RELEASE` when
+missing, and `[COSIM]` pointed at eSim's own Icarus when the resolved one
+has no libvvp or a path is gone (F5). A value the user set that still works
+is never replaced. `~/.esim/config.ini` is only checked (a stale `eSim_HOME`
+breaks no flow), unless `--set eSim.eSim_HOME=TREE` is given.
 
-A probe asks a tool for its version; a check makes it do eSim's job, on tiny
-inputs of esimtm's own (`src/esimtm/verify/data/`, never eSim's Examples or
-the oracle's inputs), in a temporary directory, 30 s per command:
+Before any write both files are snapshotted to
+`~/.esim-tm/snapshots/<UTC time>/` with their SHA-256 and mode (the newest 10
+are kept). After the write the tools are probed again; if a tool that was
+healthy no longer is, the snapshot is restored and the exit code is 3.
+`config rollback [ID]` restores a snapshot byte for byte, after saving the
+current files as a new snapshot, so a rollback can itself be undone. A file
+esimtm may not write (typically root-owned from an old `sudo` run) is
+reported with the `chown` that fixes it; esimtm never escalates by itself.
 
-| Check | What it does |
+## 10. Updates
+
+`esimtm check-updates` compares, for each apt-installed tool, the installed
+version, apt's candidate and the manifest's tested maximum, and reports
+up-to-date, update-available, update-beyond-tested (e.g. KiCad 10 while 9.x
+is the newest tested) or not-managed (ngspice and Icarus, which eSim builds
+from source). `esimtm update` installs only versions within the tested
+maximum (D17), using the same test as the TOO_NEW state
+(`classifier.beyond_tested`), pinning `pkg=version` when apt's candidate is
+too new but a tested version exists. It never downgrades; `--allow-untested`
+lifts the ceiling for one run.
+
+## 11. Logging, JSON and exit codes
+
+Every command appends one record to `~/.esim-tm/actions.jsonl`
+(`$ESIMTM_HOME` overrides the directory): time, arguments, a platform
+summary, the eSim location, each tool's state and the exit code, plus a
+start and an end record for every install action. The environment is never
+logged. The file rotates at 1 MB and keeps 3 files. `esimtm log --tail N`
+shows it.
+
+`--json` prints a stable document with `"schema_version": 1` for every
+command (`docs/json-schema.md`; examples in `tests/golden/`). Text output is
+an aligned table that moves reasons under each row when space is short and
+switches to a list under 80 columns; colour only on a terminal without
+`NO_COLOR`.
+
+| Exit code | Meaning |
 |---|---|
-| ngspice | batch RC transient; v(out) from `wrdata` within 1% of 5(1-e^-t/τ) at 1 and 2 ms |
-| codemodels | `codemodel ghdl.cm` in the resolved build (judged from the output: `codemodel` exits 0 even on failure); load `ivlng.so` (ivlng.vpi cannot be loaded alone) |
-| ghdl | `ghdl -a`, `gcc -c stub.c`, `ghdl -e -Wl,stub.o`: how NGHDL links ghdlserver.o; mcode cannot |
-| verilator | NgVeri's flags, then `make -f Vcounter.mk Vcounter__ALL.a` |
-| icarus | iverilog + vvp under eSim's `LD_LIBRARY_PATH`; load libvvp |
-| kicad | `kicad-cli sch export netlist --format kicadxml` on a one-resistor schematic |
-| python | the venv's PyQt6 imports |
+| 0 | all OK (TOO_NEW counts as OK: it is a warning) / done / nothing to do |
+| 1 | problems found, updates available (`check-updates`), or a tool still not healthy after install or update |
+| 2 | usage error, invalid manifest |
+| 3 | a change failed; this run's config edits were rolled back |
+| 4 | refused: not an install target, root without `--allow-root`, no terminal without `--yes`, or declined |
 
-`esimtm verify` shows them; `status --deep` turns a failed check into BROKEN
-with the check's message; `install` runs the profile's checks afterwards.
-All seven take about 2 s on the reference image (`status --deep` 1-3 s).
+## 12. Evaluation
 
-**Gate 7** (`eval/gate7/results.md`): H0, H1 and F1-F15, each in a fresh
-container. Every check passes on H0, H1 and the three faults that break no
-flow (F7, F9, F14); on each of the 12 flow-breaking faults the matching check
-fails (F1 and F10 remove the tool, so the check reports it could not run).
-With `--deep`, esimtm reports a non-OK tool on all 12, matching the oracle's
-broken flows; eSim's doctor flags 6 of the 12. The check code was then
-tagged `checks-frozen`; later changes go to `docs/check-changes.md`.
+### 12.1 Ground truth: the oracle
 
-## 10. Testing strategy
+`eval/oracle.sh` runs eSim's real flows headless in a reference container:
+simulation (two eSim example circuits, values within 1% of the healthy
+run), NGHDL (load `ghdl.cm`, build and simulate a VHDL inverter as the NGHDL
+GUI does), d_cosim (a counter through iverilog and ivlng), NgVeri (eSim's
+`ModelGeneration` builds a Verilog flip-flop), KiCad (netlist export of an
+example schematic) and the GUI (the venv imports, then `esim` runs offscreen
+for 12 s). It never imports esimtm and never runs eSim's doctor.
+
+The **development set** is 17 cases in `eval/faults/`: two healthy (H0, and
+H1 with an extra harmless ngspice copy) and 15 faults, each reproducing a
+failure mode documented in eSim's installer or code. 12 of the faults break
+at least one flow; F7 (KiCad 10), F9 (stale `eSim_HOME`) and F14 (an old
+library-table row) break none and so test for false alarms.
+
+### 12.2 Detection on the development set
+
+Every checker ran on every case **3 times, each in a fresh container**,
+scored against the oracle (`eval/score.py`; results in
+`eval/results/dev.md`, rerun with `eval/run_eval.sh`). *Caught* means the
+culprit tool was flagged with the right cause (for F8 the reason must name
+the lost `NGHDL_HOME`); *vague* means something else was flagged; a crash is
+never a detection. No case gave different results across the 3 runs.
+
+| Checker | Caught (of 12) | Vague | Missed | False alarms (of 5) |
+|---|---|---|---|---|
+| B0 naive: `which` + `--version` + manifest minimum | 4 | 7 | 1 | 5 |
+| B1 the 2025 intern tool's detection rules (re-implemented approximation) | 1 | 0 | 11 | 0 |
+| B2 eSim's own `esim --doctor` | 5 | 1 | 6 | 0 |
+| **esimtm `status --deep`** | **12** | **0** | **0** | **0** |
+| esimtm `status` (no use-emulating checks) | 12 | 0 | 0 | 0 |
+| esimtm, gap rules G1-G7 off | 11 | 1 | 0 | 0 |
+| esimtm, gap rules off and no checks | 5 | 1 | 6 | 0 |
+| esimtm, provenance off | 11 | 1 | 0 | 0 |
+| esimtm with the doctor adapter | 12 | 0 | 0 | 0 |
+
+What the ablations show: the gap rules and the use-emulating checks each
+catch these faults on their own; with both off, esimtm falls to the
+doctor's level (5 of 12). Without the gap rules or without provenance,
+esimtm still flags F8's ngspice but no longer names the lost `NGHDL_HOME`,
+so the cause is wrong. B0's five false alarms all come from "iverilog not on
+PATH", which is normal on a working eSim install. B1 is re-implemented from
+`github.com/Autumn-21/eSim-Tool-Manager` (`Ubuntu-Standalone/`, file:line
+cited in `eval/baselines/b1.py`) because that tool is a GUI; it re-checks
+only ngspice and KiCad live and reads the rest from a state file written at
+install time.
+
+### 12.3 Repair, idempotency and install
+
+For every flow-breaking fault, `esimtm install --profile full --yes` ran in
+a fresh container, then the oracle, then a second install:
+
+- **10 of 12 repaired**: the oracle passes every flow afterwards. Most take
+  4-40 s; F1, F5, F11 and F12 take about 2 minutes because eSim's
+  simulator is rebuilt.
+- **F2 and F6 are not repaired, by design**: the culprit is a file no
+  package owns (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm
+  names it as a manual step and leaves it; install exits 1.
+- **Every second install planned nothing** and every action was logged once.
+
+From an empty machine (`eval/install/results.md`): the analog profile in
+4 min 30 s on Ubuntu 24.04 (Gate 6) and 5 min 14 s on 26.04, the full
+profile in 6 min 24 s on 24.04; afterwards the oracle's simulation and
+KiCad flows pass. About half of that is eSim's own simulator build.
+
+**Runtime** on a healthy machine (median of 5): `esimtm status` 0.7 s,
+`esimtm status --deep` 1.5 s.
+
+### 12.4 Held-out faults
+
+Six further faults (`eval/faults/heldout/HO1-HO6`), each from a public
+report of a real eSim failure not covered by F1-F15, ran once in fresh
+containers with every checker, then the oracle:
+
+| Fault | Report | Oracle | esimtm `--deep` | eSim doctor |
+|---|---|---|---|---|
+| HO1 stale `~/.nghdl` after reinstalling elsewhere | [eSim issue 229](https://github.com/FOSSEE/eSim/issues/229) | breaks dcosim, nghdl, ngveri | caught | caught |
+| HO2 `ngspice` not on PATH, build intact | [Spoken Tutorial forum 1896](https://forums.spoken-tutorial.org/question/1896/bash-ngspice-command-not-found/) | breaks nothing | quiet (correct) | quiet |
+| HO3 temp directory not writable | [eSim issue 261](https://github.com/FOSSEE/eSim/issues/261) | oracle cannot run: no ground truth | not scored | not scored |
+| HO4 no gcc on PATH | [eSim issue 648](https://github.com/FOSSEE/eSim/issues/648) | breaks nghdl, ngveri | caught | caught |
+| HO5 hdlparse missing from eSim's venv | [eSim PR 584](https://github.com/FOSSEE/eSim/pull/584) | breaks ngveri | **missed** | missed |
+| HO6 GHDL not installed | [FOSSEE forum 1462](https://forums.fossee.in/question/1462/) | breaks nghdl | caught | caught |
+
+On the four scored faults esimtm caught 3 and missed 1, with no false alarm
+on HO2; eSim's doctor also caught 3 of 4; B0 caught 3 with a false alarm on
+HO2. The miss, HO5, is real: esimtm checks the venv's PyQt6 imports but not
+eSim's pip packages, and `hdlparse` is one of them.
+
+**Caveats, stated plainly.** These faults were chosen after the
+`checks-frozen` tag, but by the same author who wrote esimtm, from public
+reports, and each is a Linux reconstruction of its report (the script
+header says how close). The culprit each checker had to name was fixed in
+`eval/score.py` before the first run. That is weaker than faults written by
+someone who never saw esimtm, so the held-out results are reported apart
+from the development set and with one run each. For HO6 the forum page
+could not be fetched when the fault was written, and its error text comes
+from a search engine's copy.
+
+## 13. Testing
 
 - **Recorded machines.** `tools/capture_fixtures.py` records command output
-  from the reference images. That includes the exact commands the probes
-  run, by absolute path. `tests/corpus.py` rebuilds a FakeFS and FakeRunner
-  from a directory of captures. Unit tests then run the real pipeline
-  against real tool output, offline and in seconds.
-- **Specification tests.** `tests/test_versions.py` (88 cases);
-  `debian_compare` must agree with real `dpkg --compare-versions` on 5,000
-  seeded random pairs (`eval/dpkg_differential.py`, generated inside Ubuntu
-  24.04).
-- **Truth tables.** One machine per classifier state, and one test per
-  doctor gap (G1-G7), compared with the saved real doctor reports.
-- **Golden output.** CLI text and JSON for 5 recorded machines
-  (`tests/golden/`).
-- **Plans and installs.** Golden plans for 15 machines (the empty images,
-  the healthy image, faults F2-F15 and KiCad 10, `tests/golden/plan/`);
-  executor tests check the exact argv with FakeRunner; install-flow tests
-  cover refusals, confirmation, fallback, failure and rollback. Real installs
-  run in fresh containers (`eval/run_install.sh`, `eval/install_matrix.py`).
-- **Docker gates.** Tests marked `docker` run the real code in fresh
-  containers: the doctor adapter in full-24.04, Gate 3 (`make gate3`), and
-  the CLI demo (`make demo`, outputs in `docs/demo/`).
-- **Coverage.** 99% branch coverage of `src/esimtm` (`make cov`).
+  from the reference images, including the exact commands the probes run.
+  `tests/corpus.py` rebuilds a fake machine from those captures, so unit
+  tests run the real pipeline on real tool output, offline, in seconds.
+- **Specifications.** `tests/test_versions.py`, including agreement with real
+  `dpkg --compare-versions` on 5,000 seeded random pairs.
+- **Truth tables.** One machine per classifier state; one test per doctor gap.
+- **Golden output.** CLI text and JSON (`tests/golden/`) and plans for 15
+  machines (`tests/golden/plan/`).
+- **Executors.** Exact argv with FakeRunner; refusals, confirmation, fallback,
+  failure and rollback of `install`, `config` and `update`.
+- **Gates in Docker.** `make gate3` (real probes in 4 images and 7 faults;
+  88 of 88 tool states as written down beforehand), `make gate7` (the
+  checks on every fault), `make demo`, and the evaluation (`eval/run_eval.sh`).
+- **Numbers.** 445 tests pass (`make test`), plus 18 Docker tests
+  (`make test-docker`); branch coverage of `src/esimtm` is 96% (`make cov`).
 
-Images: `docker/*.Dockerfile`, pinned to eSim commit
-`d86c1891b4e1aced7ce84b910d6fba17025bd87c` (2.6).
+The reference images are `docker/*.Dockerfile`: empty Ubuntu 24.04 and
+26.04, an analog-only 24.04 and a full eSim 2.6 install made by eSim's own
+installer.
 
-## 11. Limitations
+## 14. Limitations
 
-- Repairs that need a file deleted that no package owns (eval F2's
-  `/usr/local/bin/ghdl`, F6's Verilator 4) are left to the user, by design.
-- Rollback covers esimtm's own config edits. Packages apt already
-  installed before a failure stay installed, as with apt itself.
-- Installing ngspice and Icarus needs an eSim tree (found, or given with
-  `--esim-home`), because they come from eSim's own installer.
-- The checks exercise each tool on a tiny input. They are not eSim's full
-  flows: a fault that only shows on large designs would pass them.
-- The truncation check catches a cut-short code model, not a corrupted one
-  of full length.
-- One eval fault is emulated: F6's Verilator 4 is a shim that prints a real
-  4.038 banner. F2 uses Ubuntu's mcode binary, not an old source build.
-- Only Ubuntu 24.04 and 26.04 are install targets. 23.04 and 25.04 are
-  detect-only, and anything else is read-only.
-- Inside Docker on a WSL2 host, the WSL kernel is visible, so containers
-  report "WSL".
+- **F2 and F6 stay manual by design.** esimtm never deletes a file no package
+  owns, so a stray `/usr/local/bin/ghdl` or Verilator 4 is reported with the
+  exact path to remove, not removed.
+- **No check of eSim's pip packages** (`hdlparse`, `watchdog`, `volare`,
+  `sandpiper-saas`). The held-out fault HO5 is missed because of this.
+- **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
+  empty image; 23.04 and 25.04 are detect-only; other systems are read-only.
+  Windows and macOS are out of scope.
+- **The KiCad GUI is not exercised.** The KiCad check and the oracle use
+  `kicad-cli` netlist export only; symbol libraries in the schematic editor
+  are not tested (F14 breaks no tested flow for this reason).
+- **The checks are small.** They use each tool on a tiny input; a fault that
+  only appears on large designs would pass them.
+- **Rollback covers config edits**, not apt: packages installed before a
+  failure stay installed, as with apt itself.
+- **ngspice and Icarus need an eSim tree** to be (re)built, because they come
+  from eSim's own installer (found automatically, or given with `--esim-home`).
+- **Some faults are emulated**: F6's Verilator 4 is a shim with a real 4.038
+  banner; the held-out faults are reconstructions of their reports.
+- **Same-author evaluation**: the development faults, the held-out faults and
+  the tool share an author (section 12.4).
 
-## 12. Next phases
+## 15. Future work
 
-8-11. Further evaluation on the fault matrix, documentation, the optional
-   video, submission.
+- **Report the doctor gaps upstream after submission** (D10), starting with
+  G1: one line in `ToolchainCheck._check_ghdl` (search the whole
+  `ghdl --version` output for the backend) fixes the mcode miss for every
+  eSim user. G3-G7 have small, separate fixes, and esimtm's checks show what
+  each would test.
+- A check for eSim's pip packages in the venv (closes HO5).
+- A held-out set written by someone who has not seen esimtm.
+- A GUI-level KiCad check (symbol libraries).
+- Windows: read-only detection first (D9).
 
-Decisions are recorded in `docs/decisions.md` (D1-D15).
+## Appendix: where things are
+
+| Path | What |
+|---|---|
+| `src/esimtm/` | the tool |
+| `manifests/esim-2.6.toml` | what eSim 2.6 needs, with citations |
+| `docs/decisions.md` | decisions D1-D17 |
+| `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
+| `docs/json-schema.md` | the JSON output |
+| `docs/walkthrough-*.md` | how each part works, with a traced example |
+| `docs/demo/` | real command output from the reference images |
+| `eval/` | oracle, faults, gates, baselines and the evaluation |
+| `fixtures/` | recorded command output from the reference images |
+| `docker/` | the reference images |
