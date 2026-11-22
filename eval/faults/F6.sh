@@ -6,7 +6,8 @@
 #         exists for noble. The shim prints a real Verilator 4.038 --version line and
 #         refuses every other invocation with an error, standing in for v4 failing on a
 #         v5 build.
-#         TODO(verify) with a real 4.x build in a later phase.
+#         Not verified with a real 4.x build (none is packaged for 24.04); the gate
+#         results for F6 rest on this emulation.
 set -eu
 shim=$(mktemp)
 cat > "$shim" <<'SHIM'

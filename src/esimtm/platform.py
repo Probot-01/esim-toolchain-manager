@@ -34,6 +34,9 @@ except ImportError:  # pragma: no cover - not reachable on Linux
     fcntl = None  # type: ignore[assignment]
 
 INSTALL_RELEASES = ("24.04", "26.04")
+# Installs are tested on x86_64 only: the manifest's package lists, the apt code-model
+# path (/usr/lib/x86_64-linux-gnu/ngspice) and eSim's simulator build were measured there.
+INSTALL_ARCHES = ("x86_64", "amd64")
 DETECT_ONLY_RELEASES = ("23.04", "25.04")
 OS_RELEASE_PATHS = ("etc/os-release", "usr/lib/os-release")
 DPKG_LOCK = "var/lib/dpkg/lock-frontend"
@@ -67,7 +70,23 @@ class PlatformInfo:
 
     @property
     def can_install(self) -> bool:
-        return self.support is Support.INSTALL
+        return self.support is Support.INSTALL and self.arch in INSTALL_ARCHES
+
+    def install_refusal(self, what: str = "install") -> str | None:
+        """Why ``what`` (install, update) may not change this machine, or None if it may."""
+        if self.support is not Support.INSTALL:
+            osr = self.os
+            where = (osr.pretty_name or f"{osr.id} {osr.version_id}") if osr else "this OS"
+            return (
+                f"{what} is not supported on {where} ({self.support.value}); esimtm installs on"
+                " Ubuntu 24.04 and 26.04 only. `esimtm status` still works here."
+            )
+        if self.arch not in INSTALL_ARCHES:
+            return (
+                f"{what} is tested on x86_64 only, and this machine is {self.arch};"
+                " `esimtm status` still works here."
+            )
+        return None
 
 
 def parse_os_release(text: str) -> OsRelease:

@@ -37,4 +37,13 @@ ngspice-nghdl: OK
   reason: eSim's NGHDL build ([NGHDL] NGHDL_HOME)
 
 8 tools: 7 OK, 1 with problems: ghdl WRONG_VARIANT.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ghdl is WRONG_VARIANT
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
 Run `esimtm doctor` for next steps.

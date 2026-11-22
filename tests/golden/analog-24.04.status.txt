@@ -17,4 +17,13 @@ iverilog       MISSING  -        -                   iverilog not found (looked 
 ngspice-nghdl  MISSING  -        -                   ngspice-nghdl not found (looked at: PATH (ngspice))
 
 8 tools: 4 OK, 4 with problems: python-pyqt6 MISSING, ghdl BROKEN, iverilog MISSING, ngspice-nghdl MISSING.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is MISSING
+  Verilog Verifier                 NOT READY: iverilog is MISSING
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is BROKEN
+  KiCad schematic to netlist       ready
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
 Run `esimtm doctor` for next steps.

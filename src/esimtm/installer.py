@@ -66,11 +66,7 @@ def cmd_plan(args: argparse.Namespace, manifest: Manifest, host: Host, snap: Sna
 def _refusal(args: argparse.Namespace, host: Host) -> str | None:
     p = host.platform
     if not p.can_install:
-        where = f"{p.os.pretty_name or p.os.id + ' ' + p.os.version_id}" if p.os else "this OS"
-        return (
-            f"install is not supported on {where} ({p.support.value}); esimtm installs on"
-            " Ubuntu 24.04 and 26.04 only. `esimtm status` still works here."
-        )
+        return p.install_refusal("install")
     if p.root and not args.allow_root:
         return (
             "refusing to run as root: eSim's files belong in your own home directory"

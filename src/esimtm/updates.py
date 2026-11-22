@@ -510,7 +510,7 @@ def cmd_check(args, argv, manifest, host, snapshot, out) -> int:
 def _refusal(args, host: Host) -> str | None:
     p = host.platform
     if not p.can_install:
-        return f"update is not supported on this platform ({p.support.value})"
+        return p.install_refusal("update")
     if p.root and not args.allow_root:
         return "refusing to run as root (esimtm calls sudo itself), or pass --allow-root"
     if not args.yes and not args.dry_run and not host.tty:

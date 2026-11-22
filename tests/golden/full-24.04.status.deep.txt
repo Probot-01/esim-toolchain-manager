@@ -22,6 +22,15 @@ ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
 
 8 tools: 8 OK.
 
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+
 Use-emulating checks:
 CHECK       TOOL           RESULT     TIME  MESSAGE
 ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V

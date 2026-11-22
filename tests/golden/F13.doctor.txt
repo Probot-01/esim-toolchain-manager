@@ -17,6 +17,15 @@ ngspice-nghdl  OK      45       ~/nghdl-simulator/install_dir/bin/ngspice  eSim'
 
 8 tools: 7 OK, 1 with problems: python-pyqt6 BROKEN.
 
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         NOT READY: python-pyqt6 is BROKEN
+
 eSim's own doctor (src/maker/ToolchainCheck.py):
   13 checks, 0 failed.
 

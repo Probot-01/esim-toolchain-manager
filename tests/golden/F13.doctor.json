@@ -135,6 +135,87 @@
   },
   "esimtm_version": "0.1.0",
   "exit_code": 1,
+  "flows": [
+    {
+      "blocked_by": [],
+      "flow": "simulation",
+      "label": "ngspice simulation",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "ngspice-nghdl"
+      ]
+    },
+    {
+      "blocked_by": [],
+      "flow": "verifier",
+      "label": "Verilog Verifier",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "iverilog"
+      ]
+    },
+    {
+      "blocked_by": [],
+      "flow": "dcosim",
+      "label": "d_cosim (Icarus) co-simulation",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "ngspice-nghdl",
+        "iverilog"
+      ]
+    },
+    {
+      "blocked_by": [],
+      "flow": "ngveri",
+      "label": "NgVeri (Verilator) models",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "ngspice-nghdl",
+        "verilator",
+        "make",
+        "gcc"
+      ]
+    },
+    {
+      "blocked_by": [],
+      "flow": "nghdl",
+      "label": "NGHDL (GHDL) VHDL co-simulation",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "ngspice-nghdl",
+        "ghdl",
+        "make",
+        "gcc"
+      ]
+    },
+    {
+      "blocked_by": [],
+      "flow": "kicad",
+      "label": "KiCad schematic to netlist",
+      "ready": true,
+      "reason": "all its tools are OK",
+      "tools": [
+        "kicad"
+      ]
+    },
+    {
+      "blocked_by": [
+        "python-pyqt6"
+      ],
+      "flow": "gui",
+      "label": "eSim GUI",
+      "ready": false,
+      "reason": "python-pyqt6 is BROKEN",
+      "tools": [
+        "python-pyqt6"
+      ]
+    }
+  ],
   "manifest": {
     "esim_version": "2.6",
     "path": "esim-2.6.toml"

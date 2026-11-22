@@ -13,3 +13,12 @@ iverilog       OK     14.0     ~/nghdl-simulator/iverilog/bin/iverilog    eSim's
 ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice  eSim's NGHDL build ([NGHDL] NGHDL_HOME)
 
 8 tools: 8 OK.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready

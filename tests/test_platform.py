@@ -152,3 +152,16 @@ def test_lock_probe_is_injectable(tmp_path):
 def test_detect_defaults_run_on_this_host():
     info = detect()  # reads the real host; only checks it does not crash
     assert isinstance(info.support, Support) and info.arch
+
+
+def test_install_needs_a_supported_release_and_x86_64(tmp_path):
+    info = run_detect(make_root(tmp_path, "ubuntu-24.04"))
+    assert info.can_install and info.install_refusal() is None
+    arm = run_detect(make_root(tmp_path, "ubuntu-24.04"), machine=lambda: "aarch64")
+    assert (
+        not arm.can_install and "x86_64 only, and this machine is aarch64" in arm.install_refusal()
+    )
+    other = run_detect(make_root(tmp_path / "f", "fedora-41"))
+    assert "not supported on Fedora" in other.install_refusal("update")
+    assert "update is not supported" in other.install_refusal("update")
+    assert "not supported on this OS" in run_detect(tmp_path / "none").install_refusal()

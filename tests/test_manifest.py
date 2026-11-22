@@ -151,3 +151,16 @@ def test_bad_profiles(extra, words):
     text = base.replace("schema = 0\n", "schema = 0\n" + extra, 1)
     with pytest.raises(ManifestError, match=__import__("re").escape(words)):
         loads(text)
+
+
+def test_every_tool_names_existing_use_emulating_checks():
+    from esimtm import verify
+
+    names = {name for name, _, _ in verify.CHECKS}
+    m = load_manifest()
+    for tool in m.tools.values():
+        listed = tool.get("verify_checks")
+        assert listed, f"{tool.name} lists no checks"
+        assert set(listed) <= names, (tool.name, listed)
+    covered = {c for t in m.tools.values() for c in t.get("verify_checks")}
+    assert covered == names  # every check belongs to some tool

@@ -60,6 +60,19 @@ digital = ["kicad", "ngspice-nghdl", "ghdl", "verilator", "iverilog", "make", "g
 full = ["kicad", "ngspice-nghdl", "ghdl", "verilator", "iverilog", "make", "gcc", "python-pyqt6"]
 
 # --------------------------------------------------------------------------
+# eSim flows and the tools each needs: the flow tags of eSim's doctor
+# (TC:41-57, each Check's `flows`), plus KiCad (KicadNetlister.py:285) and the GUI
+# (IE:869-884). `esimtm status` reports each flow as ready or not (plan C4).
+[flows]
+simulation = ["ngspice-nghdl"]                                   # TC:166
+verifier = ["iverilog"]                                          # TC:219, TC:230
+dcosim = ["ngspice-nghdl", "iverilog"]                           # TC:166, TC:194, TC:242
+ngveri = ["ngspice-nghdl", "verilator", "make", "gcc"]           # TC:166, TC:261, TC:271, TC:280
+nghdl = ["ngspice-nghdl", "ghdl", "make", "gcc"]                 # TC:166, TC:204, TC:307, TC:271, TC:280
+kicad = ["kicad"]                                                # src/kicadtoNgspice/KicadNetlister.py:285
+gui = ["python-pyqt6"]                                           # IE:869-884
+
+# --------------------------------------------------------------------------
 [tools.ngspice-nghdl]
 description = "eSim's own ngspice build (nghdl-simulator) with XSPICE, d_cosim/ivlng and ghdl.cm"
 binaries = ["ngspice"]                                  # TC:153 via CC:88-99
@@ -101,7 +114,7 @@ delegate_script = "nghdl/install-nghdl.sh --install"    # IE:1036
 build_configure = ["--enable-xspice", "--disable-debug", "--disable-maintainer-mode"]  # IN:339-345
 conflicts_apt = ["ngspice"]                             # IN:353 (apt ngspice is purged and replaced by the symlink)
 depends_on = ["verilator", "ghdl", "make", "gcc", "iverilog"]  # IN:533-536 order; Verilator include dir IN:317-318
-smoke_test = "TODO-smoke-ngspice"                       # placeholder (smoke tests come in a later phase)
+verify_checks = ["ngspice", "codemodels"]                      # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.ngspice-nghdl.limit_sources]
 min_version = "esim"                                    # CC:9, TC:192
@@ -131,7 +144,7 @@ tested_max = "9.x"                                      # D11: the newest series
 too_new_from = "10"                                     # D11: TOO_NEW warning only. eval F7: real KiCad 10.0.8 still passes every oracle flow (eval/oracle_truth.md, "Dropped faults")
 install_backend = "apt"                                 # IE:886-930
 depends_on = []
-smoke_test = "TODO-smoke-kicad"                         # placeholder (smoke tests come in a later phase)
+verify_checks = ["kicad"]                                      # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.kicad.limit_sources]
 min_version = "esim"                                    # IE:720-731
@@ -155,7 +168,7 @@ min_version = "5"                                       # IE:735-736 (22.04 refu
 tested_max = "5.032"                                    # D11: highest tested = 26.04 apt (docs/environment.md)
 install_backend = "apt"                                 # IN:188-189 (installed by the nghdl delegate)
 depends_on = []
-smoke_test = "TODO-smoke-verilator"                     # placeholder (smoke tests come in a later phase)
+verify_checks = ["verilator"]                                  # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.verilator.limit_sources]
 min_version = "esim"                                    # IE:735-736
@@ -190,7 +203,7 @@ compile_smoke = "ghdl -a t.vhdl && ghdl -e t"           # IN:204-213 (24.04 ghdl
 install_backend = "apt"                                 # IN:216-267 (installed by the nghdl delegate)
 depends_on = []
 backend_depends = { gcc = ["gcc"] }                     # D11: ghdl-gcc links with the system gcc; IN:258 installs ghdl-gcc as the 24.04 fallback
-smoke_test = "TODO-smoke-ghdl"                          # placeholder (smoke tests come in a later phase)
+verify_checks = ["ghdl"]                                       # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.ghdl.limit_sources]
 min_version = "esimtm-choice"                           # D11 (eSim states none)
@@ -231,7 +244,7 @@ tested_max = "14.0"                                     # D11: the source-built 
 install_backend = "delegate"                            # IN:366-430 (source build, configure --enable-libvvp IN:404)
 apt_fallback = ["iverilog"]                             # IN:428 (Verifier works, d_cosim does not)
 depends_on = ["make", "gcc"]                            # IN:403-414 (autoconf.sh, configure, make)
-smoke_test = "TODO-smoke-iverilog"                      # placeholder (smoke tests come in a later phase)
+verify_checks = ["icarus"]                                     # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.iverilog.limit_sources]
 requirement = "esim"                                    # CC:341-358
@@ -248,7 +261,7 @@ version_regex = '^GNU Make (\d+\.\d+(?:\.\d+)?)'        # fixture: analog-24.04/
 min_version = "none"                                    # D11
 install_backend = "apt"                                 # IN:182 ; IE:839 (build-essential)
 depends_on = []
-smoke_test = "TODO-smoke-make"                          # placeholder (smoke tests come in a later phase)
+verify_checks = ["verilator"]                                  # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.make.limit_sources]
 check = "esimtm-choice"                                 # D11
@@ -267,7 +280,7 @@ version_regex = '^gcc \(.*\) (\d+\.\d+\.\d+)'           # fixture: analog-24.04/
 min_version = "none"                                    # D11
 install_backend = "apt"                                 # IE:839 (build-essential), IN:182 (g++)
 depends_on = []
-smoke_test = "TODO-smoke-gcc"                           # placeholder (smoke tests come in a later phase)
+verify_checks = ["ghdl"]                                       # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.gcc.limit_sources]
 check = "esimtm-choice"                                 # D11
@@ -304,7 +317,7 @@ pip_pins = ["watchdog>=3.0",
             "volare>=0.20.6,<0.21"]                     # IE:88-93 (each optional, failure only warns IE:862-866)
 install_backend = "apt"                                 # IE:830-867 (apt + venv + pip pins), IE:869-884 (Qt)
 depends_on = []
-smoke_test = "TODO-smoke-pyqt6"                         # placeholder (smoke tests come in a later phase)
+verify_checks = ["python"]                                     # use-emulating checks that exercise it (src/esimtm/verify)
 
 [tools.python-pyqt6.limit_sources]
 check = "esimtm-choice"                                 # D11

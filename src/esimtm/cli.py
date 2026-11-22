@@ -48,6 +48,7 @@ from dataclasses import dataclass, field
 from typing import Any, TextIO
 
 from esimtm import __version__, classifier
+from esimtm import flows as flows_mod
 from esimtm.advice import next_step
 from esimtm.classifier import State, ToolState
 from esimtm.doctor_adapter import Adapter, run_doctor
@@ -274,8 +275,18 @@ def _checks_section(snap: Snapshot, width: int) -> list[str]:
     return ["", "Use-emulating checks:", verify.render_checks(snap.checks, width).rstrip("\n")]
 
 
+def _flows(snap: Snapshot) -> list:
+    return flows_mod.readiness(snap.manifest.flows, snap.states)
+
+
+def _flows_section(snap: Snapshot) -> list[str]:
+    rendered = flows_mod.render(_flows(snap))
+    return ["", *rendered] if rendered else []
+
+
 def render_status(snap: Snapshot, width: int, color: bool) -> str:
     lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap)]
+    lines += _flows_section(snap)
     lines += _checks_section(snap, width)
     if snap.problems:
         lines.append("Run `esimtm doctor` for next steps.")
@@ -283,7 +294,8 @@ def render_status(snap: Snapshot, width: int, color: bool) -> str:
 
 
 def render_doctor(snap: Snapshot, width: int, color: bool) -> str:
-    lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap), ""]
+    lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap)]
+    lines += [*_flows_section(snap), ""]
     adapter = snap.adapter
     lines.append("eSim's own doctor (src/maker/ToolchainCheck.py):")
     if adapter is None or not adapter.available:
@@ -365,6 +377,7 @@ def snapshot_json(snap: Snapshot, command: str, manifest_label: str) -> dict[str
             "healthy": len(snap.states) - len(snap.problems),
             "problems": [s.tool for s in snap.problems],
         },
+        "flows": flows_mod.to_json(_flows(snap)),
         "notes": list(snap.notes),
         "exit_code": snap.exit_code,
     }
@@ -508,6 +521,14 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
     if args.command is None:
         parser.print_help(out)
         return EXIT_OK
+    if host is None and os.name == "nt":  # D9: Windows is out of scope; say so plainly
+        print(
+            "esimtm: Windows is not supported. esimtm manages eSim's toolchain on Ubuntu"
+            " 24.04 and 26.04; on Windows use eSim's own Windows installer, or run esimtm"
+            " inside WSL2 with Ubuntu.",
+            file=sys.stderr,
+        )
+        return EXIT_REFUSED
     host = host or Host.real()
     if args.command == "log":
         return _cmd_log(args, host, out)

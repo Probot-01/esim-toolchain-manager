@@ -234,3 +234,23 @@ def test_next_step_for_every_state():
 def test_real_host_defaults(monkeypatch):
     host = cli.Host.real()
     assert host.columns > 0 and isinstance(host.color, bool)
+
+
+def test_windows_is_refused_with_a_clear_message(monkeypatch, capsys):
+    monkeypatch.setattr(cli.os, "name", "nt")
+    assert cli.main(["status"]) == cli.EXIT_REFUSED
+    assert "Windows is not supported" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as exc:  # --version still answers
+        cli.main(["--version"])
+    assert exc.value.code == 0
+
+
+def test_old_python_gets_a_clear_message():
+    import subprocess
+    import sys
+
+    code = ("import sys; sys.version_info = (3, 10, 9, 'final', 0); "
+            "sys.path.insert(0, 'src'); import esimtm")  # fmt: skip
+    root = Path(__file__).resolve().parent.parent
+    proc = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True)
+    assert proc.returncode == 1 and "needs Python 3.11 or newer; this is Python 3.10" in proc.stderr

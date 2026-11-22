@@ -11,6 +11,106 @@
   },
   "esimtm_version": "0.1.0",
   "exit_code": 1,
+  "flows": [
+    {
+      "blocked_by": [
+        "ngspice-nghdl"
+      ],
+      "flow": "simulation",
+      "label": "ngspice simulation",
+      "ready": false,
+      "reason": "ngspice-nghdl is MISSING",
+      "tools": [
+        "ngspice-nghdl"
+      ]
+    },
+    {
+      "blocked_by": [
+        "iverilog"
+      ],
+      "flow": "verifier",
+      "label": "Verilog Verifier",
+      "ready": false,
+      "reason": "iverilog is MISSING",
+      "tools": [
+        "iverilog"
+      ]
+    },
+    {
+      "blocked_by": [
+        "ngspice-nghdl",
+        "iverilog"
+      ],
+      "flow": "dcosim",
+      "label": "d_cosim (Icarus) co-simulation",
+      "ready": false,
+      "reason": "ngspice-nghdl is MISSING; iverilog is MISSING",
+      "tools": [
+        "ngspice-nghdl",
+        "iverilog"
+      ]
+    },
+    {
+      "blocked_by": [
+        "ngspice-nghdl",
+        "verilator",
+        "make",
+        "gcc"
+      ],
+      "flow": "ngveri",
+      "label": "NgVeri (Verilator) models",
+      "ready": false,
+      "reason": "ngspice-nghdl is MISSING; verilator is MISSING; make is MISSING; gcc is MISSING",
+      "tools": [
+        "ngspice-nghdl",
+        "verilator",
+        "make",
+        "gcc"
+      ]
+    },
+    {
+      "blocked_by": [
+        "ngspice-nghdl",
+        "ghdl",
+        "make",
+        "gcc"
+      ],
+      "flow": "nghdl",
+      "label": "NGHDL (GHDL) VHDL co-simulation",
+      "ready": false,
+      "reason": "ngspice-nghdl is MISSING; ghdl is MISSING; make is MISSING; gcc is MISSING",
+      "tools": [
+        "ngspice-nghdl",
+        "ghdl",
+        "make",
+        "gcc"
+      ]
+    },
+    {
+      "blocked_by": [
+        "kicad"
+      ],
+      "flow": "kicad",
+      "label": "KiCad schematic to netlist",
+      "ready": false,
+      "reason": "kicad is MISSING",
+      "tools": [
+        "kicad"
+      ]
+    },
+    {
+      "blocked_by": [
+        "python-pyqt6"
+      ],
+      "flow": "gui",
+      "label": "eSim GUI",
+      "ready": false,
+      "reason": "python-pyqt6 is MISSING",
+      "tools": [
+        "python-pyqt6"
+      ]
+    }
+  ],
   "manifest": {
     "esim_version": "2.6",
     "path": "esim-2.6.toml"
