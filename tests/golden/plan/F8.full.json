@@ -44,6 +44,7 @@
         "pip": [],
         "ppa": null,
         "purge": [],
+        "quarantine": null,
         "reason": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed",
         "tools": [
           "ngspice-nghdl"

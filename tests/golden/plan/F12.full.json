@@ -24,6 +24,7 @@
         "pip": [],
         "ppa": null,
         "purge": [],
+        "quarantine": null,
         "reason": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice",
         "tools": [
           "ngspice-nghdl"
