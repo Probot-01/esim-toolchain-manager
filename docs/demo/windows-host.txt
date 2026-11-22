@@ -1,0 +1,136 @@
+# esimtm read-only commands on a real Windows host (no eSim installed; nothing was installed)
+# 2026-11-22 Microsoft Windows NT 10.0.26200.0, Python 3.13.9
+
+$ esimtm status
+note: no eSim install found (looked at --esim-home, %ESIM_HOME%, ~/.esim/config.ini eSim_HOME and C:\FOSSEE\eSim)
+esimtm 0.1.0, manifest for eSim 2.6
+Windows 11 (build 26200), AMD64, support: install
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH
+ngspice-nghdl  MISSING  -        -
+               ngspice-nghdl not found (looked at: PATH)
+kicad          MISSING  -        -
+               kicad not found (looked at: PATH)
+verilator      MISSING  -        -
+               verilator not found (looked at: PATH)
+ghdl           MISSING  -        -
+               ghdl not found (looked at: PATH)
+iverilog       MISSING  -        -
+               iverilog not found (looked at: C:\Program Files\iverilog\bin\iverilog.exe, C:\Program
+               Files (x86)\iverilog\bin\iverilog.exe, C:\iverilog\bin\iverilog.exe)
+make           OK       4.4      %USERPROFILE%\Desktop\compilerr\ucrt64\bin\mingw32-make.exe
+               found on PATH
+gcc            OK       13.1.0   %USERPROFILE%\Desktop\compilerr\ucrt64\bin\gcc.exe
+               found on PATH
+python-pyqt6   MISSING  -        -
+               python-pyqt6 not found (looked at: PATH)
+
+8 tools: 2 OK, 6 with problems: ngspice-nghdl MISSING, kicad MISSING, verilator MISSING, ghdl MISSING, iverilog MISSING, python-pyqt6 MISSING.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is MISSING
+  Verilog Verifier                 NOT READY: iverilog is MISSING
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
+  NgVeri (Verilator) models        NOT READY: verilator is MISSING; python-pyqt6 is MISSING
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING
+  KiCad schematic to netlist       NOT READY: kicad is MISSING
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
+Run `esimtm doctor` for next steps.
+[exit 1]
+
+$ esimtm doctor
+note: no eSim install found (looked at --esim-home, %ESIM_HOME%, ~/.esim/config.ini eSim_HOME and C:\FOSSEE\eSim)
+esimtm 0.1.0, manifest for eSim 2.6
+Windows 11 (build 26200), AMD64, support: install
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH
+ngspice-nghdl  MISSING  -        -
+               ngspice-nghdl not found (looked at: PATH)
+kicad          MISSING  -        -
+               kicad not found (looked at: PATH)
+verilator      MISSING  -        -
+               verilator not found (looked at: PATH)
+ghdl           MISSING  -        -
+               ghdl not found (looked at: PATH)
+iverilog       MISSING  -        -
+               iverilog not found (looked at: C:\Program Files\iverilog\bin\iverilog.exe, C:\Program
+               Files (x86)\iverilog\bin\iverilog.exe, C:\iverilog\bin\iverilog.exe)
+make           OK       4.4      %USERPROFILE%\Desktop\compilerr\ucrt64\bin\mingw32-make.exe
+               found on PATH
+gcc            OK       13.1.0   %USERPROFILE%\Desktop\compilerr\ucrt64\bin\gcc.exe
+               found on PATH
+python-pyqt6   MISSING  -        -
+               python-pyqt6 not found (looked at: PATH)
+
+8 tools: 2 OK, 6 with problems: ngspice-nghdl MISSING, kicad MISSING, verilator MISSING, ghdl MISSING, iverilog MISSING, python-pyqt6 MISSING.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is MISSING
+  Verilog Verifier                 NOT READY: iverilog is MISSING
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
+  NgVeri (Verilator) models        NOT READY: verilator is MISSING; python-pyqt6 is MISSING
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING
+  KiCad schematic to netlist       NOT READY: kicad is MISSING
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
+
+eSim's own doctor (src/maker/ToolchainCheck.py):
+  not available: not run. esimtm's own checks above still apply.
+
+Next steps:
+  - ngspice-nghdl: Run `esimtm install --profile full` (it stages eSim's own pinned file), or
+    install eSim with its Windows installer.
+  - kicad: Run `esimtm install --profile full` (it stages eSim's own pinned file), or install eSim
+    with its Windows installer.
+  - verilator: Install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer; it
+    provides gcc, make, Verilator and GHDL.
+  - ghdl: Install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer; it
+    provides gcc, make, Verilator and GHDL.
+  - iverilog: Run `esimtm install --profile full` (it stages eSim's own pinned file), or install
+    eSim with its Windows installer.
+  - python-pyqt6: Run `esimtm install --profile full` (it stages eSim's own pinned file), or
+    install eSim with its Windows installer.
+[exit 1]
+
+$ esimtm verify
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  skipped    0.0s  ngspice-nghdl is not installed
+codemodels  ngspice-nghdl  skipped    0.0s  ngspice-nghdl is not installed
+ghdl        ghdl           skipped    0.0s  ghdl is not installed
+verilator   verilator      skipped    0.0s  verilator is not installed
+icarus      iverilog       skipped    0.0s  iverilog is not installed
+kicad       kicad          skipped    0.0s  kicad is not installed
+python      python-pyqt6   skipped    0.0s  python-pyqt6 is not installed
+
+0 of 7 checks passed.
+[exit 0]
+
+$ esimtm config show
+%USERPROFILE%\.esim\config.ini  (does not exist)
+%USERPROFILE%\.nghdl\config.ini  (does not exist)
+  (eSim's Windows bootstrap rewrites both files at every launch, windows_bootstrap.py:60-160)
+
+Environment overrides eSim reads first (CosimConfig):
+  none set
+[exit 0]
+
+$ esimtm check-updates
+TOOL           STATUS            INSTALLED   ESIM PIN            
+ngspice-nghdl  not-installed     -           45.2                
+               `esimtm install` stages eSim's pin 45.2
+kicad          not-installed     -           9.0.3               
+               `esimtm install` stages eSim's pin 9.0.3
+verilator      not-managed       -           -                   
+               from eSim's HDL-toolchain component (MSYS2); updated with eSim's installer
+ghdl           not-managed       -           -                   
+               from eSim's HDL-toolchain component (MSYS2); updated with eSim's installer
+iverilog       not-installed     -           v12-20220611        
+               `esimtm install` stages eSim's pin v12-20220611
+make           not-managed       4.4         -                   
+               from eSim's HDL-toolchain component (MSYS2); updated with eSim's installer
+gcc            not-managed       13.1.0      -                   
+               from eSim's HDL-toolchain component (MSYS2); updated with eSim's installer
+python-pyqt6   not-installed     -           3.12.10             
+               `esimtm install` stages eSim's pin 3.12.10
+[exit 0]

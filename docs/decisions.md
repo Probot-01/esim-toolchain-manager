@@ -54,8 +54,8 @@ New decisions get the next number; superseded ones stay, marked as such.
 
 - Status: accepted, 2026-11-21
 - Read-only Windows detection only if time allows.
-- Outcome: not built. On Windows esimtm prints that Windows is not supported
-  and exits 4, instead of failing on the first Linux-only command.
+- Outcome: not built as read-only detection; superseded by D21 (full Windows
+  support on the `windows-support` branch).
 
 ## D10 — Upstream contribution
 
@@ -242,3 +242,17 @@ git -C ~/refs/eSim checkout d86c1891b4e1aced7ce84b910d6fba17025bd87c
   development set (all from F1, F8, F11 and F12). Per component it calls none,
   and still catches all 51 broken flows. Because the change was made knowing
   those 24 cases, the after count is reported as such.
+
+## D21 — Ubuntu and Windows
+
+- Status: accepted, 2026-11-22 (Saad: "keep ubuntu + windows"; no macOS)
+- Windows 10/11 x64 is an install target. esimtm follows eSim's own Windows
+  layout (`docs/windows-notes.md`): it checks the bundled tree, stages
+  missing pieces from eSim's pinned `deps-manifest.json` with SHA-256
+  verification, and manages user-level `ESIM_*` overrides in the registry
+  with snapshots. It does not compile eSim's custom ngspice or the libvvp
+  Icarus, and it does not install MSYS2: those come from eSim's own
+  installer, and the flows they serve are reported as not available without
+  them.
+- Real Windows installs are tested only on throwaway GitHub Actions
+  runners; nothing is installed on the developer's own Windows machine.

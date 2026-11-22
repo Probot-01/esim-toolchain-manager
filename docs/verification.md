@@ -21,7 +21,7 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | R5 | UI with a log | PASS | every command with `--json` validated against `docs/json-schema.md` (`eval/audit/json_check.py`, scenario json-all); exit codes 0-4 each triggered for real (`functional.py`); `esimtm log` in the integration session | all JSON documents valid; exit 0, 1, 2, 3 and 4 each observed; every command and install step logged once |
 | R6 | Prototype shows at least install + version check | PASS | the README quick start, run in fresh containers (`eval/fresh_clone.sh`) | the README's install and status steps ran as written; transcripts in `docs/demo/` |
 | D-a | Design document | PASS | `docs/design.md`, reconciled with the code and results in this audit | |
-| D-b | Code | PASS | `make test`: 482 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 96% branch coverage of `src/esimtm` | |
+| D-b | Code | PASS | `make test`: 501 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 92% branch coverage of `src/esimtm` (the Windows-only paths, the real registry and 7-Zip extraction, cannot run on Linux) | |
 | D-c | Run instructions | PASS | README commands run in fresh 24.04 and 26.04 containers | `docs/demo/fresh-clone.txt`, `docs/demo/fresh-clone-26.04.txt` |
 | D-d | Video (optional) | PARTIAL | a script (`docs/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
 | S | Private repository shared with `Eyantra698Sumanto` | BLOCKED | needs the repository owner | the author does this; the submission email is sent |
@@ -41,6 +41,18 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | H2 | Config snapshot and rollback | PASS | byte-identical restore test with odd bytes (CRLF, no final newline, UTF-8, mode 0640); a real crash mid-write (`os._exit`); integration session | old file intact after the crash; rollback byte-identical |
 | H3 | `--json` and stable exit codes | PASS | json-all scenario (every command, real containers); golden JSON of `status` and `doctor` for 5 machines and of plans for 15 | valid for every command; exit codes as documented |
 | H4 | ConfErr-style config.ini mutations | PASS (built in this audit) | `eval/mutations.py`, 33 mutations generated from the real file | 26 break a flow, 7 break nothing; esimtm detects 26 (20 naming the config key), 0 false alarms; see section 4 for the first runs |
+
+## 2a. Windows (D21, branch `windows-support`)
+
+| What | Status | Where it was really tested | Result |
+|---|---|---|---|
+| eSim's Windows layout understood | PASS | read from eSim's `windows/` at the pinned commit | `docs/windows-notes.md`, with file:line citations |
+| Platform detection (Windows 10/11 x64, admin) | PASS | unit tests; a real Windows 11 host | host: "Windows 11 (build 26200), AMD64, support: install" |
+| status, doctor, verify, config show, check-updates (read-only) | PASS | a real Windows 11 host with Python 3.13, no eSim installed (`docs/demo/windows-host.txt`) | every command ran; tools correctly MISSING, the host's own mingw gcc and make found on PATH; Windows advice, never apt |
+| Probes, classification, flow availability on an eSim tree | PASS (fakes) | `tests/test_windows.py` on fake Windows machines (full install, Compact install, venv without hdlparse) | full install all OK; Compact install: d_cosim, NGHDL and NgVeri "not available", not broken |
+| `install` from eSim's pins (download, SHA-256, staged swap) | PARTIAL | unit tests (hash mismatch refused, HTTPS only, a failed extract leaves the target, no write access refused); a plan against a scratch tree on the real host | a real download-and-install runs only in the CI job `windows-integration`; its result is on the repository's Actions tab, which I could not read from here |
+| `config apply/rollback` (HKCU\Environment) | PARTIAL | unit tests with a fake registry; the CI job sets a stale override, applies, rolls back | the CI result is on the Actions tab |
+| CI on windows-latest (unit tests on Python 3.11 and 3.12; integration) | BLOCKED here | `.github/workflows/ci.yml`, pushed without a workflow-scope error | reading the run status needed the stored GitHub credential, which this session was not allowed to use: the owner checks the Actions tab |
 
 ## 3. Evaluation rules
 
@@ -139,7 +151,7 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (482 tests) and `make test-docker` (18) pass, with 96% branch
+`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
 unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
@@ -215,9 +227,15 @@ After `config apply`, `config rollback` restored a file byte-identical to the on
   with the exact path to remove, and left in place.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image. 23.04 and 25.04 are detect-only, and other Linux systems are
-  read-only, as is macOS. Install is refused on non-x86_64, and esimtm
-  refuses to run on Windows. These refusals were checked by unit tests only,
-  because no such machine with Python 3.11 was available.
+  read-only, as is macOS. Install is refused on non-x86_64 (a unit test only:
+  no such machine was available).
+- **Windows: esimtm does not build eSim's custom pieces.** It stages eSim's
+  pinned files (the official ngspice, KiCad, Bleyer's Icarus, Python), so
+  d_cosim and NGHDL stay unavailable unless eSim's own installer provided its
+  custom ngspice and the libvvp Icarus. The HDL toolchain (MSYS2) is left to
+  eSim's installer. The Verilator check is not run on Windows. A real Windows
+  install was tested only on GitHub Actions runners, and the read-only
+  commands on one Windows 11 host.
 - **The KiCad GUI is not exercised**: only `kicad-cli` netlist export.
 - **The checks are small**: each tool is used on a tiny input.
 - **Rollback covers config edits, not apt**: installed packages stay

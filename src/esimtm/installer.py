@@ -49,6 +49,11 @@ COMMAND_TIMEOUT = 600.0
 def build_plan(manifest: Manifest, host: Host, snap: Snapshot, profile: str, esim_home) -> Plan:
     from dataclasses import replace
 
+    if host.platform.windows:  # eSim's pinned files, staged as eSim stages them (D21)
+        from esimtm import windows_install
+
+        root = esim_home or (snap.location.active.home if snap.location.active else None)
+        return windows_install.make_plan(manifest, snap, profile, root)
     release = host.platform.os.version_id if host.platform.os else None
     plan = make_plan(
         manifest,
@@ -69,6 +74,8 @@ def esim_writes(host: Host, snap: Snapshot, esim_home) -> list:
     """The ~/.esim/config.ini changes install makes, the same ones `config apply` would."""
     from esimtm import config
 
+    if host.platform.windows:  # eSim's Windows bootstrap writes it at every launch (WB:60-75)
+        return []
     home = host.env.get("HOME") or "/root"
     if host.fs.real_path(posixpath.join(home, config.FILES["esim"])) is None:
         return []  # a described machine (tests): nothing on disk to write
@@ -131,7 +138,16 @@ class PlanRunner:
             raise ExecError(f"exit code {res.rc}", argv, res)
 
     def _action(self, action: Action) -> None:
-        if action.backend == "apt":
+        from esimtm.executors import ExecError
+
+        if action.backend == "download":  # Windows (esimtm.windows_install)
+            from esimtm import windows_install
+
+            try:
+                windows_install.execute(action, self.host, self.emit)
+            except windows_install.InstallError as exc:
+                raise ExecError(str(exc)) from None
+        elif action.backend == "apt":
             self.apt.execute(action)
         elif action.backend == "delegate":
             self.delegate.execute(action)
@@ -222,6 +238,13 @@ def cmd_install(
         code = verdict(before)
         emit_json(_install_doc(plan, None, code, None, before))
         return code, before
+    if host.platform.windows:
+        from esimtm import windows_install
+
+        why = windows_install.refusal(plan, host)
+        if why:
+            print(f"esimtm: {why}", file=sys.stderr)
+            return EXIT_REFUSED, None
     if not args.yes:
         answer = ask(f"\nRun these {len(plan.actions)} action(s)? [y/N] ")
         if answer.strip().lower() not in ("y", "yes"):

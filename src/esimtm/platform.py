@@ -15,7 +15,9 @@ the host:
   arch         platform.machine()
 
 Support levels (D5): Ubuntu 24.04 / 26.04 -> INSTALL; 23.04 / 25.04 -> DETECT_ONLY;
-anything else -> UNSUPPORTED_PLATFORM (esimtm runs read-only there).
+Windows 10 / 11 on x64 -> INSTALL (``detect_windows``, D21: eSim's own Windows
+layout, docs/windows-notes.md); anything else, macOS included -> UNSUPPORTED_PLATFORM
+(esimtm runs read-only there).
 """
 
 from __future__ import annotations
@@ -36,7 +38,7 @@ except ImportError:  # pragma: no cover - not reachable on Linux
 INSTALL_RELEASES = ("24.04", "26.04")
 # Installs are tested on x86_64 only: the manifest's package lists, the apt code-model
 # path (/usr/lib/x86_64-linux-gnu/ngspice) and eSim's simulator build were measured there.
-INSTALL_ARCHES = ("x86_64", "amd64")
+INSTALL_ARCHES = ("x86_64", "amd64", "AMD64")  # AMD64: platform.machine() on Windows
 DETECT_ONLY_RELEASES = ("23.04", "25.04")
 OS_RELEASE_PATHS = ("etc/os-release", "usr/lib/os-release")
 DPKG_LOCK = "var/lib/dpkg/lock-frontend"
@@ -67,6 +69,8 @@ class PlatformInfo:
     sudo_user: str | None
     dpkg_locked: bool | None
     arch: str
+    windows: bool = False
+    admin: bool = False  # Windows: an elevated (administrator) process
 
     @property
     def can_install(self) -> bool:
@@ -79,7 +83,8 @@ class PlatformInfo:
             where = (osr.pretty_name or f"{osr.id} {osr.version_id}") if osr else "this OS"
             return (
                 f"{what} is not supported on {where} ({self.support.value}); esimtm installs on"
-                " Ubuntu 24.04 and 26.04 only. `esimtm status` still works here."
+                " Ubuntu 24.04 and 26.04 and on 64-bit Windows 10/11 only. `esimtm status`"
+                " still works here."
             )
         if self.arch not in INSTALL_ARCHES:
             return (
@@ -195,3 +200,40 @@ def detect(
         dpkg_locked=lock_probe(root / DPKG_LOCK),
         arch=machine(),
     )
+
+
+# ------------------------------------------------------------------ Windows
+# eSim's Windows installer is x64 only (installer.iss:44-45) and needs Windows 10 or
+# newer for its bundled KiCad 9 and Python 3.12 (deps-manifest.json).
+WINDOWS_MIN_MAJOR = 10
+
+
+def _windows_admin() -> bool:  # pragma: no cover - Windows only
+    try:
+        import ctypes
+
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except (AttributeError, OSError):
+        return False
+
+
+def detect_windows(
+    version: Callable[[], str] = _stdlib_platform.version,
+    release: Callable[[], str] = _stdlib_platform.release,
+    machine: Callable[[], str] = _stdlib_platform.machine,
+    is_admin: Callable[[], bool] = _windows_admin,
+) -> PlatformInfo:
+    """Platform facts on Windows; every input injectable so tests run on Linux."""
+    ver = version()  # e.g. "10.0.26200"
+    build = ver.split(".")[2] if ver.count(".") >= 2 else ""
+    name = "Windows 11" if build.isdigit() and int(build) >= 22000 else f"Windows {release()}"
+    osr = OsRelease(id="windows", version_id=ver, pretty_name=f"{name} (build {build or '?'})")
+    try:
+        major = int(ver.split(".")[0])
+    except ValueError:
+        major = 0
+    arch = machine()
+    support = Support.INSTALL if major >= WINDOWS_MIN_MAJOR else Support.UNSUPPORTED_PLATFORM
+    return PlatformInfo(os=osr, support=support, wsl=False, root=False, sudo_user=None,
+                        dpkg_locked=None, arch=arch, windows=True,
+                        admin=is_admin())  # fmt: skip

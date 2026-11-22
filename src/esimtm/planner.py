@@ -117,7 +117,8 @@ class Action:
     def steps(self) -> list[str]:
         """Everything this action does, as lines a person can read (commands shell-quoted)."""
         lines = []
-        prefix = f"(in {self.cwd}) " if self.cwd else ""
+        # a download action keeps its target in cwd; it runs nothing there
+        prefix = f"(in {self.cwd}) " if self.cwd and self.backend != "download" else ""
         if self.edit:
             lines.append(self.edit.describe())
         lines += [prefix + shlex.join(c) for c in (*self.commands, *self.after)]
@@ -485,7 +486,8 @@ def _merge_delegates(actions: list[Action]) -> list[Action]:
 # ------------------------------------------------------------------ output
 def render_plan(plan: Plan, width: int = 100) -> str:
     title = f"Plan for profile {plan.profile!r}"
-    title += f" on Ubuntu {plan.release}" if plan.release else ""
+    if plan.release:
+        title += " on Windows" if plan.release == "windows" else f" on Ubuntu {plan.release}"
     lines = [title, f"Tools in the profile: {', '.join(plan.required)}", ""]
     if not plan.actions and not plan.held and not plan.config_writes:
         lines.append("Nothing to do: every tool in the profile is OK.")

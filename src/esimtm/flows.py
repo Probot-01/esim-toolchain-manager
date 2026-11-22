@@ -116,6 +116,7 @@ def readiness(
     config: Mapping[str, list[str]] | None = None,
     observations: Mapping | None = None,
     checks=(),
+    unavailable: Mapping[str, str] | None = None,
 ) -> list[Flow]:
     """``config``: flow -> short descriptions of config-file problems that block it
     (eSim's NGHDL and NgVeri read ~/.nghdl/config.ini directly; esimtm.config)."""
@@ -140,8 +141,11 @@ def readiness(
                 parts.append(f"{tool} is {states[tool].state.name}{where}")
         cfg = list((config or {}).get(name, ()))
         parts += [f"config: {c}" for c in cfg]
+        why_not = (unavailable or {}).get(name)
+        if why_not:  # by the install's design, not a fault (Windows: esimtm.windows)
+            parts.append(f"not available on this install: {why_not}")
         reason = "; ".join(parts) if parts else "all its tools are OK"
-        ready = not blocked and not cfg
+        ready = not blocked and not cfg and not why_not
         out.append(Flow(name, LABELS.get(name, name), ready, flow_tools(entries),
                         tuple(blocked), reason))  # fmt: skip
     return out

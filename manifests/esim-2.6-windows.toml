@@ -1,0 +1,75 @@
+# What eSim 2.6 needs on Windows, and how its own Windows build provides it.
+#
+# Read with manifests/esim-2.6.toml: the tools, profiles, flows and version rules
+# are shared; this file only adds what differs on Windows. Sources: eSim's
+# windows/ directory at the pinned commit d86c189 (docs/windows-notes.md has the
+# full layout with citations). manifests/esim-2.6-windows-deps.json is a byte-identical
+# copy of eSim's windows/deps-manifest.json: every URL and SHA-256 below comes from it.
+#
+# BW = windows/build-windows.ps1, IS = windows/installer.iss, EB = windows/esim.bat.
+
+schema = 1
+deps = "esim-2.6-windows-deps.json"     # windows/deps-manifest.json, unchanged
+default_root = 'C:\FOSSEE\eSim'          # IS:37
+requirements = 'windows\requirements-windows.txt'   # in the eSim tree; pip set for the private Python (BW:239-240)
+
+# Other HTTPS places serving the same files. A download from any of them is kept
+# only if its SHA-256 is eSim's pin in deps-manifest.json, so a mirror can never
+# change what is installed. Tried in order after eSim's own URL.
+[mirrors]
+kicad_installer = [
+  # where KiCad's own link (deps-manifest's URL) redirects
+  "https://s3.cern.ch/kicad-downloads/windows/stable/kicad-9.0.3-x86_64.exe",
+  # KiCad's official GitHub release for 9.0.3 (github.com/KiCad/kicad-source-mirror)
+  "https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.3/kicad-9.0.3-x86_64.exe",
+]
+
+# Version output that differs from Ubuntu's.
+[version_regex]
+gcc = '^gcc(?:\.exe)? \(.*\) (\d+\.\d+\.\d+)'   # "gcc.exe (Rev2, Built by MSYS2 project) 14.2.0"
+
+# How install stages each tool, as eSim's build stages it. target is relative to
+# the eSim tree. method: 7z (a .7z archive whose single root folder is copied),
+# nsis (7z -tNsis of an NSIS installer, with prune), inno (7z of an Inno Setup
+# installer, the {app} payload), nupkg (a zip; its tools\ folder), then pip.
+[install.ngspice-nghdl]
+dep = "ngspice"                          # official 64-bit build: no ivlng, no ghdl.cm
+target = 'tools\ngspice'                 # BW:291-303; EB:16 puts tools\ngspice\bin on PATH
+method = "7z"
+check = 'bin\ngspice.exe'
+note = "the official ngspice: plain simulation only. d_cosim and NGHDL need eSim's custom build, made by eSim's own installer (BW:28-33), which esimtm does not compile."
+
+[install.kicad]
+dep = "kicad_installer"
+target = 'tools\kicad'                   # BW:902-930
+method = "nsis"
+check = 'bin\kicad-cli.exe'
+version_file = "KICAD-VERSION"           # BW:928-929: the bootstrap reads it
+prune = ['$PLUGINSDIR', 'share\kicad\3dmodels', 'share\kicad\demos', 'share\kicad\internat',
+         'share\locale', 'bin\Lib\test', 'bin\Lib\ensurepip', 'bin\Lib\idlelib',
+         'bin\Lib\lib2to3', 'bin\Lib\__pycache__', 'bin\Lib\site-packages\numpy',
+         'bin\Lib\site-packages\numpy.libs', 'bin\Lib\site-packages\PIL',
+         'bin\Lib\site-packages\pip', 'bin\Lib\site-packages\setuptools',
+         'bin\Lib\site-packages\wheel', 'bin\Lib\site-packages\pkg_resources']   # BW:882-900
+
+[install.iverilog]
+dep = "iverilog"                         # Bleyer v12: no libvvp (deps-manifest iverilog.notes)
+target = 'library\bin\iverilog'          # BW:377-397
+method = "inno"
+check = 'bin\iverilog.exe'
+note = "Bleyer's build has no libvvp: the Verilog Verifier works, d_cosim does not."
+
+[install.python-pyqt6]
+dep = "python"
+target = 'python'                        # BW:227-236
+method = "nupkg"
+check = 'python.exe'
+pip = true                               # then pip install -r <requirements> (BW:238-241)
+
+# gcc, make, verilator and ghdl come from eSim's optional HDL-toolchain component
+# (MSYS2 + pacman, IS:77, BW:399-480). esimtm leaves that to eSim's installer.
+[manual]
+gcc = "install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer"
+make = "install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer"
+verilator = "install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer"
+ghdl = "install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer"

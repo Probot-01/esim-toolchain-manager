@@ -2512,7 +2512,7 @@
   "repairs": {
     "F1": {
       "action_seconds": {
-        "ngspice-nghdl": 119.1
+        "ngspice-nghdl": 149.2
       },
       "actions": [
         {
@@ -2535,55 +2535,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 121,
-      "ngveri_on_tree_rc": null,
-      "oracle": {
-        "dcosim": "pass",
-        "gui": "pass",
-        "kicad": "pass",
-        "nghdl": "pass",
-        "ngveri": "pass",
-        "reasons": {
-          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
-          "gui": "imports ok; esim ran offscreen for 12 s",
-          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
-          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
-          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
-          "simulation": "4 values within 1% of H0"
-        },
-        "simulation": "pass"
-      },
-      "second_noop": true,
-      "second_rc": 0,
-      "second_seconds": 1,
-      "status_rc": 0
-    },
-    "F10": {
-      "action_seconds": {
-        "verilator": 8.1
-      },
-      "actions": [
-        {
-          "times_logged": 1,
-          "tools": [
-            "verilator"
-          ]
-        }
-      ],
-      "after": {
-        "gcc": "OK",
-        "ghdl": "OK",
-        "iverilog": "OK",
-        "kicad": "OK",
-        "make": "OK",
-        "ngspice-nghdl": "OK",
-        "python-pyqt6": "OK",
-        "verilator": "OK"
-      },
-      "doctor_rc": null,
-      "each_action_once": true,
-      "install_rc": 0,
-      "install_seconds": 12,
+      "install_seconds": 152,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2606,9 +2558,57 @@
       "second_seconds": 0,
       "status_rc": 0
     },
+    "F10": {
+      "action_seconds": {
+        "verilator": 28.1
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "verilator"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "doctor_rc": null,
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 31,
+      "ngveri_on_tree_rc": null,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
     "F11": {
       "action_seconds": {
-        "ngspice-nghdl": 126.6
+        "ngspice-nghdl": 119.8
       },
       "actions": [
         {
@@ -2631,7 +2631,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 129,
+      "install_seconds": 122,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2656,7 +2656,7 @@
     },
     "F12": {
       "action_seconds": {
-        "ngspice-nghdl": 119.0
+        "ngspice-nghdl": 173.0
       },
       "actions": [
         {
@@ -2679,7 +2679,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 122,
+      "install_seconds": 175,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2727,7 +2727,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 9,
+      "install_seconds": 10,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2752,7 +2752,7 @@
     },
     "F15": {
       "action_seconds": {
-        "make": 8.3
+        "make": 8.2
       },
       "actions": [
         {
@@ -2775,7 +2775,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 12,
+      "install_seconds": 11,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2839,7 +2839,7 @@
     },
     "F3": {
       "action_seconds": {
-        "ghdl": 6.0
+        "ghdl": 34.3
       },
       "actions": [
         {
@@ -2862,7 +2862,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 8,
+      "install_seconds": 37,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2887,7 +2887,7 @@
     },
     "F4": {
       "action_seconds": {
-        "ghdl": 9.5
+        "ghdl": 35.5
       },
       "actions": [
         {
@@ -2910,7 +2910,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 12,
+      "install_seconds": 39,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2935,7 +2935,7 @@
     },
     "F5": {
       "action_seconds": {
-        "iverilog": 116.9
+        "iverilog": 158.3
       },
       "actions": [
         {
@@ -2958,7 +2958,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 119,
+      "install_seconds": 161,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -3022,7 +3022,7 @@
     },
     "F8": {
       "action_seconds": {
-        "ngspice-nghdl": 1.1
+        "ngspice-nghdl": 1.3
       },
       "actions": [
         {
@@ -3045,7 +3045,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 3,
+      "install_seconds": 4,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -3073,23 +3073,23 @@
   "runtime": {
     "status": {
       "all_s": [
-        0.85,
-        0.76,
-        0.72,
-        0.83,
-        0.74
+        0.95,
+        0.8,
+        0.89,
+        0.81,
+        1.02
       ],
-      "median_s": 0.76
+      "median_s": 0.89
     },
     "status --deep": {
       "all_s": [
-        1.95,
-        1.72,
-        1.54,
-        1.66,
-        1.49
+        1.73,
+        1.6,
+        1.61,
+        2.02,
+        1.86
       ],
-      "median_s": 1.66
+      "median_s": 1.73
     }
   }
 }

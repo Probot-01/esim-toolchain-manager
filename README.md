@@ -1,7 +1,7 @@
 # esimtm
 
 esimtm is an eSim-aware toolchain manager for [eSim](https://esim.fossee.in/)
-2.6 on Ubuntu. It checks, installs, repairs, configures and updates the
+2.6 on Ubuntu and Windows. It checks, installs, repairs, configures and updates the
 external tools eSim needs: eSim's own ngspice build with its code models,
 KiCad, GHDL, Verilator, Icarus Verilog with libvvp, make, gcc and eSim's PyQt6
 environment. It was written for FOSSEE eSim Task 5.
@@ -82,10 +82,10 @@ test, Bash for the oracle and fault scripts.
 
 ## Requirements
 
-- Ubuntu 24.04 (main target) or 26.04, x86_64. Ubuntu 23.04 and 25.04 are
-  detect-only. Other Linux systems, and non-x86_64 machines, get read-only
-  checks, and install is refused there with a reason. macOS gets the same
-  read-only treatment. Windows is not supported: esimtm says so and exits 4.
+- Ubuntu 24.04 (main target) or 26.04, x86_64, or Windows 10/11 x64
+  (see [Windows](#windows) below). Ubuntu 23.04 and 25.04 are detect-only.
+  Other Linux systems, macOS and non-x86_64 machines get read-only checks,
+  and install is refused there with a reason.
 - Python 3.11 or newer (24.04 has 3.12). On an older Python, esimtm prints
   that instead of a traceback.
 - `sudo` rights for `install`, `update` and some repairs; esimtm asks first.
@@ -126,6 +126,48 @@ build.
 
 Without the venv, from the repository root:
 `PYTHONPATH=src python3 -m esimtm status`.
+
+## Windows
+
+eSim 2.6 on Windows is a single bundled installer: one tree, by default
+`C:\FOSSEE\eSim`, holding its own Python, its custom ngspice, the official
+ngspice, KiCad 9, Icarus and, as an optional "HDL toolchain" component, MSYS2
+with gcc, make, Verilator and GHDL. Every piece is pinned by URL and SHA-256 in
+eSim's `windows/deps-manifest.json`. esimtm works with that layout, which is
+described with citations in [`docs/windows-notes.md`](docs/windows-notes.md):
+
+- `status`, `doctor` and `verify` find each tool where eSim's launcher and
+  `CosimConfig` look. Flows that the install cannot run by its own design
+  are reported as not available, not as broken: d_cosim and NGHDL with the
+  official ngspice, d_cosim with an Icarus that has no libvvp, and NgVeri and
+  NGHDL without the HDL component.
+- `install` stages a missing or damaged piece from eSim's own pins. It
+  downloads over HTTPS, verifies the SHA-256 (and refuses a mismatch),
+  extracts the file as eSim's build script does, and swaps it in only once
+  the expected executable is there. It does not compile eSim's custom ngspice
+  or the libvvp Icarus, and it does not install MSYS2: those come from eSim's
+  own installer. Writing under `C:\FOSSEE` needs an administrator prompt;
+  without one, install refuses with exit 4.
+- `config` shows eSim's two config files and manages the user-level
+  `ESIM_*` overrides in `HKCU\Environment`, with a snapshot and `rollback`.
+  eSim rewrites the config files itself at every launch.
+- `check-updates` compares each tool with the version eSim 2.6 pins.
+
+```powershell
+git clone https://github.com/Probot-01/esim-toolchain-manager.git
+cd esim-toolchain-manager
+py -3.12 -m pip install --user -e .
+esimtm status                                          # an installed eSim is found by itself
+esimtm install --profile analog --esim-home C:\path\to\eSim   # a downloaded eSim 2.6 tree
+esimtm verify --profile analog
+```
+
+Tested where: the read-only commands ran on a real Windows 11 host with no
+eSim installed ([`docs/demo/windows-host.txt`](docs/demo/windows-host.txt)).
+Windows behaviour is unit-tested on fake Windows machines
+(`tests/test_windows.py`, on every OS). A real install from nothing runs only
+on throwaway GitHub Actions `windows-latest` runners (`.github/workflows/ci.yml`);
+see [`docs/verification.md`](docs/verification.md) for what that covers.
 
 ## Usage
 
@@ -366,7 +408,7 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (482 tests) and `make test-docker` (18) pass, with 96% branch
+`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
 unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
@@ -380,9 +422,15 @@ the median of 5 runs was 0.76 s for `status` and 1.66 s for
   with the exact path to remove, and left in place.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image. 23.04 and 25.04 are detect-only, and other Linux systems are
-  read-only, as is macOS. Install is refused on non-x86_64, and esimtm
-  refuses to run on Windows. These refusals were checked by unit tests only,
-  because no such machine with Python 3.11 was available.
+  read-only, as is macOS. Install is refused on non-x86_64 (a unit test only:
+  no such machine was available).
+- **Windows: esimtm does not build eSim's custom pieces.** It stages eSim's
+  pinned files (the official ngspice, KiCad, Bleyer's Icarus, Python), so
+  d_cosim and NGHDL stay unavailable unless eSim's own installer provided its
+  custom ngspice and the libvvp Icarus. The HDL toolchain (MSYS2) is left to
+  eSim's installer. The Verilator check is not run on Windows. A real Windows
+  install was tested only on GitHub Actions runners, and the read-only
+  commands on one Windows 11 host.
 - **The KiCad GUI is not exercised**: only `kicad-cli` netlist export.
 - **The checks are small**: each tool is used on a tiny input.
 - **Rollback covers config edits, not apt**: installed packages stay
