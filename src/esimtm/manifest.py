@@ -24,7 +24,7 @@ import re
 import tomllib
 from collections import deque
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
@@ -104,8 +104,9 @@ class Manifest:
     tools: Mapping[str, Tool]
     install_order: tuple[str, ...]
     source: str
-    profiles: Mapping[str, tuple[str, ...]] = MappingProxyType({})
-    flows: Mapping[str, tuple[str, ...]] = MappingProxyType({})
+    # default_factory: Python 3.11 refuses an unhashable default such as a mappingproxy
+    profiles: Mapping[str, tuple[str, ...]] = field(default_factory=lambda: MappingProxyType({}))
+    flows: Mapping[str, tuple[str, ...]] = field(default_factory=lambda: MappingProxyType({}))
 
 
 def _cut(version: str, width: int) -> str:
