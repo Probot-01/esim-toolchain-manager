@@ -1,9 +1,9 @@
-# fresh Ubuntu 26.04.1 LTS container, user esim, 2026-11-22T10:49Z
+# fresh Ubuntu 26.04.1 LTS container, user esim, 2026-11-22T11:24Z
 
 $ sudo apt-get update
-  | Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [497 kB]
-  | Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1110 kB]
-  | Fetched 1745 kB in 2s (793 kB/s)
+  | Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1110 kB]
+  | Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [497 kB]
+  | Fetched 1745 kB in 3s (693 kB/s)
   | Reading package lists...
   [exit 0]
 
@@ -28,8 +28,8 @@ $ make venv
 $ make test
   | src/esimtm/versions.py                   99      0   100%
   | ---------------------------------------------------------
-  | TOTAL                                  3786    106    97%
-  | 470 passed, 1 skipped, 18 deselected in 5.36s
+  | TOTAL                                  3807    106    97%
+  | 472 passed, 1 skipped, 18 deselected in 4.60s
   [exit 0]
 
 $ esimtm status
@@ -55,11 +55,11 @@ Flows (can you run it in eSim?):
   ngspice simulation               NOT READY: ngspice-nghdl is MISSING
   Verilog Verifier                 NOT READY: iverilog is MISSING
   d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
-  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; gcc is MISSING; config: ~/.esim/config.ini does not exist; config: ~/.nghdl/config.ini does not exist
   NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
   KiCad schematic to netlist       NOT READY: kicad is MISSING
   eSim GUI                         NOT READY: python-pyqt6 is MISSING
-~/.nghdl/config.ini: 1 problem that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+eSim's config files: 2 problems that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
 Run `esimtm doctor` for next steps.
 [exit 1]
 
@@ -95,10 +95,32 @@ $ esimtm install --profile analog --yes --esim-home /home/esim/eSim
   | Run `esimtm doctor` for next steps.
   [exit 0]
 
+$ esimtm config apply --yes
+Changes:
+  ~/.esim/config.ini (new)
+    [eSim] eSim_HOME = /home/esim/eSim (new key)
+      because eSim_HOME is not set; NgVeri needs it
+    [eSim] LICENSE = %(eSim_HOME)s/LICENSE (new key)
+      because install-eSim.sh writes it
+    [eSim] KicadLib = %(eSim_HOME)s/library/kicadLibrary (new key)
+      because install-eSim.sh writes it
+    [eSim] IMAGES = %(eSim_HOME)s/images (new key)
+      because install-eSim.sh writes it
+    [eSim] VERSION = %(eSim_HOME)s/VERSION (new key)
+      because install-eSim.sh writes it
+    [eSim] MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json (new key)
+      because install-eSim.sh writes it
+
+Snapshot 20261122T112952Z saved in ~/.esim-tm/snapshots/20261122T112952Z.
+Wrote ~/.esim/config.ini.
+Tools with problems remain; `esimtm doctor` gives the next steps.
+Undo with: esimtm config rollback 20261122T112952Z
+[exit 0]
+
 $ esimtm status --deep
 esimtm 0.1.0, manifest for eSim 2.6
 Ubuntu 26.04.1 LTS, x86_64, support: install, WSL
-eSim: not found (its tools can still be checked)
+eSim 2.6 (native, /home/esim/eSim)
 
 TOOL           STATE    VERSION  PATH
 gcc            OK       15.2.0   /usr/bin/gcc
@@ -137,7 +159,7 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.7s  verilated and built the counter archive with make, as
                                             NgVeri does
 icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
 kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
@@ -146,7 +168,7 @@ Run `esimtm doctor` for next steps.
 [exit 1]
 
 $ esimtm log --tail 3
-2026-11-22T10:54:01Z  step 5  install iverilog, ngspice-nghdl: ok (132.1 s)
-2026-11-22T10:54:01Z  exit 0  esimtm install --profile analog --yes --esim-home /home/esim/eSim  problems: python-pyqt6=MISSING
-2026-11-22T10:54:03Z  exit 1  esimtm status --deep  problems: python-pyqt6=MISSING
+2026-11-22T11:29:52Z  exit 0  esimtm install --profile analog --yes --esim-home /home/esim/eSim  problems: python-pyqt6=MISSING
+2026-11-22T11:29:53Z  exit 0  esimtm config apply --yes  snapshot 20261122T112952Z
+2026-11-22T11:29:54Z  exit 1  esimtm status --deep  problems: python-pyqt6=MISSING
 [exit 0]

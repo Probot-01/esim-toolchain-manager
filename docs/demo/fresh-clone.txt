@@ -1,9 +1,9 @@
-# fresh Ubuntu 24.04.5 LTS container, user esim, 2026-11-22T10:44Z
+# fresh Ubuntu 24.04.5 LTS container, user esim, 2026-11-22T11:18Z
 
 $ sudo apt-get update
-  | Get:5 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2184 kB]
-  | Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1822 kB]
-  | Fetched 4132 kB in 4s (1145 kB/s)
+  | Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1822 kB]
+  | Get:6 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2184 kB]
+  | Fetched 4132 kB in 4s (1097 kB/s)
   | Reading package lists...
   [exit 0]
 
@@ -19,7 +19,7 @@ $ git clone https://github.com/Probot-01/esim-toolchain-manager.git   (here: cop
 $ (a downloaded eSim 2.6 tree at ~/eSim)
 
 $ make venv
-  |   Stored in directory: /tmp/pip-ephem-wheel-cache-em9a2lxq/wheels/3e/08/5b/5b69e8d79248daf64c61c9b73f67f2269de0c83b47e1badeee
+  |   Stored in directory: /tmp/pip-ephem-wheel-cache-1f7s21b1/wheels/3e/08/5b/5b69e8d79248daf64c61c9b73f67f2269de0c83b47e1badeee
   | Successfully built esimtm
   | Installing collected packages: ruff, pygments, pluggy, packaging, iniconfig, esimtm, coverage, pytest, pytest-cov
   | Successfully installed coverage-7.17.4 esimtm-0.1.0 iniconfig-2.3.1 packaging-26.3 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pytest-cov-7.1.0 ruff-0.17.6
@@ -28,8 +28,8 @@ $ make venv
 $ make test
   | src/esimtm/versions.py                   99      0   100%
   | ---------------------------------------------------------
-  | TOTAL                                  3786    106    97%
-  | 470 passed, 1 skipped, 18 deselected in 8.81s
+  | TOTAL                                  3807    106    97%
+  | 472 passed, 1 skipped, 18 deselected in 8.35s
   [exit 0]
 
 $ esimtm status
@@ -55,11 +55,11 @@ Flows (can you run it in eSim?):
   ngspice simulation               NOT READY: ngspice-nghdl is MISSING
   Verilog Verifier                 NOT READY: iverilog is MISSING
   d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
-  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; gcc is MISSING; config: ~/.esim/config.ini does not exist; config: ~/.nghdl/config.ini does not exist
   NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
   KiCad schematic to netlist       NOT READY: kicad is MISSING
   eSim GUI                         NOT READY: python-pyqt6 is MISSING
-~/.nghdl/config.ini: 1 problem that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+eSim's config files: 2 problems that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
 Run `esimtm doctor` for next steps.
 [exit 1]
 
@@ -93,14 +93,36 @@ Tools in the profile: kicad, ngspice-nghdl
 $ esimtm install --profile analog --yes --esim-home /home/esim/eSim
   | codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
   |                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
-  | kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+  | kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
   | Run `esimtm doctor` for next steps.
   [exit 0]
+
+$ esimtm config apply --yes
+Changes:
+  ~/.esim/config.ini (new)
+    [eSim] eSim_HOME = /home/esim/eSim (new key)
+      because eSim_HOME is not set; NgVeri needs it
+    [eSim] LICENSE = %(eSim_HOME)s/LICENSE (new key)
+      because install-eSim.sh writes it
+    [eSim] KicadLib = %(eSim_HOME)s/library/kicadLibrary (new key)
+      because install-eSim.sh writes it
+    [eSim] IMAGES = %(eSim_HOME)s/images (new key)
+      because install-eSim.sh writes it
+    [eSim] VERSION = %(eSim_HOME)s/VERSION (new key)
+      because install-eSim.sh writes it
+    [eSim] MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json (new key)
+      because install-eSim.sh writes it
+
+Snapshot 20261122T112330Z saved in ~/.esim-tm/snapshots/20261122T112330Z.
+Wrote ~/.esim/config.ini.
+Tools with problems remain; `esimtm doctor` gives the next steps.
+Undo with: esimtm config rollback 20261122T112330Z
+[exit 0]
 
 $ esimtm status --deep
 esimtm 0.1.0, manifest for eSim 2.6
 Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
-eSim: not found (its tools can still be checked)
+eSim 2.6 (native, /home/esim/eSim)
 
 TOOL           STATE    VERSION  PATH
 gcc            OK       13.3.0   /usr/bin/gcc
@@ -142,13 +164,13 @@ ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stu
 verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
                                             NgVeri does
 icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
 python      python-pyqt6   skipped    0.0s  python-pyqt6 is not installed
 Run `esimtm doctor` for next steps.
 [exit 1]
 
 $ esimtm log --tail 3
-2026-11-22T10:49:03Z  step 5  install iverilog, ngspice-nghdl: ok (141.9 s)
-2026-11-22T10:49:04Z  exit 0  esimtm install --profile analog --yes --esim-home /home/esim/eSim  problems: python-pyqt6=MISSING
-2026-11-22T10:49:05Z  exit 1  esimtm status --deep  problems: python-pyqt6=MISSING
+2026-11-22T11:23:29Z  exit 0  esimtm install --profile analog --yes --esim-home /home/esim/eSim  problems: python-pyqt6=MISSING
+2026-11-22T11:23:30Z  exit 0  esimtm config apply --yes  snapshot 20261122T112330Z
+2026-11-22T11:23:32Z  exit 1  esimtm status --deep  problems: python-pyqt6=MISSING
 [exit 0]

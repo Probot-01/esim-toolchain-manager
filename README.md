@@ -111,6 +111,10 @@ esimtm config apply            # write eSim's ~/.esim/config.ini for a downloade
 esimtm status --deep           # use each tool the way eSim does
 ```
 
+After these steps every analog, NGHDL, NgVeri and d_cosim flow is ready, and
+`status --deep` still exits 1: the eSim GUI venv (`python-pyqt6`) belongs to
+the `full` profile, which `install --profile full` adds.
+
 `config apply` is needed only when eSim was downloaded, not installed: its
 NgVeri needs `~/.esim/config.ini`, which eSim's own installer writes.
 
