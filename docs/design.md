@@ -478,7 +478,7 @@ from a search engine's copy.
 - **Gates in Docker.** `make gate3` (real probes in 4 images and 7 faults;
   88 of 88 tool states as written down beforehand), `make gate7` (the
   checks on every fault), `make demo`, and the evaluation (`eval/run_eval.sh`).
-- **Numbers.** 445 tests pass (`make test`), plus 18 Docker tests
+- **Numbers.** 446 tests pass (`make test`), plus 18 Docker tests
   (`make test-docker`); branch coverage of `src/esimtm` is 96% (`make cov`).
 
 The reference images are `docker/*.Dockerfile`: empty Ubuntu 24.04 and
