@@ -25,7 +25,11 @@ demo:
 gate7:
 	.venv/bin/python eval/gate7.py
 
+# A prepared container for the demo video (docs/video-script.md).
+video-demo:
+	bash eval/video_demo.sh
+
 lint:
 	.venv/bin/ruff check src tests tools eval
 
-.PHONY: venv test cov test-docker gate3 gate7 demo lint
+.PHONY: venv test cov test-docker gate3 gate7 demo video-demo lint

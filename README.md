@@ -49,8 +49,12 @@ make venv                      # .venv with esimtm and the test tools
 esimtm status                  # what is installed, and is it right for eSim?
 esimtm plan --profile analog   # what install would do
 esimtm install --profile analog   # do it (shows the plan, asks first)
-esimtm status --deep
+esimtm status --deep          # the analog tools OK; python-pyqt6 belongs to the full profile
 ```
+
+A transcript of exactly these steps in a fresh Ubuntu 24.04 container is in
+[`docs/demo/fresh-clone.txt`](docs/demo/fresh-clone.txt) (a few minutes, most of it
+KiCad and eSim's simulator build).
 
 Installing ngspice and Icarus uses eSim's own installer, so it needs an eSim
 2.6 tree: esimtm finds an installed eSim by itself; for a downloaded but not
