@@ -12,7 +12,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.4,
+    "seconds": 1.1,
     "tools": {
       "gcc": {
         "also": [],
@@ -101,7 +101,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.4,
+    "seconds": 1.2,
     "tools": {
       "gcc": {
         "also": [],
@@ -190,7 +190,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.4,
+    "seconds": 1.0,
     "tools": {
       "gcc": {
         "also": [],
@@ -281,7 +281,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 5.5,
+    "seconds": 8.6,
     "tools": {
       "gcc": {
         "also": [],
@@ -370,7 +370,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.4,
+    "seconds": 1.0,
     "tools": {
       "gcc": {
         "also": [],
@@ -459,7 +459,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.3,
+    "seconds": 1.1,
     "tools": {
       "gcc": {
         "also": [],
@@ -555,7 +555,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 5.5,
+    "seconds": 9.1,
     "tools": {
       "gcc": {
         "also": [],
@@ -735,7 +735,7 @@
       "version": null
     },
     "release": "24.04",
-    "seconds": 12.3,
+    "seconds": 17.1,
     "tools": {
       "gcc": {
         "also": [],
@@ -824,7 +824,7 @@
       "version": null
     },
     "release": "26.04",
-    "seconds": 11.5,
+    "seconds": 17.5,
     "tools": {
       "gcc": {
         "also": [],
@@ -913,7 +913,7 @@
       "version": "2.6"
     },
     "release": "24.04",
-    "seconds": 1.4,
+    "seconds": 1.1,
     "tools": {
       "gcc": {
         "also": [],
