@@ -31,6 +31,9 @@ python3 -m esimtm verify            # just those checks, one line each
 python3 -m esimtm plan --profile analog        # what install would do (analog, digital, full)
 python3 -m esimtm install --profile analog     # do it (asks first; --yes, --dry-run)
 python3 -m esimtm log --tail 5      # recent entries of ~/.esim-tm/actions.jsonl
+python3 -m esimtm config show       # eSim's two config files, problems, the paths eSim uses
+python3 -m esimtm config apply      # repair ~/.nghdl/config.ini (snapshot first)
+python3 -m esimtm config rollback   # put the files back as the newest snapshot has them
 python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
 ```
 
