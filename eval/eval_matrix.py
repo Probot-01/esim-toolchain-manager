@@ -73,6 +73,19 @@ def repair(case: str) -> None:
                        stdout=fh, stderr=subprocess.STDOUT, timeout=5400)  # fmt: skip
 
 
+QUARANTINE_CASES = {"F2": "ghdl", "F6": "verilator"}  # unowned-file faults: their tool
+
+
+def repair_quarantine(case: str) -> None:
+    """install --quarantine-unowned, the oracle, then quarantine restore: the fault must
+    come back (eval/run_install.sh step 8a says how that is judged)."""
+    log = RAW / f"repair-quarantine-{case}.log"
+    env = {**os.environ, "INSTALL_FLAGS": "--quarantine-unowned", "QUARANTINE_RESTORE": "1"}
+    with log.open("w") as fh:
+        subprocess.run(["bash", str(HERE / "run_install.sh"), "full-24.04", "full", case],
+                       stdout=fh, stderr=subprocess.STDOUT, timeout=5400, env=env)  # fmt: skip
+
+
 RUNTIME = r"""
 python3 - <<'PY'
 import json, subprocess, time
@@ -98,8 +111,8 @@ def runtime() -> None:
     (RAW / "runtime.json").write_text(proc.stdout.strip().splitlines()[-1] + "\n")
 
 
-def repair_result(case: str) -> dict | None:
-    path = RAW / f"repair-{case}.log"
+def repair_result(case: str, prefix: str = "repair") -> dict | None:
+    path = RAW / f"{prefix}-{case}.log"
     if not path.exists():
         return None
     lines = [ln for ln in path.read_text(errors="replace").splitlines() if ln.startswith("RESULT ")]
@@ -108,7 +121,8 @@ def repair_result(case: str) -> dict | None:
 
 def build(runs: int) -> dict:
     t = truth()
-    results: dict = {"runs": runs, "cases": {}, "checkers": {}, "repairs": {}, "runtime": {}}
+    results: dict = {"runs": runs, "cases": {}, "checkers": {}, "repairs": {}, "runtime": {},
+                     "repairs_quarantine": {}}  # fmt: skip
     for case in CASES:
         per_checker = {}
         for name in CHECKER_LABELS:
@@ -143,6 +157,10 @@ def build(runs: int) -> dict:
         r = repair_result(case)
         if r is not None:
             results["repairs"][case] = r
+    for case in QUARANTINE_CASES:
+        r = repair_result(case, "repair-quarantine")
+        if r is not None:
+            results["repairs_quarantine"][case] = r
     rt = RAW / "runtime.json"
     if rt.exists():
         times = json.loads(rt.read_text())
@@ -292,11 +310,12 @@ def write_md(res: dict) -> str:
         )
     lines += [
         "",
-        "F2 and F6 are not repaired on purpose: the culprit is a file no package owns",
-        "(`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it as a manual",
-        "step and never deletes it (planner, D13), so install exits 1 and the flow stays",
-        "broken until the user removes the file.",
+        "Without the flag, F2 and F6 are not repaired on purpose: the culprit is a file no",
+        "package owns (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it",
+        "as a manual step and never deletes it (planner, D13), so install exits 1 and the",
+        "flow stays broken until the user moves the file.",
     ]
+    lines += write_quarantine_md(res)
     if res["runtime"]:
         lines += ["", "## Runtime (healthy full-24.04, 5 runs each)", ""]
         for k, v in res["runtime"].items():
@@ -306,6 +325,46 @@ def write_md(res: dict) -> str:
               "Gate 7, by someone who has not seen esimtm's checks. Their results will go here,",
               "kept apart from the development set above.", ""]  # fmt: skip
     return "\n".join(lines)
+
+
+def _broke(oracle: dict) -> list[str]:
+    return [k for k, v in (oracle or {}).items() if k != "reasons" and v != "pass"]
+
+
+def write_quarantine_md(res: dict) -> list[str]:
+    q = res.get("repairs_quarantine") or {}
+    plain = {c: r for c, r in res["repairs"].items() if "error" not in r}
+    fixed = [c for c, r in plain.items() if not _broke(r.get("oracle"))]
+    lines = ["", "## Repair with `--quarantine-unowned` (F2, F6), then `quarantine restore`", "",
+             "| Fault | install exit | oracle after | rerun | restore exit | after restore |",
+             "|---|---|---|---|---|---|"]  # fmt: skip
+    for case in QUARANTINE_CASES:
+        r = q.get(case)
+        if r is None or "error" in r or r.get("fault_apply_failed"):
+            lines.append(f"| {case} | {'not run' if r is None else r} | | | | |")
+            continue
+        after = _broke(r.get("oracle"))
+        ar = r.get("after_restore") or {}
+        tool = QUARANTINE_CASES[case]
+        state = (ar.get("states") or {}).get(tool, "?")
+        back = ar.get("fault_checks_rc") == 0 and state not in ("OK", "TOO_NEW", "?")
+        lines.append(
+            f"| {case} | {r['install_rc']} |"
+            f" {'all flows pass' if not after else 'still broken: ' + ', '.join(after)} |"
+            f" {'nothing to do' if r['second_noop'] else 'NOT a no-op'} | {r['restore_rc']} |"
+            f" {'fault back' if back else 'fault NOT back'}: the fault's own checks"
+            f" exit {ar.get('fault_checks_rc')}, {tool} {state} |"
+        )
+    q_fixed = [c for c, r in q.items() if "error" not in r and not _broke(r.get("oracle"))]
+    total = len(score.CULPRIT)
+    lines += ["", f"Repaired (the oracle passes every flow afterwards): {len(fixed)} of {total}"
+              f" without the flag; {len(set(fixed) | set(q_fixed))} of {total} with"
+              " `--quarantine-unowned`, which moves the unowned file aside instead of"
+              " deleting it (`esimtm quarantine restore` puts it back byte-identical).",
+              "", "After restore the fault is judged by the fault script's own closing checks",
+              "and `status --deep`, not by a second oracle run: in one container a second",
+              "oracle run fails nghdl and ngveri even on a healthy machine (control run).",]
+    return lines
 
 
 def main(argv: list[str]) -> int:
@@ -326,6 +385,11 @@ def main(argv: list[str]) -> int:
                 start = time.monotonic()
                 repair(case)
                 print(f"repair {case:4}  {time.monotonic() - start:6.1f} s", flush=True)
+            for case in QUARANTINE_CASES:
+                start = time.monotonic()
+                repair_quarantine(case)
+                print(f"repair {case:4} --quarantine-unowned  {time.monotonic() - start:6.1f} s",
+                      flush=True)  # fmt: skip
         runtime()
     res = build(args.runs)
     out = HERE / "results"

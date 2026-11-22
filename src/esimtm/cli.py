@@ -298,8 +298,8 @@ def _summary(snap: Snapshot) -> str:
     return text + "."
 
 
-def run_deep_checks(snap: Snapshot, host: Host, tools=None) -> Snapshot:
-    """Run the use-emulating checks and fold failures into the states (BROKEN)."""
+def _run_checks(snap: Snapshot, host: Host, tools=None, optional=()) -> list:
+    """The use-emulating checks for this platform, plus the optional ones asked for."""
     from esimtm import verify
 
     if host.platform.windows:
@@ -307,8 +307,17 @@ def run_deep_checks(snap: Snapshot, host: Host, tools=None) -> Snapshot:
 
         results = windows_verify.run_checks(snap.observations, host.runner, host.fs, tools,
                                             host.clock)  # fmt: skip
-    else:
-        results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+        return results + [verify.CheckResult(name, "kicad", False, "Linux only (it runs eeschema"
+                                             " under Xvfb)", ran=False) for name in optional]
+    return verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock,
+                             optional)  # fmt: skip
+
+
+def run_deep_checks(snap: Snapshot, host: Host, tools=None, optional=()) -> Snapshot:
+    """Run the use-emulating checks and fold failures into the states (BROKEN)."""
+    from esimtm import verify
+
+    results = _run_checks(snap, host, tools, optional)
     snap.states = verify.apply_checks(snap.states, results)
     snap.checks = results
     return snap
@@ -496,6 +505,10 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("analog", "digital", "full"),
         help="only the checks of this profile's tools",
     )
+    for p in (status, verify):
+        p.add_argument("--gui", action="store_true",
+                       help="also open a schematic in KiCad's editor under Xvfb (optional"
+                       " kicad-gui check; Linux, needs xvfb-run and xwininfo)")  # fmt: skip
     sub.add_parser("doctor", help="status plus eSim's own doctor, side by side, with next steps")
     log = sub.add_parser("log", help="show recent action-log entries")
     log.add_argument("--tail", type=int, default=10, metavar="N", help="entries (default 10)")
@@ -510,6 +523,15 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     install.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     install.add_argument("--allow-root", action="store_true", help="allow running as root")
+    for p in (plan, install):
+        p.add_argument(
+            "--quarantine-unowned", action="store_true",
+            help="move an unowned file that shadows a packaged tool aside (reversible:"
+            " `esimtm quarantine restore`), instead of only suggesting it",
+        )  # fmt: skip
+    from esimtm import quarantine
+
+    quarantine.add_parser(sub)
     from esimtm import config  # the config subcommands live with their code
 
     config.add_parser(sub)
@@ -635,6 +657,13 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         return config.run(args, args_list, host, config_snapshot, out)
     if args.command in ("plan", "install"):
         return _cmd_plan_install(args, args_list, manifest, host, out)
+    if args.command == "quarantine":
+        from esimtm import quarantine
+
+        code = quarantine.run(args, host, out)
+        _log_event(host, {"argv": args_list, "command": f"quarantine {args.quarantine_command}",
+                          "exit_code": code})  # fmt: skip
+        return code
 
     if args.command in ("check-updates", "update"):
         from esimtm import updates
@@ -647,8 +676,11 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
     snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
     if args.command == "verify":
         return _cmd_verify(args, args_list, manifest, host, out)
+    if args.command == "status" and args.gui and not args.deep:
+        print("esimtm: --gui needs --deep (status --deep --gui)", file=sys.stderr)
+        return EXIT_USAGE
     if args.command == "status" and args.deep:
-        run_deep_checks(snap, host)
+        run_deep_checks(snap, host, optional=("kicad-gui",) if args.gui else ())
     if args.json:
         print(json.dumps(snapshot_json(snap, args.command, manifest_label), indent=2,
                          sort_keys=True), file=out)  # fmt: skip
@@ -692,13 +724,8 @@ def _cmd_verify(args, args_list, manifest: Manifest, host: Host, out: TextIO) ->
 
     snap = take_snapshot(manifest, host, with_doctor=False)
     tools = manifest.profiles[args.profile] if args.profile else None
-    if host.platform.windows:
-        from esimtm import windows_verify
-
-        results = windows_verify.run_checks(snap.observations, host.runner, host.fs, tools,
-                                            host.clock)  # fmt: skip
-    else:
-        results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+    gui = ("kicad-gui",) if args.gui and (tools is None or "kicad" in tools) else ()
+    results = _run_checks(snap, host, tools, gui)
     failed = [r for r in results if r.ran and not r.ok]
     # a check that did not run because its tool is missing; not one that does not apply
     # (Windows: esimtm.windows_verify reports those with ran=False and a reason)

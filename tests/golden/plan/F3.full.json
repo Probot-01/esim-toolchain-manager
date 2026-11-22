@@ -53,6 +53,7 @@
           "ghdl",
           "ghdl-mcode"
         ],
+        "quarantine": null,
         "reason": "/usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)",
         "tools": [
           "ghdl"

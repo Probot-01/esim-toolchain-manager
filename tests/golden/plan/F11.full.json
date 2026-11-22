@@ -24,6 +24,7 @@
         "pip": [],
         "ppa": null,
         "purge": [],
+        "quarantine": null,
         "reason": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file)",
         "tools": [
           "ngspice-nghdl"

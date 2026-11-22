@@ -86,7 +86,8 @@ class CheckRunner(FakeRunner):
             return self._ok(argv)
         if argv[0] == "env" and argv[-1] == "tb.vvp":
             return self._ok(argv, "ESIMTM_IVERILOG_OK 5\ntb.v:10: $finish called at 0 (1s)\n")
-        if argv[1:4] == ("sch", "export", "netlist"):
+        core = tuple(a for a in argv[1:] if "=" not in a) if argv[0] == "env" else argv
+        if core[1:4] == ("sch", "export", "netlist"):
             (cwd / "net.xml").write_text('<export version="E">\n<comp ref="R1">\n</export>\n')
             return self._ok(argv)
         return None

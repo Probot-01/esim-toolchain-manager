@@ -33,6 +33,7 @@ dlopen-ed on its own (it needs vvp's VPI symbols), so only ivlng.so is loaded.
 from __future__ import annotations
 
 import math
+import re
 import shutil
 import signal
 import sys
@@ -248,8 +249,11 @@ def check_kicad(s: _Session, obs: Mapping[str, Observation], fs) -> str:
     if cli is None:
         raise CheckFailed("kicad-cli not found; eSim exports netlists with it")
     s.copy("one_resistor.kicad_sch")
-    s.run([cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", "net.xml",
-           "one_resistor.kicad_sch"], "kicad-cli sch export netlist")  # fmt: skip
+    # any kicad-cli run writes <config>/<series>/kicad_common.json (its working_dir), so
+    # it gets a throwaway settings directory: a check must not change the user's KiCad
+    s.run(["env", f"KICAD_CONFIG_HOME={s.workdir / 'kicad-config'}", cli, "sch", "export",
+           "netlist", "--format", "kicadxml", "-o", "net.xml", "one_resistor.kicad_sch"],
+          "kicad-cli sch export netlist")  # fmt: skip
     try:
         xml = (s.workdir / "net.xml").read_text(errors="replace")
     except OSError:
@@ -268,6 +272,117 @@ def check_python(s: _Session, obs: Mapping[str, Observation], fs) -> str:
     return f"imports {', '.join(imports)}"
 
 
+class Skipped(Exception):
+    """An optional check that cannot run here (a helper program is missing)."""
+
+
+GUI_SECONDS = 20  # eeschema opened the schematic within 8 s in the reference containers
+KICAD_SYMBOLS = "/usr/share/kicad/symbols"  # what ${KICADn_SYMBOL_DIR} is on Ubuntu's KiCad
+_LIB_ROW = re.compile(r'\(lib \(name "([^"]*)"\)\(type "([^"]*)"\)\(uri "([^"]*)"\)')
+_VAR = re.compile(r"\$\{(\w+)\}")
+
+
+def _which(fs, name: str) -> str | None:
+    for d in ("/usr/local/bin", "/usr/bin", "/bin"):
+        if fs.is_executable(f"{d}/{name}"):
+            return f"{d}/{name}"
+    return None
+
+
+def resolve_uri(uri: str, env: Mapping[str, str]) -> str:
+    """A sym-lib-table URI as KiCad resolves it: ${VAR} from the environment, and
+    ${KICADn_SYMBOL_DIR} (any n) falling back to the packaged symbol directory. KiCad
+    9 showed exactly that: F14's ${KICAD6_SYMBOL_DIR}/eSim_Analog.kicad_sym was
+    reported as /usr/share/kicad/symbols/eSim_Analog.kicad_sym not found."""
+
+    def sub(m: re.Match) -> str:
+        name = m.group(1)
+        if name in env:
+            return env[name]
+        if re.fullmatch(r"KICAD\d+_SYMBOL_DIR", name):
+            return KICAD_SYMBOLS
+        return m.group(0)
+
+    return _VAR.sub(sub, uri)
+
+
+def esim_libraries(table: str, env: Mapping[str, str], fs) -> tuple[list[str], list[str]]:
+    """(eSim rows that resolve, eSim rows that do not, as "name: path") of a
+    sym-lib-table. eSim's rows are the eSim_* libraries install-eSim.sh points at
+    its own files (install-eSim.sh:989-992)."""
+    ok, bad = [], []
+    for name, _type, uri in _LIB_ROW.findall(table):
+        if not name.startswith("eSim_"):
+            continue
+        path = resolve_uri(uri, env)
+        (ok if "${" not in path and fs.exists(path) else bad).append(f"{name}: {path}")
+    return ok, bad
+
+
+def check_kicad_gui(s: _Session, obs: Mapping[str, Observation], fs) -> str:
+    """Optional (``--gui``): open a schematic in eeschema under Xvfb, as eSim does, with
+    a throwaway copy of the user's KiCad settings, and check eSim's symbol libraries
+    resolve for the KiCad that runs. Linux only; skipped without xvfb-run/xwininfo."""
+    import os
+
+    kc = obs["kicad"]
+    cli = next((c.path for c in kc.tried if c.exists and c.path.endswith("kicad-cli")), None)
+    if cli is None:
+        raise CheckFailed("kicad-cli not found")
+    eeschema = str(Path(cli).with_name("eeschema"))
+    if not fs.is_executable(eeschema):
+        raise CheckFailed(f"{eeschema} not found: eSim opens schematics with eeschema")
+    xvfb, xwininfo = _which(fs, "xvfb-run"), _which(fs, "xwininfo")
+    if not (xvfb and xwininfo):
+        raise Skipped("needs xvfb-run and xwininfo (apt install xvfb x11-utils)")
+    env = dict(os.environ)
+    user = Path(env.get("HOME", str(Path.home()))) / ".config" / "kicad"
+    cfg = s.workdir / "kicad-config"
+    if user.is_dir():
+        shutil.copytree(user, cfg, symlinks=True)  # the user's own files are never touched
+    cfg.mkdir(exist_ok=True)
+    # even `kicad-cli version` rewrites kicad_common.json, so it reads the copy too
+    version = s.run(["env", f"KICAD_CONFIG_HOME={cfg}", cli, "version"],
+                    "kicad-cli version").output.strip().splitlines()[-1]  # fmt: skip
+    series = ".".join(version.split(".")[:2]) if "." in version else version
+    (cfg / series).mkdir(parents=True, exist_ok=True)
+    if not (cfg / series / "kicad_common.json").exists():
+        (cfg / series / "kicad_common.json").write_text("{}\n")  # past KiCad's first-run question
+    table = cfg / series / "sym-lib-table"
+    problems = []
+    if not table.is_file():
+        problems.append(f"KiCad {version} has no symbol library table ({user / series}); eSim"
+                        " set one up for another KiCad series, so eeschema starts its first-run"
+                        " setup without eSim's libraries")  # fmt: skip
+        ok = []
+    else:
+        ok, bad = esim_libraries(table.read_text(errors="replace"), env, fs)
+        if bad:
+            problems.append(f"eSim symbol libraries KiCad cannot find: {'; '.join(bad)}")
+        elif not ok:
+            problems.append(f"{user / series / 'sym-lib-table'} names no eSim_* library")
+    s.copy("kicad_gui.sh", "one_resistor.kicad_sch")
+    # LC_ALL: in the C locale of a non-interactive run, xwininfo cannot print a UTF-8
+    # title such as "one_resistor — Schematic Editor"
+    res = s.runner.run(["env", f"KICAD_CONFIG_HOME={cfg}", "LC_ALL=C.UTF-8", xvfb, "-a", "-s",
+                        "-screen 0 1280x1024x24", "sh", "kicad_gui.sh", eeschema,
+                        "one_resistor.kicad_sch", str(GUI_SECONDS)],
+                       timeout=GUI_SECONDS + 20, cwd=str(s.workdir))  # fmt: skip
+    s.last = res
+    windows = [ln[7:] for ln in res.output.splitlines() if ln.startswith("WINDOW ")]
+    if res.rc == 4:
+        problems.append(f"eeschema exited while opening a schematic: {_last_line(res)}")
+    elif res.rc == 3 or res.timed_out:
+        problems.append("eeschema showed no editor window for the schematic within"
+                        f" {GUI_SECONDS} s (windows: {', '.join(windows) or 'none'})")  # fmt: skip
+    elif not res.ok:
+        problems.append(_failure("xvfb-run eeschema", res))
+    if problems:
+        raise CheckFailed("; ".join(problems), res)
+    return (f"eeschema {version} opened a schematic under Xvfb; {len(ok)} eSim symbol"
+            " libraries resolve")
+
+
 CHECKS: tuple[tuple[str, str, Callable], ...] = (
     ("ngspice", "ngspice-nghdl", check_ngspice),
     ("codemodels", "ngspice-nghdl", check_codemodels),
@@ -277,6 +392,11 @@ CHECKS: tuple[tuple[str, str, Callable], ...] = (
     ("kicad", "kicad", check_kicad),
     ("python", "python-pyqt6", check_python),
 )
+# Run only when asked (``--gui``): slower, needs Xvfb, and it looks at what only the
+# schematic editor uses, which none of the evaluation's flows exercise (docs/check-changes.md).
+OPTIONAL_CHECKS: tuple[tuple[str, str, Callable], ...] = (
+    ("kicad-gui", "kicad", check_kicad_gui),
+)
 
 
 def run_checks(
@@ -285,11 +405,14 @@ def run_checks(
     fs: HostFS | FakeFS,
     tools: Sequence[str] | None = None,
     clock: Callable[[], float] = time.monotonic,
+    optional: Sequence[str] = (),
 ) -> list[CheckResult]:
-    """Run every check whose tool is in ``tools`` (default: all). A tool that is not
-    installed gets a result with ran=False instead of a run."""
+    """Run every check whose tool is in ``tools`` (default: all), plus the optional
+    checks named in ``optional``. A tool that is not installed gets a result with
+    ran=False instead of a run; so does an optional check that cannot run here."""
     results = []
-    for name, tool, fn in CHECKS:
+    chosen = [*CHECKS, *(c for c in OPTIONAL_CHECKS if c[0] in optional)]
+    for name, tool, fn in chosen:
         if tools is not None and tool not in tools:
             continue
         if not observations[tool].present:
@@ -306,6 +429,8 @@ def run_checks(
                     last.argv if last else (), last.rc if last else None,
                     _tail(last.output) if last else "",
                 ))  # fmt: skip
+            except Skipped as exc:
+                results.append(CheckResult(name, tool, False, f"skipped: {exc}", ran=False))
             except CheckFailed as exc:
                 res = exc.result or session.last
                 results.append(CheckResult(
