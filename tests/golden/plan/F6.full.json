@@ -17,6 +17,7 @@
         "needs_network": false,
         "needs_sudo": false,
         "packages": [],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "SHADOWED: Remove or rename /usr/local/bin/verilator, or put /usr/bin ahead of it on PATH.",

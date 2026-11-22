@@ -17,6 +17,7 @@
         "needs_network": false,
         "needs_sudo": false,
         "packages": [],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "TOO_NEW: needs your approval to downgrade. kicad 10.0.8 is newer than tested (9.x); it may work, but esimtm has not verified it. esimtm will not downgrade it on its own.",

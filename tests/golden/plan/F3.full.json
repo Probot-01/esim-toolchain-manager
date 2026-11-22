@@ -47,6 +47,7 @@
         "packages": [
           "ghdl-llvm"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [
           "ghdl",

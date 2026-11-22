@@ -219,6 +219,39 @@ def test_venv_is_created_after_the_python_packages(tmp_path, monkeypatch):
     assert run.calls.index(make) > run.calls.index(apt_install(("python3-venv",)))
 
 
+def test_esim_pip_pins_go_into_the_new_venv_and_a_failure_only_warns(tmp_path, monkeypatch):
+    # install-eSim.sh installs PIP_PINS into the venv; each is optional (IE:857-866)
+    venv = str(tmp_path / "env")
+    pins = ("watchdog>=3.0", "volare>=0.20.6,<0.21")
+    plan = Plan("full", "24.04", ("python-pyqt6",), (
+        Action(Kind.INSTALL, ("python-pyqt6",), "apt", "r",
+               commands=(apt_install(("python3-venv",)),), venv=venv, pip=pins),
+    ), ())  # fmt: skip
+    monkeypatch.setattr(installer, "build_plan", lambda *a: plan)
+    fs, run = world("full-24.04")
+    make = ("python3", "-m", "venv", "--system-site-packages", venv)
+    ok, bad = (f"{venv}/bin/pip", "install", pins[0]), (f"{venv}/bin/pip", "install", pins[1])
+    for argv in (APT_UPDATE, apt_install(("python3-venv",)), make, ok):
+        run.add(Result(argv, 0, "", ""))
+    run.add(Result(bad, 1, "", "no network"))
+    code, text = install(make_host(fs, run, tmp_path), "--profile", "full", "--yes")
+    assert run.calls.index(make) < run.calls.index(ok) < run.calls.index(bad)
+    assert code != 3 and f"warning: pip install {pins[1]} failed (exit 1)" in text
+
+
+def test_a_new_eSim_venv_is_planned_with_the_manifest_pip_pins(tmp_path):
+    from esimtm.manifest import load_manifest
+
+    pins = tuple(load_manifest().tools["python-pyqt6"].get("pip_pins"))
+    assert any("pyhdlparser" in p for p in pins)  # hdlparse: NgVeri imports it
+    fs, run = world("empty-24.04")
+    out = io.StringIO()
+    cli.main(["--json", "plan", "--profile", "full"], make_host(fs, run, tmp_path), out)
+    (venv_action,) = [a for a in json.loads(out.getvalue())["plan"]["actions"]
+                      if a["tools"] == ["python-pyqt6"]]  # fmt: skip
+    assert tuple(venv_action["pip"]) == pins
+
+
 def test_a_failing_plain_command_is_reported(tmp_path, monkeypatch):
     ln = ("sudo", "ln", "-sf", "/b/ngspice", "/usr/bin/ngspice")
     plan = Plan("full", "24.04", ("ngspice-nghdl",), (

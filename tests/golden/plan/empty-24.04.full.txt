@@ -18,6 +18,10 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
      why: python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)
      $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends python3-full python3-venv python3-virtualenv python3-pip xterm xz-utils unzip rsync git build-essential python3-psutil python3-setuptools python3-matplotlib python3-numpy python3-scipy python3-pyqt6 python3-pyqt6.qtsvg pyqt6-dev-tools python3-pyqt6.qsci
      $ python3 -m venv --system-site-packages /home/esim/.esim/env
+     $ /home/esim/.esim/env/bin/pip install 'watchdog>=3.0'   (a failure only warns)
+     $ /home/esim/.esim/env/bin/pip install https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf   (a failure only warns)
+     $ /home/esim/.esim/env/bin/pip install 'sandpiper-saas>=1.1.0,<2'   (a failure only warns)
+     $ /home/esim/.esim/env/bin/pip install 'volare>=0.20.6,<0.21'   (a failure only warns)
   5. install verilator [apt, sudo, network], download: 27.4 MB
      why: verilator not found (looked at: PATH (verilator))
      $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends verilator

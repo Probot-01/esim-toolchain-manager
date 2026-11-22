@@ -104,6 +104,8 @@ class Action:
     edit: ConfigEdit | None = None
     after: tuple[tuple[str, ...], ...] = ()  # commands run after the edit (fix-path)
     venv: str | None = None  # create this venv (system site packages) after the packages
+    # then pip-install these into it, each optional: a failure only warns (IE:857-866)
+    pip: tuple[str, ...] = ()
     needs_sudo: bool = False
     needs_network: bool = False
     download: str = "none"
@@ -121,6 +123,10 @@ class Action:
         lines += [prefix + shlex.join(c) for c in (*self.commands, *self.after)]
         if self.venv:
             lines.append(shlex.join(venv_command(self.venv)))
+        venv = self.venv or "<venv>"
+        lines += [
+            shlex.join(pip_command(venv, spec)) + "   (a failure only warns)" for spec in self.pip
+        ]
         if self.fallback:
             lines.append("if still not OK: " + shlex.join(apt_install(self.fallback)))
         return lines
@@ -128,6 +134,10 @@ class Action:
 
 def venv_command(venv: str) -> tuple[str, ...]:
     return ("python3", "-m", "venv", "--system-site-packages", venv)  # IE:844-849
+
+
+def pip_command(venv: str, spec: str) -> tuple[str, ...]:
+    return (f"{venv}/bin/pip", "install", spec)  # IE:860-866, inside the activated venv
 
 
 @dataclass(frozen=True)
@@ -343,8 +353,10 @@ def action_for(ctx: _Ctx, state: ToolState) -> Action | None:
 
     if tool.name == "python-pyqt6":
         venv = posixpath.join(ctx.home, ".esim", "env")
-        if s is State.MISSING:
-            return _apt_action(ctx, tool, state, kind, apt_packages(tool, ctx.release), venv=venv)
+        if s is State.MISSING:  # a new venv gets eSim's pip pins too, as install-eSim.sh does
+            pins = tuple(tool.get("pip_pins", ()))
+            return _apt_action(ctx, tool, state, kind, apt_packages(tool, ctx.release), venv=venv,
+                               pip=pins)  # fmt: skip
         qt = tuple((*pk.get("qt", ()), *pk.get("qscintilla", ())))
         return _apt_action(ctx, tool, state, kind, qt)
 
@@ -527,6 +539,7 @@ def plan_json(plan: Plan) -> dict:
                 else None
             ),  # fmt: skip
             "venv": a.venv,
+            "pip": list(a.pip),
             "needs_sudo": a.needs_sudo,
             "needs_network": a.needs_network,
             "download": a.download,

@@ -32,6 +32,7 @@
         "packages": [
           "make"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "make not found (looked at: PATH (make))",

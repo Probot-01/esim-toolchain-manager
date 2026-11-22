@@ -28,7 +28,15 @@ from typing import TYPE_CHECKING, Any, TextIO
 
 from esimtm.log import ActionLog, log_dir
 from esimtm.manifest import Manifest
-from esimtm.planner import Action, Plan, make_plan, plan_json, render_plan, venv_command
+from esimtm.planner import (
+    Action,
+    Plan,
+    make_plan,
+    pip_command,
+    plan_json,
+    render_plan,
+    venv_command,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from esimtm.cli import Host, Snapshot
@@ -119,6 +127,12 @@ class PlanRunner:
                 self._run(argv)
         if action.venv and not self.host.fs.is_executable(f"{action.venv}/bin/python3"):
             self._run(venv_command(action.venv))
+        for spec in action.pip:  # eSim's optional pip pins: a failure only warns (IE:862-866)
+            res = self.host.runner.stream(pip_command(action.venv, spec), self.emit,
+                                          timeout=COMMAND_TIMEOUT)  # fmt: skip
+            if not res.ok:
+                self.emit(f"warning: pip install {spec} failed (exit {res.rc}); eSim treats it"
+                          " as optional, but the flow that needs it will not work")  # fmt: skip
         if action.fallback:
             states = self.snapshot().states
             if any(not states[t].state.healthy for t in action.tools):

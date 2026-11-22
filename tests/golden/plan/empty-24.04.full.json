@@ -34,6 +34,7 @@
           "build-essential",
           "g++"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "gcc not found (looked at: PATH (gcc))",
@@ -98,6 +99,7 @@
           "kicad-symbols",
           "kicad-templates"
         ],
+        "pip": [],
         "ppa": "ppa:kicad/kicad-9.0-releases",
         "purge": [],
         "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
@@ -135,6 +137,7 @@
         "packages": [
           "make"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "make not found (looked at: PATH (make))",
@@ -208,6 +211,12 @@
           "pyqt6-dev-tools",
           "python3-pyqt6.qsci"
         ],
+        "pip": [
+          "watchdog>=3.0",
+          "https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf",
+          "sandpiper-saas>=1.1.0,<2",
+          "volare>=0.20.6,<0.21"
+        ],
         "ppa": null,
         "purge": [],
         "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
@@ -245,6 +254,7 @@
         "packages": [
           "verilator"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "verilator not found (looked at: PATH (verilator))",
@@ -284,6 +294,7 @@
         "packages": [
           "ghdl-llvm"
         ],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "ghdl not found (looked at: PATH (ghdl))",
@@ -310,6 +321,7 @@
         "needs_network": true,
         "needs_sudo": true,
         "packages": [],
+        "pip": [],
         "ppa": null,
         "purge": [],
         "reason": "iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl: ngspice-nghdl not found (looked at: PATH (ngspice))",
