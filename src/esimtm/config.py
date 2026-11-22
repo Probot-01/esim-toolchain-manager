@@ -113,19 +113,32 @@ REQUIRED_NGHDL_KEYS = (("NGHDL", "DIGITAL_MODEL"), ("NGHDL", "RELEASE"),
 # (ngspice_ghdl.py:692). LICENSE is only printed, and a missing file is non-fatal
 # (ngspice_ghdl.py:90-95), so it is not checked as a path.
 NGHDL_BUILD_DIRS = (("NGHDL", "DIGITAL_MODEL"), ("NGHDL", "RELEASE"), ("SRC", "SRC_HOME"))
-# The eSim flows a problem in ~/.nghdl/config.ini blocks, by finding code. Tool
-# states come from probes; these are the flows that read the file directly.
+# The eSim flows a config problem blocks, by (file, finding code). Tool states
+# come from probes; these are the flows that read the files directly.
 NGHDL_FLOWS = ("nghdl", "ngveri")
 FLOWS_BY_CODE = {
-    "MISSING": NGHDL_FLOWS,
-    "UNPARSEABLE": NGHDL_FLOWS,
-    "NGHDL_HOME_MISSING": NGHDL_FLOWS,
-    "NGHDL_HOME_STALE": NGHDL_FLOWS,
-    "INTERPOLATION": NGHDL_FLOWS,
-    "KEY_MISSING": NGHDL_FLOWS,
-    "PATH_MISSING": NGHDL_FLOWS,
-    "COSIM_NO_LIBVVP": ("dcosim",),
+    ("nghdl", "MISSING"): NGHDL_FLOWS,
+    ("nghdl", "UNPARSEABLE"): NGHDL_FLOWS,
+    ("nghdl", "NGHDL_HOME_MISSING"): NGHDL_FLOWS,
+    ("nghdl", "NGHDL_HOME_STALE"): NGHDL_FLOWS,
+    ("nghdl", "INTERPOLATION"): NGHDL_FLOWS,
+    ("nghdl", "KEY_MISSING"): NGHDL_FLOWS,
+    ("nghdl", "PATH_MISSING"): NGHDL_FLOWS,
+    ("nghdl", "COSIM_NO_LIBVVP"): ("dcosim",),
+    # NgVeri's KiCad symbol step reads Appconfig.lib_loc, which eSim's maker sets
+    # only when ~/.esim/config.ini has [eSim] eSim_HOME (src/maker/Appconfig.py:26-28,
+    # src/maker/createkicad.py:46): without it the build stops with AttributeError.
+    ("esim", "MISSING"): ("ngveri",),
+    ("esim", "UNPARSEABLE"): ("ngveri",),
+    ("esim", "ESIM_HOME_UNSET"): ("ngveri",),
 }
+# What install-eSim.sh writes in ~/.esim/config.ini (IE:760-766), besides eSim_HOME.
+ESIM_WRITTEN = {"LICENSE": "%(eSim_HOME)s/LICENSE",
+                "KicadLib": "%(eSim_HOME)s/library/kicadLibrary",
+                "IMAGES": "%(eSim_HOME)s/images",
+                "VERSION": "%(eSim_HOME)s/VERSION",
+                "MODELICA_MAP_JSON":
+                    "%(eSim_HOME)s/library/ngspicetoModelica/Mapping.json"}  # fmt: skip
 
 
 def _stamp() -> str:
@@ -299,15 +312,22 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
     esim, nghdl = files["esim"], files["nghdl"]
 
     # ~/.esim/config.ini
+    tree = esim_tree(fs, snap)
+    write_fix = (
+        "esimtm config apply"
+        if tree
+        else "rerun eSim's installer, or `esimtm config apply --set eSim.eSim_HOME=<tree>`"
+    )
     if not esim.exists:
         out.append(
             Finding(
                 "esim",
                 "MISSING",
-                "note",
-                f"{esim.path} does not exist; eSim 2.6 starts without it, but the"
-                " Modelica converter cannot find its map (Appconfig.load_config)",
-                "rerun eSim's installer, or `esimtm config apply --set eSim.eSim_HOME=<eSim tree>`",
+                "problem",
+                f"{esim.path} does not exist: eSim starts, but NgVeri stops (its KiCad"
+                " symbol step needs [eSim] eSim_HOME, src/maker/Appconfig.py:26-28) and the"
+                " Modelica converter cannot find its map",
+                write_fix,
             )
         )
     elif esim.parse_error:
@@ -321,6 +341,17 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
             )
         )
     else:
+        if esim.raw("eSim", "eSim_HOME") is None:
+            out.append(
+                Finding(
+                    "esim",
+                    "ESIM_HOME_UNSET",
+                    "problem",
+                    "[eSim] eSim_HOME is not set: NgVeri stops (its KiCad symbol step needs it,"
+                    " src/maker/Appconfig.py:26-28)",
+                    write_fix,
+                )
+            )
         loc = snap.location
         for f in loc.findings:
             if f.issue in (Issue.ESIM_HOME_STALE, Issue.HOME_MISMATCH):
@@ -497,6 +528,15 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
     return out
 
 
+def esim_tree(fs, snap: Snapshot) -> str | None:
+    """The eSim tree to write as [eSim] eSim_HOME: the one this machine runs or has."""
+    loc = snap.location
+    for tree in (loc.launcher_home, loc.tree):
+        if _tree_ok(fs, tree):
+            return tree
+    return None
+
+
 def src_home_for(fs, snap: Snapshot) -> str | None:
     """[SRC] SRC_HOME as install-nghdl.sh writes it: the eSim tree's nghdl/ directory
     (`src_dir`, nghdl/install-nghdl.sh:441), if this machine has one."""
@@ -570,6 +610,18 @@ def plan_changes(
         if old != value:
             changes.append(Change(name, section, key, old, value, "asked for with --set"))
         chosen.add((section, key))
+
+    esim = files["esim"]
+    tree = esim_tree(fs, snap)
+    if tree and not esim.parse_error and esim.raw("eSim", "eSim_HOME") is None:
+        # what install-eSim.sh writes (IE:760-766), when the file or the key is missing
+        if ("eSim", "eSim_HOME") not in chosen:
+            changes.append(Change("esim", "eSim", "eSim_HOME", None, tree,
+                                  "eSim_HOME is not set; NgVeri needs it"))  # fmt: skip
+        for key, value in ESIM_WRITTEN.items():
+            if esim.raw("eSim", key) is None:
+                changes.append(Change("esim", "eSim", key, None, value,
+                                      "install-eSim.sh writes it"))  # fmt: skip
 
     nghdl = files["nghdl"]
     if nghdl.parse_error:

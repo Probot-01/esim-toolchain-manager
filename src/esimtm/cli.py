@@ -139,8 +139,8 @@ def config_problems(host: Host, snap: Snapshot) -> list:
         findings = config.check(host.fs, home, config.read_configs(host.fs, home), snap)
     except OSError:
         return []
-    return [f for f in findings if f.level == "problem" and f.file == "nghdl"
-            and f.code in config.FLOWS_BY_CODE]  # fmt: skip
+    return [f for f in findings
+            if f.level == "problem" and (f.file, f.code) in config.FLOWS_BY_CODE]  # fmt: skip
 
 
 def _short_problem(message: str) -> str:
@@ -304,7 +304,7 @@ def _flows(snap: Snapshot) -> list:
 
     blocked: dict[str, list[str]] = {}
     for f in snap.config_problems:
-        for flow in FLOWS_BY_CODE[f.code]:
+        for flow in FLOWS_BY_CODE[(f.file, f.code)]:
             blocked.setdefault(flow, []).append(_short_problem(f.message))
     return flows_mod.readiness(snap.manifest.flows, snap.states, blocked)
 
@@ -315,7 +315,8 @@ def _flows_section(snap: Snapshot) -> list[str]:
     if snap.config_problems:
         n = len(snap.config_problems)
         out.append(
-            f"~/.nghdl/config.ini: {n} problem{'s' if n != 1 else ''} that block eSim flows;"
+            f"eSim's config files: {n} problem{'s that block' if n != 1 else ' that blocks'}"
+            " eSim flows;"
             " `esimtm config show` explains, `config apply` repairs what it can."
         )
     return out

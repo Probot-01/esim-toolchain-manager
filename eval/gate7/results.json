@@ -36,7 +36,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.1,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -54,8 +54,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.53,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-6wpp2nin/obj'",
+          "seconds": 0.62,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-dry8wiir/obj'",
           "tool": "verilator"
         },
         {
@@ -362,7 +362,7 @@
         }
       ]
     },
-    "deep_seconds": 1.6599245071411133,
+    "deep_seconds": 1.7597055435180664,
     "status": {
       "command": "status",
       "config_problems": [
@@ -634,7 +634,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -714,7 +714,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.2,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -974,7 +974,7 @@
         }
       ]
     },
-    "deep_seconds": 1.355086326599121,
+    "deep_seconds": 1.191434621810913,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -1251,7 +1251,7 @@
           "ok": false,
           "ran": true,
           "rc": -7,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -1267,7 +1267,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.11,
+          "seconds": 0.09,
           "tail": "",
           "tool": "ghdl"
         },
@@ -1285,8 +1285,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.64,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-j5fh46yg/obj'",
+          "seconds": 0.56,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-4pim5isn/obj'",
           "tool": "verilator"
         },
         {
@@ -1301,7 +1301,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -1322,7 +1322,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.19,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
@@ -1593,7 +1593,7 @@
         }
       ]
     },
-    "deep_seconds": 2.0996882915496826,
+    "deep_seconds": 1.690352439880371,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -1875,7 +1875,7 @@
           "ok": false,
           "ran": true,
           "rc": 0,
-          "seconds": 0.0,
+          "seconds": 0.01,
           "tail": "Error opening code model \"/home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm\"\n: /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: cannot open shared object file: No such file or directory\nError: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!\nError opening code model \"/home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm\"\n: /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: cannot open shared object file: No such file or directory\nError: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!",
           "tool": "ngspice-nghdl"
         },
@@ -1891,7 +1891,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.13,
+          "seconds": 0.11,
           "tail": "",
           "tool": "ghdl"
         },
@@ -1909,8 +1909,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.64,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-gw299ya4/obj'",
+          "seconds": 0.66,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-d88td5ov/obj'",
           "tool": "verilator"
         },
         {
@@ -1946,7 +1946,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.19,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -2217,7 +2217,7 @@
         }
       ]
     },
-    "deep_seconds": 2.0095016956329346,
+    "deep_seconds": 2.0258874893188477,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -2500,7 +2500,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -2516,7 +2516,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.11,
           "tail": "",
           "tool": "ghdl"
         },
@@ -2535,7 +2535,7 @@
           "ran": true,
           "rc": 0,
           "seconds": 0.54,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-t5cp7syp/obj'",
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-i5j9k8zc/obj'",
           "tool": "verilator"
         },
         {
@@ -2571,7 +2571,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -2840,7 +2840,7 @@
         }
       ]
     },
-    "deep_seconds": 1.7965185642242432,
+    "deep_seconds": 1.704756736755371,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -3133,7 +3133,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -3151,8 +3151,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.54,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-vx5_y0ui/obj'",
+          "seconds": 0.56,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-n687r79d/obj'",
           "tool": "verilator"
         },
         {
@@ -3188,7 +3188,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -3444,7 +3444,7 @@
         }
       ]
     },
-    "deep_seconds": 1.568418264389038,
+    "deep_seconds": 1.765437364578247,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -3717,7 +3717,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -3733,7 +3733,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.1,
+          "seconds": 0.11,
           "tail": "",
           "tool": "ghdl"
         },
@@ -3760,7 +3760,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -4050,7 +4050,7 @@
         }
       ]
     },
-    "deep_seconds": 1.193587303161621,
+    "deep_seconds": 1.1083972454071045,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -4313,7 +4313,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.05,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -4329,7 +4329,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -4345,7 +4345,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "/usr/local/bin/ghdl:error: option -Wl is not available when ghdl is not configured with gcc or llvm",
           "tool": "ghdl"
         },
@@ -4363,8 +4363,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.56,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-e_74220j/obj'",
+          "seconds": 0.51,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-5c998_ow/obj'",
           "tool": "verilator"
         },
         {
@@ -4379,7 +4379,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -4400,7 +4400,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
@@ -4669,7 +4669,7 @@
         }
       ]
     },
-    "deep_seconds": 1.59641432762146,
+    "deep_seconds": 1.5053958892822266,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -4951,7 +4951,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -4967,7 +4967,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.02,
+          "seconds": 0.07,
           "tail": "/usr/bin/ghdl-mcode:error: option -Wl is not available when ghdl is not configured with gcc or llvm",
           "tool": "ghdl"
         },
@@ -4985,8 +4985,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.5,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-u5jdjk7k/obj'",
+          "seconds": 0.49,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-1zyniipv/obj'",
           "tool": "verilator"
         },
         {
@@ -5001,7 +5001,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -5022,7 +5022,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
@@ -5287,7 +5287,7 @@
         }
       ]
     },
-    "deep_seconds": 1.3898577690124512,
+    "deep_seconds": 1.5291316509246826,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -5548,7 +5548,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -5564,7 +5564,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -5579,7 +5579,7 @@
           "ok": false,
           "ran": true,
           "rc": 3,
-          "seconds": 0.02,
+          "seconds": 0.01,
           "tail": "/usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory\n/usr/bin/ghdl-llvm:error: exec error",
           "tool": "ghdl"
         },
@@ -5597,8 +5597,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.53,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-a3s362x7/obj'",
+          "seconds": 0.49,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-6b7gwpqm/obj'",
           "tool": "verilator"
         },
         {
@@ -5613,7 +5613,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -5634,7 +5634,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.18,
           "tail": "",
           "tool": "kicad"
         },
@@ -5899,7 +5899,7 @@
         }
       ]
     },
-    "deep_seconds": 1.480642318725586,
+    "deep_seconds": 1.4971027374267578,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -6160,7 +6160,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -6176,7 +6176,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.05,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -6192,7 +6192,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.15,
           "tail": "",
           "tool": "ghdl"
         },
@@ -6210,8 +6210,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.54,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-uxncriy7/obj'",
+          "seconds": 0.67,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-lpg2n7bt/obj'",
           "tool": "verilator"
         },
         {
@@ -6247,7 +6247,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -6514,7 +6514,7 @@
         }
       ]
     },
-    "deep_seconds": 1.622650146484375,
+    "deep_seconds": 2.0866706371307373,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -6777,7 +6777,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.04,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -6793,7 +6793,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.04,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -6809,7 +6809,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.1,
+          "seconds": 0.15,
           "tail": "",
           "tool": "ghdl"
         },
@@ -6839,7 +6839,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.01,
+          "seconds": 0.0,
           "tail": "%Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated)",
           "tool": "verilator"
         },
@@ -6855,7 +6855,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -6876,7 +6876,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.19,
           "tail": "",
           "tool": "kicad"
         },
@@ -7145,7 +7145,7 @@
         }
       ]
     },
-    "deep_seconds": 1.2290613651275635,
+    "deep_seconds": 1.5279955863952637,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -7411,7 +7411,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -7427,7 +7427,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -7443,7 +7443,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.13,
+          "seconds": 0.09,
           "tail": "",
           "tool": "ghdl"
         },
@@ -7461,8 +7461,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.55,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-fgjyns8m/obj'",
+          "seconds": 0.58,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-8_h185jq/obj'",
           "tool": "verilator"
         },
         {
@@ -7477,7 +7477,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -7498,7 +7498,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.24,
+          "seconds": 0.26,
           "tail": "",
           "tool": "kicad"
         },
@@ -7754,7 +7754,7 @@
         }
       ]
     },
-    "deep_seconds": 1.866635799407959,
+    "deep_seconds": 1.9585158824920654,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -8038,7 +8038,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.13,
           "tail": "",
           "tool": "ghdl"
         },
@@ -8056,8 +8056,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.52,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-xdh5iyod/obj'",
+          "seconds": 0.81,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-o56uja_q/obj'",
           "tool": "verilator"
         },
         {
@@ -8072,7 +8072,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -8093,7 +8093,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.21,
           "tail": "",
           "tool": "kicad"
         },
@@ -8375,7 +8375,7 @@
         }
       ]
     },
-    "deep_seconds": 1.7697927951812744,
+    "deep_seconds": 2.3549468517303467,
     "status": {
       "command": "status",
       "config_problems": [
@@ -8686,7 +8686,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.11,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -8704,8 +8704,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.65,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-yyjnwy46/obj'",
+          "seconds": 0.68,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-e96169wr/obj'",
           "tool": "verilator"
         },
         {
@@ -8741,7 +8741,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.18,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
@@ -9003,7 +9003,7 @@
         }
       ]
     },
-    "deep_seconds": 2.0344717502593994,
+    "deep_seconds": 2.106724500656128,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -9282,7 +9282,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -9316,8 +9316,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.57,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-ha_jqscl/obj'",
+          "seconds": 0.63,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-2gl5_gsf/obj'",
           "tool": "verilator"
         },
         {
@@ -9353,7 +9353,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.17,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
@@ -9609,7 +9609,7 @@
         }
       ]
     },
-    "deep_seconds": 1.7628397941589355,
+    "deep_seconds": 1.8046438694000244,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -9866,7 +9866,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -9882,7 +9882,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.05,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -9898,7 +9898,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.1,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -9917,7 +9917,7 @@
           "ran": true,
           "rc": 0,
           "seconds": 0.55,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-z5275egi/obj'",
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-ts6noolj/obj'",
           "tool": "verilator"
         },
         {
@@ -10209,7 +10209,7 @@
         }
       ]
     },
-    "deep_seconds": 1.6672241687774658,
+    "deep_seconds": 1.821101188659668,
     "status": {
       "command": "status",
       "config_problems": [],

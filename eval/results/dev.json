@@ -54,6 +54,7 @@
         "deep-no-gaps": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -67,6 +68,7 @@
         "deep-no-provenance": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -80,6 +82,7 @@
         "deep-with-adapter": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -93,6 +96,7 @@
         "esimtm-deep": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -106,6 +110,7 @@
         "esimtm-status": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -119,6 +124,7 @@
         "status-no-gaps": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
             "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
           },
           "flaky": false,
@@ -1593,6 +1599,7 @@
         "deep-no-gaps": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng"
           },
           "flaky": false,
@@ -1606,6 +1613,7 @@
         "deep-no-provenance": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "no code-model directory next to /usr/bin/ngspice | also BROKEN: check codemodels failed: no code-model directory next to /usr/bin/ngspice"
           },
           "flaky": false,
@@ -1619,6 +1627,7 @@
         "deep-with-adapter": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
           },
           "flaky": false,
@@ -1632,6 +1641,7 @@
         "esimtm-deep": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
           },
           "flaky": false,
@@ -1645,6 +1655,7 @@
         "esimtm-status": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
           },
           "flaky": false,
@@ -1658,6 +1669,7 @@
         "status-no-gaps": {
           "crashed_runs": 0,
           "flagged": {
+            "nghdl-config": "[NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)",
             "ngspice-nghdl": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng"
           },
           "flaky": false,
@@ -2500,7 +2512,7 @@
   "repairs": {
     "F1": {
       "action_seconds": {
-        "ngspice-nghdl": 132.4
+        "ngspice-nghdl": 140.3
       },
       "actions": [
         {
@@ -2520,9 +2532,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 136,
+      "install_seconds": 144,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2546,7 +2560,7 @@
     },
     "F10": {
       "action_seconds": {
-        "verilator": 7.0
+        "verilator": 11.8
       },
       "actions": [
         {
@@ -2566,9 +2580,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 9,
+      "install_seconds": 15,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2592,7 +2608,7 @@
     },
     "F11": {
       "action_seconds": {
-        "ngspice-nghdl": 141.2
+        "ngspice-nghdl": 126.6
       },
       "actions": [
         {
@@ -2612,9 +2628,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 144,
+      "install_seconds": 129,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2638,7 +2656,7 @@
     },
     "F12": {
       "action_seconds": {
-        "ngspice-nghdl": 121.4
+        "ngspice-nghdl": 126.7
       },
       "actions": [
         {
@@ -2658,9 +2676,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 124,
+      "install_seconds": 130,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2684,7 +2704,7 @@
     },
     "F13": {
       "action_seconds": {
-        "python-pyqt6": 15.1
+        "python-pyqt6": 4.9
       },
       "actions": [
         {
@@ -2704,9 +2724,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 18,
+      "install_seconds": 9,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2730,7 +2752,7 @@
     },
     "F15": {
       "action_seconds": {
-        "make": 5.1
+        "make": 7.2
       },
       "actions": [
         {
@@ -2750,9 +2772,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 8,
+      "install_seconds": 11,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2787,9 +2811,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 1,
-      "install_seconds": 0,
+      "install_seconds": 1,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2813,7 +2839,7 @@
     },
     "F3": {
       "action_seconds": {
-        "ghdl": 9.4
+        "ghdl": 34.2
       },
       "actions": [
         {
@@ -2833,9 +2859,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 13,
+      "install_seconds": 38,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2859,7 +2887,7 @@
     },
     "F4": {
       "action_seconds": {
-        "ghdl": 9.3
+        "ghdl": 10.8
       },
       "actions": [
         {
@@ -2879,9 +2907,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 13,
+      "install_seconds": 14,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2905,7 +2935,7 @@
     },
     "F5": {
       "action_seconds": {
-        "iverilog": 122.6
+        "iverilog": 125.9
       },
       "actions": [
         {
@@ -2925,9 +2955,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 125,
+      "install_seconds": 129,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -2962,9 +2994,11 @@
         "python-pyqt6": "OK",
         "verilator": "SHADOWED"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 1,
       "install_seconds": 1,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -3008,9 +3042,11 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
       "install_seconds": 4,
+      "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
         "gui": "pass",
@@ -3029,7 +3065,7 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 1,
+      "second_seconds": 0,
       "status_rc": 0
     }
   },
@@ -3037,23 +3073,23 @@
   "runtime": {
     "status": {
       "all_s": [
-        0.96,
-        0.65,
-        0.74,
-        0.62,
-        0.7
+        0.84,
+        0.86,
+        0.8,
+        0.8,
+        0.77
       ],
-      "median_s": 0.7
+      "median_s": 0.8
     },
     "status --deep": {
       "all_s": [
-        1.52,
-        1.52,
-        1.55,
-        1.55,
-        1.47
+        1.78,
+        1.82,
+        1.82,
+        1.67,
+        1.96
       ],
-      "median_s": 1.52
+      "median_s": 1.82
     }
   }
 }

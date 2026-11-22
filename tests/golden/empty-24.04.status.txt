@@ -18,9 +18,9 @@ Flows (can you run it in eSim?):
   ngspice simulation               NOT READY: ngspice-nghdl is MISSING
   Verilog Verifier                 NOT READY: iverilog is MISSING
   d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
-  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; make is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; make is MISSING; gcc is MISSING; config: ~/.esim/config.ini does not exist; config: ~/.nghdl/config.ini does not exist
   NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING; make is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
   KiCad schematic to netlist       NOT READY: kicad is MISSING
   eSim GUI                         NOT READY: python-pyqt6 is MISSING
-~/.nghdl/config.ini: 1 problem that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+eSim's config files: 2 problems that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
 Run `esimtm doctor` for next steps.

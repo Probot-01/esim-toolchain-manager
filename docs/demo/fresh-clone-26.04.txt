@@ -1,0 +1,152 @@
+# fresh Ubuntu 26.04.1 LTS container, user esim, 2026-11-22T10:49Z
+
+$ sudo apt-get update
+  | Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [497 kB]
+  | Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1110 kB]
+  | Fetched 1745 kB in 2s (793 kB/s)
+  | Reading package lists...
+  [exit 0]
+
+$ sudo apt-get install -y git make python3 python3-venv
+  | Setting up python3.14-venv (3.14.4-1ubuntu0.2) ...
+  | Setting up python3-venv (3.14.3-0ubuntu2) ...
+  | Setting up git (1:2.53.0-1ubuntu1.1) ...
+  | Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
+  [exit 0]
+
+$ git clone https://github.com/Probot-01/esim-toolchain-manager.git   (here: copied from git archive of HEAD)
+
+$ (a downloaded eSim 2.6 tree at ~/eSim)
+
+$ make venv
+  | Successfully built esimtm
+  | Installing collected packages: ruff, pygments, pluggy, packaging, iniconfig, esimtm, coverage, pytest, pytest-cov
+  | 
+  | Successfully installed coverage-7.17.4 esimtm-0.1.0 iniconfig-2.3.1 packaging-26.3 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pytest-cov-7.1.0 ruff-0.17.6
+  [exit 0]
+
+$ make test
+  | src/esimtm/versions.py                   99      0   100%
+  | ---------------------------------------------------------
+  | TOTAL                                  3786    106    97%
+  | 470 passed, 1 skipped, 18 deselected in 5.36s
+  [exit 0]
+
+$ esimtm status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 26.04.1 LTS, x86_64, support: install, WSL
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH           REASON
+gcc            MISSING  -        -              gcc not found (looked at: PATH (gcc))
+kicad          MISSING  -        -              kicad not found (looked at: PATH (kicad-cli), PATH
+                                                (kicad))
+make           OK       4.4.1    /usr/bin/make  package make
+python-pyqt6   MISSING  -        -              python-pyqt6 not found (looked at:
+                                                /home/esim/.esim/env/bin/python3)
+verilator      MISSING  -        -              verilator not found (looked at: PATH (verilator))
+ghdl           MISSING  -        -              ghdl not found (looked at: PATH (ghdl))
+iverilog       MISSING  -        -              iverilog not found (looked at: PATH (iverilog))
+ngspice-nghdl  MISSING  -        -              ngspice-nghdl not found (looked at: PATH (ngspice))
+
+8 tools: 1 OK, 7 with problems: gcc MISSING, kicad MISSING, python-pyqt6 MISSING, verilator MISSING, ghdl MISSING, iverilog MISSING, ngspice-nghdl MISSING.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is MISSING
+  Verilog Verifier                 NOT READY: iverilog is MISSING
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is MISSING; iverilog is MISSING
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is MISSING; verilator is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is MISSING; ghdl is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist
+  KiCad schematic to netlist       NOT READY: kicad is MISSING
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
+~/.nghdl/config.ini: 1 problem that block eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+Run `esimtm doctor` for next steps.
+[exit 1]
+
+$ esimtm plan --profile analog --esim-home /home/esim/eSim
+Plan for profile 'analog' on Ubuntu 26.04
+Tools in the profile: kicad, ngspice-nghdl
+
+5 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. install gcc [apt, sudo, network], download: 84.9 MB
+     why: gcc not found (looked at: PATH (gcc))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends build-essential g++
+  2. install kicad [apt, sudo, network], download: 190.6 MB
+     why: kicad not found (looked at: PATH (kicad-cli), PATH (kicad))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends kicad kicad-footprints kicad-libraries kicad-symbols kicad-templates
+  3. install verilator [apt, sudo, network], download: 95.6 MB
+     why: verilator not found (looked at: PATH (verilator))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends verilator
+  4. install ghdl [apt, sudo, network], download: 100.8 MB
+     why: ghdl not found (looked at: PATH (ghdl))
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm
+     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc
+  5. install iverilog, ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     why: iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl:
+          ngspice-nghdl not found (looked at: PATH (ngspice))
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install
+[exit 0]
+
+$ esimtm install --profile analog --yes --esim-home /home/esim/eSim
+  | codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+  |                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+  | kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
+  | Run `esimtm doctor` for next steps.
+  [exit 0]
+
+$ esimtm status --deep
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 26.04.1 LTS, x86_64, support: install, WSL
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH
+gcc            OK       15.2.0   /usr/bin/gcc
+               package gcc-15-x86-64-linux-gnu
+kicad          OK       9.0.8    /usr/bin/kicad-cli
+               package kicad
+make           OK       4.4.1    /usr/bin/make
+               package make
+python-pyqt6   MISSING  -        -
+               python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)
+verilator      OK       5.032    /usr/bin/verilator
+               package verilator
+ghdl           OK       5.0.1    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK       14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK       45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 7 OK, 1 with problems: python-pyqt6 MISSING.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
+
+Use-emulating checks:
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
+python      python-pyqt6   skipped    0.0s  python-pyqt6 is not installed
+Run `esimtm doctor` for next steps.
+[exit 1]
+
+$ esimtm log --tail 3
+2026-11-22T10:54:01Z  step 5  install iverilog, ngspice-nghdl: ok (132.1 s)
+2026-11-22T10:54:01Z  exit 0  esimtm install --profile analog --yes --esim-home /home/esim/eSim  problems: python-pyqt6=MISSING
+2026-11-22T10:54:03Z  exit 1  esimtm status --deep  problems: python-pyqt6=MISSING
+[exit 0]

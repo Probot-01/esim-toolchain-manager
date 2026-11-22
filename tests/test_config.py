@@ -426,7 +426,7 @@ def test_status_reports_a_key_nghdl_reads_without_fallback(healthy):
     assert "config: [SRC] SRC_HOME is not set" in flows["nghdl"]["reason"]
     assert flows["simulation"]["ready"] and flows["dcosim"]["ready"]  # they do not read [SRC]
     code, text = healthy.cli("status")
-    assert "~/.nghdl/config.ini: " in text and "that block eSim flows" in text
+    assert "eSim's config files: " in text and "eSim flows" in text
 
 
 def test_status_reports_a_build_directory_that_does_not_exist(healthy):
@@ -454,4 +454,25 @@ def test_apply_restores_the_src_section_as_install_nghdl_writes_it(healthy):
     assert "SRC_HOME = /home/esim/eSim/nghdl" in after
     assert "LICENSE = %(SRC_HOME)s/LICENSE" in after
     code, doc = healthy.json("status")
+    assert code == 0 and doc["config_problems"] == []
+
+
+def test_no_esim_config_blocks_ngveri_and_apply_writes_it_as_install_esim_does(tmp_path):
+    # eSim's maker sets Appconfig.lib_loc only from [eSim] eSim_HOME (Appconfig.py:26-28);
+    # without it NgVeri's KiCad symbol step stops (createkicad.py:46)
+    fs, run = world("full-24.04")
+    del fs.files[ESIM_CFG]
+    m = Machine(fs, run, tmp_path)
+    assert not m.real[ESIM_CFG].exists()
+    code, doc = m.json("status")
+    assert code == 1
+    assert [(p["file"], p["code"]) for p in doc["config_problems"]] == [("esim", "MISSING")]
+    flows = {f["flow"]: f for f in doc["flows"]}
+    assert not flows["ngveri"]["ready"] and flows["nghdl"]["ready"]
+    code, out = m.cli("config", "apply", "--yes")
+    assert code == 0, out
+    written = m.esim().decode()
+    assert "eSim_HOME = /home/esim/eSim" in written
+    assert "KicadLib = %(eSim_HOME)s/library/kicadLibrary" in written
+    code, doc = m.json("status")
     assert code == 0 and doc["config_problems"] == []

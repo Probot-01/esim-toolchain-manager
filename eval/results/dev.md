@@ -83,9 +83,9 @@ esimtm status --deep, per flow:
 - **F7, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 - **F8, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH; ngspice-nghdl: ngspice-nghdl 42 is below the minimum 44
 - **F8, B2 eSim's doctor** (vague): ngspice-nghdl: [codemodel_dir] ngspice code-model dir (lib/ngspice): <prefix>/lib/ngspice not found. fix: The resolved ngspice has no lib/ngspice code-mode
-- **F8, full, no gap rules** (vague): ngspice-nghdl: check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspi
-- **F8, no checks, no gap rules** (vague): ngspice-nghdl: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng
-- **F8, full, no provenance** (vague): ngspice-nghdl: no code-model directory next to /usr/bin/ngspice | also BROKEN: check codemodels failed: no code-model directory next to /usr/bin/ngspice
+- **F8, full, no gap rules** (vague): nghdl-config: [NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE; ngspice-nghdl: check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspi
+- **F8, no checks, no gap rules** (vague): nghdl-config: [NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE; ngspice-nghdl: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng
+- **F8, full, no provenance** (vague): nghdl-config: [NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE; ngspice-nghdl: no code-model directory next to /usr/bin/ngspice | also BROKEN: check codemodels failed: no code-model directory next to /usr/bin/ngspice
 - **F9, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 - **F14, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 
@@ -93,18 +93,18 @@ esimtm status --deep, per flow:
 
 | Fault | install exit | time | profile tools after | rerun | oracle after |
 |---|---|---|---|---|---|
-| F1 | 0 | 136 s | all OK | nothing to do | all flows pass |
-| F2 | 1 | 0 s | ghdl WRONG_VARIANT | nothing to do | still broken: nghdl |
-| F3 | 0 | 13 s | all OK | nothing to do | all flows pass |
-| F4 | 0 | 13 s | all OK | nothing to do | all flows pass |
-| F5 | 0 | 125 s | all OK | nothing to do | all flows pass |
+| F1 | 0 | 144 s | all OK | nothing to do | all flows pass |
+| F2 | 1 | 1 s | ghdl WRONG_VARIANT | nothing to do | still broken: nghdl |
+| F3 | 0 | 38 s | all OK | nothing to do | all flows pass |
+| F4 | 0 | 14 s | all OK | nothing to do | all flows pass |
+| F5 | 0 | 129 s | all OK | nothing to do | all flows pass |
 | F6 | 1 | 1 s | verilator SHADOWED | nothing to do | still broken: ngveri |
 | F8 | 0 | 4 s | all OK | nothing to do | all flows pass |
-| F10 | 0 | 9 s | all OK | nothing to do | all flows pass |
-| F11 | 0 | 144 s | all OK | nothing to do | all flows pass |
-| F12 | 0 | 124 s | all OK | nothing to do | all flows pass |
-| F13 | 0 | 18 s | all OK | nothing to do | all flows pass |
-| F15 | 0 | 8 s | all OK | nothing to do | all flows pass |
+| F10 | 0 | 15 s | all OK | nothing to do | all flows pass |
+| F11 | 0 | 129 s | all OK | nothing to do | all flows pass |
+| F12 | 0 | 130 s | all OK | nothing to do | all flows pass |
+| F13 | 0 | 9 s | all OK | nothing to do | all flows pass |
+| F15 | 0 | 11 s | all OK | nothing to do | all flows pass |
 
 F2 and F6 are not repaired on purpose: the culprit is a file no package owns
 (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it as a manual
@@ -113,8 +113,8 @@ broken until the user removes the file.
 
 ## Runtime (healthy full-24.04, 5 runs each)
 
-- `esimtm status`: median 0.7 s (runs: [0.96, 0.65, 0.74, 0.62, 0.7])
-- `esimtm status --deep`: median 1.52 s (runs: [1.52, 1.52, 1.55, 1.55, 1.47])
+- `esimtm status`: median 0.8 s (runs: [0.84, 0.86, 0.8, 0.8, 0.77])
+- `esimtm status --deep`: median 1.82 s (runs: [1.78, 1.82, 1.82, 1.67, 1.96])
 
 ## Held-out set
 
@@ -157,7 +157,7 @@ Totals over the 4 held-out faults that break a flow:
 
 ### What esimtm (full) and eSim's doctor said
 
-- **HO1, esimtm status --deep (full)** (caught): iverilog: iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog)); ngspice-nghdl: eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not in
+- **HO1, esimtm status --deep (full)** (caught): iverilog: iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog)); nghdl-config: [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a di; ngspice-nghdl: eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not in
 - **HO1, B2 eSim's doctor** (caught): iverilog: [iverilog] iverilog (Icarus Verilog compiler): env/config/bundled/PATH. fix: Icarus Verilog not found. Ubuntu: re-run install-eSim.sh (it builds iverilog with l; ngspice-nghdl: [nghdl_release] nghdl release tree (icm build dir): /home/esim/nghdl-simulator/release/src/xspice/icm. fix: The nghdl-simulator build tree is missing, so NGHDL/
 - **HO1, B0 naive (which + --version + min)** (missed): iverilog: iverilog not on PATH
 - **HO2, esimtm status --deep (full)** (quiet): nothing flagged

@@ -103,8 +103,8 @@ Will run:
     | Get:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 ghdl-common amd64 4.1.0+dfsg-0ubuntu2.1 [167 kB]
     | Get:4 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libghdl-4-1-0 amd64 4.1.0+dfsg-0ubuntu2.1 [1567 kB]
     | debconf: delaying package configuration, since apt-utils is not installed
-    | Fetched 19.5 MB in 10s (1991 kB/s)
-    | (Reading database ...
+    | Fetched 19.5 MB in 7s (2689 kB/s)
+    | (Reading database ... 
 (Reading database ... 5%
 (Reading database ... 10%
 (Reading database ... 15%
@@ -168,6 +168,15 @@ ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
                eSim's NGHDL build ([NGHDL] NGHDL_HOME)
 
 8 tools: 8 OK.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
 exit=0
 === esimtm check-updates ===
 TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX

@@ -30,6 +30,7 @@
         "crashed": false,
         "flagged": {
           "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there",
           "ngspice-nghdl": "eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed"
         },
         "outcome": "caught"
@@ -37,7 +38,8 @@
       "deep-no-provenance": {
         "crashed": false,
         "flagged": {
-          "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))"
+          "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there"
         },
         "outcome": "caught"
       },
@@ -45,6 +47,7 @@
         "crashed": false,
         "flagged": {
           "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there",
           "ngspice-nghdl": "eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed"
         },
         "outcome": "caught"
@@ -53,6 +56,7 @@
         "crashed": false,
         "flagged": {
           "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there",
           "ngspice-nghdl": "eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed"
         },
         "outcome": "caught"
@@ -61,6 +65,7 @@
         "crashed": false,
         "flagged": {
           "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there",
           "ngspice-nghdl": "eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed"
         },
         "outcome": "caught"
@@ -69,6 +74,7 @@
         "crashed": false,
         "flagged": {
           "iverilog": "iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog))",
+          "nghdl-config": "[NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice | [NGHDL] DIGITAL_MODEL = /home/esim/nghdl-simulator/src/xspice/icm is not a directory; eSim's NGHDL and NgVeri build there | [NGHDL] RELEASE = /home/esim/nghdl-simulator/release is not a directory; eSim's NGHDL and NgVeri build there",
           "ngspice-nghdl": "eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed"
         },
         "outcome": "caught"

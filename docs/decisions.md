@@ -22,15 +22,18 @@ New decisions get the next number; superseded ones stay, marked as such.
 
 ## D4 — Division of work
 
-- Status: accepted, 2026-11-21
+- Status: superseded by D14, 2026-11-21
 - Saad writes `versions`, `planner` and the CLI. The other modules are drafted
   separately, and Saad walks through each one at checkpoints.
 
 ## D5 — Supported platforms
 
 - Status: accepted, 2026-11-21
-- Install support on Ubuntu 24.04 and 26.04. Flatpak and Windows installs are
-  detected read-only.
+- Install support on Ubuntu 24.04 and 26.04. Flatpak installs are detected
+  read-only.
+- Outcome (final audit, 2026-11-22): Windows is not detected; esimtm says it
+  is not supported and exits 4 (D9). Install is also refused on non-x86_64
+  machines, which the reference images do not cover.
 
 ## D6 — License
 
@@ -51,6 +54,8 @@ New decisions get the next number; superseded ones stay, marked as such.
 
 - Status: accepted, 2026-11-21
 - Read-only Windows detection only if time allows.
+- Outcome: not built. On Windows esimtm prints that Windows is not supported
+  and exits 4, instead of failing on the first Linux-only command.
 
 ## D10 — Upstream contribution
 
@@ -89,7 +94,7 @@ New decisions get the next number; superseded ones stay, marked as such.
 
 ## D13 — Observation layer: states and their order
 
-- Status: proposed (Phase 3), 2026-11-21. Open for Saad to confirm.
+- Status: accepted, 2026-11-21 (proposed in Phase 3, confirmed at its checkpoint).
 - One state per tool, most serious first: BROKEN > WRONG_VARIANT > SHADOWED >
   MISSING > UNKNOWN_VERSION > OUTDATED > TOO_NEW > OK. The winner is reported;
   the others are kept in `also`. TOO_NEW is a warning (D11).
@@ -191,3 +196,30 @@ To recreate:
 mkdir -p ~/refs && git clone https://github.com/FOSSEE/eSim.git ~/refs/eSim
 git -C ~/refs/eSim checkout d86c1891b4e1aced7ce84b910d6fba17025bd87c
 ```
+
+## D18 — Config problems that block a flow are problems
+
+- Status: accepted, 2026-11-22 (final audit)
+- `status` and `doctor` report a `~/.nghdl/config.ini` problem that stops
+  eSim's NGHDL or NgVeri (a key they read with no fallback, or a build
+  directory that does not exist) as blocking those flows, with exit code 1.
+  Before, only `config show` reported it. Which keys count comes from eSim's
+  source, cited in `esimtm.config`; a missing LICENSE file does not count,
+  because eSim treats it as non-fatal.
+- Why: the ConfErr-style mutation set (plan H4, `eval/mutations.py`) showed
+  `status` detecting 9 of 27 config faults that break a flow, against 16 for
+  eSim's doctor (`eval/results/mutations-before-fix.md`).
+- Tool states are unchanged: no change to the frozen checks, probes or
+  classifier (`docs/check-changes.md`).
+
+## D19 — A new eSim venv gets eSim's pip pins
+
+- Status: accepted, 2026-11-22 (final audit)
+- When install creates `~/.esim/env`, it also pip-installs the manifest's
+  `pip_pins` (eSim's `PIP_PINS`, IE:87-93), each on its own; a failure only
+  warns, as in eSim's installer.
+- Why: without them a full install from nothing left NgVeri unable to import
+  hdlparse, while esimtm and eSim's doctor both reported all OK.
+- An existing venv that lacks them is still not detected (held-out HO5): the
+  venv check imports PyQt6 only, and changing the frozen checks after the
+  held-out run would invalidate that result.

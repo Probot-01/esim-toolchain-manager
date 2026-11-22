@@ -71,12 +71,17 @@ fi
 doctor_rc=null
 ngveri_tree_rc=null
 if [ -n "${ESIM_DOCTOR:-}" ]; then
+    # a downloaded tree has no ~/.esim/config.ini (the eSim installer writes it); status
+    # reports NgVeri blocked by it, and config apply writes it as install-eSim.sh does
+    echo "=== config apply"
+    python3 -m esimtm config apply --yes; echo "config apply exit $?"
     echo "=== eSim doctor"
     (cd "$HOME/eSim/src/frontEnd" && "$HOME/.esim/env/bin/python3" Application.py --doctor); doctor_rc=$?
     echo "=== NgVeri pipeline on ~/eSim (eval/oracle_ngveri.py, direct)"
     (cd /tmp && timeout 900 "$HOME/.esim/env/bin/python3" /oracle/eval/oracle_ngveri.py "$HOME/eSim" \
         /oracle/eSim/library/SubcircuitLibrary/AN1186/d_flop.v > /tmp/ngveri.txt 2>&1); ngveri_tree_rc=$?
     grep -E "^STEP" /tmp/ngveri.txt
+    [ "$ngveri_tree_rc" = 0 ] || { echo "--- its last lines:"; tail -n 15 /tmp/ngveri.txt; }
 fi
 python3 - "$rc1" "$t1" "$rc_status" "$rc2" "$t2" "$second_noop" "$oracle" "$doctor_rc" "$ngveri_tree_rc" <<PY
 import json, sys, collections

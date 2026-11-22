@@ -7,7 +7,7 @@ wrong. It was written for FOSSEE eSim Task 5.
 
 This document describes the code on the `final` branch. Every module, command
 and number below can be checked in the repository. Decisions are recorded
-with their reasons in `docs/decisions.md` (D1-D17), and file:line citations
+with their reasons in `docs/decisions.md` (D1-D19), and file:line citations
 into eSim refer to the pinned checkout `d86c1891b4e1aced7ce84b910d6fba17025bd87c`
 (eSim 2.6). Abbreviations used for eSim sources: IE = `Ubuntu/install-eSim.sh`,
 IN = `nghdl/install-nghdl.sh`, TC = `src/maker/ToolchainCheck.py`,
@@ -38,7 +38,7 @@ Contents
 | **Install** | `esimtm plan --profile P`, `esimtm install --profile P` | Compute a dependency-ordered plan for the analog, digital or full profile and run it with apt and eSim's own installer. Asks first; `--dry-run`, `--yes`. (sections 8, 12.3) |
 | **Update** | `esimtm check-updates`, `esimtm update` | Compare installed, apt-candidate and tested versions; update only within the tested maximum unless `--allow-untested`. `install` also repairs OUTDATED, BROKEN and WRONG_VARIANT tools. (section 10) |
 | **Configure paths** | `esimtm config show`, `config apply`, `config rollback` | Show the paths eSim will use; repair `~/.nghdl/config.ini` (e.g. a lost `NGHDL_HOME`, `[COSIM]` pointing at an Icarus without libvvp); every write is snapshotted and reversible. (section 9) |
-| **Check dependencies** | `esimtm status`, `status --deep`, `doctor`, `verify` | One state per tool, judged the way eSim itself resolves the tool; `--deep` also uses each tool the way eSim does; `doctor` puts eSim's own doctor next to it. (sections 5-7) |
+| **Check dependencies** | `esimtm status`, `status --deep`, `doctor`, `verify` | One state per tool, judged the way eSim itself resolves the tool, then each eSim flow ready or not, with the tool or config key in the way; `--deep` also uses each tool the way eSim does; `doctor` puts eSim's own doctor next to it. (sections 5-7) |
 | **UI with a log** | every command; `esimtm log`, `--json` | Aligned text tables (a list under 80 columns), machine-readable JSON with a schema version, and a JSON Lines action log of every command and install step. (section 11) |
 
 The task asks for at least install and version check. All five are met.
@@ -206,6 +206,16 @@ When several states apply, the most serious wins and the others are kept
 in `also` (D13). Every state carries a reason in plain words and evidence:
 path, real path, version, package and source.
 
+**Per-flow readiness** (`flows.py`, plan C4). The manifest's `[flows]` table
+lists the tools each eSim flow needs, from the flow tags of eSim's doctor
+(TC:41-57) plus KiCad and the GUI: ngspice simulation, the Verilog Verifier,
+d_cosim, NgVeri, NGHDL, KiCad netlisting and the eSim GUI. `status` and
+`doctor` report each flow as ready or NOT READY, naming the tools that are
+not healthy and any `~/.nghdl/config.ini` problem that blocks it (section 9).
+The map is per tool, not per component of a tool: a damaged `ivlng.so` makes
+ngspice BROKEN, and so every flow that needs ngspice is reported NOT READY,
+although only d_cosim uses `ivlng`. Section 12.5 measures the cost of that.
+
 ## 6. eSim's own doctor and its gaps
 
 eSim 2.6 ships a doctor (`esim --doctor`, TC). esimtm does not copy it: it
@@ -302,6 +312,15 @@ Show the plan; `--dry-run` stops there. Ask, then run the actions in order,
 logging each start and end. On a failed step stop, roll back this run's
 config edits, print the failing command and exit 3. Otherwise probe again,
 run the profile's checks, and exit 0 if every profile tool is OK, else 1.
+Ctrl-C during a step is handled like a failed step: the config edits are
+rolled back and the exit code is 3 (tested with a real SIGINT while apt
+waits on a held dpkg lock, `eval/audit/functional.py`).
+
+A new eSim venv (`~/.esim/env`, `--system-site-packages`) also gets eSim's
+pip pins (watchdog, hdlparse, sandpiper-saas, volare; IE:87-93), each
+installed on its own; a failure only warns, as in eSim's installer
+(IE:857-866). Before the audit the planner skipped them, so NgVeri, which
+imports hdlparse, failed after a full install from nothing (section 12.3).
 
 ## 9. Configuration with rollback
 
@@ -312,8 +331,21 @@ each, and the binary eSim will run for each tool with where that came from.
 `config apply` repairs `~/.nghdl/config.ini` to what eSim's installer would
 have written, for the parts that are on disk (D16): `NGHDL_HOME` when it is
 missing or names no build (eval F8), `DIGITAL_MODEL` and `RELEASE` when
-missing, and `[COSIM]` pointed at eSim's own Icarus when the resolved one
-has no libvvp or a path is gone (F5). A value the user set that still works
+missing, `[SRC] SRC_HOME` and `LICENSE` when missing and the eSim tree is
+known (IN:441-443), and `[COSIM]` pointed at eSim's own Icarus when the
+resolved one has no libvvp or a path is gone (F5).
+
+**Which problems block a flow.** eSim's NGHDL and NgVeri read `NGHDL_HOME`,
+`DIGITAL_MODEL`, `RELEASE`, `SRC_HOME` and `LICENSE` with `ConfigParser.get`
+and no fallback (nghdl/src/model_generation.py:48-51, src/maker/NgVeri.py:78-81),
+so a missing or unreadable key stops them, and they build in the directories
+`DIGITAL_MODEL`, `RELEASE` and `SRC_HOME` name. A missing `LICENSE` file is
+not a problem: eSim only prints it and treats a missing file as non-fatal
+(nghdl/src/ngspice_ghdl.py:90-95). `[COSIM]` values that point nowhere are
+skipped by eSim's resolver (CC:246-258), so they are notes. These problems
+block the nghdl and ngveri flows in `status` and `doctor`, set exit code 1,
+and appear in `--json` as `config_problems`. Before the audit only
+`config show` reported them; section 12.6 shows what that cost. A value the user set that still works
 is never replaced. `~/.esim/config.ini` is only checked (a stale `eSim_HOME`
 breaks no flow), unless `--set eSim.eSim_HOME=TREE` is given.
 
@@ -356,10 +388,10 @@ switches to a list under 80 columns; colour only on a terminal without
 | Exit code | Meaning |
 |---|---|
 | 0 | all OK (TOO_NEW counts as OK: it is a warning) / done / nothing to do |
-| 1 | problems found, updates available (`check-updates`), or a tool still not healthy after install or update |
+| 1 | problems found (a tool, or a config problem that blocks a flow), updates available (`check-updates`), or a tool still not healthy after install or update |
 | 2 | usage error, invalid manifest |
-| 3 | a change failed; this run's config edits were rolled back |
-| 4 | refused: not an install target, root without `--allow-root`, no terminal without `--yes`, or declined |
+| 3 | a change failed or was interrupted (Ctrl-C); this run's config edits were rolled back |
+| 4 | refused: not an install target (including Windows and non-x86_64), root without `--allow-root`, no terminal without `--yes`, or declined |
 
 ## 12. Evaluation
 
@@ -372,6 +404,15 @@ GUI does), d_cosim (a counter through iverilog and ivlng), NgVeri (eSim's
 `ModelGeneration` builds a Verilog flip-flop), KiCad (netlist export of an
 example schematic) and the GUI (the venv imports, then `esim` runs offscreen
 for 12 s). It never imports esimtm and never runs eSim's doctor.
+
+Two properties of the oracle, found in the final audit: it is **single-shot
+per container** (a second NgVeri build of the same model blocks on eSim's
+modal "symbol already exists" warning, `maker/createkicad.py:78`), so every
+evaluation run calls it once in a fresh container; and its NgVeri and GUI
+flows find eSim through the `/usr/bin/esim` launcher, which only eSim's own
+installer creates. On a machine where esimtm installed the toolchain next to
+a downloaded eSim tree, NgVeri is run directly against the tree instead
+(`eval/run_install.sh`, section 12.3), and the GUI flow cannot be judged.
 
 The **development set** is 17 cases in `eval/faults/`: two healthy (H0, and
 H1 with an extra harmless ngspice copy) and 15 faults, each reproducing a
@@ -527,7 +568,7 @@ installer.
 |---|---|
 | `src/esimtm/` | the tool |
 | `manifests/esim-2.6.toml` | what eSim 2.6 needs, with citations |
-| `docs/decisions.md` | decisions D1-D17 |
+| `docs/decisions.md` | decisions D1-D19 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
 | `docs/guides/*.md` | developer guides: how each part works, a traced example, FAQ |
