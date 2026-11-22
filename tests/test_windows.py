@@ -483,10 +483,10 @@ def _kicad(data, mirrors=("https://s3.example.org/k.exe",)):
     )
 
 
-def test_downloads_send_an_honest_user_agent():
+def test_downloads_send_an_honest_user_agent(tmp_path):
     # downloads.kicad.org answers 403 to Python's default "Python-urllib/3.x"
     http = Http(b"x")
-    windows_install._download("https://a.example/x", Path("/dev/null"), http, lambda s: None)
+    windows_install._download("https://a.example/x", tmp_path / "x", http, lambda s: None)
     ua = http.requests[0].get_header("User-agent")
     assert ua.startswith("esimtm/") and windows_install.REPO in ua
 
