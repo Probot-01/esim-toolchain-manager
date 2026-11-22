@@ -457,6 +457,18 @@ def _cmd_log(args: argparse.Namespace, host: Host, out: TextIO) -> int:
         print(f"No entries yet in {log.path}.", file=out)
         return EXIT_OK
     for r in records:
+        if r.get("event") == "action":  # one install step: start or end
+            tools = ", ".join(r.get("tools", []))
+            if r.get("phase") == "end":
+                ok = r.get("ok")
+                detail = (
+                    f"ok ({r.get('seconds', '?')} s)" if ok else f"FAILED: {r.get('error', '')}"
+                )
+            else:
+                detail = "started"
+            kind = r.get("kind", "?")
+            print(f"{r.get('ts', '?')}  step {r.get('n', '?')}  {kind} {tools}: {detail}", file=out)
+            continue
         bad = [f"{t}={s}" for t, s in r.get("tools", {}).items() if s not in ("OK", "TOO_NEW")]
         detail = "all OK" if not bad else "problems: " + ", ".join(bad)
         if "tools" not in r:  # a config command: no probe states in the record

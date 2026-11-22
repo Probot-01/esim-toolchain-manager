@@ -6,6 +6,7 @@ would run, in what order, and what is logged.
 
 import io
 import json
+import re
 from dataclasses import replace
 
 import machines
@@ -266,3 +267,23 @@ def test_checks_run_after_install(tmp_path, fail, code):
     assert got == code and "Use-emulating checks:" in text
     if fail:
         assert "ghdl           BROKEN" in text and "check ghdl failed" in text
+
+
+def test_log_shows_install_steps(tmp_path):
+    """Found by the fresh-clone rehearsal: `esimtm log` after an install crashed on the
+    per-action records, whose `tools` is a list."""
+    fs, _ = machines.f3()
+    run = f3_repair_runner()
+    host = make_host(fs, run, tmp_path)
+    install(host, "--profile", "full", "--yes")
+    out = io.StringIO()
+    assert cli.main(["log", "--tail", "10"], host, out) == 0
+    text = out.getvalue()
+    assert "step 1  switch-variant ghdl: started" in text
+    assert re.search(r"step 1  switch-variant ghdl: ok \([0-9.]+ s\)", text)
+    assert "esimtm install --profile full --yes  all OK" in text
+    failed = {"event": "action", "phase": "end", "n": 2, "kind": "install", "tools": ["make"]}
+    ActionLog.for_env(host.env).write({**failed, "ok": False, "error": "boom"})
+    out = io.StringIO()
+    cli.main(["log", "--tail", "1"], host, out)
+    assert "step 2  install make: FAILED: boom" in out.getvalue()
