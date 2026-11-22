@@ -2121,10 +2121,10 @@
           "tp": 9
         },
         "ngveri": {
-          "fn": 0,
-          "fp": 3,
-          "tn": 36,
-          "tp": 12
+          "fn": 3,
+          "fp": 0,
+          "tn": 39,
+          "tp": 9
         },
         "simulation": {
           "fn": 0,
@@ -2134,10 +2134,10 @@
         }
       },
       "total": {
-        "fn": 18,
-        "fp": 45,
-        "tn": 210,
-        "tp": 33
+        "fn": 21,
+        "fp": 42,
+        "tn": 213,
+        "tp": 30
       }
     },
     "B1": {
@@ -2168,8 +2168,8 @@
         },
         "ngveri": {
           "fn": 12,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 0
         },
         "simulation": {
@@ -2181,8 +2181,8 @@
       },
       "total": {
         "fn": 42,
-        "fp": 3,
-        "tn": 252,
+        "fp": 0,
+        "tn": 255,
         "tp": 9
       }
     },
@@ -2213,10 +2213,10 @@
           "tp": 12
         },
         "ngveri": {
-          "fn": 3,
-          "fp": 6,
-          "tn": 33,
-          "tp": 9
+          "fn": 6,
+          "fp": 0,
+          "tn": 39,
+          "tp": 6
         },
         "simulation": {
           "fn": 0,
@@ -2226,18 +2226,18 @@
         }
       },
       "total": {
-        "fn": 18,
-        "fp": 15,
-        "tn": 240,
-        "tp": 33
+        "fn": 21,
+        "fp": 9,
+        "tn": 246,
+        "tp": 30
       }
     },
     "deep-no-gaps": {
       "per_flow": {
         "dcosim": {
           "fn": 0,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "gui": {
@@ -2254,27 +2254,27 @@
         },
         "nghdl": {
           "fn": 0,
-          "fp": 3,
-          "tn": 27,
+          "fp": 0,
+          "tn": 30,
           "tp": 21
         },
         "ngveri": {
           "fn": 0,
-          "fp": 9,
-          "tn": 30,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "simulation": {
           "fn": 0,
-          "fp": 9,
-          "tn": 39,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 0,
-        "fp": 24,
-        "tn": 231,
+        "fp": 0,
+        "tn": 255,
         "tp": 51
       }
     },
@@ -2282,8 +2282,8 @@
       "per_flow": {
         "dcosim": {
           "fn": 0,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "gui": {
@@ -2300,27 +2300,27 @@
         },
         "nghdl": {
           "fn": 0,
-          "fp": 3,
-          "tn": 27,
+          "fp": 0,
+          "tn": 30,
           "tp": 21
         },
         "ngveri": {
           "fn": 0,
-          "fp": 9,
-          "tn": 30,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "simulation": {
           "fn": 0,
-          "fp": 9,
-          "tn": 39,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 0,
-        "fp": 24,
-        "tn": 231,
+        "fp": 0,
+        "tn": 255,
         "tp": 51
       }
     },
@@ -2328,8 +2328,8 @@
       "per_flow": {
         "dcosim": {
           "fn": 0,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "gui": {
@@ -2346,27 +2346,27 @@
         },
         "nghdl": {
           "fn": 0,
-          "fp": 3,
-          "tn": 27,
+          "fp": 0,
+          "tn": 30,
           "tp": 21
         },
         "ngveri": {
           "fn": 0,
-          "fp": 9,
-          "tn": 30,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "simulation": {
           "fn": 0,
-          "fp": 9,
-          "tn": 39,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 0,
-        "fp": 24,
-        "tn": 231,
+        "fp": 0,
+        "tn": 255,
         "tp": 51
       }
     },
@@ -2374,8 +2374,8 @@
       "per_flow": {
         "dcosim": {
           "fn": 0,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "gui": {
@@ -2392,27 +2392,27 @@
         },
         "nghdl": {
           "fn": 0,
-          "fp": 3,
-          "tn": 27,
+          "fp": 0,
+          "tn": 30,
           "tp": 21
         },
         "ngveri": {
           "fn": 0,
-          "fp": 9,
-          "tn": 30,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "simulation": {
           "fn": 0,
-          "fp": 9,
-          "tn": 39,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 0,
-        "fp": 24,
-        "tn": 231,
+        "fp": 0,
+        "tn": 255,
         "tp": 51
       }
     },
@@ -2420,8 +2420,8 @@
       "per_flow": {
         "dcosim": {
           "fn": 0,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "gui": {
@@ -2438,27 +2438,27 @@
         },
         "nghdl": {
           "fn": 0,
-          "fp": 3,
-          "tn": 27,
+          "fp": 0,
+          "tn": 30,
           "tp": 21
         },
         "ngveri": {
           "fn": 0,
-          "fp": 9,
-          "tn": 30,
+          "fp": 0,
+          "tn": 39,
           "tp": 12
         },
         "simulation": {
           "fn": 0,
-          "fp": 9,
-          "tn": 39,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 0,
-        "fp": 24,
-        "tn": 231,
+        "fp": 0,
+        "tn": 255,
         "tp": 51
       }
     },
@@ -2466,8 +2466,8 @@
       "per_flow": {
         "dcosim": {
           "fn": 3,
-          "fp": 3,
-          "tn": 36,
+          "fp": 0,
+          "tn": 39,
           "tp": 9
         },
         "gui": {
@@ -2490,21 +2490,21 @@
         },
         "ngveri": {
           "fn": 3,
-          "fp": 6,
-          "tn": 33,
+          "fp": 0,
+          "tn": 39,
           "tp": 9
         },
         "simulation": {
           "fn": 0,
-          "fp": 6,
-          "tn": 42,
+          "fp": 0,
+          "tn": 48,
           "tp": 3
         }
       },
       "total": {
         "fn": 18,
-        "fp": 15,
-        "tn": 240,
+        "fp": 0,
+        "tn": 255,
         "tp": 33
       }
     }
@@ -2512,7 +2512,7 @@
   "repairs": {
     "F1": {
       "action_seconds": {
-        "ngspice-nghdl": 140.3
+        "ngspice-nghdl": 183.1
       },
       "actions": [
         {
@@ -2535,7 +2535,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 144,
+      "install_seconds": 187,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2560,7 +2560,7 @@
     },
     "F10": {
       "action_seconds": {
-        "verilator": 11.8
+        "verilator": 27.5
       },
       "actions": [
         {
@@ -2583,7 +2583,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 15,
+      "install_seconds": 32,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2608,7 +2608,7 @@
     },
     "F11": {
       "action_seconds": {
-        "ngspice-nghdl": 126.6
+        "ngspice-nghdl": 128.3
       },
       "actions": [
         {
@@ -2631,7 +2631,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 129,
+      "install_seconds": 131,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2651,12 +2651,12 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 0,
+      "second_seconds": 1,
       "status_rc": 0
     },
     "F12": {
       "action_seconds": {
-        "ngspice-nghdl": 126.7
+        "ngspice-nghdl": 177.1
       },
       "actions": [
         {
@@ -2679,7 +2679,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 130,
+      "install_seconds": 181,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2699,18 +2699,66 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 0,
+      "second_seconds": 1,
       "status_rc": 0
     },
     "F13": {
       "action_seconds": {
-        "python-pyqt6": 4.9
+        "python-pyqt6": 5.7
       },
       "actions": [
         {
           "times_logged": 1,
           "tools": [
             "python-pyqt6"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "doctor_rc": null,
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 10,
+      "ngveri_on_tree_rc": null,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F15": {
+      "action_seconds": {
+        "make": 5.5
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "make"
           ]
         }
       ],
@@ -2747,55 +2795,7 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 1,
-      "status_rc": 0
-    },
-    "F15": {
-      "action_seconds": {
-        "make": 7.2
-      },
-      "actions": [
-        {
-          "times_logged": 1,
-          "tools": [
-            "make"
-          ]
-        }
-      ],
-      "after": {
-        "gcc": "OK",
-        "ghdl": "OK",
-        "iverilog": "OK",
-        "kicad": "OK",
-        "make": "OK",
-        "ngspice-nghdl": "OK",
-        "python-pyqt6": "OK",
-        "verilator": "OK"
-      },
-      "doctor_rc": null,
-      "each_action_once": true,
-      "install_rc": 0,
-      "install_seconds": 11,
-      "ngveri_on_tree_rc": null,
-      "oracle": {
-        "dcosim": "pass",
-        "gui": "pass",
-        "kicad": "pass",
-        "nghdl": "pass",
-        "ngveri": "pass",
-        "reasons": {
-          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
-          "gui": "imports ok; esim ran offscreen for 12 s",
-          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
-          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
-          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
-          "simulation": "4 values within 1% of H0"
-        },
-        "simulation": "pass"
-      },
-      "second_noop": true,
-      "second_rc": 0,
-      "second_seconds": 1,
+      "second_seconds": 0,
       "status_rc": 0
     },
     "F2": {
@@ -2839,7 +2839,7 @@
     },
     "F3": {
       "action_seconds": {
-        "ghdl": 34.2
+        "ghdl": 7.2
       },
       "actions": [
         {
@@ -2862,7 +2862,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 38,
+      "install_seconds": 11,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2887,7 +2887,7 @@
     },
     "F4": {
       "action_seconds": {
-        "ghdl": 10.8
+        "ghdl": 9.3
       },
       "actions": [
         {
@@ -2910,7 +2910,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 14,
+      "install_seconds": 13,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2930,12 +2930,12 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 0,
+      "second_seconds": 1,
       "status_rc": 0
     },
     "F5": {
       "action_seconds": {
-        "iverilog": 125.9
+        "iverilog": 162.2
       },
       "actions": [
         {
@@ -2958,7 +2958,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 0,
-      "install_seconds": 129,
+      "install_seconds": 166,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2997,7 +2997,7 @@
       "doctor_rc": null,
       "each_action_once": true,
       "install_rc": 1,
-      "install_seconds": 1,
+      "install_seconds": 2,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -3022,7 +3022,7 @@
     },
     "F8": {
       "action_seconds": {
-        "ngspice-nghdl": 1.1
+        "ngspice-nghdl": 1.5
       },
       "actions": [
         {
@@ -3065,7 +3065,7 @@
       },
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 0,
+      "second_seconds": 1,
       "status_rc": 0
     }
   },
@@ -3073,23 +3073,23 @@
   "runtime": {
     "status": {
       "all_s": [
-        0.84,
         0.86,
-        0.8,
-        0.8,
-        0.77
+        0.73,
+        0.87,
+        0.73,
+        0.8
       ],
       "median_s": 0.8
     },
     "status --deep": {
       "all_s": [
-        1.78,
-        1.82,
-        1.82,
-        1.67,
-        1.96
+        2.06,
+        1.64,
+        1.58,
+        1.65,
+        1.67
       ],
-      "median_s": 1.82
+      "median_s": 1.65
     }
   }
 }

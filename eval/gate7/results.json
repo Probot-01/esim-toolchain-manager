@@ -36,7 +36,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.12,
+          "seconds": 0.09,
           "tail": "",
           "tool": "ghdl"
         },
@@ -54,8 +54,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.62,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-dry8wiir/obj'",
+          "seconds": 0.5,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-7849xu4j/obj'",
           "tool": "verilator"
         },
         {
@@ -91,14 +91,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -164,18 +164,16 @@
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is MISSING; config: [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -362,7 +360,7 @@
         }
       ]
     },
-    "deep_seconds": 1.7597055435180664,
+    "deep_seconds": 1.7304456233978271,
     "status": {
       "command": "status",
       "config_problems": [
@@ -421,18 +419,16 @@
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is MISSING; config: [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator holds no install_dir/bin/ngspice",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -666,7 +662,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.13,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -693,7 +689,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -714,14 +710,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.17,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -784,10 +780,10 @@
           "ready": false,
           "reason": "verilator is MISSING",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -974,7 +970,7 @@
         }
       ]
     },
-    "deep_seconds": 1.191434621810913,
+    "deep_seconds": 1.1026883125305176,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -1030,10 +1026,10 @@
           "ready": false,
           "reason": "verilator is MISSING",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -1235,7 +1231,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.04,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -1251,7 +1247,7 @@
           "ok": false,
           "ran": true,
           "rc": -7,
-          "seconds": 0.02,
+          "seconds": 0.04,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -1267,7 +1263,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -1285,8 +1281,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.56,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-4pim5isn/obj'",
+          "seconds": 0.55,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-x39deyen/obj'",
           "tool": "verilator"
         },
         {
@@ -1322,14 +1318,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.16,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -1353,13 +1349,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -1381,35 +1375,31 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "reason": "ngspice-nghdl is BROKEN (ivlng)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -1593,7 +1583,7 @@
         }
       ]
     },
-    "deep_seconds": 1.690352439880371,
+    "deep_seconds": 1.9687225818634033,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -1610,13 +1600,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -1638,35 +1626,31 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "reason": "ngspice-nghdl is BROKEN (ivlng)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -1860,7 +1844,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "v1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done\nError opening code model \"/home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm\"\n: /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: cannot open shared object file: No such file or directory\nError: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!",
           "tool": "ngspice-nghdl"
         },
@@ -1891,7 +1875,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.11,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -1909,8 +1893,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.66,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-d88td5ov/obj'",
+          "seconds": 0.63,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-phcbdocu/obj'",
           "tool": "verilator"
         },
         {
@@ -1946,14 +1930,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.17,
+          "seconds": 0.16,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -1977,13 +1961,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -1999,31 +1981,27 @@
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -2033,7 +2011,7 @@
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "reason": "ngspice-nghdl is BROKEN (ghdl.cm)",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -2217,7 +2195,7 @@
         }
       ]
     },
-    "deep_seconds": 2.0258874893188477,
+    "deep_seconds": 2.058596611022949,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -2234,13 +2212,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -2256,31 +2232,27 @@
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -2290,7 +2262,7 @@
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "reason": "ngspice-nghdl is BROKEN (ghdl.cm)",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -2500,7 +2472,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -2534,8 +2506,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.54,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-i5j9k8zc/obj'",
+          "seconds": 0.61,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-59yb4l0i/obj'",
           "tool": "verilator"
         },
         {
@@ -2550,7 +2522,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -2571,7 +2543,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.17,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
@@ -2643,10 +2615,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -2679,7 +2651,7 @@
           "flow": "gui",
           "label": "eSim GUI",
           "ready": false,
-          "reason": "python-pyqt6 is BROKEN",
+          "reason": "python-pyqt6 is BROKEN (qt)",
           "tools": [
             "python-pyqt6"
           ]
@@ -2840,7 +2812,7 @@
         }
       ]
     },
-    "deep_seconds": 1.704756736755371,
+    "deep_seconds": 2.332092046737671,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -2894,10 +2866,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -2930,7 +2902,7 @@
           "flow": "gui",
           "label": "eSim GUI",
           "ready": false,
-          "reason": "python-pyqt6 is BROKEN",
+          "reason": "python-pyqt6 is BROKEN (qt)",
           "tools": [
             "python-pyqt6"
           ]
@@ -3117,7 +3089,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -3133,7 +3105,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.1,
+          "seconds": 0.11,
           "tail": "",
           "tool": "ghdl"
         },
@@ -3151,8 +3123,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.56,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-n687r79d/obj'",
+          "seconds": 0.59,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-5etvu7p9/obj'",
           "tool": "verilator"
         },
         {
@@ -3195,7 +3167,7 @@
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -3256,10 +3228,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -3444,7 +3416,7 @@
         }
       ]
     },
-    "deep_seconds": 1.765437364578247,
+    "deep_seconds": 1.7883617877960205,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -3498,10 +3470,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -3733,7 +3705,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.11,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -3760,7 +3732,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -3781,14 +3753,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -3852,10 +3824,10 @@
           "ready": false,
           "reason": "verilator is BROKEN; make is MISSING",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -4050,7 +4022,7 @@
         }
       ]
     },
-    "deep_seconds": 1.1083972454071045,
+    "deep_seconds": 1.2996373176574707,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -4106,10 +4078,10 @@
           "ready": false,
           "reason": "make is MISSING",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -4313,7 +4285,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -4329,7 +4301,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -4345,7 +4317,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.02,
+          "seconds": 0.03,
           "tail": "/usr/local/bin/ghdl:error: option -Wl is not available when ghdl is not configured with gcc or llvm",
           "tool": "ghdl"
         },
@@ -4363,8 +4335,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.51,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-5c998_ow/obj'",
+          "seconds": 0.59,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-06vio7g5/obj'",
           "tool": "verilator"
         },
         {
@@ -4379,7 +4351,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.05,
           "tail": "",
           "tool": "iverilog"
         },
@@ -4400,14 +4372,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.18,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -4468,10 +4440,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -4669,7 +4641,7 @@
         }
       ]
     },
-    "deep_seconds": 1.5053958892822266,
+    "deep_seconds": 1.6235682964324951,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -4723,10 +4695,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -4967,7 +4939,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.07,
+          "seconds": 0.06,
           "tail": "/usr/bin/ghdl-mcode:error: option -Wl is not available when ghdl is not configured with gcc or llvm",
           "tool": "ghdl"
         },
@@ -4985,8 +4957,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.49,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-1zyniipv/obj'",
+          "seconds": 0.58,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-gfs2c9rk/obj'",
           "tool": "verilator"
         },
         {
@@ -5001,7 +4973,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -5029,7 +5001,7 @@
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -5090,10 +5062,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -5287,7 +5259,7 @@
         }
       ]
     },
-    "deep_seconds": 1.5291316509246826,
+    "deep_seconds": 1.609997034072876,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -5341,10 +5313,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -5597,8 +5569,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.49,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-6b7gwpqm/obj'",
+          "seconds": 0.51,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-hzioz78c/obj'",
           "tool": "verilator"
         },
         {
@@ -5613,7 +5585,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -5634,14 +5606,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.18,
+          "seconds": 0.17,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -5702,10 +5674,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -5899,7 +5871,7 @@
         }
       ]
     },
-    "deep_seconds": 1.4971027374267578,
+    "deep_seconds": 1.5860166549682617,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -5953,10 +5925,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -6160,7 +6132,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -6176,7 +6148,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.02,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -6192,7 +6164,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -6210,8 +6182,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.67,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-lpg2n7bt/obj'",
+          "seconds": 0.55,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-toy5b__f/obj'",
           "tool": "verilator"
         },
         {
@@ -6247,14 +6219,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.17,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -6288,13 +6260,11 @@
           ]
         },
         {
-          "blocked_by": [
-            "iverilog"
-          ],
+          "blocked_by": [],
           "flow": "verifier",
           "label": "Verilog Verifier",
-          "ready": false,
-          "reason": "iverilog is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "iverilog"
           ]
@@ -6306,7 +6276,7 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "iverilog is BROKEN",
+          "reason": "iverilog is BROKEN (libvvp)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
@@ -6319,10 +6289,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -6514,7 +6484,7 @@
         }
       ]
     },
-    "deep_seconds": 2.0866706371307373,
+    "deep_seconds": 1.7656686305999756,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -6541,13 +6511,11 @@
           ]
         },
         {
-          "blocked_by": [
-            "iverilog"
-          ],
+          "blocked_by": [],
           "flow": "verifier",
           "label": "Verilog Verifier",
-          "ready": false,
-          "reason": "iverilog is WRONG_VARIANT",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "iverilog"
           ]
@@ -6559,7 +6527,7 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "iverilog is WRONG_VARIANT",
+          "reason": "iverilog is WRONG_VARIANT (libvvp)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
@@ -6572,10 +6540,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -6777,7 +6745,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -6793,7 +6761,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -6809,7 +6777,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.15,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -6839,7 +6807,7 @@
           "ok": false,
           "ran": true,
           "rc": 1,
-          "seconds": 0.0,
+          "seconds": 0.01,
           "tail": "%Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated)",
           "tool": "verilator"
         },
@@ -6855,7 +6823,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -6876,14 +6844,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.19,
+          "seconds": 0.14,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -6946,10 +6914,10 @@
           "ready": false,
           "reason": "verilator is BROKEN",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -7145,7 +7113,7 @@
         }
       ]
     },
-    "deep_seconds": 1.5279955863952637,
+    "deep_seconds": 1.1483006477355957,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -7201,10 +7169,10 @@
           "ready": false,
           "reason": "verilator is SHADOWED",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -7443,7 +7411,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.12,
           "tail": "",
           "tool": "ghdl"
         },
@@ -7461,8 +7429,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.58,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-8_h185jq/obj'",
+          "seconds": 0.74,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-1of1k6n9/obj'",
           "tool": "verilator"
         },
         {
@@ -7498,14 +7466,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.26,
+          "seconds": 0.29,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -7566,10 +7534,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -7754,7 +7722,7 @@
         }
       ]
     },
-    "deep_seconds": 1.9585158824920654,
+    "deep_seconds": 2.378899574279785,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -7808,10 +7776,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -8038,7 +8006,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.13,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -8056,8 +8024,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.81,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-o56uja_q/obj'",
+          "seconds": 0.56,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-pdrdhuqm/obj'",
           "tool": "verilator"
         },
         {
@@ -8072,7 +8040,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -8093,14 +8061,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.21,
+          "seconds": 0.16,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -8131,13 +8099,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -8159,25 +8125,23 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN",
+          "reason": "ngspice-nghdl is BROKEN (ghdl.cm, ivlng)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN; config: [NGHDL] NGHDL_HOME is not set",
+          "reason": "config: [NGHDL] NGHDL_HOME is not set",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -8187,7 +8151,7 @@
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is BROKEN; config: [NGHDL] NGHDL_HOME is not set",
+          "reason": "ngspice-nghdl is BROKEN (ghdl.cm, ivlng); config: [NGHDL] NGHDL_HOME is not set",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -8375,7 +8339,7 @@
         }
       ]
     },
-    "deep_seconds": 2.3549468517303467,
+    "deep_seconds": 1.9094922542572021,
     "status": {
       "command": "status",
       "config_problems": [
@@ -8399,13 +8363,11 @@
       "exit_code": 1,
       "flows": [
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "simulation",
           "label": "ngspice simulation",
-          "ready": false,
-          "reason": "ngspice-nghdl is WRONG_VARIANT",
+          "ready": true,
+          "reason": "all its tools are OK",
           "tools": [
             "ngspice-nghdl"
           ]
@@ -8427,25 +8389,23 @@
           "flow": "dcosim",
           "label": "d_cosim (Icarus) co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is WRONG_VARIANT",
+          "reason": "ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng)",
           "tools": [
             "ngspice-nghdl",
             "iverilog"
           ]
         },
         {
-          "blocked_by": [
-            "ngspice-nghdl"
-          ],
+          "blocked_by": [],
           "flow": "ngveri",
           "label": "NgVeri (Verilator) models",
           "ready": false,
-          "reason": "ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set",
+          "reason": "config: [NGHDL] NGHDL_HOME is not set",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -8455,7 +8415,7 @@
           "flow": "nghdl",
           "label": "NGHDL (GHDL) VHDL co-simulation",
           "ready": false,
-          "reason": "ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set",
+          "reason": "ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng); config: [NGHDL] NGHDL_HOME is not set",
           "tools": [
             "ngspice-nghdl",
             "ghdl",
@@ -8686,7 +8646,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.12,
+          "seconds": 0.1,
           "tail": "",
           "tool": "ghdl"
         },
@@ -8704,8 +8664,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.68,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-e96169wr/obj'",
+          "seconds": 0.64,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-ka33i6sg/obj'",
           "tool": "verilator"
         },
         {
@@ -8720,7 +8680,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.06,
           "tail": "",
           "tool": "iverilog"
         },
@@ -8748,7 +8708,7 @@
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -8815,10 +8775,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -9003,7 +8963,7 @@
         }
       ]
     },
-    "deep_seconds": 2.106724500656128,
+    "deep_seconds": 1.8900864124298096,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -9063,10 +9023,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -9298,7 +9258,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.09,
+          "seconds": 0.14,
           "tail": "",
           "tool": "ghdl"
         },
@@ -9316,8 +9276,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.63,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-2gl5_gsf/obj'",
+          "seconds": 0.52,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-4g6lzeou/obj'",
           "tool": "verilator"
         },
         {
@@ -9332,7 +9292,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.04,
           "tail": "",
           "tool": "iverilog"
         },
@@ -9360,7 +9320,7 @@
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -9421,10 +9381,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -9609,7 +9569,7 @@
         }
       ]
     },
-    "deep_seconds": 1.8046438694000244,
+    "deep_seconds": 1.853065013885498,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -9663,10 +9623,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -9866,7 +9826,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.03,
+          "seconds": 0.02,
           "tail": "----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\nNo. of Data Rows : 3023\nngspice-45 done",
           "tool": "ngspice-nghdl"
         },
@@ -9882,7 +9842,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.05,
+          "seconds": 0.03,
           "tail": "",
           "tool": "ngspice-nghdl"
         },
@@ -9898,7 +9858,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.12,
+          "seconds": 0.13,
           "tail": "",
           "tool": "ghdl"
         },
@@ -9916,8 +9876,8 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.55,
-          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-ts6noolj/obj'",
+          "seconds": 0.52,
+          "tail": "/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcounter.cpp Vcounter___024root__DepSet_ha8ec69a6__0.cpp Vcounter___024root__DepSet_he26a92aa__0.cpp Vcounter___024root__Slow.cpp Vcounter___024root__DepSet_he26a92aa__0__Slow.cpp Vcounter__Syms.cpp > Vcounter__ALL.cpp\ng++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -fPIC   -c -o Vcounter__ALL.o Vcounter__ALL.cpp\necho \"\" > Vcounter__ALL.verilator_deplist.tmp\nArchive ar -rcs Vcounter__ALL.a Vcounter__ALL.o\nrm Vcounter__ALL.verilator_deplist.tmp\nmake: Leaving directory '/tmp/esimtm-verify-verilator-puuzjirj/obj'",
           "tool": "verilator"
         },
         {
@@ -9932,7 +9892,7 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.04,
+          "seconds": 0.03,
           "tail": "",
           "tool": "iverilog"
         },
@@ -9953,14 +9913,14 @@
           "ok": true,
           "ran": true,
           "rc": 0,
-          "seconds": 0.16,
+          "seconds": 0.15,
           "tail": "",
           "tool": "kicad"
         },
         {
           "check": "python",
           "command": [],
-          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci",
+          "message": "imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci, hdlparse",
           "ok": true,
           "ran": true,
           "rc": null,
@@ -10021,10 +9981,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {
@@ -10209,7 +10169,7 @@
         }
       ]
     },
-    "deep_seconds": 1.821101188659668,
+    "deep_seconds": 1.6344459056854248,
     "status": {
       "command": "status",
       "config_problems": [],
@@ -10263,10 +10223,10 @@
           "ready": true,
           "reason": "all its tools are OK",
           "tools": [
-            "ngspice-nghdl",
             "verilator",
             "make",
-            "gcc"
+            "gcc",
+            "python-pyqt6"
           ]
         },
         {

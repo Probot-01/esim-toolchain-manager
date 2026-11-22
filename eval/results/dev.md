@@ -33,24 +33,24 @@ A checker predicts a flow broken when it flags a tool the flow needs (manifest
 
 | Checker | broken, predicted broken | broken, predicted ready (missed) | ready, predicted broken (false alarm) | ready, predicted ready |
 |---|---|---|---|---|
-| B0 naive (which + --version + min) | 33 | 18 | 45 | 210 |
-| B1 2025 tool (approximation) | 9 | 42 | 3 | 252 |
-| B2 eSim's doctor | 33 | 18 | 15 | 240 |
-| esimtm status --deep (full) | 51 | 0 | 24 | 231 |
-| esimtm status (no checks) | 51 | 0 | 24 | 231 |
-| full, no gap rules | 51 | 0 | 24 | 231 |
-| no checks, no gap rules | 33 | 18 | 15 | 240 |
-| full, no provenance | 51 | 0 | 24 | 231 |
-| full, with the doctor adapter | 51 | 0 | 24 | 231 |
+| B0 naive (which + --version + min) | 30 | 21 | 42 | 213 |
+| B1 2025 tool (approximation) | 9 | 42 | 0 | 255 |
+| B2 eSim's doctor | 30 | 21 | 9 | 246 |
+| esimtm status --deep (full) | 51 | 0 | 0 | 255 |
+| esimtm status (no checks) | 51 | 0 | 0 | 255 |
+| full, no gap rules | 51 | 0 | 0 | 255 |
+| no checks, no gap rules | 33 | 18 | 0 | 255 |
+| full, no provenance | 51 | 0 | 0 | 255 |
+| full, with the doctor adapter | 51 | 0 | 0 | 255 |
 
 esimtm status --deep, per flow:
 
 | Flow | broken, predicted broken | missed | false alarm | ready, predicted ready |
 |---|---|---|---|---|
-| simulation | 3 | 0 | 9 | 39 |
-| nghdl | 21 | 0 | 3 | 27 |
-| dcosim | 12 | 0 | 3 | 36 |
-| ngveri | 12 | 0 | 9 | 30 |
+| simulation | 3 | 0 | 0 | 48 |
+| nghdl | 21 | 0 | 0 | 30 |
+| dcosim | 12 | 0 | 0 | 39 |
+| ngveri | 12 | 0 | 0 | 39 |
 | kicad | 0 | 0 | 0 | 51 |
 | gui | 3 | 0 | 0 | 48 |
 
@@ -93,18 +93,18 @@ esimtm status --deep, per flow:
 
 | Fault | install exit | time | profile tools after | rerun | oracle after |
 |---|---|---|---|---|---|
-| F1 | 0 | 144 s | all OK | nothing to do | all flows pass |
+| F1 | 0 | 187 s | all OK | nothing to do | all flows pass |
 | F2 | 1 | 1 s | ghdl WRONG_VARIANT | nothing to do | still broken: nghdl |
-| F3 | 0 | 38 s | all OK | nothing to do | all flows pass |
-| F4 | 0 | 14 s | all OK | nothing to do | all flows pass |
-| F5 | 0 | 129 s | all OK | nothing to do | all flows pass |
-| F6 | 1 | 1 s | verilator SHADOWED | nothing to do | still broken: ngveri |
+| F3 | 0 | 11 s | all OK | nothing to do | all flows pass |
+| F4 | 0 | 13 s | all OK | nothing to do | all flows pass |
+| F5 | 0 | 166 s | all OK | nothing to do | all flows pass |
+| F6 | 1 | 2 s | verilator SHADOWED | nothing to do | still broken: ngveri |
 | F8 | 0 | 4 s | all OK | nothing to do | all flows pass |
-| F10 | 0 | 15 s | all OK | nothing to do | all flows pass |
-| F11 | 0 | 129 s | all OK | nothing to do | all flows pass |
-| F12 | 0 | 130 s | all OK | nothing to do | all flows pass |
-| F13 | 0 | 9 s | all OK | nothing to do | all flows pass |
-| F15 | 0 | 11 s | all OK | nothing to do | all flows pass |
+| F10 | 0 | 32 s | all OK | nothing to do | all flows pass |
+| F11 | 0 | 131 s | all OK | nothing to do | all flows pass |
+| F12 | 0 | 181 s | all OK | nothing to do | all flows pass |
+| F13 | 0 | 10 s | all OK | nothing to do | all flows pass |
+| F15 | 0 | 9 s | all OK | nothing to do | all flows pass |
 
 F2 and F6 are not repaired on purpose: the culprit is a file no package owns
 (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it as a manual
@@ -113,8 +113,8 @@ broken until the user removes the file.
 
 ## Runtime (healthy full-24.04, 5 runs each)
 
-- `esimtm status`: median 0.8 s (runs: [0.84, 0.86, 0.8, 0.8, 0.77])
-- `esimtm status --deep`: median 1.82 s (runs: [1.78, 1.82, 1.82, 1.67, 1.96])
+- `esimtm status`: median 0.8 s (runs: [0.86, 0.73, 0.87, 0.73, 0.8])
+- `esimtm status --deep`: median 1.65 s (runs: [2.06, 1.64, 1.58, 1.65, 1.67])
 
 ## Held-out set
 
@@ -134,7 +134,7 @@ esimtm, and is reported apart from the development set for that reason.
 | HO2: `ngspice` is not on PATH (the /usr/bin/ngspice link is gone); the build and the config stay. | https://forums.spoken-tutorial.org/question/1896/bash-ngspice-command-not-found/ | nothing | false alarm | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | HO3: The user cannot write to the temporary directory, so compilers cannot write their temp files. | https://github.com/FOSSEE/eSim/issues/261 | oracle could not run | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth |
 | HO4: No gcc on PATH (the gcc package removed; make and the rest of the toolchain stay). | https://github.com/FOSSEE/eSim/issues/648 | nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
-| HO5: hdlparse (eSim's Verilog port parser) missing from eSim's venv. | https://github.com/FOSSEE/eSim/pull/584 | ngveri | missed | missed | missed | missed | missed | missed | missed | missed | missed |
+| HO5: hdlparse (eSim's Verilog port parser) missing from eSim's venv. | https://github.com/FOSSEE/eSim/pull/584 | ngveri | missed | missed | missed | caught | caught | caught | missed | caught | caught |
 | HO6: GHDL is not installed at all (the NGHDL install stopped before its GHDL step). | https://forums.fossee.in/question/1462/ | nghdl | caught | missed | caught | caught | caught | caught | caught | caught | caught |
 
 HO2 broke no oracle flow; they stay in the table, where any flag counts as a false alarm.
@@ -148,12 +148,12 @@ Totals over the 4 held-out faults that break a flow:
 | B0 naive (which + --version + min) | 2 of 4 | 0 | 2 | 1 of 1 |
 | B1 2025 tool (approximation) | 0 of 4 | 0 | 4 | 1 of 1 |
 | B2 eSim's doctor | 3 of 4 | 0 | 1 | 0 of 1 |
-| esimtm status --deep (full) | 3 of 4 | 0 | 1 | 0 of 1 |
-| esimtm status (no checks) | 3 of 4 | 0 | 1 | 0 of 1 |
-| full, no gap rules | 3 of 4 | 0 | 1 | 0 of 1 |
+| esimtm status --deep (full) | 4 of 4 | 0 | 0 | 0 of 1 |
+| esimtm status (no checks) | 4 of 4 | 0 | 0 | 0 of 1 |
+| full, no gap rules | 4 of 4 | 0 | 0 | 0 of 1 |
 | no checks, no gap rules | 3 of 4 | 0 | 1 | 0 of 1 |
-| full, no provenance | 3 of 4 | 0 | 1 | 0 of 1 |
-| full, with the doctor adapter | 3 of 4 | 0 | 1 | 0 of 1 |
+| full, no provenance | 4 of 4 | 0 | 0 | 0 of 1 |
+| full, with the doctor adapter | 4 of 4 | 0 | 0 | 0 of 1 |
 
 ### What esimtm (full) and eSim's doctor said
 
@@ -163,13 +163,13 @@ Totals over the 4 held-out faults that break a flow:
 - **HO2, esimtm status --deep (full)** (quiet): nothing flagged
 - **HO2, B2 eSim's doctor** (quiet): nothing flagged
 - **HO2, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH; ngspice-nghdl: ngspice not on PATH
-- **HO3, esimtm status --deep (full)** (no ground truth): iverilog: check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg3676e006 | also UNKNOWN_VE; ngspice-nghdl: check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | a
+- **HO3, esimtm status --deep (full)** (no ground truth): iverilog: check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg322651bc | also UNKNOWN_VE; ngspice-nghdl: check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | a
 - **HO3, B2 eSim's doctor** (no ground truth): nothing flagged
 - **HO3, B0 naive (which + --version + min)** (no ground truth): iverilog: iverilog not on PATH
 - **HO4, esimtm status --deep (full)** (caught): gcc: gcc not found (looked at: PATH (gcc)); ghdl: /usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/bin/ghdl-gcc:error: installation problem: cc not found | also BROKEN: check ghdl failed: ghdl -a faile
 - **HO4, B2 eSim's doctor** (caught): gcc: [gcc] gcc (C compiler for code models/ghdlserver): PATH. fix: Ubuntu: `sudo apt install gcc g++`. Windows: reinstall eSim with the HDL-toolchain component (MSYS
 - **HO4, B0 naive (which + --version + min)** (caught): gcc: gcc not on PATH; iverilog: iverilog not on PATH
-- **HO5, esimtm status --deep (full)** (missed): nothing flagged
+- **HO5, esimtm status --deep (full)** (caught): python-pyqt6: eSim's venv (/home/esim/.esim/env/bin/python3) cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse' | also BROKEN: check python failed: the v
 - **HO5, B2 eSim's doctor** (missed): nothing flagged
 - **HO5, B0 naive (which + --version + min)** (missed): iverilog: iverilog not on PATH
 - **HO6, esimtm status --deep (full)** (caught): ghdl: ghdl not found (looked at: PATH (ghdl))

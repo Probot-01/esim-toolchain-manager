@@ -16,14 +16,20 @@ Tests: `tests/test_config.py`.
 
 | File | Written by | Keys | Read by |
 |---|---|---|---|
-| `~/.esim/config.ini` | install-eSim.sh `createConfigFile` (IE:755-768) | `[eSim] eSim_HOME`, and `LICENSE`, `KicadLib`, `IMAGES`, `VERSION`, `MODELICA_MAP_JSON` written as `%(eSim_HOME)s/...` | `Appconfig.load_config` (only `MODELICA_MAP_JSON`) |
+| `~/.esim/config.ini` | install-eSim.sh `createConfigFile` (IE:755-768) | `[eSim] eSim_HOME`, and `LICENSE`, `KicadLib`, `IMAGES`, `VERSION`, `MODELICA_MAP_JSON` written as `%(eSim_HOME)s/...` | `Appconfig.load_config` (`MODELICA_MAP_JSON`); eSim's maker `Appconfig` (`eSim_HOME`, which NgVeri needs: src/maker/Appconfig.py:26-28) |
 | `~/.nghdl/config.ini` | install-nghdl.sh `createConfigFile` (IN:432-459) | `[NGHDL] NGHDL_HOME`, `DIGITAL_MODEL`, `RELEASE`; `[SRC] SRC_HOME`, `LICENSE`; `[COSIM] IVERILOG`, `VVP`, `IVERILOG_LIB` (only when the libvvp build worked) | `CosimConfig` (ngspice, iverilog, vvp, libvvp), NGHDL, the doctor |
 
 Two facts shape everything below:
 
 - eSim runs from the tree its launcher names, not from `eSim_HOME` (see the
-  locator walkthrough and eval F9). So a wrong `~/.esim/config.ini` breaks no
-  flow, and esimtm only checks it unless you ask for a change.
+  locator walkthrough and eval F9). So a *wrong* `eSim_HOME` breaks no flow.
+  A *missing* one does: eSim's maker sets `Appconfig.lib_loc` only when the
+  key exists (src/maker/Appconfig.py:26-28), and NgVeri's KiCad symbol step
+  then stops with AttributeError (createkicad.py:46). esimtm reports a
+  missing file or key as a problem that blocks NgVeri, and both `config
+  apply` and `install` write the file as install-eSim.sh does (IE:760-766),
+  when the eSim tree is known (the launcher's, the locator's, or the one
+  install-nghdl.sh recorded as `[SRC] SRC_HOME`).
 - `CosimConfig` skips a config value that names a missing file, without a
   word, and moves on to the bundled copy and then PATH (CC:247-260). That is
   why a broken `~/.nghdl/config.ini` shows up as "the wrong ngspice" or "no
@@ -87,8 +93,9 @@ F8 deleted the `NGHDL_HOME` line and put apt's ngspice 42 on
 
    `--set SECTION.KEY=VALUE` adds your own changes first. Only the keys in
    `KNOWN_KEYS` are accepted (a typo is a usage error, exit 2), and the value
-   must be a real file, folder or eSim tree. `--set eSim.eSim_HOME=TREE` is
-   the only way `apply` touches `~/.esim/config.ini`.
+   must be a real file, folder or eSim tree. `apply` touches
+   `~/.esim/config.ini` only to write a missing file or `eSim_HOME`, or for
+   `--set eSim.eSim_HOME=TREE`.
 3. **Show them** with the reason for each. `--dry-run` stops here.
 4. **Can we write?** `write_problem` checks that the file is yours and
    writable and that its folder is too (an atomic replace needs both). If

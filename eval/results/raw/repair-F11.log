@@ -488,8 +488,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       string.lo
     |   CC       printnum.lo
     |   CC       tilde.lo
-    |   CC       wlist.lo
     |   CC       misc_time.lo
+    |   CC       wlist.lo
     |   CC       util.lo
     |   CCLD     libmisc.la
     | make[2]: Leaving directory '/home/esim/nghdl-simulator/release/src/misc'
@@ -511,13 +511,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       nidest.lo
     |   CC       niditer.lo
     |   CC       niinit.lo
+    |   CC       niinteg.lo
     |   CC       niiter.lo
     |   CC       niniter.lo
-    |   CC       niinteg.lo
     |   CC       nipred.lo
+    |   CC       nireinit.lo
     |   CC       nipzmeth.lo
     |   CC       nisenre.lo
-    |   CC       nireinit.lo
     |   CCLD     libni.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/maths/ni'
     | Making all in sparse
@@ -527,8 +527,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       spextra.lo
     |   CC       spfactor.lo
     |   CC       spoutput.lo
-    |   CC       sputils.lo
     |   CC       spsolve.lo
+    |   CC       sputils.lo
     |   CCLD     libsparse.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/maths/sparse'
     | Making all in poly
@@ -548,11 +548,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       equalder.lo
     |   CC       expderiv.lo
     |   CC       multder.lo
-    |   CC       plusder.lo
     |   CC       invderiv.lo
+    |   CC       plusder.lo
     |   CC       powderiv.lo
-    |   CC       sqrtder.lo
     |   CC       tanderiv.lo
+    |   CC       sqrtder.lo
     |   CC       timesder.lo
     |   CCLD     libderiv.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/maths/deriv'
@@ -561,12 +561,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       accuracy.lo
     |   CC       bernoull.lo
     |   CC       equality.lo
-    |   CC       isinf.lo
     |   CC       isnan.lo
+    |   CC       isinf.lo
     |   CC       logb.lo
+    |   CC       norm.lo
     |   CC       scalb.lo
     |   CC       randnumb.lo
-    |   CC       norm.lo
     |   CCLD     libmathmisc.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/maths/misc'
     | Making all in fft
@@ -584,23 +584,23 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | Making all in KLU
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/maths/KLU'
     |   CC       libKLU_real_la-klu.lo
-    |   CC       libKLU_real_la-klu_diagnostics.lo
     |   CC       libKLU_real_la-klu_dump.lo
-    |   CC       libKLU_real_la-klu_extract.lo
-    |   CC       libKLU_real_la-klu_free_numeric.lo
+    |   CC       libKLU_real_la-klu_diagnostics.lo
     |   CC       libKLU_real_la-klu_factor.lo
+    |   CC       libKLU_real_la-klu_free_numeric.lo
+    |   CC       libKLU_real_la-klu_extract.lo
     |   CC       libKLU_real_la-klu_kernel.lo
-    |   CC       libKLU_real_la-klu_refactor.lo
     |   CC       libKLU_real_la-klu_multiply.lo
-    |   CC       libKLU_real_la-klu_scale.lo
+    |   CC       libKLU_real_la-klu_refactor.lo
     |   CC       libKLU_real_la-klu_solve.lo
+    |   CC       libKLU_real_la-klu_scale.lo
     |   CC       libKLU_real_la-klu_sort.lo
     |   CC       libKLU_real_la-klu_tsolve.lo
     |   CC       libKLU_real_la-klu_utils.lo
     |   CC       libKLU_complex_la-klu.lo
+    |   CC       libKLU_complex_la-klu_diagnostics.lo
     |   CC       libKLU_complex_la-klu_dump.lo
     |   CC       libKLU_complex_la-klu_extract.lo
-    |   CC       libKLU_complex_la-klu_diagnostics.lo
     |   CC       libKLU_complex_la-klu_factor.lo
     |   CC       libKLU_complex_la-klu_free_numeric.lo
     |   CC       libKLU_complex_la-klu_kernel.lo
@@ -616,8 +616,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       libKLU_la-amd_aat.lo
     |   CC       libKLU_la-amd_control.lo
     |   CC       libKLU_la-amd_defaults.lo
-    |   CC       libKLU_la-amd_global.lo
     |   CC       libKLU_la-amd_dump.lo
+    |   CC       libKLU_la-amd_global.lo
     |   CC       libKLU_la-amd_info.lo
     |   CC       libKLU_la-amd_order.lo
     |   CC       libKLU_la-amd_postorder.lo
@@ -632,9 +632,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       libKLU_la-colamd_global.lo
     |   CC       libKLU_la-klu_analyze_given.lo
     |   CC       libKLU_la-klu_defaults.lo
-    |   CC       libKLU_la-klu_memory.lo
     |   CC       libKLU_la-klu_free_symbolic.lo
     |   CC       libKLU_la-klusmp.lo
+    |   CC       libKLU_la-klu_memory.lo
     |   CCLD     libKLU_real.la
     |   CCLD     libKLU_complex.la
     |   CCLD     libKLU.la
@@ -656,8 +656,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       graf.lo
     |   CC       graphdb.lo
     |   CC       grid.lo
-    |   CC       plot5.lo
     |   CC       pvec.lo
+    |   CC       plot5.lo
     |   CC       plotit.lo
     |   CC       plotcurv.lo
     |   CC       x11.lo
@@ -679,10 +679,10 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       complete.lo
     |   CC       cshpar.lo
     |   CC       glob.lo
-    |   CC       lexical.lo
     |   CC       input.lo
-    |   CC       numparse.lo
+    |   CC       lexical.lo
     |   CC       std.lo
+    |   CC       numparse.lo
     |   CC       unixcom.lo
     |   CCLD     libparser.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/frontend/parser'
@@ -696,8 +696,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | Making all in numparam
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/frontend/numparam'
     |   CC       spicenum.lo
-    |   CC       xpressn.lo
     |   CC       mystring.lo
+    |   CC       xpressn.lo
     |   CCLD     libnumparam.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/frontend/numparam'
     | Making all in trannoise
@@ -712,19 +712,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       commands.lo
     |   CC       com_ahelp.lo
     |   CC       com_alias.lo
-    |   CC       com_cdump.lo
     |   CC       com_asciiplot.lo
+    |   CC       com_cdump.lo
+    |   CC       com_compose.lo
     |   CC       com_chdir.lo
     |   CC       com_dl.lo
-    |   CC       com_compose.lo
-    |   CC       com_display.lo
     |   CC       com_dump.lo
+    |   CC       com_display.lo
+    |   CC       com_fileio.lo
     |   CC       com_echo.lo
     |   CC       com_ghelp.lo
-    |   CC       com_fileio.lo
     |   CC       com_gnuplot.lo
-    |   CC       com_hardcopy.lo
     |   CC       com_help.lo
+    |   CC       com_hardcopy.lo
     |   CC       com_history.lo
     |   CC       com_let.lo
     |   CC       com_option.lo
@@ -732,12 +732,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       com_rehash.lo
     |   CC       com_set.lo
     |   CC       com_setscale.lo
-    |   CC       com_shell.lo
     |   CC       com_shift.lo
+    |   CC       com_shell.lo
     |   CC       com_fft.lo
     |   CC       com_state.lo
-    |   CC       com_strcmp.lo
     |   CC       com_sysinfo.lo
+    |   CC       com_strcmp.lo
     |   CC       com_unset.lo
     |   CC       com_wr_ic.lo
     |   CC       control.lo
@@ -752,8 +752,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       aspice.lo
     |   CC       breakp.lo
     |   CC       breakp2.lo
-    |   CC       circuits.lo
     |   CC       cpitf.lo
+    |   CC       circuits.lo
     |   CC       define.lo
     |   CC       device.lo
     |   CC       diff.lo
@@ -821,20 +821,20 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       cktacdum.lo
     |   CC       cktaskaq.lo
     |   CC       cktasknq.lo
-    |   CC       cktclrbk.lo
     |   CC       cktbkdum.lo
-    |   CC       cktdest.lo
     |   CC       cktdelt.lo
-    |   CC       cktdlti.lo
+    |   CC       cktdest.lo
+    |   CC       cktclrbk.lo
     |   CC       cktdisto.lo
+    |   CC       cktdlti.lo
     |   CC       cktdltn.lo
-    |   CC       cktdltm.lo
     |   CC       cktdojob.lo
+    |   CC       cktdltm.lo
     |   CC       cktdump.lo
     |   CC       cktncdump.lo
     |   CC       cktfbran.lo
-    |   CC       cktfnda.lo
     |   CC       cktfndm.lo
+    |   CC       cktfnda.lo
     |   CC       cktfnode.lo
     |   CC       cktftask.lo
     |   CC       cktgrnd.lo
@@ -856,16 +856,16 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       cktnodn.lo
     |   CC       cktnoise.lo
     |   CC       cktntask.lo
-    |   CC       cktop.lo
     |   CC       cktnum2n.lo
+    |   CC       cktop.lo
     |   CC       cktparam.lo
     |   CC       cktpmnam.lo
-    |   CC       cktpname.lo
     |   CC       cktpzld.lo
+    |   CC       cktpname.lo
     |   CC       cktpzset.lo
     |   CC       cktpzstr.lo
-    |   CC       cktsens.lo
     |   CC       cktsetap.lo
+    |   CC       cktsens.lo
     |   CC       cktsetbk.lo
     |   CC       cktsetnp.lo
     |   CC       cktsetup.lo
@@ -877,11 +877,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       ckttroub.lo
     |   CC       ckttrunc.lo
     |   CC       ckttyplk.lo
-    |   CC       daskq.lo
     |   CC       dcoaskq.lo
+    |   CC       daskq.lo
     |   CC       dcop.lo
-    |   CC       dctaskq.lo
     |   CC       dcosetp.lo
+    |   CC       dctaskq.lo
     |   CC       dctran.lo
     |   CC       dctrcurv.lo
     |   CC       dctsetp.lo
@@ -894,10 +894,10 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       ninteg.lo
     |   CC       noisean.lo
     |   CC       noisesp.lo
+    |   CC       nsetparm.lo
     |   CC       optran.lo
     |   CC       pzan.lo
     |   CC       pzaskq.lo
-    |   CC       nsetparm.lo
     |   CC       pzsetp.lo
     |   CC       sensaskq.lo
     |   CC       senssetp.lo
@@ -924,14 +924,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       inp2c.lo
     |   CC       inp2d.lo
     |   CC       inp2dot.lo
-    |   CC       inp2f.lo
     |   CC       inp2e.lo
     |   CC       inp2g.lo
     |   CC       inp2h.lo
+    |   CC       inp2f.lo
     |   CC       inp2i.lo
+    |   CC       inp2j.lo
     |   CC       inp2k.lo
     |   CC       inp2l.lo
-    |   CC       inp2j.lo
     |   CC       inp2m.lo
     |   CC       inp2o.lo
     |   CC       inp2p.lo
@@ -944,8 +944,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       inp2w.lo
     |   CC       inp2y.lo
     |   CC       inp2z.lo
-    |   CC       inpaname.lo
     |   CC       inpapnam.lo
+    |   CC       inpaname.lo
     |   CC       inpcfix.lo
     |   CC       inpdomod.lo
     |   CC       inpdoopt.lo
@@ -964,8 +964,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       inplist.lo
     |   CC       inplkmod.lo
     |   CC       inpmkmod.lo
-    |   CC       inpmktmp.lo
     |   CC       inppas1.lo
+    |   CC       inpmktmp.lo
     |   CC       inppas2.lo
     |   CC       inppas3.lo
     |   CC       inppas4.lo
@@ -992,11 +992,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       asrcdest.lo
     |   CC       asrcfbr.lo
     |   CC       asrcinit.lo
-    |   CC       asrcpar.lo
     |   CC       asrcload.lo
-    |   CC       asrcset.lo
+    |   CC       asrcpar.lo
     |   CC       asrcpzld.lo
     |   CC       asrctemp.lo
+    |   CC       asrcset.lo
     |   CC       asrcbindCSC.lo
     |   CCLD     libasrc.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/asrc'
@@ -1007,16 +1007,16 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       bjtask.lo
     |   CC       bjtconv.lo
     |   CC       bjtdel.lo
-    |   CC       bjtdisto.lo
-    |   CC       bjtinit.lo
-    |   CC       bjtdset.lo
     |   CC       bjtgetic.lo
-    |   CC       bjtmask.lo
+    |   CC       bjtdisto.lo
+    |   CC       bjtdset.lo
     |   CC       bjtload.lo
-    |   CC       bjtmpar.lo
+    |   CC       bjtinit.lo
+    |   CC       bjtmask.lo
     |   CC       bjtnoise.lo
-    |   CC       bjtpzld.lo
+    |   CC       bjtmpar.lo
     |   CC       bjtparam.lo
+    |   CC       bjtpzld.lo
     |   CC       bjtsacl.lo
     |   CC       bjtsetup.lo
     |   CC       bjtsload.lo
@@ -1034,20 +1034,20 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b1.lo
     |   CC       b1acld.lo
     |   CC       b1ask.lo
-    |   CC       b1disto.lo
-    |   CC       b1dset.lo
     |   CC       b1cvtest.lo
+    |   CC       b1disto.lo
     |   CC       b1eval.lo
+    |   CC       b1dset.lo
     |   CC       b1ld.lo
-    |   CC       b1moscap.lo
     |   CC       b1getic.lo
+    |   CC       b1moscap.lo
     |   CC       b1mask.lo
     |   CC       b1mpar.lo
     |   CC       b1par.lo
-    |   CC       b1pzld.lo
     |   CC       b1noi.lo
-    |   CC       b1temp.lo
     |   CC       b1set.lo
+    |   CC       b1pzld.lo
+    |   CC       b1temp.lo
     |   CC       b1trunc.lo
     |   CC       bsim1init.lo
     |   CC       b1bindCSC.lo
@@ -1061,12 +1061,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b2cvtest.lo
     |   CC       b2eval.lo
     |   CC       b2getic.lo
-    |   CC       b2mask.lo
-    |   CC       b2moscap.lo
     |   CC       b2ld.lo
+    |   CC       b2moscap.lo
+    |   CC       b2mask.lo
     |   CC       b2mpar.lo
-    |   CC       b2par.lo
     |   CC       b2noi.lo
+    |   CC       b2par.lo
     |   CC       b2pzld.lo
     |   CC       b2set.lo
     |   CC       b2temp.lo
@@ -1081,19 +1081,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3acld.lo
     |   CC       b3ask.lo
     |   CC       b3check.lo
-    |   CC       b3getic.lo
-    |   CC       b3ld.lo
     |   CC       b3cvtest.lo
+    |   CC       b3getic.lo
     |   CC       b3mask.lo
+    |   CC       b3ld.lo
     |   CC       b3mdel.lo
+    |   CC       b3noi.lo
     |   CC       b3mpar.lo
     |   CC       b3pzld.lo
-    |   CC       b3noi.lo
     |   CC       b3par.lo
     |   CC       b3set.lo
-    |   CC       b3temp.lo
     |   CC       b3soachk.lo
     |   CC       b3trunc.lo
+    |   CC       b3temp.lo
     |   CC       bsim3init.lo
     |   CC       b3bindCSC.lo
     |   CCLD     libbsim3.la
@@ -1104,17 +1104,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b4soiacld.lo
     |   CC       b4soiask.lo
     |   CC       b4soicheck.lo
-    |   CC       b4soigetic.lo
     |   CC       b4soicvtest.lo
-    |   CC       b4soild.lo
-    |   CC       b4soimdel.lo
-    |   CC       b4soimpar.lo
+    |   CC       b4soigetic.lo
     |   CC       b4soimask.lo
+    |   CC       b4soild.lo
+    |   CC       b4soimpar.lo
+    |   CC       b4soimdel.lo
     |   CC       b4soinoi.lo
-    |   CC       b4soipzld.lo
     |   CC       b4soipar.lo
     |   CC       b4soiset.lo
     |   CC       b4soisoachk.lo
+    |   CC       b4soipzld.lo
     |   CC       b4soitemp.lo
     |   CC       b4soitrunc.lo
     |   CC       b4soiinit.lo
@@ -1124,19 +1124,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | Making all in bsim4
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4'
     |   CC       b4.lo
-    |   CC       b4acld.lo
     |   CC       b4ask.lo
     |   CC       b4check.lo
+    |   CC       b4acld.lo
     |   CC       b4cvtest.lo
     |   CC       b4geo.lo
-    |   CC       b4ld.lo
-    |   CC       b4mask.lo
     |   CC       b4getic.lo
+    |   CC       b4ld.lo
     |   CC       b4mdel.lo
+    |   CC       b4mask.lo
     |   CC       b4mpar.lo
     |   CC       b4noi.lo
-    |   CC       b4par.lo
     |   CC       b4pzld.lo
+    |   CC       b4par.lo
     |   CC       b4set.lo
     |   CC       b4soachk.lo
     |   CC       b4temp.lo
@@ -1151,22 +1151,22 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b4v5acld.lo
     |   CC       b4v5ask.lo
     |   CC       b4v5check.lo
-    |   CC       b4v5cvtest.lo
-    |   CC       b4v5getic.lo
     |   CC       b4v5geo.lo
-    |   CC       b4v5ld.lo
+    |   CC       b4v5getic.lo
+    |   CC       b4v5cvtest.lo
     |   CC       b4v5mask.lo
+    |   CC       b4v5ld.lo
     |   CC       b4v5mdel.lo
     |   CC       b4v5mpar.lo
-    |   CC       b4v5par.lo
     |   CC       b4v5noi.lo
+    |   CC       b4v5par.lo
     |   CC       b4v5pzld.lo
     |   CC       b4v5set.lo
     |   CC       b4v5soachk.lo
     |   CC       b4v5temp.lo
-    |   CC       b4v5trunc.lo
     |   CC       bsim4v5init.lo
     |   CC       b4v5bindCSC.lo
+    |   CC       b4v5trunc.lo
     |   CCLD     libbsim4v5.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4v5'
     | Making all in bsim4v6
@@ -1174,15 +1174,15 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b4v6.lo
     |   CC       b4v6acld.lo
     |   CC       b4v6ask.lo
+    |   CC       b4v6check.lo
     |   CC       b4v6cvtest.lo
     |   CC       b4v6geo.lo
-    |   CC       b4v6check.lo
     |   CC       b4v6getic.lo
     |   CC       b4v6ld.lo
     |   CC       b4v6mask.lo
     |   CC       b4v6mdel.lo
-    |   CC       b4v6noi.lo
     |   CC       b4v6mpar.lo
+    |   CC       b4v6noi.lo
     |   CC       b4v6par.lo
     |   CC       b4v6pzld.lo
     |   CC       b4v6set.lo
@@ -1199,22 +1199,22 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b4v7acld.lo
     |   CC       b4v7ask.lo
     |   CC       b4v7check.lo
-    |   CC       b4v7cvtest.lo
     |   CC       b4v7geo.lo
+    |   CC       b4v7getic.lo
+    |   CC       b4v7cvtest.lo
     |   CC       b4v7ld.lo
     |   CC       b4v7mask.lo
-    |   CC       b4v7getic.lo
     |   CC       b4v7mdel.lo
     |   CC       b4v7noi.lo
     |   CC       b4v7mpar.lo
+    |   CC       b4v7pzld.lo
     |   CC       b4v7par.lo
     |   CC       b4v7set.lo
-    |   CC       b4v7pzld.lo
     |   CC       b4v7soachk.lo
-    |   CC       b4v7trunc.lo
     |   CC       b4v7temp.lo
-    |   CC       b4v7bindCSC.lo
     |   CC       bsim4v7init.lo
+    |   CC       b4v7trunc.lo
+    |   CC       b4v7bindCSC.lo
     |   CCLD     libbsim4v7.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4v7'
     | Making all in bsim3v0
@@ -1222,19 +1222,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3v0.lo
     |   CC       b3v0acld.lo
     |   CC       b3v0ask.lo
-    |   CC       b3v0getic.lo
-    |   CC       b3v0ld.lo
     |   CC       b3v0cvtest.lo
+    |   CC       b3v0ld.lo
+    |   CC       b3v0getic.lo
     |   CC       b3v0mask.lo
-    |   CC       b3v0noi.lo
     |   CC       b3v0mpar.lo
     |   CC       b3v0par.lo
-    |   CC       b3v0pzld.lo
+    |   CC       b3v0noi.lo
     |   CC       b3v0set.lo
+    |   CC       b3v0pzld.lo
     |   CC       b3v0temp.lo
     |   CC       b3v0trunc.lo
-    |   CC       b3v0bindCSC.lo
     |   CC       bsim3v0init.lo
+    |   CC       b3v0bindCSC.lo
     |   CCLD     libbsim3v0.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3v0'
     | Making all in bsim3v1
@@ -1243,12 +1243,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3v1acld.lo
     |   CC       b3v1ask.lo
     |   CC       b3v1check.lo
-    |   CC       b3v1getic.lo
     |   CC       b3v1cvtest.lo
+    |   CC       b3v1getic.lo
+    |   CC       b3v1mask.lo
     |   CC       b3v1ld.lo
     |   CC       b3v1mpar.lo
     |   CC       b3v1noi.lo
-    |   CC       b3v1mask.lo
     |   CC       b3v1par.lo
     |   CC       b3v1set.lo
     |   CC       b3v1pzld.lo
@@ -1262,23 +1262,23 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3v32'
     |   CC       b3v32.lo
     |   CC       b3v32acld.lo
+    |   CC       b3v32ask.lo
     |   CC       b3v32check.lo
     |   CC       b3v32cvtest.lo
-    |   CC       b3v32ask.lo
     |   CC       b3v32getic.lo
+    |   CC       b3v32mask.lo
     |   CC       b3v32ld.lo
     |   CC       b3v32mdel.lo
-    |   CC       b3v32mask.lo
     |   CC       b3v32mpar.lo
-    |   CC       b3v32par.lo
     |   CC       b3v32noi.lo
+    |   CC       b3v32par.lo
     |   CC       b3v32pzld.lo
     |   CC       b3v32set.lo
     |   CC       b3v32soachk.lo
     |   CC       b3v32temp.lo
     |   CC       b3v32trunc.lo
-    |   CC       b3v32bindCSC.lo
     |   CC       bsim3v32init.lo
+    |   CC       b3v32bindCSC.lo
     |   CCLD     libbsim3v32.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3v32'
     | Making all in bsim3soi_pd
@@ -1291,15 +1291,15 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3soipdgetic.lo
     |   CC       b3soipdmask.lo
     |   CC       b3soipdld.lo
-    |   CC       b3soipdmpar.lo
     |   CC       b3soipdnoi.lo
-    |   CC       b3soipdpzld.lo
+    |   CC       b3soipdmpar.lo
     |   CC       b3soipdpar.lo
     |   CC       b3soipdset.lo
+    |   CC       b3soipdpzld.lo
     |   CC       b3soipdtemp.lo
-    |   CC       b3soipdinit.lo
     |   CC       b3soipdtrunc.lo
     |   CC       b3soipdbindCSC.lo
+    |   CC       b3soipdinit.lo
     |   CCLD     libbsim3soipd.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3soi_pd'
     | Making all in bsim3soi_fd
@@ -1310,17 +1310,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3soifdcheck.lo
     |   CC       b3soifdcvtest.lo
     |   CC       b3soifdgetic.lo
+    |   CC       b3soifdmask.lo
     |   CC       b3soifdld.lo
     |   CC       b3soifdmpar.lo
     |   CC       b3soifdnoi.lo
-    |   CC       b3soifdmask.lo
-    |   CC       b3soifdpar.lo
     |   CC       b3soifdpzld.lo
-    |   CC       b3soifdset.lo
+    |   CC       b3soifdpar.lo
     |   CC       b3soifdtemp.lo
+    |   CC       b3soifdset.lo
     |   CC       b3soifdtrunc.lo
-    |   CC       b3soifdbindCSC.lo
     |   CC       b3soifdinit.lo
+    |   CC       b3soifdbindCSC.lo
     |   CCLD     libbsim3soifd.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3soi_fd'
     | Making all in bsim3soi_dd
@@ -1330,17 +1330,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       b3soiddask.lo
     |   CC       b3soiddcheck.lo
     |   CC       b3soiddcvtest.lo
-    |   CC       b3soiddld.lo
     |   CC       b3soiddgetic.lo
-    |   CC       b3soiddmpar.lo
+    |   CC       b3soiddld.lo
     |   CC       b3soiddmask.lo
+    |   CC       b3soiddmpar.lo
     |   CC       b3soiddpar.lo
     |   CC       b3soiddnoi.lo
-    |   CC       b3soiddset.lo
     |   CC       b3soiddpzld.lo
     |   CC       b3soiddtemp.lo
-    |   CC       b3soiddtrunc.lo
+    |   CC       b3soiddset.lo
     |   CC       b3soiddinit.lo
+    |   CC       b3soiddtrunc.lo
     |   CC       b3soiddbindCSC.lo
     |   CCLD     libbsim3soidd.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3soi_dd'
@@ -1348,18 +1348,18 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cap'
     |   CC       cap.lo
     |   CC       capacld.lo
-    |   CC       capgetic.lo
     |   CC       capask.lo
+    |   CC       capgetic.lo
     |   CC       capinit.lo
-    |   CC       capmask.lo
     |   CC       capload.lo
+    |   CC       capmask.lo
     |   CC       capmpar.lo
     |   CC       capparam.lo
     |   CC       cappzld.lo
     |   CC       capsacl.lo
     |   CC       capsetup.lo
-    |   CC       capsload.lo
     |   CC       capsoachk.lo
+    |   CC       capsload.lo
     |   CC       capsprt.lo
     |   CC       capsset.lo
     |   CC       capsupd.lo
@@ -1376,12 +1376,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       cccsload.lo
     |   CC       cccspar.lo
     |   CC       cccspzld.lo
-    |   CC       cccsset.lo
     |   CC       cccssacl.lo
     |   CC       cccssld.lo
+    |   CC       cccsset.lo
     |   CC       cccssprt.lo
-    |   CC       cccsbindCSC.lo
     |   CC       cccssset.lo
+    |   CC       cccsbindCSC.lo
     |   CCLD     libcccs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cccs'
     | Making all in ccvs
@@ -1391,13 +1391,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       ccvsfbr.lo
     |   CC       ccvsinit.lo
     |   CC       ccvsload.lo
+    |   CC       ccvspar.lo
     |   CC       ccvspzld.lo
     |   CC       ccvssacl.lo
-    |   CC       ccvspar.lo
     |   CC       ccvsset.lo
-    |   CC       ccvssset.lo
     |   CC       ccvssld.lo
     |   CC       ccvssprt.lo
+    |   CC       ccvssset.lo
     |   CC       ccvsbindCSC.lo
     |   CCLD     libccvs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/ccvs'
@@ -1405,13 +1405,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cpl'
     |   CC       cpl.lo
     |   CC       cplask.lo
+    |   CC       cplmask.lo
     |   CC       cplparam.lo
     |   CC       cplload.lo
-    |   CC       cplmask.lo
     |   CC       cplmpar.lo
+    |   CC       cplhash.lo
     |   CC       cplsetup.lo
     |   CC       cplmdel.lo
-    |   CC       cplhash.lo
     |   CC       cplinit.lo
     |   CC       cpldelete.lo
     |   CC       cplbindCSC.lo
@@ -1429,8 +1429,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       cswnoise.lo
     |   CC       cswparam.lo
     |   CC       cswpzld.lo
-    |   CC       cswsetup.lo
     |   CC       cswtrunc.lo
+    |   CC       cswsetup.lo
     |   CC       cswbindCSC.lo
     |   CCLD     libcsw.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/csw'
@@ -1442,20 +1442,20 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       dioconv.lo
     |   CC       diodisto.lo
     |   CC       diodset.lo
-    |   CC       dioinit.lo
     |   CC       diogetic.lo
-    |   CC       diomask.lo
+    |   CC       dioinit.lo
     |   CC       dioload.lo
+    |   CC       diomask.lo
     |   CC       diompar.lo
     |   CC       dionoise.lo
-    |   CC       dioparam.lo
     |   CC       diopzld.lo
+    |   CC       dioparam.lo
     |   CC       diosacl.lo
-    |   CC       diosetup.lo
     |   CC       diosload.lo
+    |   CC       diosetup.lo
     |   CC       diosoachk.lo
-    |   CC       diosprt.lo
     |   CC       diosset.lo
+    |   CC       diosprt.lo
     |   CC       diosupd.lo
     |   CC       diotemp.lo
     |   CC       diotrunc.lo
@@ -1469,21 +1469,21 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       indask.lo
     |   CC       indinit.lo
     |   CC       indload.lo
-    |   CC       indmpar.lo
     |   CC       indmask.lo
     |   CC       indparam.lo
+    |   CC       indmpar.lo
     |   CC       indpzld.lo
-    |   CC       indsetup.lo
     |   CC       indsacl.lo
-    |   CC       indsprt.lo
+    |   CC       indsetup.lo
     |   CC       indsload.lo
-    |   CC       indsupd.lo
+    |   CC       indsprt.lo
     |   CC       indsset.lo
+    |   CC       indsupd.lo
     |   CC       indtemp.lo
-    |   CC       indtrunc.lo
     |   CC       mutacld.lo
-    |   CC       mutask.lo
+    |   CC       indtrunc.lo
     |   CC       mutparam.lo
+    |   CC       mutask.lo
     |   CC       mutpzld.lo
     |   CC       mutsetup.lo
     |   CC       mutsprt.lo
@@ -1498,8 +1498,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       isrc.lo
     |   CC       isrcacct.lo
     |   CC       isrcacld.lo
-    |   CC       isrcask.lo
     |   CC       isrcdel.lo
+    |   CC       isrcask.lo
     |   CC       isrcinit.lo
     |   CC       isrcpar.lo
     |   CC       isrcload.lo
@@ -1514,8 +1514,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       hfetgetic.lo
     |   CC       hfetinit.lo
     |   CC       hfetload.lo
-    |   CC       hfetmask.lo
     |   CC       hfetmpar.lo
+    |   CC       hfetmask.lo
     |   CC       hfetpzl.lo
     |   CC       hfetparam.lo
     |   CC       hfetsetup.lo
@@ -1527,14 +1527,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | Making all in hfet2
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hfet2'
     |   CC       hfet2.lo
-    |   CC       hfet2acl.lo
     |   CC       hfet2ask.lo
+    |   CC       hfet2acl.lo
     |   CC       hfet2getic.lo
     |   CC       hfet2load.lo
     |   CC       hfet2init.lo
+    |   CC       hfet2mpar.lo
     |   CC       hfet2mask.lo
     |   CC       hfet2param.lo
-    |   CC       hfet2mpar.lo
     |   CC       hfet2pzl.lo
     |   CC       hfet2temp.lo
     |   CC       hfet2setup.lo
@@ -1548,18 +1548,18 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       hicum2acld.lo
     |   CC       hicum2ask.lo
     |   CC       hicum2conv.lo
-    |   CXX      hicumL2.lo
     |   CC       hicum2getic.lo
     |   CC       hicum2init.lo
+    |   CXX      hicumL2.lo
     |   CXX      hicumL2temp.lo
     |   CC       hicum2mask.lo
+    |   CC       hicum2noise.lo
     |   CC       hicum2mpar.lo
     |   CC       hicum2param.lo
-    |   CC       hicum2noise.lo
     |   CC       hicum2pzld.lo
-    |   CC       hicum2soachk.lo
     |   CC       hicum2setup.lo
     |   CC       hicum2trunc.lo
+    |   CC       hicum2soachk.lo
     |   CC       hicum2bindCSC.lo
     |   CXXLD    libhicum2.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hicum2'
@@ -1569,14 +1569,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       hsm2acld.lo
     |   CC       hsm2ask.lo
     |   CC       hsm2cvtest.lo
-    |   CC       hsm2init.lo
     |   CC       hsm2eval.lo
+    |   CC       hsm2init.lo
     |   CC       hsm2getic.lo
     |   CC       hsm2mask.lo
     |   CC       hsm2ld.lo
     |   CC       hsm2mdel.lo
-    |   CC       hsm2noi.lo
     |   CC       hsm2mpar.lo
+    |   CC       hsm2noi.lo
     |   CC       hsm2par.lo
     |   CC       hsm2pzld.lo
     |   CC       hsm2set.lo
@@ -1591,19 +1591,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       hsmhv.lo
     |   CC       hsmhvacld.lo
     |   CC       hsmhvask.lo
-    |   CC       hsmhvcvtest.lo
     |   CC       hsmhveval.lo
-    |   CC       hsmhvinit.lo
+    |   CC       hsmhvcvtest.lo
     |   CC       hsmhvgetic.lo
-    |   CC       hsmhvld.lo
     |   CC       hsmhvmask.lo
-    |   CC       hsmhvmpar.lo
+    |   CC       hsmhvinit.lo
+    |   CC       hsmhvld.lo
     |   CC       hsmhvnoi.lo
+    |   CC       hsmhvmpar.lo
     |   CC       hsmhvpar.lo
     |   CC       hsmhvpzld.lo
-    |   CC       hsmhvsoachk.lo
     |   CC       hsmhvset.lo
     |   CC       hsmhvtemp.lo
+    |   CC       hsmhvsoachk.lo
     |   CC       hsmhvtrunc.lo
     |   CC       hsmhvbindCSC.lo
     |   CCLD     libhisimhv1.la
@@ -1612,24 +1612,24 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hisimhv2'
     |   CC       hsmhv2.lo
     |   CC       hsmhv2acld.lo
-    |   CC       hsmhv2cvtest.lo
     |   CC       hsmhv2ask.lo
+    |   CC       hsmhv2cvtest.lo
     |   CC       hsmhv2eval.lo
     |   CC       hsmhv2eval_dio.lo
     |   CC       hsmhv2eval_rdrift.lo
     |   CC       hsmhv2getic.lo
-    |   CC       hsmhv2init.lo
     |   CC       hsmhv2ld.lo
+    |   CC       hsmhv2init.lo
     |   CC       hsmhv2mask.lo
-    |   CC       hsmhv2mpar.lo
     |   CC       hsmhv2noi.lo
-    |   CC       hsmhv2pzld.lo
     |   CC       hsmhv2par.lo
+    |   CC       hsmhv2mpar.lo
+    |   CC       hsmhv2pzld.lo
     |   CC       hsmhv2set.lo
     |   CC       hsmhv2soachk.lo
     |   CC       hsmhv2temp.lo
-    |   CC       hsmhv2trunc.lo
     |   CC       hsmhv2bindCSC.lo
+    |   CC       hsmhv2trunc.lo
     |   CCLD     libhisimhv2.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hisimhv2'
     | Making all in jfet
@@ -1638,13 +1638,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       jfetacld.lo
     |   CC       jfetask.lo
     |   CC       jfetdist.lo
-    |   CC       jfetdset.lo
     |   CC       jfetic.lo
-    |   CC       jfetload.lo
+    |   CC       jfetdset.lo
     |   CC       jfetinit.lo
     |   CC       jfetmask.lo
-    |   CC       jfetmpar.lo
+    |   CC       jfetload.lo
     |   CC       jfetnoi.lo
+    |   CC       jfetmpar.lo
     |   CC       jfetpar.lo
     |   CC       jfetpzld.lo
     |   CC       jfetset.lo
@@ -1659,14 +1659,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       jfet2acld.lo
     |   CC       jfet2ask.lo
     |   CC       jfet2ic.lo
+    |   CC       jfet2load.lo
     |   CC       jfet2init.lo
     |   CC       jfet2mask.lo
-    |   CC       jfet2load.lo
     |   CC       jfet2mpar.lo
     |   CC       jfet2noi.lo
-    |   CC       jfet2set.lo
     |   CC       jfet2par.lo
     |   CC       jfet2temp.lo
+    |   CC       jfet2set.lo
     |   CC       jfet2trun.lo
     |   CC       psmodel.lo
     |   CC       jfet2bindCSC.lo
@@ -1683,8 +1683,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       ltramask.lo
     |   CC       ltramisc.lo
     |   CC       ltrampar.lo
-    |   CC       ltraset.lo
     |   CC       ltrapar.lo
+    |   CC       ltraset.lo
     |   CC       ltratemp.lo
     |   CC       ltratrun.lo
     |   CC       ltrabindCSC.lo
@@ -1697,16 +1697,16 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mesask.lo
     |   CC       mesdisto.lo
     |   CC       mesdset.lo
-    |   CC       mesinit.lo
     |   CC       mesgetic.lo
+    |   CC       mesinit.lo
     |   CC       mesload.lo
     |   CC       mesmpar.lo
-    |   CC       mesnoise.lo
     |   CC       mesmask.lo
-    |   CC       mespzld.lo
     |   CC       mesparam.lo
-    |   CC       messetup.lo
+    |   CC       mesnoise.lo
+    |   CC       mespzld.lo
     |   CC       mestemp.lo
+    |   CC       messetup.lo
     |   CC       mestrunc.lo
     |   CC       mesbindCSC.lo
     |   CCLD     libmes.la
@@ -1718,14 +1718,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mesaask.lo
     |   CC       mesagetic.lo
     |   CC       mesainit.lo
-    |   CC       mesaload.lo
     |   CC       mesamask.lo
+    |   CC       mesaload.lo
     |   CC       mesamparam.lo
     |   CC       mesaparam.lo
     |   CC       mesapzl.lo
     |   CC       mesasetup.lo
-    |   CC       mesatrunc.lo
     |   CC       mesatemp.lo
+    |   CC       mesatrunc.lo
     |   CC       mesabindCSC.lo
     |   CCLD     libmesa.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/mesa'
@@ -1737,22 +1737,22 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mos1conv.lo
     |   CC       mos1del.lo
     |   CC       mos1dset.lo
-    |   CC       mos1dist.lo
-    |   CC       mos1init.lo
     |   CC       mos1ic.lo
-    |   CC       mos1mask.lo
+    |   CC       mos1dist.lo
     |   CC       mos1load.lo
+    |   CC       mos1init.lo
+    |   CC       mos1mask.lo
     |   CC       mos1noi.lo
     |   CC       mos1mpar.lo
     |   CC       mos1par.lo
     |   CC       mos1pzld.lo
     |   CC       mos1sacl.lo
-    |   CC       mos1sld.lo
     |   CC       mos1set.lo
     |   CC       mos1sprt.lo
+    |   CC       mos1sld.lo
     |   CC       mos1sset.lo
-    |   CC       mos1supd.lo
     |   CC       mos1temp.lo
+    |   CC       mos1supd.lo
     |   CC       mos1trun.lo
     |   CC       mos1bindCSC.lo
     |   CCLD     libmos1.la
@@ -1765,13 +1765,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mos2conv.lo
     |   CC       mos2del.lo
     |   CC       mos2dist.lo
-    |   CC       mos2ic.lo
-    |   CC       mos2dset.lo
-    |   CC       mos2load.lo
     |   CC       mos2init.lo
+    |   CC       mos2dset.lo
+    |   CC       mos2ic.lo
+    |   CC       mos2load.lo
     |   CC       mos2mask.lo
-    |   CC       mos2mpar.lo
     |   CC       mos2noi.lo
+    |   CC       mos2mpar.lo
     |   CC       mos2par.lo
     |   CC       mos2pzld.lo
     |   CC       mos2sacl.lo
@@ -1790,22 +1790,22 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mos3.lo
     |   CC       mos3acld.lo
     |   CC       mos3ask.lo
+    |   CC       mos3conv.lo
     |   CC       mos3del.lo
     |   CC       mos3dist.lo
-    |   CC       mos3conv.lo
     |   CC       mos3ic.lo
     |   CC       mos3dset.lo
-    |   CC       mos3load.lo
     |   CC       mos3init.lo
+    |   CC       mos3load.lo
     |   CC       mos3mask.lo
-    |   CC       mos3noi.lo
     |   CC       mos3mpar.lo
+    |   CC       mos3noi.lo
     |   CC       mos3par.lo
     |   CC       mos3pzld.lo
     |   CC       mos3sacl.lo
-    |   CC       mos3sld.lo
     |   CC       mos3set.lo
     |   CC       mos3sprt.lo
+    |   CC       mos3sld.lo
     |   CC       mos3sset.lo
     |   CC       mos3supd.lo
     |   CC       mos3temp.lo
@@ -1819,12 +1819,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mos6ask.lo
     |   CC       mos6conv.lo
     |   CC       mos6del.lo
+    |   CC       mos6ic.lo
     |   CC       mos6init.lo
     |   CC       mos6load.lo
-    |   CC       mos6ic.lo
     |   CC       mos6mask.lo
-    |   CC       mos6mpar.lo
     |   CC       mos6par.lo
+    |   CC       mos6mpar.lo
     |   CC       mos6set.lo
     |   CC       mos6temp.lo
     |   CC       mos6trun.lo
@@ -1838,16 +1838,16 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mos9ask.lo
     |   CC       mos9conv.lo
     |   CC       mos9del.lo
-    |   CC       mos9dset.lo
     |   CC       mos9dist.lo
     |   CC       mos9ic.lo
-    |   CC       mos9load.lo
+    |   CC       mos9dset.lo
     |   CC       mos9init.lo
-    |   CC       mos9mpar.lo
     |   CC       mos9mask.lo
-    |   CC       mos9par.lo
+    |   CC       mos9load.lo
+    |   CC       mos9mpar.lo
     |   CC       mos9noi.lo
     |   CC       mos9pzld.lo
+    |   CC       mos9par.lo
     |   CC       mos9sacl.lo
     |   CC       mos9set.lo
     |   CC       mos9sld.lo
@@ -1867,15 +1867,15 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       resload.lo
     |   CC       resmask.lo
     |   CC       resnoise.lo
-    |   CC       resparam.lo
     |   CC       resmpar.lo
+    |   CC       resparam.lo
     |   CC       respzld.lo
     |   CC       ressetup.lo
     |   CC       ressacl.lo
-    |   CC       ressload.lo
     |   CC       ressoachk.lo
-    |   CC       ressprt.lo
+    |   CC       ressload.lo
     |   CC       ressset.lo
+    |   CC       ressprt.lo
     |   CC       restemp.lo
     |   CC       resbindCSC.lo
     |   CCLD     libres.la
@@ -1887,12 +1887,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       soi3ask.lo
     |   CC       soi3cap.lo
     |   CC       soi3conv.lo
-    |   CC       soi3init.lo
     |   CC       soi3ic.lo
-    |   CC       soi3load.lo
+    |   CC       soi3init.lo
     |   CC       soi3mask.lo
-    |   CC       soi3nois.lo
     |   CC       soi3mpar.lo
+    |   CC       soi3load.lo
+    |   CC       soi3nois.lo
     |   CC       soi3par.lo
     |   CC       soi3set.lo
     |   CC       soi3temp.lo
@@ -1906,10 +1906,10 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       swacload.lo
     |   CC       swask.lo
     |   CC       swinit.lo
-    |   CC       swload.lo
     |   CC       swmask.lo
-    |   CC       swmparam.lo
+    |   CC       swload.lo
     |   CC       swnoise.lo
+    |   CC       swmparam.lo
     |   CC       swparam.lo
     |   CC       swpzload.lo
     |   CC       swsetup.lo
@@ -1927,9 +1927,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       traload.lo
     |   CC       traparam.lo
     |   CC       trasetup.lo
-    |   CC       tratemp.lo
     |   CC       tratrunc.lo
     |   CC       trabindCSC.lo
+    |   CC       tratemp.lo
     |   CCLD     libtra.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/tra'
     | Making all in txl
@@ -1939,12 +1939,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       txlask.lo
     |   CC       txlfbr.lo
     |   CC       txlload.lo
-    |   CC       txlparam.lo
-    |   CC       txlmask.lo
-    |   CC       txlsetup.lo
     |   CC       txlmpar.lo
-    |   CC       txlbindCSC.lo
+    |   CC       txlparam.lo
+    |   CC       txlsetup.lo
+    |   CC       txlmask.lo
     |   CC       txlinit.lo
+    |   CC       txlbindCSC.lo
     |   CCLD     libtxl.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/txl'
     | Making all in urc
@@ -1954,8 +1954,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       urcinit.lo
     |   CC       urcmask.lo
     |   CC       urcmpar.lo
-    |   CC       urcparam.lo
     |   CC       urcsetup.lo
+    |   CC       urcparam.lo
     |   CCLD     liburc.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/urc'
     | Making all in vbic
@@ -1966,12 +1966,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       vbicconv.lo
     |   CC       vbicgetic.lo
     |   CC       vbicinit.lo
+    |   CC       vbicmask.lo
     |   CC       vbicload.lo
     |   CC       vbicmpar.lo
-    |   CC       vbicmask.lo
     |   CC       vbicnoise.lo
-    |   CC       vbicpzld.lo
     |   CC       vbicparam.lo
+    |   CC       vbicpzld.lo
     |   CC       vbicsetup.lo
     |   CC       vbicsoachk.lo
     |   CC       vbictemp.lo
@@ -1986,11 +1986,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       vccsinit.lo
     |   CC       vccsload.lo
     |   CC       vccspar.lo
-    |   CC       vccssacl.lo
     |   CC       vccspzld.lo
+    |   CC       vccssacl.lo
+    |   CC       vccssld.lo
     |   CC       vccsset.lo
     |   CC       vccssprt.lo
-    |   CC       vccssld.lo
     |   CC       vccssset.lo
     |   CC       vccsbindCSC.lo
     |   CCLD     libvccs.la
@@ -2005,11 +2005,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       vcvspzld.lo
     |   CC       vcvspar.lo
     |   CC       vcvssacl.lo
-    |   CC       vcvssld.lo
     |   CC       vcvsset.lo
-    |   CC       vcvssset.lo
+    |   CC       vcvssld.lo
     |   CC       vcvssprt.lo
     |   CC       vcvsbindCSC.lo
+    |   CC       vcvssset.lo
     |   CCLD     libvcvs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/vcvs'
     | Making all in vdmos
@@ -2020,17 +2020,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       vdmosconv.lo
     |   CC       vdmosdist.lo
     |   CC       vdmosdset.lo
-    |   CC       vdmosinit.lo
     |   CC       vdmosic.lo
-    |   CC       vdmosmask.lo
+    |   CC       vdmosinit.lo
     |   CC       vdmosload.lo
-    |   CC       vdmosmpar.lo
+    |   CC       vdmosmask.lo
     |   CC       vdmosnoi.lo
-    |   CC       vdmospzld.lo
+    |   CC       vdmosmpar.lo
     |   CC       vdmospar.lo
+    |   CC       vdmospzld.lo
     |   CC       vdmosset.lo
-    |   CC       vdmostemp.lo
     |   CC       vdmossoachk.lo
+    |   CC       vdmostemp.lo
     |   CC       vdmostrun.lo
     |   CC       vdmosbindCSC.lo
     |   CCLD     libvdmos.la
@@ -2040,15 +2040,15 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       vsrc.lo
     |   CC       vsrcacct.lo
     |   CC       vsrcacld.lo
-    |   CC       vsrcdel.lo
     |   CC       vsrcask.lo
+    |   CC       vsrcdel.lo
     |   CC       vsrcfbr.lo
     |   CC       vsrcinit.lo
-    |   CC       vsrcload.lo
     |   CC       vsrcpar.lo
+    |   CC       vsrcload.lo
     |   CC       vsrcpzld.lo
-    |   CC       vsrcpzs.lo
     |   CC       vsrcset.lo
+    |   CC       vsrcpzs.lo
     |   CC       vsrctemp.lo
     |   CC       vsrcbindCSC.lo
     |   CCLD     libvsrc.la
@@ -2062,8 +2062,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       cktcrte.lo
     |   CC       cktinit.lo
     |   CC       cktfinddev.lo
-    |   CC       cktsoachk.lo
     |   CC       limit.lo
+    |   CC       cktsoachk.lo
     |   CCLD     libdev.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices'
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices'
@@ -2080,16 +2080,16 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       mifgetvalue.lo
     |   CC       mifload.lo
     |   CC       mifmpara.lo
-    |   CC       mifutil.lo
     |   CC       mifsetup.lo
-    |   CC       mifmask.lo
+    |   CC       mifutil.lo
     |   CC       mifask.lo
     |   CC       miftrunc.lo
+    |   CC       mifmask.lo
     |   CC       mifconvt.lo
-    |   CC       mifdelete.lo
     |   CC       mifmdelete.lo
-    |   CC       mif.lo
+    |   CC       mifdelete.lo
     |   CC       mifdestr.lo
+    |   CC       mif.lo
     |   CC       mifbindCSC.lo
     |   CCLD     libmifxsp.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/mif'
@@ -2114,17 +2114,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       evtcall_hybrids.lo
     |   CC       evtdump.lo
     |   CC       evtiter.lo
-    |   CC       evtop.lo
-    |   CC       evtprint.lo
     |   CC       evtnext_time.lo
-    |   CC       evtdest.lo
+    |   CC       evtop.lo
     |   CC       evtsetup.lo
+    |   CC       evtprint.lo
+    |   CC       evtdest.lo
     |   CC       evtbackup.lo
     |   CC       evtdeque.lo
     |   CC       evtinit.lo
     |   CC       evtload.lo
-    |   CC       evtplot.lo
     |   CC       evtnode_copy.lo
+    |   CC       evtplot.lo
     |   CC       evtqueue.lo
     |   CC       evttermi.lo
     |   CC       evtshared.lo
@@ -2135,8 +2135,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/ipc'
     |   CC       ipcaegis.lo
     |   CC       ipc.lo
-    |   CC       ipcsockets.lo
     |   CC       ipcstdio.lo
+    |   CC       ipcsockets.lo
     |   CC       ipctiein.lo
     |   CCLD     libipcxsp.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/ipc'
@@ -2154,12 +2154,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       pp_ifs.o
     |   CC       pp_lst.o
     |   CC       pp_mod.o
-    |   CC       read_ifs.o
     |   CC       writ_ifs.o
+    |   CC       read_ifs.o
     |   CC       util.o
-    |   CC       ifs_yacc.o
-    |   CC       ifs_lex.o
     |   CC       mod_lex.o
+    |   CC       ifs_lex.o
+    |   CC       ifs_yacc.o
     |   CC       mod_yacc.o
     |   CCLD     cmpp
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/cmpp'
@@ -2187,6 +2187,7 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -shared -Wl,--whole-archive spice2poly/dlmain.o dstring.o tline_common.o msline_common.o spice2poly/icm_spice2poly/cfunc.o spice2poly/icm_spice2poly/ifspec.o -Wl,--no-whole-archive -lm -ldl -lstdc++ -o spice2poly/spice2poly.cm
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
+    | /usr/bin/mkdir -p digital  digital/adc_bridge digital/dac_bridge digital/bidi_bridge digital/d_and digital/d_buffer digital/d_dff digital/d_dlatch digital/d_fdiv digital/d_genlut digital/d_inverter digital/d_jkff digital/d_lut digital/d_nand digital/d_nor digital/d_open_c digital/d_open_e digital/d_or digital/d_osc digital/d_process digital/d_pulldown digital/d_pullup digital/d_pwm digital/d_ram digital/d_source digital/d_srff digital/d_srlatch digital/d_state digital/d_tff digital/d_tristate digital/d_xnor digital/d_xor digital/d_cosim digital/.deps digital/adc_bridge/.deps digital/dac_bridge/.deps digital/bidi_bridge/.deps digital/d_and/.deps digital/d_buffer/.deps digital/d_dff/.deps digital/d_dlatch/.deps digital/d_fdiv/.deps digital/d_genlut/.deps digital/d_inverter/.deps digital/d_jkff/.deps digital/d_lut/.deps digital/d_nand/.deps digital/d_nor/.deps digital/d_open_c/.deps digital/d_open_e/.deps digital/d_or/.deps digital/d_osc/.deps digital/d_process/.deps digital/d_pulldown/.deps digital/d_pullup/.deps digital/d_pwm/.deps digital/d_ram/.deps digital/d_source/.deps digital/d_srff/.deps digital/d_srlatch/.deps digital/d_state/.deps digital/d_tff/.deps digital/d_tristate/.deps digital/d_xnor/.deps digital/d_xor/.deps digital/d_cosim/.deps
     | /usr/bin/mkdir -p digital  digital/adc_bridge digital/dac_bridge digital/bidi_bridge digital/d_and digital/d_buffer digital/d_dff digital/d_dlatch digital/d_fdiv digital/d_genlut digital/d_inverter digital/d_jkff digital/d_lut digital/d_nand digital/d_nor digital/d_open_c digital/d_open_e digital/d_or digital/d_osc digital/d_process digital/d_pulldown digital/d_pullup digital/d_pwm digital/d_ram digital/d_source digital/d_srff digital/d_srlatch digital/d_state digital/d_tff digital/d_tristate digital/d_xnor digital/d_xor digital/d_cosim digital/.deps digital/adc_bridge/.deps digital/dac_bridge/.deps digital/bidi_bridge/.deps digital/d_and/.deps digital/d_buffer/.deps digital/d_dff/.deps digital/d_dlatch/.deps digital/d_fdiv/.deps digital/d_genlut/.deps digital/d_inverter/.deps digital/d_jkff/.deps digital/d_lut/.deps digital/d_nand/.deps digital/d_nor/.deps digital/d_open_c/.deps digital/d_open_e/.deps digital/d_or/.deps digital/d_osc/.deps digital/d_process/.deps digital/d_pulldown/.deps digital/d_pullup/.deps digital/d_pwm/.deps digital/d_ram/.deps digital/d_source/.deps digital/d_srff/.deps digital/d_srlatch/.deps digital/d_state/.deps digital/d_tff/.deps digital/d_tristate/.deps digital/d_xnor/.deps digital/d_xor/.deps digital/d_cosim/.deps
     | /usr/bin/mkdir -p digital  digital/adc_bridge digital/dac_bridge digital/bidi_bridge digital/d_and digital/d_buffer digital/d_dff digital/d_dlatch digital/d_fdiv digital/d_genlut digital/d_inverter digital/d_jkff digital/d_lut digital/d_nand digital/d_nor digital/d_open_c digital/d_open_e digital/d_or digital/d_osc digital/d_process digital/d_pulldown digital/d_pullup digital/d_pwm digital/d_ram digital/d_source digital/d_srff digital/d_srlatch digital/d_state digital/d_tff digital/d_tristate digital/d_xnor digital/d_xor digital/d_cosim digital/.deps digital/adc_bridge/.deps digital/dac_bridge/.deps digital/bidi_bridge/.deps digital/d_and/.deps digital/d_buffer/.deps digital/d_dff/.deps digital/d_dlatch/.deps digital/d_fdiv/.deps digital/d_genlut/.deps digital/d_inverter/.deps digital/d_jkff/.deps digital/d_lut/.deps digital/d_nand/.deps digital/d_nor/.deps digital/d_open_c/.deps digital/d_open_e/.deps digital/d_or/.deps digital/d_osc/.deps digital/d_process/.deps digital/d_pulldown/.deps digital/d_pullup/.deps digital/d_pwm/.deps digital/d_ram/.deps digital/d_source/.deps digital/d_srff/.deps digital/d_srlatch/.deps digital/d_state/.deps digital/d_tff/.deps digital/d_tristate/.deps digital/d_xnor/.deps digital/d_xor/.deps digital/d_cosim/.deps
     | /usr/bin/mkdir -p digital  digital/adc_bridge digital/dac_bridge digital/bidi_bridge digital/d_and digital/d_buffer digital/d_dff digital/d_dlatch digital/d_fdiv digital/d_genlut digital/d_inverter digital/d_jkff digital/d_lut digital/d_nand digital/d_nor digital/d_open_c digital/d_open_e digital/d_or digital/d_osc digital/d_process digital/d_pulldown digital/d_pullup digital/d_pwm digital/d_ram digital/d_source digital/d_srff digital/d_srlatch digital/d_state digital/d_tff digital/d_tristate digital/d_xnor digital/d_xor digital/d_cosim digital/.deps digital/adc_bridge/.deps digital/dac_bridge/.deps digital/bidi_bridge/.deps digital/d_and/.deps digital/d_buffer/.deps digital/d_dff/.deps digital/d_dlatch/.deps digital/d_fdiv/.deps digital/d_genlut/.deps digital/d_inverter/.deps digital/d_jkff/.deps digital/d_lut/.deps digital/d_nand/.deps digital/d_nor/.deps digital/d_open_c/.deps digital/d_open_e/.deps digital/d_or/.deps digital/d_osc/.deps digital/d_process/.deps digital/d_pulldown/.deps digital/d_pullup/.deps digital/d_pwm/.deps digital/d_ram/.deps digital/d_source/.deps digital/d_srff/.deps digital/d_srlatch/.deps digital/d_state/.deps digital/d_tff/.deps digital/d_tristate/.deps digital/d_xnor/.deps digital/d_xor/.deps digital/d_cosim/.deps
@@ -2355,9 +2356,6 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
-    | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
-    | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
-    | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/analog CMPP_ODIR=analog ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/analog/climit CMPP_ODIR=analog/climit ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/analog/divide CMPP_ODIR=analog/divide ../../../src/xspice/cmpp/cmpp -mod
@@ -2464,9 +2462,6 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
-    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
-    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
-    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev CMPP_ODIR=xtradev ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev/aswitch CMPP_ODIR=xtradev/aswitch ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev/capacitor CMPP_ODIR=xtradev/capacitor ../../../src/xspice/cmpp/cmpp -mod
@@ -2535,6 +2530,7 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
+    | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt CMPP_ODIR=xtraevt ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt/d_to_real CMPP_ODIR=xtraevt/d_to_real ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt/real_delay CMPP_ODIR=xtraevt/real_delay ../../../src/xspice/cmpp/cmpp -mod
@@ -2547,13 +2543,13 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/int/.deps/udnfunc.pp -I../../../../src/xspice/icm/../../../../src/xspice/icm/xtraevt/int -o xtraevt/int/udnfunc.o -c ../../../../src/xspice/icm/xtraevt/int/udnfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real/.deps/udnfunc.pp -I../../../../src/xspice/icm/../../../../src/xspice/icm/xtraevt/real -o xtraevt/real/udnfunc.o -c ../../../../src/xspice/icm/xtraevt/real/udnfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/.deps/dlmain.pp  -o xtraevt/dlmain.o -c ../../../../src/xspice/icm/dlmain.c
-    | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/d_to_real/.deps/cfunc.pp -I../../../../src/xspice/icm/xtraevt/d_to_real -I../../../../src/xspice/icm/../tlines -o xtraevt/d_to_real/cfunc.o -c xtraevt/d_to_real/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_delay/.deps/cfunc.pp -I../../../../src/xspice/icm/xtraevt/real_delay -I../../../../src/xspice/icm/../tlines -o xtraevt/real_delay/cfunc.o -c xtraevt/real_delay/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_gain/.deps/cfunc.pp -I../../../../src/xspice/icm/xtraevt/real_gain -I../../../../src/xspice/icm/../tlines -o xtraevt/real_gain/cfunc.o -c xtraevt/real_gain/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_to_v/.deps/cfunc.pp -I../../../../src/xspice/icm/xtraevt/real_to_v -I../../../../src/xspice/icm/../tlines -o xtraevt/real_to_v/cfunc.o -c xtraevt/real_to_v/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/d_to_real/.deps/ifspec.pp -I../../../../src/xspice/icm/xtraevt/d_to_real -I../../../../src/xspice/icm/../tlines -o xtraevt/d_to_real/ifspec.o -c xtraevt/d_to_real/ifspec.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_delay/.deps/ifspec.pp -I../../../../src/xspice/icm/xtraevt/real_delay -I../../../../src/xspice/icm/../tlines -o xtraevt/real_delay/ifspec.o -c xtraevt/real_delay/ifspec.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_gain/.deps/ifspec.pp -I../../../../src/xspice/icm/xtraevt/real_gain -I../../../../src/xspice/icm/../tlines -o xtraevt/real_gain/ifspec.o -c xtraevt/real_gain/ifspec.c
+    | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/d_to_real/.deps/cfunc.pp -I../../../../src/xspice/icm/xtraevt/d_to_real -I../../../../src/xspice/icm/../tlines -o xtraevt/d_to_real/cfunc.o -c xtraevt/d_to_real/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Ixtraevt -I../../../../src/xspice/icm/xtraevt -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF xtraevt/real_to_v/.deps/ifspec.pp -I../../../../src/xspice/icm/xtraevt/real_to_v -I../../../../src/xspice/icm/../tlines -o xtraevt/real_to_v/ifspec.o -c xtraevt/real_to_v/ifspec.c
     | gcc -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -shared -Wl,--whole-archive xtraevt/dlmain.o dstring.o tline_common.o msline_common.o xtraevt/d_to_real/cfunc.o xtraevt/real_delay/cfunc.o xtraevt/real_gain/cfunc.o xtraevt/real_to_v/cfunc.o xtraevt/d_to_real/ifspec.o xtraevt/real_delay/ifspec.o xtraevt/real_gain/ifspec.o xtraevt/real_to_v/ifspec.o xtraevt/int/udnfunc.o xtraevt/real/udnfunc.o -Wl,--no-whole-archive -lm -ldl -lstdc++ -o xtraevt/xtraevt.cm
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
@@ -2570,13 +2566,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | CMPP_IDIR=../../../../src/xspice/icm/table/table2D CMPP_ODIR=table/table2D ../../../src/xspice/cmpp/cmpp -ifs
     | CMPP_IDIR=../../../../src/xspice/icm/table/table3D CMPP_ODIR=table/table3D ../../../src/xspice/cmpp/cmpp -ifs
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/.deps/dlmain.pp  -o table/dlmain.o -c ../../../../src/xspice/icm/dlmain.c
+    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/cfunc.o -c table/table2D/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/ifspec.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/ifspec.o -c table/table2D/ifspec.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table3D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table3D -I../../../../src/xspice/icm/../tlines -o table/table3D/cfunc.o -c table/table3D/cfunc.c
-    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/cfunc.o -c table/table2D/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table3D/.deps/ifspec.pp -I../../../../src/xspice/icm/table/table3D -I../../../../src/xspice/icm/../tlines -o table/table3D/ifspec.o -c table/table3D/ifspec.c
     | gcc -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -shared -Wl,--whole-archive table/dlmain.o dstring.o tline_common.o msline_common.o table/table2D/cfunc.o table/table3D/cfunc.o table/table2D/ifspec.o table/table3D/ifspec.o -Wl,--no-whole-archive -lm -ldl -lstdc++ -o table/table.cm
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
+    | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
@@ -2648,8 +2645,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     |   CC       osdinoise.lo
     |   CC       osdisetup.lo
     |   CC       osditrunc.lo
-    |   CC       osdipzld.lo
     |   CC       osdicallbacks.lo
+    |   CC       osdipzld.lo
     |   CCLD     libosdi.la
     | make[2]: Leaving directory '/home/esim/nghdl-simulator/release/src/osdi'
     | make[2]: Entering directory '/home/esim/nghdl-simulator/release/src'
@@ -3816,17 +3813,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netlist.cc -o netlist.o
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netmisc.cc -o netmisc.o
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c nettypes.cc -o nettypes.o
-    | mv link_const.d dep/link_const.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_analog.cc -o net_analog.o
-    | mv load_module.d dep/load_module.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_assign.cc -o net_assign.o
     | mv nettypes.d dep/nettypes.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_analog.cc -o net_analog.o
+    | mv link_const.d dep/link_const.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_assign.cc -o net_assign.o
+    | mv load_module.d dep/load_module.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_design.cc -o net_design.o
     | mv net_analog.d dep/net_analog.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netclass.cc -o netclass.o
-    | mv net_assign.d dep/net_assign.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netdarray.cc -o netdarray.o
     | mv netmisc.d dep/netmisc.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netdarray.cc -o netdarray.o
+    | mv net_assign.d dep/net_assign.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netenum.cc -o netenum.o
     | mv netdarray.d dep/netdarray.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netparray.cc -o netparray.o
@@ -3838,15 +3835,15 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netstruct.cc -o netstruct.o
     | mv netscalar.d dep/netscalar.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netvector.cc -o netvector.o
-    | mv netenum.d dep/netenum.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_event.cc -o net_event.o
     | mv netlist.d dep/netlist.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_event.cc -o net_event.o
+    | mv netenum.d dep/netenum.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_expr.cc -o net_expr.o
     | mv net_design.d dep/net_design.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func.cc -o net_func.o
-    | mv netstruct.d dep/netstruct.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func_eval.cc -o net_func_eval.o
     | mv netvector.d dep/netvector.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func_eval.cc -o net_func_eval.o
+    | mv netstruct.d dep/netstruct.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_link.cc -o net_link.o
     | mv net_func.d dep/net_func.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_modulo.cc -o net_modulo.o
@@ -3886,9 +3883,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_package.cc -o pform_package.o
     | mv pform_disciplines.d dep/pform_disciplines.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_pclass.cc -o pform_pclass.o
-    | mv pform_package.d dep/pform_package.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_types.cc -o pform_types.o
     | mv pform_pclass.d dep/pform_pclass.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_types.cc -o pform_types.o
+    | mv pform_package.d dep/pform_package.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c symbol_search.cc -o symbol_search.o
     | mv pform_types.d dep/pform_types.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sync.cc -o sync.o
@@ -3896,31 +3893,31 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sys_funcs.cc -o sys_funcs.o
     | mv sync.d dep/sync.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c verinum.cc -o verinum.o
-    | mv sys_funcs.d dep/sys_funcs.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c verireal.cc -o verireal.o
     | mv symbol_search.d dep/symbol_search.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c verireal.cc -o verireal.o
+    | mv sys_funcs.d dep/sys_funcs.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vpi_modules.cc -o vpi_modules.o
     | mv verireal.d dep/verireal.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c target.cc -o target.o
     | mv verinum.d dep/verinum.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Attrib.cc -o Attrib.o
-    | mv vpi_modules.d dep/vpi_modules.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c HName.cc -o HName.o
     | mv Attrib.d dep/Attrib.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Module.cc -o Module.o
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c HName.cc -o HName.o
     | mv pform.d dep/pform.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Module.cc -o Module.o
+    | mv vpi_modules.d dep/vpi_modules.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PClass.cc -o PClass.o
     | mv HName.d dep/HName.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PDelays.cc -o PDelays.o
-    | mv parse.d dep/parse.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PEvent.cc -o PEvent.o
     | mv PClass.d dep/PClass.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PEvent.cc -o PEvent.o
+    | mv parse.d dep/parse.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PExpr.cc -o PExpr.o
     | mv PEvent.d dep/PEvent.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PFunction.cc -o PFunction.o
-    | mv PDelays.d dep/PDelays.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PGate.cc -o PGate.o
     | mv target.d dep/target.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PGate.cc -o PGate.o
+    | mv PDelays.d dep/PDelays.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PGenerate.cc -o PGenerate.o
     | mv Module.d dep/Module.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PModport.cc -o PModport.o
@@ -3932,9 +3929,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PScope.cc -o PScope.o
     | mv PGate.d dep/PGate.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PSpec.cc -o PSpec.o
-    | mv PPackage.d dep/PPackage.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PTimingCheck.cc -o PTimingCheck.o
     | mv PSpec.d dep/PSpec.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PTimingCheck.cc -o PTimingCheck.o
+    | mv PPackage.d dep/PPackage.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PTask.cc -o PTask.o
     | mv PGenerate.d dep/PGenerate.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PUdp.cc -o PUdp.o
@@ -3942,17 +3939,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PWire.cc -o PWire.o
     | mv PUdp.d dep/PUdp.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Statement.cc -o Statement.o
-    | mv PTask.d dep/PTask.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c AStatement.cc -o AStatement.o
     | mv PScope.d dep/PScope.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c AStatement.cc -o AStatement.o
+    | mv PTask.d dep/PTask.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ./libmisc/LineInfo.cc -o LineInfo.o
     | mv PTimingCheck.d dep/PTimingCheck.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ./libmisc/StringHeap.cc -o StringHeap.o
     | mv LineInfo.d dep/LineInfo.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c cprop.cc -o cprop.o
-    | mv PWire.d dep/PWire.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c exposenodes.cc -o exposenodes.o
     | mv StringHeap.d dep/StringHeap.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c exposenodes.cc -o exposenodes.o
+    | mv PWire.d dep/PWire.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c nodangle.cc -o nodangle.o
     | mv AStatement.d dep/AStatement.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c synth.cc -o synth.o
@@ -3977,9 +3974,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c design_dump.cc -o design_dump.o
     | mv t-dll.d dep/t-dll.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c discipline.cc -o discipline.o
-    | mv discipline.d dep/discipline.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c dup_expr.cc -o dup_expr.o
     | mv async.d dep/async.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c dup_expr.cc -o dup_expr.o
+    | mv discipline.d dep/discipline.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elaborate.cc -o elaborate.o
     | mv synth2.d dep/synth2.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_expr.cc -o elab_expr.o
@@ -3987,9 +3984,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elaborate_analog.cc -o elaborate_analog.o
     | mv main.d dep/main.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_lval.cc -o elab_lval.o
-    | mv design_dump.d dep/design_dump.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_net.cc -o elab_net.o
     | mv elaborate_analog.d dep/elaborate_analog.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_net.cc -o elab_net.o
+    | mv design_dump.d dep/design_dump.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_scope.cc -o elab_scope.o
     | mv elab_lval.d dep/elab_lval.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_sig.cc -o elab_sig.o
@@ -4009,14 +4006,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c functor.cc -o functor.o
     | mv functor.d dep/functor.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor.cc -o lexor.o
-    | mv expr_synth.d dep/expr_synth.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor_keyword.cc -o lexor_keyword.o
     | mv elab_expr.d dep/elab_expr.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor_keyword.cc -o lexor_keyword.o
+    | mv expr_synth.d dep/expr_synth.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c syn-rules.cc -o syn-rules.o
     | mv eval_tree.d dep/eval_tree.d
     | mv lexor_keyword.d dep/lexor_keyword.d
-    | mv syn-rules.d dep/syn-rules.d
     | mv elaborate.d dep/elaborate.d
+    | mv syn-rules.d dep/syn-rules.d
     | mv lexor.d dep/lexor.d
     | g++ -std=c++11 -rdynamic   -o ivl main.o async.o design_dump.o discipline.o dup_expr.o elaborate.o elab_expr.o elaborate_analog.o elab_lval.o elab_net.o elab_scope.o elab_sig.o elab_sig_analog.o elab_type.o emit.o eval_attrib.o eval_tree.o expr_synth.o functor.o lexor.o lexor_keyword.o link_const.o load_module.o netlist.o netmisc.o nettypes.o net_analog.o net_assign.o net_design.o netclass.o netdarray.o netenum.o netparray.o netqueue.o netscalar.o netstruct.o netvector.o net_event.o net_expr.o net_func.o net_func_eval.o net_link.o net_modulo.o net_nex_input.o net_nex_output.o net_proc.o net_scope.o net_tran.o net_udp.o map_named_args.o pad_to_width.o parse.o parse_misc.o pform.o pform_analog.o pform_disciplines.o pform_dump.o pform_package.o pform_pclass.o pform_types.o symbol_search.o sync.o sys_funcs.o verinum.o verireal.o vpi_modules.o target.o Attrib.o HName.o Module.o PClass.o PDelays.o PEvent.o PExpr.o PFunction.o PGate.o PGenerate.o PModport.o PNamedItem.o PPackage.o PScope.o PSpec.o PTimingCheck.o PTask.o PUdp.o PWire.o Statement.o AStatement.o LineInfo.o StringHeap.o cprop.o exposenodes.o nodangle.o synth.o synth2.o syn-rules.o t-dll.o t-dll-api.o t-dll-expr.o t-dll-proc.o t-dll-analog.o -ldl
     | make -C ivlpp all &&  make -C vhdlpp all &&  make -C vvp all &&  make -C vpi all &&  make -C tgt-null all &&  make -C tgt-stub all &&  make -C tgt-vvp all &&  make -C tgt-vhdl all &&  make -C tgt-vlog95 all &&  make -C tgt-pcb all &&  make -C tgt-blif all &&  make -C tgt-sizer all &&  make -C driver all &&  make -C ivtest all &&  make -C driver-vpi all &&  true
@@ -4030,46 +4027,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | mkdir dep
     | flex -s -olexor.cc ./lexor.lex
     | bison --verbose -t --defines=parse.h -o parse.cc parse.y
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse_misc.cc -o parse_misc.o
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c library.cc -o library.o
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlreal.cc -o vhdlreal.o
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlint.cc -o vhdlint.o
-    | mv vhdlreal.d dep/vhdlreal.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_emit.cc -o architec_emit.o
-    | mv vhdlint.d dep/vhdlint.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_emit.cc -o entity_emit.o
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_emit.cc -o expression_emit.o
-    | mv parse_misc.d dep/parse_misc.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c package_emit.cc -o package_emit.o
-    | mv entity_emit.d dep/entity_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_emit.cc -o sequential_emit.o
-    | mv architec_emit.d dep/architec_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c subprogram_emit.cc -o subprogram_emit.o
-    | mv package_emit.d dep/package_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_emit.cc -o vtype_emit.o
-    | mv library.d dep/library.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c debug.cc -o debug.o
-    | mv expression_emit.d dep/expression_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_debug.cc -o architec_debug.o
-    | mv subprogram_emit.d dep/subprogram_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_debug.cc -o expression_debug.o
-    | mv vtype_emit.d dep/vtype_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_debug.cc -o sequential_debug.o
-    | mv sequential_emit.d dep/sequential_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/StringHeap.cc -o StringHeap.o
-    | mv StringHeap.d dep/StringHeap.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/LineInfo.cc -o LineInfo.o
-    | mv architec_debug.d dep/architec_debug.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c main.cc -o main.o
-    | mv expression_debug.d dep/expression_debug.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec.cc -o architec.o
-    | mv LineInfo.d dep/LineInfo.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c compiler.cc -o compiler.o
-    | mv sequential_debug.d dep/sequential_debug.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity.cc -o entity.o
-    | mv debug.d dep/debug.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c std_funcs.cc -o std_funcs.o
     | mv compiler.d dep/compiler.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c std_funcs.cc -o std_funcs.o
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c std_types.cc -o std_types.o
     | mv main.d dep/main.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression.cc -o expression.o
@@ -4085,51 +4048,87 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vsignal.cc -o vsignal.o
     | mv sequential.d dep/sequential.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype.cc -o vtype.o
-    | mv expression.d dep/expression.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_match.cc -o vtype_match.o
     | mv vsignal.d dep/vsignal.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_match.cc -o vtype_match.o
+    | mv expression.d dep/expression.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_elaborate.cc -o architec_elaborate.o
-    | mv subprogram.d dep/subprogram.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_elaborate.cc -o entity_elaborate.o
     | mv vtype_match.d dep/vtype_match.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_elaborate.cc -o entity_elaborate.o
+    | mv subprogram.d dep/subprogram.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_elaborate.cc -o expression_elaborate.o
     | mv vtype.d dep/vtype.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_evaluate.cc -o expression_evaluate.o
     | mv architec_elaborate.d dep/architec_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_elaborate.cc -o sequential_elaborate.o
-    | mv entity_elaborate.d dep/entity_elaborate.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_elaborate.cc -o vtype_elaborate.o
     | mv scope.d dep/scope.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_elaborate.cc -o vtype_elaborate.o
+    | mv entity_elaborate.d dep/entity_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_stream.cc -o entity_stream.o
-    | mv expression_evaluate.d dep/expression_evaluate.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_stream.cc -o expression_stream.o
     | mv vtype_elaborate.d dep/vtype_elaborate.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_stream.cc -o expression_stream.o
+    | mv expression_evaluate.d dep/expression_evaluate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_stream.cc -o vtype_stream.o
     | mv entity_stream.d dep/entity_stream.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor.cc -o lexor.o
-    | mv sequential_elaborate.d dep/sequential_elaborate.d
+    | mv expression_elaborate.d dep/expression_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor_keyword.cc -o lexor_keyword.o
     | mv expression_stream.d dep/expression_stream.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse.cc -o parse.o
-    | mv expression_elaborate.d dep/expression_elaborate.d
+    | mv sequential_elaborate.d dep/sequential_elaborate.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse_misc.cc -o parse_misc.o
     | mv vtype_stream.d dep/vtype_stream.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c library.cc -o library.o
     | mv lexor_keyword.d dep/lexor_keyword.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlreal.cc -o vhdlreal.o
     | mv lexor.d dep/lexor.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlint.cc -o vhdlint.o
+    | mv parse_misc.d dep/parse_misc.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_emit.cc -o architec_emit.o
+    | mv vhdlreal.d dep/vhdlreal.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_emit.cc -o entity_emit.o
+    | mv vhdlint.d dep/vhdlint.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_emit.cc -o expression_emit.o
+    | mv entity_emit.d dep/entity_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c package_emit.cc -o package_emit.o
+    | mv library.d dep/library.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_emit.cc -o sequential_emit.o
+    | mv architec_emit.d dep/architec_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c subprogram_emit.cc -o subprogram_emit.o
+    | mv package_emit.d dep/package_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_emit.cc -o vtype_emit.o
+    | mv expression_emit.d dep/expression_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c debug.cc -o debug.o
+    | mv subprogram_emit.d dep/subprogram_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_debug.cc -o architec_debug.o
+    | mv sequential_emit.d dep/sequential_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_debug.cc -o expression_debug.o
+    | mv vtype_emit.d dep/vtype_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_debug.cc -o sequential_debug.o
+    | mv architec_debug.d dep/architec_debug.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/StringHeap.cc -o StringHeap.o
+    | mv StringHeap.d dep/StringHeap.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/LineInfo.cc -o LineInfo.o
+    | mv debug.d dep/debug.d
+    | mv expression_debug.d dep/expression_debug.d
+    | mv sequential_debug.d dep/sequential_debug.d
     | mv parse.d dep/parse.d
+    | mv LineInfo.d dep/LineInfo.d
     | g++ -std=c++11 -o vhdlpp  main.o architec.o compiler.o entity.o std_funcs.o std_types.o expression.o package.o scope.o sequential.o subprogram.o vsignal.o vtype.o vtype_match.o architec_elaborate.o entity_elaborate.o expression_elaborate.o expression_evaluate.o sequential_elaborate.o vtype_elaborate.o entity_stream.o expression_stream.o vtype_stream.o lexor.o lexor_keyword.o parse.o parse_misc.o library.o vhdlreal.o vhdlint.o architec_emit.o entity_emit.o expression_emit.o package_emit.o sequential_emit.o subprogram_emit.o vtype_emit.o debug.o architec_debug.o expression_debug.o sequential_debug.o StringHeap.o LineInfo.o -lm -lz -lpthread -lreadline -ltermcap  
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/vhdlpp'
     | make[1]: Entering directory '/home/esim/nghdl-simulator-iverilog-build/vvp'
     | mkdir dep
     | bison --verbose -t --defines=parse.h -o parse.cc parse.y
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c parse_misc.cc -o parse_misc.o
     | flex -s -olexor.cc lexor.lex
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c arith.cc -o arith.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c array_common.cc -o array_common.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c array.cc -o array.o
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c bufif.cc -o bufif.o
     | parse.cc:3242: warning: suspicious sequence in the output: m4_type [-Wother]
     | parse.cc:3248: warning: suspicious sequence in the output: m4_type [-Wother]
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c compile.cc -o compile.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c bufif.cc -o bufif.o
     | mv array_common.d dep/array_common.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c compile.cc -o compile.o
+    | mv parse_misc.d dep/parse_misc.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c concat.cc -o concat.o
     | mv bufif.d dep/bufif.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c dff.cc -o dff.o
@@ -4137,17 +4136,17 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c class_type.cc -o class_type.o
     | mv dff.d dep/dff.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c enum_type.cc -o enum_type.o
-    | mv compile.d dep/compile.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c extend.cc -o extend.o
     | mv arith.d dep/arith.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c extend.cc -o extend.o
+    | mv compile.d dep/compile.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c file_line.cc -o file_line.o
-    | mv enum_type.d dep/enum_type.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c latch.cc -o latch.o
     | mv array.d dep/array.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c latch.cc -o latch.o
+    | mv enum_type.d dep/enum_type.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c npmos.cc -o npmos.o
-    | mv file_line.d dep/file_line.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c part.cc -o part.o
     | mv extend.d dep/extend.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c part.cc -o part.o
+    | mv file_line.d dep/file_line.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c permaheap.cc -o permaheap.o
     | mv permaheap.d dep/permaheap.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c reduce.cc -o reduce.o
@@ -4161,19 +4160,19 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c substitute.cc -o substitute.o
     | mv part.d dep/part.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c symbols.cc -o symbols.o
-    | mv stop.d dep/stop.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c ufunc.cc -o ufunc.o
     | mv sfunc.d dep/sfunc.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c ufunc.cc -o ufunc.o
+    | mv stop.d dep/stop.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c codes.cc -o codes.o
-    | mv resolv.d dep/resolv.d
-    | mv symbols.d dep/symbols.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vthread.cc -o vthread.o
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c schedule.cc -o schedule.o
-    | mv codes.d dep/codes.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c statistics.cc -o statistics.o
     | mv substitute.d dep/substitute.d
-    | gcc -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -fPIC -rdynamic   -fPIC -o draw_tt ./draw_tt.c
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vthread.cc -o vthread.o
+    | mv resolv.d dep/resolv.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c schedule.cc -o schedule.o
+    | mv symbols.d dep/symbols.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c statistics.cc -o statistics.o
     | mv statistics.d dep/statistics.d
+    | mv codes.d dep/codes.d
+    | gcc -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -fPIC -rdynamic   -fPIC -o draw_tt ./draw_tt.c
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c udp.cc -o udp.o
     | ./draw_tt > tables.cc
     | rm draw_tt
@@ -4196,9 +4195,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c delay.cc -o delay.o
     | mv vvp_net.d dep/vvp_net.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c words.cc -o words.o
-    | mv words.d dep/words.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c island_tran.cc -o island_tran.o
     | mv logic.d dep/logic.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c island_tran.cc -o island_tran.o
+    | mv words.d dep/words.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_modules.cc -o vpi_modules.o
     | mv vpi_modules.d dep/vpi_modules.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_bit.cc -o vpi_bit.o
@@ -4212,11 +4211,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_darray.cc -o vpi_darray.o
     | mv vpi_cobject.d dep/vpi_cobject.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_event.cc -o vpi_event.o
-    | mv vpi_const.d dep/vpi_const.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_iter.cc -o vpi_iter.o
-    | mv vpi_event.d dep/vpi_event.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_mcd.cc -o vpi_mcd.o
     | mv vvp_darray.d dep/vvp_darray.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_iter.cc -o vpi_iter.o
+    | mv vpi_const.d dep/vpi_const.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_mcd.cc -o vpi_mcd.o
+    | mv vpi_event.d dep/vpi_event.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_priv.cc -o vpi_priv.o
     | mv vpi_darray.d dep/vpi_darray.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_scope.cc -o vpi_scope.o
@@ -4224,9 +4223,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_real.cc -o vpi_real.o
     | mv vpi_mcd.d dep/vpi_mcd.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_signal.cc -o vpi_signal.o
-    | mv vpi_real.d dep/vpi_real.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_string.cc -o vpi_string.o
     | mv vthread.d dep/vthread.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_string.cc -o vpi_string.o
+    | mv vpi_real.d dep/vpi_real.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_tasks.cc -o vpi_tasks.o
     | mv vpi_scope.d dep/vpi_scope.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_time.cc -o vpi_time.o
@@ -4236,29 +4235,27 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_bin.cc -o vpip_bin.o
     | mv vpi_time.d dep/vpi_time.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_hex.cc -o vpip_hex.o
-    | mv vpi_signal.d dep/vpi_signal.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_oct.cc -o vpip_oct.o
     | mv vpip_bin.d dep/vpip_bin.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_to_dec.cc -o vpip_to_dec.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_oct.cc -o vpip_oct.o
     | mv vpi_tasks.d dep/vpi_tasks.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_format.cc -o vpip_format.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_to_dec.cc -o vpip_to_dec.o
     | mv vpi_vthr_vector.d dep/vpi_vthr_vector.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_format.cc -o vpip_format.o
+    | mv vpi_signal.d dep/vpi_signal.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vvp_vpi.cc -o vvp_vpi.o
-    | mv vvp_vpi.d dep/vvp_vpi.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c main.cc -o main.o
     | mv vpip_format.d dep/vpip_format.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c main.cc -o main.o
+    | mv vvp_vpi.d dep/vvp_vpi.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c lib_main.cc -o lib_main.o
     | mv vpip_hex.d dep/vpip_hex.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c parse.cc -o parse.o
     | mv vpip_oct.d dep/vpip_oct.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c parse_misc.cc -o parse_misc.o
-    | mv vpip_to_dec.d dep/vpip_to_dec.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c lexor.cc -o lexor.o
-    | mv main.d dep/main.d
+    | mv vpip_to_dec.d dep/vpip_to_dec.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c tables.cc -o tables.o
     | mv tables.d dep/tables.d
+    | mv main.d dep/main.d
     | mv lib_main.d dep/lib_main.d
-    | mv parse_misc.d dep/parse_misc.d
     | mv parse.d dep/parse.d
     | mv lexor.d dep/lexor.d
     | g++ -std=c++11 -rdynamic -shared   -Wl,-soname,libvvp.so.1 -o libvvp.so.1.14.0 lib_main.o parse.o parse_misc.o lexor.o arith.o array_common.o array.o bufif.o compile.o concat.o dff.o class_type.o enum_type.o extend.o file_line.o latch.o npmos.o part.o permaheap.o reduce.o resolv.o sfunc.o stop.o substitute.o symbols.o ufunc.o codes.o vthread.o schedule.o statistics.o tables.o udp.o vvp_island.o vvp_net.o vvp_net_sig.o vvp_object.o vvp_cobject.o vvp_darray.o event.o logic.o delay.o words.o island_tran.o vpi_modules.o vpi_bit.o vpi_callback.o vpi_cobject.o vpi_const.o vpi_darray.o vpi_event.o vpi_iter.o vpi_mcd.o vpi_priv.o vpi_scope.o vpi_real.o vpi_signal.o vpi_string.o vpi_tasks.o vpi_time.o vpi_vthr_vector.o vpip_bin.o vpip_hex.o vpip_oct.o vpip_to_dec.o vpip_format.o vvp_vpi.o -lm -lz -lpthread -lreadline -ltermcap   -ldl
@@ -4278,9 +4275,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | a - libvpi.o
     | ranlib libvpi.a
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_vcdoff.c -o sys_vcdoff.o
+    | mv sys_vcdoff.d dep
     | mv sys_time.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vcd_priv.c -o vcd_priv.o
-    | mv sys_vcdoff.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c mt19937int.c -o mt19937int.o
     | mv mt19937int.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_priv.c -o sys_priv.o
@@ -4291,12 +4288,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c stringheap.c -o stringheap.o
     | mv stringheap.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vams_simparam.c -o vams_simparam.o
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod.c -o table_mod.o
     | mv sys_vcd.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod.c -o table_mod.o
     | bison --verbose -t -p tblmod -d -o table_mod_parse.c table_mod_parse.y
-    | mv sys_priv.d dep
     | flex -t table_mod_lexor.lex > table_mod_lexor.c
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_lxt2.c -o sys_lxt2.o
+    | mv sys_priv.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c lxt2_write.c -o lxt2_write.o
     | mv vams_simparam.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_fst.c -o sys_fst.o
@@ -4316,29 +4313,29 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2005_math.c -o v2005_math.o
     | mv v2005_math.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_table.c -o v2009_table.o
-    | mv v2009_table.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_array.c -o v2009_array.o
     | mv lxt2_write.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_array.c -o v2009_array.o
+    | mv v2009_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_bitvec.c -o v2009_bitvec.o
     | mv v2009_array.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_enum.c -o v2009_enum.o
     | mv v2009_bitvec.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_string.c -o v2009_string.o
-    | mv v2009_string.d dep
     | mv v2009_enum.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vhdl_table.c -o vhdl_table.o
+    | mv v2009_string.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vhdl_textio.c -o vhdl_textio.o
-    | mv vcd_priv2.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vpi_debug.c -o vpi_debug.o
     | mv vhdl_table.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vpi_debug.c -o vpi_debug.o
+    | mv vcd_priv2.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_table.c -o sys_table.o
     | mv vpi_debug.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_convert.c -o sys_convert.o
     | mv sys_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_countdrivers.c -o sys_countdrivers.o
-    | mv sys_countdrivers.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_darray.c -o sys_darray.o
     | mv sys_convert.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_darray.c -o sys_darray.o
+    | mv sys_countdrivers.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_deposit.c -o sys_deposit.o
     | mv sys_deposit.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_display.c -o sys_display.o
@@ -4354,9 +4351,9 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_queue.c -o sys_queue.o
     | mv sys_fileio.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_random.c -o sys_random.o
+    | mv sys_queue.d dep
     | mv sys_random.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_random_mti.c -o sys_random_mti.o
-    | mv sys_queue.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_readmem.c -o sys_readmem.o
     | mv sys_random_mti.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_readmem_lex.c -o sys_readmem_lex.o
@@ -4366,12 +4363,12 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sdf_lexor.c -o sdf_lexor.o
     | mv sys_readmem_lex.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod_parse.c -o table_mod_parse.o
+    | mv sdf_lexor.d dep
     | mv sdf_parse.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod_lexor.c -o table_mod_lexor.o
-    | mv sdf_lexor.d dep
-    | mv table_mod_parse.d dep
     | gcc -shared -o va_math.vpi va_math.o -L.  -lvpi 
     | gcc -shared -o v2005_math.vpi sys_clog2.o v2005_math.o -L.  -lvpi 
+    | mv table_mod_parse.d dep
     | gcc -shared -o v2009.vpi v2009_table.o v2009_array.o v2009_bitvec.o v2009_enum.o v2009_string.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
     | gcc -shared -o vhdl_sys.vpi vhdl_table.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
     | gcc -shared -o vhdl_textio.vpi vhdl_textio.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
@@ -4394,11 +4391,11 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c constant.c -o constant.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c enumerate.c -o enumerate.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c expression.c -o expression.o
-    | mv classes.d dep
     | mv enumerate.d dep
+    | mv constant.d dep
+    | mv classes.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c statement.c -o statement.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c switches.c -o switches.o
-    | mv constant.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c types.c -o types.o
     | mv types.d dep
     | mv switches.d dep
@@ -4417,8 +4414,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_enum.c -o draw_enum.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_mux.c -o draw_mux.o
     | mv draw_enum.d dep
-    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_net_input.c -o draw_net_input.o
     | mv draw_class.d dep
+    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_net_input.c -o draw_net_input.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_substitute.c -o draw_substitute.o
     | mv draw_delay.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_switch.c -o draw_switch.o
@@ -4435,18 +4432,18 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | mv eval_condit.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_real.c -o eval_real.o
     | mv eval_expr.d dep
-    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_string.c -o eval_string.o
     | mv eval_object.d dep
+    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_string.c -o eval_string.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_vec4.c -o eval_vec4.o
     | mv draw_vpi.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c modpath.c -o modpath.o
     | mv eval_string.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c stmt_assign.c -o stmt_assign.o
+    | mv modpath.d dep
     | mv draw_net_input.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vvp_process.c -o vvp_process.o
-    | mv modpath.d dep
-    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vvp_proc_loops.c -o vvp_proc_loops.o
     | mv eval_real.d dep
+    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vvp_proc_loops.c -o vvp_proc_loops.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vvp_scope.c -o vvp_scope.o
     | mv vvp_proc_loops.d dep
     | mv eval_vec4.d dep
@@ -4478,8 +4475,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c cast.cc -o cast.o
     | mv vhdl_syntax.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c logic.cc -o logic.o
-    | mv support.d dep
     | mv scope.d dep
+    | mv support.d dep
     | mv cast.d dep
     | mv stmt.d dep
     | mv logic.d dep
@@ -4503,8 +4500,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | mv expr.d dep
     | mv udp.d dep
     | mv scope.d dep
-    | mv logic_lpm.d dep
     | mv stmt.d dep
+    | mv logic_lpm.d dep
     | gcc -shared  -o vlog95.tgt vlog95.o event.o expr.o logic_lpm.o misc.o numbers.o scope.o stmt.o udp.o -lm 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/tgt-vlog95'
     | make[1]: Entering directory '/home/esim/nghdl-simulator-iverilog-build/tgt-pcb'
@@ -4554,8 +4551,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c nex_data.cc -o nex_data.o
     | mv lpm_part_vp.d dep
     | mv lpm_sign_ext.d dep
-    | mv lpm_shift.d dep
     | mv lpm_re_logic.d dep
+    | mv lpm_shift.d dep
     | mv nex_data.d dep
     | g++ -std=c++11 -shared  -o blif.tgt blif.o constants.o logic_gate.o lpm.o lpm_add.o lpm_cmp_eq.o lpm_cmp_gt.o lpm_ff.o lpm_mux.o lpm_part_vp.o lpm_re_logic.o lpm_shift.o lpm_sign_ext.o nex_data.o 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/tgt-blif'
@@ -4579,8 +4576,8 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c cfparse.c -o cfparse.o
     | mv substit.d dep
     | mv cfparse.d dep
-    | mv main.d dep
     | mv cflexor.d dep
+    | mv main.d dep
     | gcc  main.o substit.o cflexor.o cfparse.o -o iverilog 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/driver'
     | make[1]: Entering directory '/home/esim/nghdl-simulator-iverilog-build/ivtest'
@@ -4819,17 +4816,18 @@ Flows (can you run it in eSim?):
 
 Use-emulating checks:
 CHECK       TOOL           RESULT     TIME  MESSAGE
-ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+ngspice     ngspice-nghdl  pass       0.1s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
                                             at 2 ms
 codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
                                             NgVeri does
 icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
-python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
+                                            hdlparse
 === status
 esimtm 0.1.0, manifest for eSim 2.6
 Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
@@ -4872,4 +4870,4 @@ Nothing to do: every tool in the profile is OK.
 Nothing to install.
 === oracle
 {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}, "values": {"rc_v_out_25m": 4.581463, "rc_v_out_75m": 0.4149125, "diode_i_at_0v8": 0.0002929189, "diode_v_out_at_1v": 0.4721058}}
-RESULT {"install_rc": 0, "install_seconds": 129, "status_rc": 0, "second_rc": 0, "second_seconds": 0, "second_noop": true, "actions": [{"tools": ["ngspice-nghdl"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"ngspice-nghdl": 126.6}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}}, "doctor_rc": null, "ngveri_on_tree_rc": null}
+RESULT {"install_rc": 0, "install_seconds": 131, "status_rc": 0, "second_rc": 0, "second_seconds": 1, "second_noop": true, "actions": [{"tools": ["ngspice-nghdl"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"ngspice-nghdl": 128.3}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}}, "doctor_rc": null, "ngveri_on_tree_rc": null}

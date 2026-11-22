@@ -91,6 +91,11 @@ def bad_components(tool: str, state: ToolState, obs=None, checks=()) -> frozense
                 bad |= named or {"ghdl.cm", "ivlng"}
             else:  # the simulation check: the binary itself does not simulate
                 bad.add("binary")
+        exercised = {c.name for c in checks if c.tool == tool and c.ran and c.ok}
+        if not bad and {"ngspice", "codemodels"} <= exercised:
+            # every component was used, as eSim uses it, and works: the problem is where
+            # the build is (e.g. a stale NGHDL_HOME), which the config findings cover
+            return frozenset()
     elif tool == "iverilog":
         if not facts.get("libvvp"):
             bad.add("libvvp")  # dlopen-ed by ngspice's ivlng (CC:316-338)
@@ -100,8 +105,8 @@ def bad_components(tool: str, state: ToolState, obs=None, checks=()) -> frozense
         for module, res in facts.get("imports", {}).items():
             if not res.ok:
                 bad.add("qt" if module.startswith("PyQt6") else "pip")
-        if failed:
-            bad.add("qt")  # the python check imports the GUI's PyQt6 modules
+        if failed and not bad:  # the python check reuses these imports (verify.check_python)
+            bad.add("qt")
     return frozenset(bad) or None
 
 

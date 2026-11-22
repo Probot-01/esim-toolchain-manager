@@ -183,7 +183,7 @@
       "deep-no-gaps": {
         "crashed": false,
         "flagged": {
-          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg15e4daae | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg6c862049'",
+          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg5aa4ad55 | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg506bf486'",
           "ngspice-nghdl": "check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | also BROKEN: check codemodels failed: ngspice codemodel failed (rc 1): tmpfile(): Permission denied"
         },
         "outcome": "no ground truth"
@@ -191,7 +191,7 @@
       "deep-no-provenance": {
         "crashed": false,
         "flagged": {
-          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg5ed435ff | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg2d2f9807'",
+          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg7fa0180e | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg47bedc3b'",
           "ngspice-nghdl": "check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | also BROKEN: check codemodels failed: ngspice codemodel failed (rc 1): tmpfile(): Permission denied"
         },
         "outcome": "no ground truth"
@@ -199,7 +199,7 @@
       "deep-with-adapter": {
         "crashed": false,
         "flagged": {
-          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg5bffe83e | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlgd5329a8'",
+          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg7be4d8bb | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg14b08f49'",
           "ngspice-nghdl": "check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | also BROKEN: check codemodels failed: ngspice codemodel failed (rc 1): tmpfile(): Permission denied"
         },
         "outcome": "no ground truth"
@@ -207,7 +207,7 @@
       "esimtm-deep": {
         "crashed": false,
         "flagged": {
-          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg3676e006 | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg3e5bcf9f'",
+          "iverilog": "check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg322651bc | also UNKNOWN_VERSION: /home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg5be98b03'",
           "ngspice-nghdl": "check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | also BROKEN: check codemodels failed: ngspice codemodel failed (rc 1): tmpfile(): Permission denied"
         },
         "outcome": "no ground truth"
@@ -215,14 +215,14 @@
       "esimtm-status": {
         "crashed": false,
         "flagged": {
-          "iverilog": "/home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg23e1046'"
+          "iverilog": "/home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg9adf56f'"
         },
         "outcome": "no ground truth"
       },
       "status-no-gaps": {
         "crashed": false,
         "flagged": {
-          "iverilog": "/home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg69a5d19'"
+          "iverilog": "/home/esim/nghdl-simulator/iverilog/bin/iverilog runs, but no version matching 'Icarus Verilog version (\\\\d+\\\\.\\\\d+)' is in its output: '/home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg2660b4c0'"
         },
         "outcome": "no ground truth"
       }
@@ -344,28 +344,38 @@
       },
       "deep-no-gaps": {
         "crashed": false,
-        "flagged": {},
-        "outcome": "missed"
+        "flagged": {
+          "python-pyqt6": "check python failed: the venv cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse' | also OK: found: /home/esim/.esim/env/bin/python3, 3.12.3"
+        },
+        "outcome": "caught"
       },
       "deep-no-provenance": {
         "crashed": false,
-        "flagged": {},
-        "outcome": "missed"
+        "flagged": {
+          "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse' | also BROKEN: check python failed: the venv cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse'"
+        },
+        "outcome": "caught"
       },
       "deep-with-adapter": {
         "crashed": false,
-        "flagged": {},
-        "outcome": "missed"
+        "flagged": {
+          "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse' | also BROKEN: check python failed: the venv cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse'"
+        },
+        "outcome": "caught"
       },
       "esimtm-deep": {
         "crashed": false,
-        "flagged": {},
-        "outcome": "missed"
+        "flagged": {
+          "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse' | also BROKEN: check python failed: the venv cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse'"
+        },
+        "outcome": "caught"
       },
       "esimtm-status": {
         "crashed": false,
-        "flagged": {},
-        "outcome": "missed"
+        "flagged": {
+          "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import hdlparse: ModuleNotFoundError: No module named 'hdlparse'"
+        },
+        "outcome": "caught"
       },
       "status-no-gaps": {
         "crashed": false,

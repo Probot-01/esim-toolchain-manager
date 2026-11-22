@@ -108,3 +108,40 @@ def test_render_empty_and_manifest_validation():
     with pytest.raises(ManifestError, match=r"\[flows\] must be a table"):
         loads(base.replace("schema = 0\n", "schema = 0\nflows = 1\n") + tool)
     assert loads(base + tool).flows == {}
+
+
+def _check(name, tool, ok=True):
+    from esimtm.verify import CheckResult
+
+    return CheckResult(name, tool, ok, "" if ok else "fails")
+
+
+def test_an_ngspice_whose_components_all_pass_the_checks_blocks_no_flow():
+    # held-out HO1 (a moved NGHDL build): WRONG_VARIANT by provenance, but it simulates
+    # and loads ghdl.cm and ivlng; the stale NGHDL_HOME is a config finding instead
+    from types import SimpleNamespace
+
+    from esimtm.classifier import Evidence, State, ToolState
+
+    state = ToolState("ngspice-nghdl", State.WRONG_VARIANT, "not the NGHDL build", Evidence())
+    models = ("ghdl.cm", "ivlng.so", "ivlng.vpi")
+    obs = SimpleNamespace(facts={"code_models": models, "damaged": ()})
+    passed = (_check("ngspice", "ngspice-nghdl"), _check("codemodels", "ngspice-nghdl"))
+    assert flows.bad_components("ngspice-nghdl", state, obs, passed) == frozenset()
+    assert flows.bad_components("ngspice-nghdl", state, obs, ()) is None  # not exercised
+    got = flows.readiness(M.flows, {"ngspice-nghdl": state}, None, {"ngspice-nghdl": obs}, passed)
+    assert all(f.ready for f in got)
+
+
+def test_the_python_check_failing_on_hdlparse_does_not_block_the_gui():
+    # held-out HO5 with --deep: check_python reuses the probe imports, so it fails on hdlparse
+    from types import SimpleNamespace
+
+    from esimtm.classifier import Evidence, State, ToolState
+    from esimtm.runner import Result
+
+    state = ToolState("python-pyqt6", State.BROKEN, "cannot import hdlparse", Evidence())
+    imports = {"PyQt6.QtWidgets": Result(("p",), 0, "", ""), "hdlparse": Result(("p",), 1, "", "x")}
+    obs = SimpleNamespace(facts={"imports": imports})
+    failed = (_check("python", "python-pyqt6", ok=False),)
+    assert flows.bad_components("python-pyqt6", state, obs, failed) == {"pip"}

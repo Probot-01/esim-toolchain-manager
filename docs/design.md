@@ -7,7 +7,7 @@ wrong. It was written for FOSSEE eSim Task 5.
 
 This document describes the code on the `final` branch. Every module, command
 and number below can be checked in the repository. Decisions are recorded
-with their reasons in `docs/decisions.md` (D1-D19), and file:line citations
+with their reasons in `docs/decisions.md` (D1-D20), and file:line citations
 into eSim refer to the pinned checkout `d86c1891b4e1aced7ce84b910d6fba17025bd87c`
 (eSim 2.6). Abbreviations used for eSim sources: IE = `Ubuntu/install-eSim.sh`,
 IN = `nghdl/install-nghdl.sh`, TC = `src/maker/ToolchainCheck.py`,
@@ -207,14 +207,31 @@ in `also` (D13). Every state carries a reason in plain words and evidence:
 path, real path, version, package and source.
 
 **Per-flow readiness** (`flows.py`, plan C4). The manifest's `[flows]` table
-lists the tools each eSim flow needs, from the flow tags of eSim's doctor
-(TC:41-57) plus KiCad and the GUI: ngspice simulation, the Verilog Verifier,
-d_cosim, NgVeri, NGHDL, KiCad netlisting and the eSim GUI. `status` and
-`doctor` report each flow as ready or NOT READY, naming the tools that are
-not healthy and any `~/.nghdl/config.ini` problem that blocks it (section 9).
-The map is per tool, not per component of a tool: a damaged `ivlng.so` makes
-ngspice BROKEN, and so every flow that needs ngspice is reported NOT READY,
-although only d_cosim uses `ivlng`. Section 12.5 measures the cost of that.
+lists what each eSim flow needs, from the flow tags of eSim's doctor
+(TC:41-57) plus KiCad and the GUI. The flows are ngspice simulation, the
+Verilog Verifier, d_cosim, NgVeri, NGHDL, KiCad netlisting and the eSim GUI.
+An entry is a whole tool or one component of it, so a problem blocks only
+the flows that use the broken part:
+
+| Component | Used by | From eSim's code |
+|---|---|---|
+| `ngspice-nghdl:binary` (the ngspice eSim runs) | simulation, NGHDL, d_cosim | TC:166 |
+| `ngspice-nghdl:ghdl.cm` | NGHDL | TC:204 |
+| `ngspice-nghdl:ivlng` (and ngspice >= 44) | d_cosim | TC:192, CC:9 |
+| `iverilog:binary` | Verifier, d_cosim | TC:219, TC:230 |
+| `iverilog:libvvp` | d_cosim | CC:316-338 |
+| `python-pyqt6:qt` (PyQt6 imports) | GUI | IE:869-884 |
+| `python-pyqt6:pip` (hdlparse) | NgVeri | src/maker/ModelGeneration.py:51 |
+
+NgVeri never runs ngspice: it runs Verilator, then `make` and `make install`
+in `<RELEASE>/src/xspice/icm` (ModelGeneration.py:2066-2240). That RELEASE
+tree is checked through `~/.nghdl/config.ini` (section 9). Which component a
+problem is in comes from facts the probes and checks already gather: the code
+models present and intact, libvvp, and which venv imports failed. A problem
+that cannot be placed blocks every flow that needs the tool. `status` and
+`doctor` name the tool, the component and any config problem in the way.
+Before the final audit this map was per tool, which cost 24 flow-level false
+alarms (section 12.5).
 
 ## 6. eSim's own doctor and its gaps
 
@@ -322,6 +339,13 @@ pip pins (watchdog, hdlparse, sandpiper-saas, volare; IE:87-93), each
 installed on its own; a failure only warns, as in eSim's installer
 (IE:857-866). Before the audit the planner skipped them, so NgVeri, which
 imports hdlparse, failed after a full install from nothing (section 12.3).
+An existing venv is checked too: the venv probe imports the manifest's
+`pip_import_checks` (hdlparse) as well as PyQt6, so a venv that lost
+hdlparse is BROKEN (held-out HO5). Its repair pip-installs just that pin and
+reinstalls no apt package. `install` also writes `~/.esim/config.ini` when it
+is missing or has no `eSim_HOME` and the eSim tree is known (section 9). It
+shows this in the plan, snapshots first, and makes the same changes as
+`config apply`.
 
 ## 9. Configuration with rollback
 
@@ -490,6 +514,9 @@ after the fixes.
 
 ### 12.4 Held-out faults
 
+*The table and counts below are the held-out run as it was, before the final
+audit's venv check change; they are kept in `eval/results/before-check-change/`.*
+
 Six further faults (`eval/faults/heldout/HO1-HO6`), each from a public
 report of a real eSim failure not covered by F1-F15, ran once in fresh
 containers with every checker, then the oracle:
@@ -509,6 +536,10 @@ HO2 (its third "catch" before the noise rule was its everyday "iverilog not
 on PATH" flag). The miss, HO5, is real: esimtm checks the venv's PyQt6 imports but not
 eSim's pip packages, and `hdlparse` is one of them.
 
+**After the check change** (`docs/check-changes.md`): the venv probe now
+imports hdlparse, and the rerun catches HO5, so esimtm catches 4 of 4. That is
+not a held-out measurement: the change was made after HO5 was seen.
+
 **Caveats, stated plainly.** These faults were chosen after the
 `checks-frozen` tag, but by the same author who wrote esimtm, from public
 reports, and each is a Linux reconstruction of its report (the script
@@ -521,23 +552,28 @@ from a search engine's copy.
 
 ### 12.5 Per-flow readiness against the oracle
 
-Plan C4 is scored per flow: a checker predicts a flow broken when it flags a
-tool the flow needs, compared with the oracle's verdict for that flow, over
-17 cases x 3 runs x 6 flows (`eval/results/dev.md`):
+Plan C4 is scored per flow against the oracle's verdict for that flow, over
+17 cases x 3 runs x 6 flows (`eval/results/dev.md`). esimtm reports flows
+itself. The baselines report tools, so for them a flow counts as predicted
+broken when a tool it needs (manifest `[flows]`) is flagged.
 
 | Checker | broken, predicted broken | broken, predicted ready | ready, predicted broken | ready, predicted ready |
 |---|---|---|---|---|
-| B0 naive | 33 | 18 | 45 | 210 |
-| B1 2025 tool | 9 | 42 | 3 | 252 |
-| B2 eSim's doctor | 33 | 18 | 15 | 240 |
-| **esimtm `status --deep`** | **51** | **0** | **24** | **231** |
+| esimtm, per tool (before the final audit) | 51 | 0 | 24 | 231 |
+| **esimtm, per component (now)** | **51** | **0** | **0** | **255** |
+| B0 naive | 30 | 21 | 42 | 213 |
+| B1 2025 tool | 9 | 42 | 0 | 255 |
+| B2 eSim's doctor | 30 | 21 | 9 | 246 |
 
-esimtm misses no broken flow, but calls 24 working flows not ready. All 24
-come from four faults (F1, F8, F11, F12) in which esimtm correctly blames
-eSim's ngspice, while the defect touches only some of the flows that use it:
-a truncated `ivlng.so` breaks d_cosim, not plain simulation. The map from
-tools to flows is per tool (section 5). It was kept as it is rather than
-tuned to these cases, and the limitation is listed in section 14.
+Per tool, all 24 false alarms came from four faults (F1, F8, F11, F12), in
+which esimtm correctly blames eSim's ngspice while the defect touches only
+some of the flows that use it: a truncated `ivlng.so` breaks d_cosim, not
+plain simulation. The per-component map (section 5) removes all 24 without
+losing any of the 51 broken flows. Each mapping comes from eSim's source,
+but the change was made knowing these 24 cases, so the after count is not
+an unbiased measure. The baselines' rows moved too (for example the doctor's
+33/18/15/240 before). Their flags are unchanged, but their tool-to-flow map
+follows the manifest, which no longer lists ngspice for NgVeri.
 
 ### 12.6 Generated config faults (ConfErr-style, plan H4)
 
@@ -546,24 +582,31 @@ file eSim's installer wrote in the full image, with three operator classes
 (ConfErr): per key (delete, misspell the name, point the value at a path
 that does not exist), per section (delete, misspell the header) and per
 file (empty, missing, unparseable). That gives 33 mutations, each run once
-in a fresh container with the oracle. 27 break a flow; 6 break nothing.
-The scoring rule was fixed in the script before the first run.
+in a fresh container with the oracle. The scoring rule was fixed in the
+script before the first run.
 
-| Checker | detected (of 27) | of which names the config | false alarms (of 6) |
-|---|---|---|---|
-| B0 naive | 0 | 0 | 0 |
-| B1 2025 tool | 0 | 0 | 0 |
-| B2 eSim's doctor | 16 | 5 | 0 |
-| esimtm, before the audit fix | 9 | 0 | 0 |
-| **esimtm, after the fix** | **26** | **20** | **0** |
+| Run | breaking | harmless | esimtm detected | of which names the config | esimtm false alarms | eSim's doctor |
+|---|---|---|---|---|---|---|
+| first run | 27 | 6 | 9 | 0 | 0 | 16 |
+| after the config fix | 27 | 6 | 26 | 20 | 0 | 16 |
+| **after the oracle fix (now)** | **26** | **7** | **26** | **20** | **0** | **16** |
+
+B0 and B1 detect none.
 
 The first run (`eval/results/mutations-before-fix.md`) showed that `status`
 ignored the config problems `config show` already knew about, and that the
 checks did not cover the keys eSim's NGHDL and NgVeri read with no fallback.
 The fix (section 9, D18) was derived from eSim's source, not from the
 mutation results, but it was prompted by this set, so the after-fix count is
-not an unbiased measure. The remaining miss, `IVERILOG_LIB` pointing
-nowhere, breaks d_cosim through a path the cited resolver does not show.
+not an unbiased measure. The one mutation esimtm still "missed",
+`[COSIM] IVERILOG_LIB` pointing nowhere, turned out to be an oracle error.
+eSim skips a non-directory value and falls back to `<iverilog prefix>/lib`
+(`CosimConfig.iverilog_libdir()`, CC:319-338). In a real container eSim's own
+`test_dcosim_simulation.py` gave the same 7 passes with and without the bad
+value. The oracle had used the value as written. It now resolves it as eSim
+does, which changes no development or held-out verdict: F5, the only fault
+that touches `[COSIM]`, points at a real directory. That mutation now breaks
+nothing.
 
 ## 13. Testing
 
@@ -601,19 +644,16 @@ installer.
 - **F2 and F6 stay manual by design.** esimtm never deletes a file no package
   owns, so a stray `/usr/local/bin/ghdl` or Verilator 4 is reported with the
   exact path to remove, not removed.
-- **No check of eSim's pip packages in an existing venv** (`hdlparse`,
-  `watchdog`, `volare`, `sandpiper-saas`). A new venv gets them (D19), but
-  the held-out fault HO5, a venv that lost `hdlparse`, is missed.
-- **Flow readiness is per tool**, so a defect in one component of a tool
-  blocks every flow that uses the tool: 24 flow-level false alarms
-  (section 12.5).
-- **One config mutation is missed** (`IVERILOG_LIB`, section 12.6).
-- **`install` does not write `~/.esim/config.ini`**: after installing next
-  to a downloaded eSim tree, `status` reports NgVeri blocked until
-  `esimtm config apply` writes it.
+- **Only the pip packages eSim imports are checked** (hdlparse). watchdog is
+  optional in eSim, and sandpiper-saas and volare are run as commands, so a
+  venv without them is reported OK.
+- **The final fixes were prompted by the evaluation**: the venv check by
+  HO5, the component map by the 24 flow-level false alarms, the config rules
+  and the oracle fix by the mutation set. The numbers after them are
+  therefore not unbiased; the earlier results are kept next to them.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
-  empty image; 23.04 and 25.04 are detect-only; other systems are read-only.
-  Windows and macOS are out of scope.
+  empty image; 23.04 and 25.04 are detect-only; other systems, macOS
+  included, are read-only, and esimtm refuses to run on Windows.
 - **The KiCad GUI is not exercised.** The KiCad check and the oracle use
   `kicad-cli` netlist export only; symbol libraries in the schematic editor
   are not tested (F14 breaks no tested flow for this reason).
@@ -640,12 +680,6 @@ installer.
   `ghdl --version` output for the backend) fixes the mcode miss for every
   eSim user. G3-G7 have small, separate fixes, and esimtm's checks show what
   each would test.
-- A check for eSim's pip packages in the venv (closes HO5), as a logged
-  change to the frozen checks with Gate 7 rerun.
-- A per-component flow map (`ivlng` to d_cosim, `ghdl.cm` to NGHDL), to
-  remove the flow-level false alarms of section 12.5.
-- Write `~/.esim/config.ini` during `install`, and trace d_cosim's use of
-  `IVERILOG_LIB`.
 - A held-out set written by someone who has not seen esimtm.
 - A GUI-level KiCad check (symbol libraries).
 - Windows: read-only detection first (D9).
@@ -656,7 +690,7 @@ installer.
 |---|---|
 | `src/esimtm/` | the tool |
 | `manifests/esim-2.6.toml` | what eSim 2.6 needs, with citations |
-| `docs/decisions.md` | decisions D1-D19 |
+| `docs/decisions.md` | decisions D1-D20 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
 | `docs/guides/*.md` | developer guides: how each part works, a traced example, FAQ |

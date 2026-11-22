@@ -5,17 +5,17 @@ ran once in a fresh esimtm/full-24.04 container; the oracle (eSim's real flows) 
 ground truth. The mutations are generated from the file, not picked; the scoring rule
 is in the script's docstring and was fixed before the first run.
 
-33 mutations; 33 with an oracle verdict: 27 break at least
-one flow, 6 break nothing.
+33 mutations; 33 with an oracle verdict: 26 break at least
+one flow, 7 break nothing.
 
-| Checker | detected (of 27) | of which names the config | missed | false alarms (of 6) |
+| Checker | detected (of 26) | of which names the config | missed | false alarms (of 7) |
 |---|---|---|---|---|
-| B0 naive | 0 | 0 | 27 | 0 |
-| B1 2025 tool | 0 | 0 | 27 | 0 |
-| B2 eSim's doctor | 16 | 5 | 11 | 0 |
-| esimtm status | 26 | 20 | 1 | 0 |
-| esimtm status --deep | 26 | 20 | 1 | 0 |
-| esimtm status --deep, tools only | 9 | 0 | 18 | 0 |
+| B0 naive | 0 | 0 | 26 | 0 |
+| B1 2025 tool | 0 | 0 | 26 | 0 |
+| B2 eSim's doctor | 16 | 5 | 10 | 0 |
+| esimtm status | 26 | 20 | 0 | 0 |
+| esimtm status --deep | 26 | 20 | 0 | 0 |
+| esimtm status --deep, tools only | 9 | 0 | 17 | 0 |
 
 ## Per mutation
 
@@ -48,7 +48,7 @@ one flow, 6 break nothing.
 | badpath-VVP | [COSIM] VVP = /nonexistent/esimtm-mutation | nothing | quiet | quiet | quiet | quiet | quiet | quiet |
 | del-IVERILOG_LIB | [COSIM] IVERILOG_LIB deleted | nothing | quiet | quiet | quiet | quiet | quiet | quiet |
 | typo-IVERILOG_LIB | [COSIM] IVERILOG_LIB misspelled as IVERILOG_LI | nothing | quiet | quiet | quiet | quiet | quiet | quiet |
-| badpath-IVERILOG_LIB | [COSIM] IVERILOG_LIB = /nonexistent/esimtm-mutation | dcosim | missed | missed | missed | missed | missed | missed |
+| badpath-IVERILOG_LIB | [COSIM] IVERILOG_LIB = /nonexistent/esimtm-mutation | nothing | quiet | quiet | quiet | quiet | quiet | quiet |
 | del-section-COSIM | section [COSIM] and its keys deleted | dcosim | missed | missed | detected | detected | detected | detected |
 | typo-section-COSIM | [COSIM] misspelled as [COSI] | dcosim | missed | missed | detected | detected | detected | detected |
 | file-empty | the file is empty | nghdl, dcosim, ngveri | missed | missed | detected | detected | detected | detected |

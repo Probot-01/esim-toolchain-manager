@@ -220,6 +220,25 @@ git -C ~/refs/eSim checkout d86c1891b4e1aced7ce84b910d6fba17025bd87c
   warns, as in eSim's installer.
 - Why: without them a full install from nothing left NgVeri unable to import
   hdlparse, while esimtm and eSim's doctor both reported all OK.
-- An existing venv that lacks them is still not detected (held-out HO5): the
-  venv check imports PyQt6 only, and changing the frozen checks after the
-  held-out run would invalidate that result.
+- Revised later the same day: an existing venv is checked too. The venv
+  probe imports the pip packages eSim imports (`pip_import_checks`:
+  hdlparse), and a repair pip-installs the missing pin. This is a change to
+  the frozen checks after the held-out run. It is logged in
+  `docs/check-changes.md`, Gate 7 was rerun, and the held-out result from
+  before the change is kept in `eval/results/before-check-change/`.
+- `install` also writes `~/.esim/config.ini` itself (shown in the plan,
+  snapshot first), with the same changes as `config apply`.
+
+## D20 — Flow readiness per component
+
+- Status: accepted, 2026-11-22 (final audit)
+- A `[flows]` entry is a tool or `tool:component`. The components are
+  ngspice's binary, ghdl.cm and ivlng; iverilog's binary and libvvp; and the
+  venv's PyQt6 imports and pip packages. A flow is blocked only by a problem
+  in a component it uses; a problem that cannot be placed blocks every flow
+  that needs the tool. Each mapping cites eSim's source (manifest and
+  `esimtm/flows.py`); NgVeri needs no ngspice, because it builds in RELEASE.
+- Why: per tool, esimtm called 24 working flows not ready on the
+  development set (all from F1, F8, F11 and F12). Per component it calls none,
+  and still catches all 51 broken flows. Because the change was made knowing
+  those 24 cases, the after count is reported as such.

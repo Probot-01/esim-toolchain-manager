@@ -9,14 +9,14 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
      $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends make
 
 [1/1] install make
-    | Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+    | Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
     | Hit:2 https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu noble InRelease
-    | Hit:3 http://archive.ubuntu.com/ubuntu noble InRelease
+    | Hit:3 http://security.ubuntu.com/ubuntu noble-security InRelease
     | Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
     | Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
     | Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1822 kB]
     | Get:7 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2184 kB]
-    | Fetched 4132 kB in 4s (1004 kB/s)
+    | Fetched 4132 kB in 3s (1528 kB/s)
     | Reading package lists...
     | Reading package lists...
     | Building dependency tree...
@@ -30,7 +30,7 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
     | After this operation, 414 kB of additional disk space will be used.
     | Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
     | debconf: delaying package configuration, since apt-utils is not installed
-    | Fetched 180 kB in 1s (196 kB/s)
+    | Fetched 180 kB in 1s (172 kB/s)
     | Selecting previously unselected package make.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 72990 files and directories currently installed.)
     | Preparing to unpack .../make_4.3-4.1build2_amd64.deb ...
@@ -80,11 +80,12 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
                                             NgVeri does
 icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
-python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
+                                            hdlparse
 === status
 esimtm 0.1.0, manifest for eSim 2.6
 Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
@@ -127,4 +128,4 @@ Nothing to do: every tool in the profile is OK.
 Nothing to install.
 === oracle
 {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}, "values": {"rc_v_out_25m": 4.581463, "rc_v_out_75m": 0.4149125, "diode_i_at_0v8": 0.0002929189, "diode_v_out_at_1v": 0.4721058}}
-RESULT {"install_rc": 0, "install_seconds": 11, "status_rc": 0, "second_rc": 0, "second_seconds": 1, "second_noop": true, "actions": [{"tools": ["make"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"make": 7.2}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}}, "doctor_rc": null, "ngveri_on_tree_rc": null}
+RESULT {"install_rc": 0, "install_seconds": 9, "status_rc": 0, "second_rc": 0, "second_seconds": 0, "second_noop": true, "actions": [{"tools": ["make"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"make": 5.5}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "pass", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}}, "doctor_rc": null, "ngveri_on_tree_rc": null}
