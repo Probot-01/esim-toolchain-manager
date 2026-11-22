@@ -57,12 +57,13 @@ from esimtm.esim_locator import Location, locate
 from esimtm.hostfs import FakeFS, HostFS
 from esimtm.log import ActionLog
 from esimtm.manifest import DEFAULT_MANIFEST, Manifest, ManifestError, load_manifest
-from esimtm.platform import PlatformInfo, detect
+from esimtm.platform import PlatformInfo, detect, detect_windows
 from esimtm.probes import Observation, probe_all
 from esimtm.runner import FakeRunner, Runner
 
 SCHEMA_VERSION = 1
 EXIT_OK, EXIT_PROBLEMS, EXIT_USAGE, EXIT_ROLLED_BACK, EXIT_REFUSED = 0, 1, 2, 3, 4
+WINDOWS_LATER = ("update",)  # commands with no Windows backend yet
 LIST_LAYOUT_BELOW = 80  # columns
 MIN_REASON_WIDTH = 40  # narrower than this: reasons go under each row
 HEADS = ["TOOL", "STATE", "VERSION", "PATH", "REASON"]
@@ -81,10 +82,12 @@ class Host:
     tty: bool = False
     smoke: bool = True
     clock: Callable[[], float] = time.monotonic  # for check durations
+    esim_home: str | None = None  # Windows: --esim-home, for the locator
 
     @classmethod
     def real(cls) -> Host:
-        return cls(HostFS(), Runner(), os.environ, detect(), tty=sys.stdout.isatty())
+        platform = detect_windows() if os.name == "nt" else detect()
+        return cls(HostFS(), Runner(), os.environ, platform, tty=sys.stdout.isatty())
 
     @property
     def columns(self) -> int:
@@ -107,6 +110,8 @@ class Snapshot:
     checks: list = field(default_factory=list)  # verify.CheckResult, when run
     # ~/.nghdl/config.ini problems that block a flow (esimtm.config findings)
     config_problems: list = field(default_factory=list)
+    # flows this eSim install cannot run by design (Windows: esimtm.windows.unavailable)
+    unavailable: dict = field(default_factory=dict)
 
     @property
     def problems(self) -> list[ToolState]:
@@ -119,6 +124,10 @@ class Snapshot:
 
 def take_snapshot(manifest: Manifest, host: Host, with_doctor: bool) -> Snapshot:
     """Locate eSim, probe every tool, optionally run eSim's doctor, classify."""
+    if host.platform.windows:  # eSim's Windows layout (esimtm.windows, D21)
+        from esimtm import windows
+
+        return windows.take_snapshot(manifest, host, host.esim_home)
     location = locate(host.fs, host.runner, host.env, manifest.esim.version)
     observations = probe_all(manifest, host.fs, host.runner, host.env, location, host.smoke)
     adapter = host.doctor(location.tree) if with_doctor else None
@@ -285,7 +294,13 @@ def run_deep_checks(snap: Snapshot, host: Host, tools=None) -> Snapshot:
     """Run the use-emulating checks and fold failures into the states (BROKEN)."""
     from esimtm import verify
 
-    results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+    if host.platform.windows:
+        from esimtm import windows_verify
+
+        results = windows_verify.run_checks(snap.observations, host.runner, host.fs, tools,
+                                            host.clock)  # fmt: skip
+    else:
+        results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
     snap.states = verify.apply_checks(snap.states, results)
     snap.checks = results
     return snap
@@ -307,8 +322,9 @@ def _flows(snap: Snapshot) -> list:
         for flow in FLOWS_BY_CODE[(f.file, f.code)]:
             blocked.setdefault(flow, []).append(_short_problem(f.message))
     return flows_mod.readiness(
-        snap.manifest.flows, snap.states, blocked, snap.observations, snap.checks
-    )
+        snap.manifest.flows, snap.states, blocked, snap.observations, snap.checks,
+        snap.unavailable,
+    )  # fmt: skip
 
 
 def _flows_section(snap: Snapshot) -> list[str]:
@@ -570,15 +586,14 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
     if args.command is None:
         parser.print_help(out)
         return EXIT_OK
-    if host is None and os.name == "nt":  # D9: Windows is out of scope; say so plainly
+    host = host or Host.real()
+    if host.platform.windows and args.command in WINDOWS_LATER:
         print(
-            "esimtm: Windows is not supported. esimtm manages eSim's toolchain on Ubuntu"
-            " 24.04 and 26.04; on Windows use eSim's own Windows installer, or run esimtm"
-            " inside WSL2 with Ubuntu.",
+            f"esimtm: `{args.command}` is not available on Windows yet; status, doctor,"
+            " verify, plan, install, config, check-updates and log are.",
             file=sys.stderr,
         )
         return EXIT_REFUSED
-    host = host or Host.real()
     if args.command == "log":
         return _cmd_log(args, host, out)
 
@@ -625,7 +640,12 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
 
 
 def _cmd_plan_install(args, args_list, manifest: Manifest, host: Host, out: TextIO) -> int:
+    from dataclasses import replace
+
     from esimtm import installer  # imported here: the status path does not need it
+
+    if host.platform.windows and getattr(args, "esim_home", None):
+        host = replace(host, esim_home=args.esim_home)
 
     def snapshot() -> Snapshot:
         return take_snapshot(manifest, host, with_doctor=False)
@@ -650,7 +670,13 @@ def _cmd_verify(args, args_list, manifest: Manifest, host: Host, out: TextIO) ->
 
     snap = take_snapshot(manifest, host, with_doctor=False)
     tools = manifest.profiles[args.profile] if args.profile else None
-    results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
+    if host.platform.windows:
+        from esimtm import windows_verify
+
+        results = windows_verify.run_checks(snap.observations, host.runner, host.fs, tools,
+                                            host.clock)  # fmt: skip
+    else:
+        results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
     failed = [r for r in results if r.ran and not r.ok]
     missing = [r for r in results if not r.ran and args.profile]
     code = EXIT_PROBLEMS if failed or missing else EXIT_OK

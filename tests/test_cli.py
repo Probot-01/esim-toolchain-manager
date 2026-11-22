@@ -236,15 +236,6 @@ def test_real_host_defaults(monkeypatch):
     assert host.columns > 0 and isinstance(host.color, bool)
 
 
-def test_windows_is_refused_with_a_clear_message(monkeypatch, capsys):
-    monkeypatch.setattr(cli.os, "name", "nt")
-    assert cli.main(["status"]) == cli.EXIT_REFUSED
-    assert "Windows is not supported" in capsys.readouterr().err
-    with pytest.raises(SystemExit) as exc:  # --version still answers
-        cli.main(["--version"])
-    assert exc.value.code == 0
-
-
 def test_old_python_gets_a_clear_message():
     import subprocess
     import sys
