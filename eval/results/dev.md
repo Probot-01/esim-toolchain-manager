@@ -96,6 +96,69 @@ broken until the user removes the file.
 
 ## Held-out set
 
-**Not run yet.** The held-out faults are written separately (T10.1), only after
-Gate 7, by someone who has not seen esimtm's checks. Their results will go here,
-kept apart from the development set above.
+6 faults, one run each, in fresh `esimtm/full-24.04:d86c189` containers (`eval/eval_heldout.py`).
+
+**How they were chosen.** After the check code was frozen (git tag `checks-frozen`),
+by the same author who wrote esimtm, from public reports of real eSim toolchain
+failures (the URLs below), none already among F1-F15. Each report was turned into a
+Linux fault script in `eval/faults/heldout/`, whose header says how closely it
+follows the report. The culprit each checker must name was fixed in `eval/score.py`
+before the first run. This is weaker than faults written by someone who never saw
+esimtm, and is reported apart from the development set for that reason.
+
+| Fault | Report | Oracle breaks | B0 naive (which + --version + min) | B1 2025 tool (approximation) | B2 eSim's doctor | esimtm status --deep (full) | esimtm status (no checks) | full, no gap rules | no checks, no gap rules | full, no provenance | full, with the doctor adapter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HO1: eSim reinstalled in a new location, but ~/.nghdl/config.ini still names the old tree. | https://github.com/FOSSEE/eSim/issues/229 | dcosim, nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
+| HO2: `ngspice` is not on PATH (the /usr/bin/ngspice link is gone); the build and the config stay. | https://forums.spoken-tutorial.org/question/1896/bash-ngspice-command-not-found/ | nothing | false alarm | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
+| HO3: The user cannot write to the temporary directory, so compilers cannot write their temp files. | https://github.com/FOSSEE/eSim/issues/261 | oracle could not run | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth |
+| HO4: No gcc on PATH (the gcc package removed; make and the rest of the toolchain stay). | https://github.com/FOSSEE/eSim/issues/648 | nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
+| HO5: hdlparse (eSim's Verilog port parser) missing from eSim's venv. | https://github.com/FOSSEE/eSim/pull/584 | ngveri | vague | missed | missed | missed | missed | missed | missed | missed | missed |
+| HO6: GHDL is not installed at all (the NGHDL install stopped before its GHDL step). | https://forums.fossee.in/question/1462/ | nghdl | caught | missed | caught | caught | caught | caught | caught | caught | caught |
+
+HO2 broke no oracle flow; they stay in the table, where any flag counts as a false alarm.
+
+HO3: the oracle itself could not run (it needs a temporary directory too), so there is no ground truth and the case is left out of the totals. What each checker said is listed below.
+
+Totals over the 4 held-out faults that break a flow:
+
+| Checker | caught | vague | missed | false alarms |
+|---|---|---|---|---|
+| B0 naive (which + --version + min) | 3 of 4 | 1 | 0 | 1 of 1 |
+| B1 2025 tool (approximation) | 0 of 4 | 0 | 4 | 1 of 1 |
+| B2 eSim's doctor | 3 of 4 | 0 | 1 | 0 of 1 |
+| esimtm status --deep (full) | 3 of 4 | 0 | 1 | 0 of 1 |
+| esimtm status (no checks) | 3 of 4 | 0 | 1 | 0 of 1 |
+| full, no gap rules | 3 of 4 | 0 | 1 | 0 of 1 |
+| no checks, no gap rules | 3 of 4 | 0 | 1 | 0 of 1 |
+| full, no provenance | 3 of 4 | 0 | 1 | 0 of 1 |
+| full, with the doctor adapter | 3 of 4 | 0 | 1 | 0 of 1 |
+
+### What esimtm (full) and eSim's doctor said
+
+- **HO1, esimtm status --deep (full)** (caught): iverilog: iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog)); ngspice-nghdl: eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not in
+- **HO1, B2 eSim's doctor** (caught): iverilog: [iverilog] iverilog (Icarus Verilog compiler): env/config/bundled/PATH. fix: Icarus Verilog not found. Ubuntu: re-run install-eSim.sh (it builds iverilog with l; ngspice-nghdl: [nghdl_release] nghdl release tree (icm build dir): /home/esim/nghdl-simulator/release/src/xspice/icm. fix: The nghdl-simulator build tree is missing, so NGHDL/
+- **HO1, B0 naive (which + --version + min)** (caught): iverilog: iverilog not on PATH
+- **HO2, esimtm status --deep (full)** (quiet): nothing flagged
+- **HO2, B2 eSim's doctor** (quiet): nothing flagged
+- **HO2, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH; ngspice-nghdl: ngspice not on PATH
+- **HO3, esimtm status --deep (full)** (no ground truth): iverilog: check icarus failed: iverilog failed (rc 1): /home/esim/nghdl-simulator/iverilog/bin/iverilog: Error opening temporary file /tmp/ivrlg3676e006 | also UNKNOWN_VE; ngspice-nghdl: check ngspice failed: ngspice batch run failed (rc 1): tmpfile(): Permission denied | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45 | a
+- **HO3, B2 eSim's doctor** (no ground truth): nothing flagged
+- **HO3, B0 naive (which + --version + min)** (no ground truth): iverilog: iverilog not on PATH
+- **HO4, esimtm status --deep (full)** (caught): gcc: gcc not found (looked at: PATH (gcc)); ghdl: /usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/bin/ghdl-gcc:error: installation problem: cc not found | also BROKEN: check ghdl failed: ghdl -a faile
+- **HO4, B2 eSim's doctor** (caught): gcc: [gcc] gcc (C compiler for code models/ghdlserver): PATH. fix: Ubuntu: `sudo apt install gcc g++`. Windows: reinstall eSim with the HDL-toolchain component (MSYS
+- **HO4, B0 naive (which + --version + min)** (caught): gcc: gcc not on PATH; iverilog: iverilog not on PATH
+- **HO5, esimtm status --deep (full)** (missed): nothing flagged
+- **HO5, B2 eSim's doctor** (missed): nothing flagged
+- **HO5, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
+- **HO6, esimtm status --deep (full)** (caught): ghdl: ghdl not found (looked at: PATH (ghdl))
+- **HO6, B2 eSim's doctor** (caught): ghdl: [ghdl] GHDL (VHDL compiler, llvm/gcc backend): PATH. fix: GHDL not found. Ubuntu: `sudo apt install ghdl-llvm` (NEVER the plain `ghdl` meta-package - it pulls t
+- **HO6, B0 naive (which + --version + min)** (caught): ghdl: ghdl not on PATH; iverilog: iverilog not on PATH
+
+### Sources
+
+- HO1: https://github.com/FOSSEE/eSim/issues/229 (".nghdl folder does not get overwritten in eSim reinstall", eSim 2.3, Windows 10: NgVeri fails after installing to a new place) Emulation: partly. Linux equivalent of that report: the simulator build moves to a new home (as a reinstall elsewhere leaves it) and /usr/bin/ngspice is re-linked to it, while the old config.ini, which still points at ~/nghdl-simulator, is left in place.
+- HO2: https://forums.spoken-tutorial.org/question/1896/bash-ngspice-command-not-found/ ("bash: ngspice: command not found", then missing plot_data_i.txt / plot_data_v.txt) Emulation: partly. Only the PATH entry is removed; eSim's NGHDL build and ~/.nghdl/config.ini are untouched, so eSim's own resolution (CosimConfig.py:94-98) can still find it.
+- HO3: https://github.com/FOSSEE/eSim/issues/261 ("Permission Denied while writing to a tmp file in Windows 11": "cannot open '...\AppData\Local\Temp\ccVyZkFb.s' for writing: Permission denied" in the Make Verilator step) Emulation: yes. The Windows cause is not stated in the report; on Linux the same message comes from gcc when /tmp is not writable, which is what this does.
+- HO4: https://github.com/FOSSEE/eSim/issues/648 ("the eSim.exe launcher fails to compile when no gcc is on PATH", Windows build) Emulation: partly. Linux equivalent: dpkg removes the `gcc` package (the /usr/bin/gcc link); make, g++ and the gcc-13 compiler driver under its versioned name remain.
+- HO5: https://github.com/FOSSEE/eSim/pull/584 ("Fix Flatpak build issues ...": hdlparse does not compile on Python 3.12, so the Flatpak build ended up without it) Emulation: partly. The package is uninstalled from ~/.esim/env, as a failed pip install leaves it (install-eSim.sh only warns when a pip pin fails, IE:862-866).
+- HO6: https://forums.fossee.in/question/1462/ ("unable to install eSim 2.0 on ubuntu 20.04": the NGHDL install fails with "E: Package 'gnat-5' has no installation candidate"). The forum was unreachable on 2026-11-22 (connection refused); the title and error text are from the search engine's copy of the page. Emulation: partly. Today's installer gets GHDL from apt; this removes every GHDL package.

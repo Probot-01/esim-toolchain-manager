@@ -37,6 +37,18 @@ CULPRIT = {
     "F15": "make",
 }
 CAUSE_WORDS = {"F8": ("NGHDL_HOME",)}
+
+# Held-out faults (eval/faults/heldout), fixed before they were first run: the tool(s)
+# whose report counts as naming the right culprit, and words the reason must contain.
+HELDOUT_CULPRIT = {
+    "HO1": ("ngspice-nghdl", "iverilog"),  # config names a tree that moved
+    "HO2": ("ngspice-nghdl",),  # ngspice not on PATH
+    "HO3": ("ghdl", "verilator", "gcc"),  # the compilers cannot write temp files
+    "HO4": ("gcc",),
+    "HO5": ("python-pyqt6",),  # the eSim venv lacks hdlparse
+    "HO6": ("ghdl",),
+}
+HELDOUT_CAUSE_WORDS = {"HO3": ("ermission denied",)}
 OUTCOMES = ("caught", "vague", "missed", "quiet", "false alarm")
 
 
@@ -46,13 +58,14 @@ def outcome(case: str, broken_flows: list[str], result: dict) -> str:
         return "false alarm" if flagged else "quiet"
     if not flagged:
         return "missed"
-    culprit = CULPRIT[case]
-    reason = flagged.get(culprit)
-    if reason is None:
-        return "vague"
-    if not all(word in reason for word in CAUSE_WORDS.get(case, ())):
-        return "vague"
-    return "caught"
+    culprits = CULPRIT.get(case) or HELDOUT_CULPRIT[case]
+    culprits = (culprits,) if isinstance(culprits, str) else culprits
+    words = CAUSE_WORDS.get(case) or HELDOUT_CAUSE_WORDS.get(case, ())
+    for culprit in culprits:
+        reason = flagged.get(culprit)
+        if reason is not None and all(word in reason for word in words):
+            return "caught"
+    return "vague"
 
 
 def summarize(per_run: list[str]) -> tuple[str, bool]:
