@@ -166,8 +166,16 @@ Tested where: the read-only commands ran on a real Windows 11 host with no
 eSim installed ([`docs/demo/windows-host.txt`](docs/demo/windows-host.txt)).
 Windows behaviour is unit-tested on fake Windows machines
 (`tests/test_windows.py`, on every OS). A real install from nothing runs only
-on throwaway GitHub Actions `windows-latest` runners (`.github/workflows/ci.yml`);
-see [`docs/verification.md`](docs/verification.md) for what that covers.
+on throwaway GitHub Actions `windows-latest` runners (`.github/workflows/ci.yml`):
+`install --profile analog` downloads, verifies and stages eSim's pinned KiCad
+and ngspice, then `status --deep`, `verify`, a second no-op install and a
+registry `config apply`/`rollback` run. See
+[`docs/verification.md`](docs/verification.md) for what that covers.
+
+**CI status:** green at 6f5bd2b on every job: Ubuntu on Python 3.11-3.14,
+Windows unit tests on 3.11 and 3.12, and the real Windows install
+(`windows-integration`), as reported by the repository owner from the Actions
+tab. The repository is private, so there is no badge.
 
 ## Usage
 

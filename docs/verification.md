@@ -42,7 +42,15 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | H3 | `--json` and stable exit codes | PASS | json-all scenario (every command, real containers); golden JSON of `status` and `doctor` for 5 machines and of plans for 15 | valid for every command; exit codes as documented |
 | H4 | ConfErr-style config.ini mutations | PASS (built in this audit) | `eval/mutations.py`, 33 mutations generated from the real file | 26 break a flow, 7 break nothing; esimtm detects 26 (20 naming the config key), 0 false alarms; see section 4 for the first runs |
 
-## 2a. Windows (D21, branch `windows-support`)
+## 2a. Windows (D21)
+
+CI run green at 6f5bd2b (`windows-support`, merged into `final`), as reported
+by the repository owner from the Actions tab: the four Ubuntu jobs (Python
+3.11-3.14), `windows-unit` (3.11 and 3.12) and `windows-integration` on
+GitHub Actions `windows-latest`. I could not read the Actions tab myself, so the
+rows below cite what each job runs (`.github/workflows/ci.yml`), not numbers
+from its log. The earlier red runs on that branch, and what each fixed, are in
+`docs/windows-notes.md`.
 
 | What | Status | Where it was really tested | Result |
 |---|---|---|---|
@@ -50,9 +58,11 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | Platform detection (Windows 10/11 x64, admin) | PASS | unit tests; a real Windows 11 host | host: "Windows 11 (build 26200), AMD64, support: install" |
 | status, doctor, verify, config show, check-updates (read-only) | PASS | a real Windows 11 host with Python 3.13, no eSim installed (`docs/demo/windows-host.txt`) | every command ran; tools correctly MISSING, the host's own mingw gcc and make found on PATH; Windows advice, never apt |
 | Probes, classification, flow availability on an eSim tree | PASS (fakes) | `tests/test_windows.py` on fake Windows machines (full install, Compact install, venv without hdlparse) | full install all OK; Compact install: d_cosim, NGHDL and NgVeri "not available", not broken |
-| `install` from eSim's pins (download, SHA-256, staged swap) | PARTIAL | unit tests (hash mismatch refused, HTTPS only, a failed extract leaves the target, no write access refused); a plan against a scratch tree on the real host | a real download-and-install runs only in the CI job `windows-integration`; its result is on the repository's Actions tab, which I could not read from here |
-| `config apply/rollback` (HKCU\Environment) | PARTIAL | unit tests with a fake registry; the CI job sets a stale override, applies, rolls back | the CI result is on the Actions tab |
-| CI on windows-latest (unit tests on Python 3.11 and 3.12; integration) | BLOCKED here | `.github/workflows/ci.yml`, pushed without a workflow-scope error | reading the run status needed the stored GitHub credential, which this session was not allowed to use: the owner checks the Actions tab |
+| `install --profile analog` from eSim's pins (download, SHA-256, staged swap) | PASS (CI) | `windows-integration` on `windows-latest`, against FOSSEE/eSim at the pinned commit; unit tests (hash mismatch refused, HTTPS only, a failed extract leaves the target, no write access refused, 403 then a SHA-checked mirror, 5xx retried, a local write error not retried) | green at 6f5bd2b. An earlier run's log (pasted by the owner) showed KiCad 9.0.3 and ngspice 45.2 downloaded, verified and staged, the RC check at 3.1606 V at 1 ms and the KiCad netlist export passing; it then failed on a bug, since fixed (the official ngspice was marked BROKEN by the code-model check) |
+| A second `install` is a no-op; `status --deep`; `verify` | PASS (CI) | `windows-integration` steps | green at 6f5bd2b |
+| `config apply/rollback` (HKCU\Environment) | PASS (CI) | unit tests with a fake registry; `windows-integration` sets a stale user override, applies, rolls back | green at 6f5bd2b |
+| CI on windows-latest (unit tests on Python 3.11 and 3.12; integration) | PASS | `.github/workflows/ci.yml` | green at 6f5bd2b, as reported by the owner |
+| A real install on a Windows machine other than a CI runner | not done | by rule: nothing is installed on the owner's Windows host | the CI runner is a fresh Windows Server image, not Windows 10/11 desktop |
 
 ## 3. Evaluation rules
 

@@ -685,7 +685,7 @@ installer.
   was available.
 - **Windows** (section 16): esimtm does not build eSim's custom ngspice, the
   libvvp Icarus or MSYS2, and a real Windows install was tested only on CI
-  runners.
+  runners (`windows-latest`; green at 6f5bd2b, as reported by the owner).
 
 ## 15. Future work
 
@@ -725,6 +725,13 @@ eSim 2.6 on Windows is one bundled install tree, not a set of packages
   ghdl.cm) or the libvvp Icarus (about an hour in MSYS2,
   `build-windows.ps1:168`), and installing MSYS2. eSim's installer does those.
   Without them the flows they serve are reported as not available.
+- **Tested:** the read-only commands on a real Windows 11 host
+  (`docs/demo/windows-host.txt`); the rest on fake Windows machines
+  (`tests/test_windows.py`) and on GitHub Actions `windows-latest`, where
+  `windows-integration` installs the analog profile from eSim's pins, then runs
+  `status --deep`, `verify`, a second no-op install and a registry
+  apply/rollback. CI was green at 6f5bd2b, as reported by the owner
+  (`docs/verification.md` section 2a).
 
 ## Appendix: where things are
 

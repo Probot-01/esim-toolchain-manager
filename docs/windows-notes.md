@@ -92,3 +92,17 @@ except an optional system-wide KiCad, used only as a fallback.
 - eSim's Windows build does not use `winget`: KiCad comes from the pinned
   official installer, extracted rather than run (DM `kicad_installer`).
   esimtm does the same.
+
+## CI history on `windows-support`
+
+Each red run was read from its log (pasted by the repository owner) and fixed:
+
+| Fixed in | What was red | Cause and fix |
+|---|---|---|
+| 7b8834e | no jobs started | `runner.temp` is not allowed in a job-level `env`; set through `GITHUB_ENV` instead |
+| 150e691 | Ubuntu 3.11, windows-unit 3.11 | Python 3.11 refuses a `mappingproxy` dataclass default; `default_factory` |
+| c771943 | windows-integration | downloads.kicad.org answers 403 to `Python-urllib`; an honest User-Agent, retries on 5xx, SHA-checked mirrors |
+| 6e06afc | windows-unit | a test wrote to `/dev/null`, which does not exist on Windows; `tmp_path` |
+| 6f5bd2b | windows-integration | the official ngspice was marked BROKEN by the code-model check (its archive has an ivlng file but no ghdl.cm); applicability is now decided by provenance |
+
+At 6f5bd2b every job was green.
