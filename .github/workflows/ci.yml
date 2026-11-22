@@ -9,11 +9,16 @@ on:
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.11 is the floor esimtm promises (pyproject requires-python >= 3.11)
+        python: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
       - run: python -m ruff check src tests tools eval
@@ -55,6 +60,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -e .
+      # eSim's pinned installers (KiCad alone is 1.1 GB): cached by their pinned hashes,
+      # and verified again by esimtm on every use
+      - uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\esimtm\downloads
+          key: esim-windows-deps-${{ hashFiles('manifests/esim-2.6-windows-deps.json') }}
       - name: where esimtm keeps its log
         run: |
           "ESIMTM_HOME=$env:RUNNER_TEMP\esimtm-home" >> $env:GITHUB_ENV

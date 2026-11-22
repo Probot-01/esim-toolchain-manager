@@ -13,6 +13,17 @@ deps = "esim-2.6-windows-deps.json"     # windows/deps-manifest.json, unchanged
 default_root = 'C:\FOSSEE\eSim'          # IS:37
 requirements = 'windows\requirements-windows.txt'   # in the eSim tree; pip set for the private Python (BW:239-240)
 
+# Other HTTPS places serving the same files. A download from any of them is kept
+# only if its SHA-256 is eSim's pin in deps-manifest.json, so a mirror can never
+# change what is installed. Tried in order after eSim's own URL.
+[mirrors]
+kicad_installer = [
+  # where KiCad's own link (deps-manifest's URL) redirects
+  "https://s3.cern.ch/kicad-downloads/windows/stable/kicad-9.0.3-x86_64.exe",
+  # KiCad's official GitHub release for 9.0.3 (github.com/KiCad/kicad-source-mirror)
+  "https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.3/kicad-9.0.3-x86_64.exe",
+]
+
 # Version output that differs from Ubuntu's.
 [version_regex]
 gcc = '^gcc(?:\.exe)? \(.*\) (\d+\.\d+\.\d+)'   # "gcc.exe (Rev2, Built by MSYS2 project) 14.2.0"

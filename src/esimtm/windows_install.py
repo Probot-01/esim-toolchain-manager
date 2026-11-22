@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import shutil
+import time
 import tomllib
 import urllib.request
 import zipfile
@@ -47,6 +48,16 @@ WINDOWS_MANIFEST = MANIFEST_DIR / "esim-2.6-windows.toml"
 CHUNK = 1 << 20
 DOWNLOAD_TIMEOUT = 120.0
 EXTRACT_TIMEOUT = 1800.0
+RETRIES = 3  # per URL, for 5xx answers and network errors; 4xx is not retried
+REPO = "https://github.com/Probot-01/esim-toolchain-manager"
+
+
+def user_agent() -> str:
+    """An honest User-Agent. downloads.kicad.org answers 403 to Python's default
+    ("Python-urllib/3.x"); eSim's own build sends one too ("eSim-build", BW:130)."""
+    from esimtm import __version__
+
+    return f"esimtm/{__version__} (+{REPO})"
 
 
 @dataclass(frozen=True)
@@ -56,13 +67,22 @@ class Dep:
     url: str
     filename: str
     sha256: str
+    mirrors: tuple[str, ...] = ()  # other places serving the same file (same SHA-256)
 
 
 def load(path: Path = WINDOWS_MANIFEST) -> dict:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     deps = json.loads((path.parent / data["deps"]).read_text(encoding="utf-8"))
+    mirrors = data.get("mirrors", {})
     data["_deps"] = {
-        k: Dep(k, v.get("version", ""), v["url"], v["filename"], v.get("sha256", ""))
+        k: Dep(
+            k,
+            v.get("version", ""),
+            v["url"],
+            v["filename"],
+            v.get("sha256", ""),
+            tuple(mirrors.get(k, ())),
+        )
         for k, v in deps.items()
         if not k.startswith("_")
     }
@@ -172,10 +192,39 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _download(url: str, part: Path, opener, sleep) -> None:
+    """One URL into ``part``: an honest User-Agent, redirects followed (urllib does),
+    5xx and network errors retried with backoff; a 4xx raises at once."""
+    import urllib.error
+
+    last: Exception | None = None
+    for attempt in range(RETRIES):
+        req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
+        try:
+            with opener(req, timeout=DOWNLOAD_TIMEOUT) as resp, part.open("wb") as fh:
+                shutil.copyfileobj(resp, fh, CHUNK)
+            return
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500:
+                raise InstallError(f"HTTP {exc.code} {exc.reason} from {url}") from None
+            last = exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last = exc
+        if attempt + 1 < RETRIES:
+            sleep(2**attempt)
+    raise InstallError(f"{url} failed {RETRIES} times; last error: {last}")
+
+
 def fetch(
-    dep: Dep, cache: Path, emit: Callable[[str], None], opener: Callable = urllib.request.urlopen
+    dep: Dep,
+    cache: Path,
+    emit: Callable[[str], None],
+    opener: Callable = urllib.request.urlopen,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> Path:
-    """The verified file: from the cache if its hash matches, else downloaded over HTTPS."""
+    """The verified file: from the cache if its hash matches, else downloaded over HTTPS
+    from eSim's URL, then from each mirror. A file is kept only if its SHA-256 is eSim's
+    pinned one, whichever URL served it."""
     if not dep.url.lower().startswith("https://"):
         raise InstallError(f"{dep.name}: refusing a non-HTTPS URL {dep.url}")
     if not dep.sha256:
@@ -186,18 +235,31 @@ def fetch(
         emit(f"{dep.filename}: already downloaded, sha256 matches")
         return path
     part = path.with_name(path.name + ".part")
-    emit(f"downloading {dep.url}")
-    with opener(dep.url, timeout=DOWNLOAD_TIMEOUT) as resp, part.open("wb") as fh:
-        shutil.copyfileobj(resp, fh, CHUNK)
-    got = sha256_file(part)
-    if got != dep.sha256:
-        part.unlink(missing_ok=True)
-        raise InstallError(
-            f"{dep.filename}: sha256 {got} does not match the manifest's {dep.sha256}; refusing it"
-        )
-    os.replace(part, path)
-    emit(f"{dep.filename}: sha256 verified")
-    return path
+    failures = []
+    for url in (dep.url, *dep.mirrors):
+        if not url.lower().startswith("https://"):
+            failures.append(f"refusing a non-HTTPS URL {url}")
+            continue
+        emit(f"downloading {url}")
+        try:
+            _download(url, part, opener, sleep)
+        except InstallError as exc:
+            part.unlink(missing_ok=True)
+            failures.append(str(exc))
+            continue
+        got = sha256_file(part)
+        if got != dep.sha256:
+            part.unlink(missing_ok=True)
+            failures.append(f"{url} served a file with sha256 {got}, not eSim's {dep.sha256}")
+            continue
+        os.replace(part, path)
+        emit(f"{dep.filename}: sha256 verified")
+        return path
+    raise InstallError(
+        f"could not download {dep.filename} ({dep.name} {dep.version}): "
+        + "; ".join(failures)
+        + f". Try again later, or put the file in {cache} (it is used if its sha256 matches)."
+    )
 
 
 def seven_zip(host: Host) -> str:

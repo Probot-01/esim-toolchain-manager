@@ -263,7 +263,7 @@ def test_fetch_verifies_sha256_refuses_a_mismatch_and_non_https(tmp_path):
         _dep(data), tmp_path, print, lambda url, timeout: FakeResponse(data)
     )
     assert good.read_bytes() == data
-    with pytest.raises(windows_install.InstallError, match="does not match"):
+    with pytest.raises(windows_install.InstallError, match="not eSim's"):
         windows_install.fetch(
             _dep(data, sha="0" * 64), tmp_path / "b", print, lambda url, timeout: FakeResponse(data)
         )
@@ -446,3 +446,94 @@ def test_doctor_advice_on_windows_is_never_apt(tmp_path):
     text = out.getvalue()
     assert "Next steps:" in text and "apt" not in text and "install-nghdl.sh" not in text
     assert "HDL-toolchain (MSYS2) component" in text and "esimtm install --profile full" in text
+
+
+# ------------------------------------------------------------------ downloads (CI: KiCad 403)
+class Http:
+    """A fake opener: one scripted answer per call (bytes, an HTTP status, or a redirect)."""
+
+    def __init__(self, *answers):
+        self.answers, self.requests = list(answers), []
+
+    def __call__(self, req, timeout=None):
+        import urllib.error
+
+        self.requests.append(req)
+        a = self.answers.pop(0)
+        if isinstance(a, int):
+            raise urllib.error.HTTPError(
+                req.full_url,
+                a,
+                {403: "Forbidden", 404: "Not Found"}.get(a, "Server Error"),
+                {},
+                None,
+            )
+        return FakeResponse(a)
+
+
+def _kicad(data, mirrors=("https://s3.example.org/k.exe",)):
+    sha = hashlib.sha256(data).hexdigest()
+    return windows_install.Dep(
+        "kicad_installer",
+        "9.0.3",
+        "https://downloads.example.org/k.exe",
+        "k.exe",
+        sha,
+        tuple(mirrors),
+    )
+
+
+def test_downloads_send_an_honest_user_agent():
+    # downloads.kicad.org answers 403 to Python's default "Python-urllib/3.x"
+    http = Http(b"x")
+    windows_install._download("https://a.example/x", Path("/dev/null"), http, lambda s: None)
+    ua = http.requests[0].get_header("User-agent")
+    assert ua.startswith("esimtm/") and windows_install.REPO in ua
+
+
+def test_a_403_falls_back_to_a_mirror_whose_sha_matches(tmp_path):
+    data = b"kicad"
+    http = Http(403, data)
+    got = windows_install.fetch(_kicad(data), tmp_path, print, http, lambda s: None)
+    assert got.read_bytes() == data
+    assert [r.full_url for r in http.requests] == [
+        "https://downloads.example.org/k.exe",
+        "https://s3.example.org/k.exe",
+    ]
+
+
+def test_a_mirror_with_another_file_is_never_accepted(tmp_path):
+    with pytest.raises(windows_install.InstallError, match="not eSim's"):
+        windows_install.fetch(
+            _kicad(b"kicad"), tmp_path, print, Http(403, b"other"), lambda s: None
+        )
+    assert not list(tmp_path.glob("k.exe*"))
+
+
+def test_404_everywhere_is_a_clean_message_not_a_traceback(tmp_path):
+    with pytest.raises(windows_install.InstallError) as exc:
+        windows_install.fetch(_kicad(b"kicad"), tmp_path, print, Http(404, 404), lambda s: None)
+    msg = str(exc.value)
+    assert "HTTP 404 Not Found from https://downloads.example.org/k.exe" in msg
+    assert "put the file in" in msg  # what the user can do
+
+
+def test_5xx_is_retried_with_backoff_then_succeeds(tmp_path):
+    data, slept = b"kicad", []
+    got = windows_install.fetch(
+        _kicad(data, ()), tmp_path, print, Http(503, 502, data), slept.append
+    )
+    assert got.read_bytes() == data and slept == [1, 2]
+
+
+def test_a_redirect_is_followed_by_the_opener(tmp_path):
+    # urllib's opener follows the 302 to the mirror itself; the answer is what counts
+    data = b"kicad"
+    http = Http(data)
+    assert windows_install.fetch(_kicad(data, ()), tmp_path, print, http, lambda s: None).is_file()
+
+
+def test_the_kicad_mirrors_are_https_and_cited_in_the_manifest():
+    dep = windows_install.load()["_deps"]["kicad_installer"]
+    assert dep.mirrors and all(m.startswith("https://") for m in dep.mirrors)
+    assert all("9.0.3" in m for m in dep.mirrors)
