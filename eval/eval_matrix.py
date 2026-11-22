@@ -162,9 +162,10 @@ def flow_agreement(runs: int) -> dict:
     it flags any tool the flow needs (manifest [flows]); compared with the oracle's verdict
     for that flow, over every case and run."""
     sys.path.insert(0, str(REPO / "src"))
+    from esimtm.flows import flow_tools
     from esimtm.manifest import load_manifest
 
-    needs = load_manifest().flows
+    needs = {f: flow_tools(e) for f, e in load_manifest().flows.items()}
     raw_truth = json.loads((HERE / "oracle_truth.json").read_text())["truth"]
     out = {}
     for name in CHECKER_LABELS:
@@ -177,8 +178,13 @@ def flow_agreement(runs: int) -> dict:
                     continue
                 r = json.loads(path.read_text())[name]
                 flagged = set() if r["error"] else set(r["flagged"])
+                own = None if r["error"] else r.get("flows_blocked")
                 for flow in ORACLE_FLOWS:
-                    predicted = bool(flagged & set(needs[flow]))
+                    # esimtm reports flows itself (C4); the baselines report tools only,
+                    # so for them a flow is predicted broken when a tool it needs is flagged
+                    predicted = (
+                        (flow in own) if own is not None else bool(flagged & set(needs[flow]))
+                    )
                     actual = raw_truth[case][flow] != "pass"
                     key = ("tp" if actual else "fp") if predicted else ("fn" if actual else "tn")
                     tally[key] += 1

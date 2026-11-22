@@ -488,3 +488,27 @@ def test_a_downloaded_tree_without_launcher_is_found_through_src_home(tmp_path):
     code, out = m.cli("config", "apply", "--yes")
     assert code == 0, out
     assert "eSim_HOME = /home/esim/eSim" in m.esim().decode()
+
+
+@pytest.mark.with_checks
+def test_install_writes_the_esim_config_itself_with_a_snapshot(tmp_path):
+    # the same changes as `config apply`, shown in the plan first, no separate step
+    from check_fakes import CheckRunner
+
+    fs, run = world("full-24.04")
+    del fs.files[ESIM_CFG]
+    m = Machine(fs, CheckRunner(run), tmp_path, tty=True, clock=lambda: 0.0)
+    code, out = m.cli("plan", "--profile", "full")
+    assert "Then write ~/.esim/config.ini" in out and "eSim_HOME = /home/esim/eSim" in out
+    code, out = m.cli("install", "--profile", "full", "--yes")
+    assert "Wrote ~/.esim/config.ini (snapshot" in out, out
+    written = m.esim().decode()
+    assert "eSim_HOME = /home/esim/eSim" in written
+    assert "MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json" in written
+    assert len(list(m.snapshots.iterdir())) == 1  # rollback-able like config apply
+    code, doc = m.json("status")
+    assert doc["config_problems"] == []
+    assert "install wrote ~/.esim/config.ini" in m.cli("log", "--tail", "5")[1]
+    # and a second install has nothing left to write
+    code, out = m.cli("install", "--profile", "full", "--yes")
+    assert "Wrote ~/.esim/config.ini" not in out and "Nothing to install." in out

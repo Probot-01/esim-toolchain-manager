@@ -53,7 +53,9 @@ def esimtm_run(deep: bool, ablation=contextlib.nullcontext, doctor: bool = False
         # eval/mutations.py counts it for the flows that read the file (nghdl, ngveri).
         if snap.config_problems:
             flagged[CONFIG_FLAG] = " | ".join(f.message for f in snap.config_problems)
-        return flagged
+        # esimtm's own per-flow verdict (plan C4), scored per flow by eval_matrix.py
+        blocked = [f.name for f in cli._flows(snap) if not f.ready]
+        return flagged, blocked
 
     return run
 
@@ -80,11 +82,14 @@ def main() -> int:
     out = {}
     for name, fn in CHECKERS.items():
         start = time.monotonic()
+        blocked = None
         try:
             flagged, error = fn(manifest, release), None
+            if isinstance(flagged, tuple):  # esimtm: (flags, the flows it calls not ready)
+                flagged, blocked = flagged
         except Exception as exc:  # a crash is recorded, never counted as a detection
             flagged, error = {}, f"{type(exc).__name__}: {exc}\n{traceback.format_exc()[-600:]}"
-        out[name] = {"flagged": flagged, "error": error,
+        out[name] = {"flagged": flagged, "error": error, "flows_blocked": blocked,
                      "seconds": round(time.monotonic() - start, 2)}  # fmt: skip
     print(json.dumps(out, sort_keys=True))
     return 0

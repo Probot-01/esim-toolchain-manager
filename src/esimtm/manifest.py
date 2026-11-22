@@ -288,7 +288,7 @@ def _tool_lists(
     for name, members in raw.items():
         if not isinstance(members, list) or not members:
             raise ManifestError(f"{table}.{name} must be a non-empty list of tools")
-        unknown = [m for m in members if m not in tools]
+        unknown = [m for m in members if not isinstance(m, str) or m.partition(":")[0] not in tools]
         if unknown:
             raise ManifestError(f"{table}.{name} names unknown tool(s) {unknown}")
         out[name] = tuple(members)

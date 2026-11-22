@@ -1,4 +1,8 @@
-"""flows: per-flow readiness from tool states (plan C4), and the manifest's [flows] table."""
+"""flows: per-flow readiness from tool states and components (plan C4), and [flows].
+
+Each expectation below is the oracle's verdict for that fault (eval/oracle_truth.json),
+except the Verilog Verifier, which the oracle does not run.
+"""
 
 import io
 import json
@@ -21,12 +25,17 @@ def ready(machine, tmp_path):
         fs, run, host_for("full-24.04", tmp_path).env, host_for("full-24.04", tmp_path).platform
     )
     snap = cli.take_snapshot(M, h, with_doctor=False)
-    return {f.name: f for f in flows.readiness(M.flows, snap.states)}
+    return {f.name: f for f in cli._flows(snap)}  # as status computes it
 
 
 def test_manifest_flows_cover_the_oracle_flows():
     assert ORACLE_FLOWS <= set(M.flows) and set(M.flows) - ORACLE_FLOWS == {"verifier"}
-    assert M.flows["nghdl"] == ("ngspice-nghdl", "ghdl", "make", "gcc")
+    assert M.flows["nghdl"] == ("ngspice-nghdl:binary", "ngspice-nghdl:ghdl.cm", "ghdl",
+                                "make", "gcc")  # fmt: skip
+    assert "ngspice-nghdl" not in flows.flow_tools(M.flows["ngveri"])  # NgVeri runs no ngspice
+    for entries in M.flows.values():
+        for tool, component in map(flows.split, entries):
+            assert component is None or component in flows.COMPONENTS[tool]
 
 
 def test_healthy_machine_every_flow_ready(tmp_path):
@@ -38,9 +47,12 @@ def test_healthy_machine_every_flow_ready(tmp_path):
     ("fault", "not_ready"),
     [
         ("F3", {"nghdl"}),  # mcode GHDL breaks only NGHDL (the oracle agrees)
-        ("F13", {"gui"}),
+        ("F13", {"gui"}),  # QtSvg missing: the GUI, not NgVeri's pip packages
         ("F15", {"nghdl", "ngveri"}),  # make removed (the oracle: nghdl, ngveri)
-        ("F5", {"dcosim", "verifier"}),
+        ("F5", {"dcosim"}),  # no libvvp: d_cosim only; the Verifier needs iverilog and vvp
+        ("F1", {"simulation", "nghdl", "dcosim"}),  # ngspice gone; NgVeri never runs it
+        ("F11", {"dcosim"}),  # truncated ivlng: d_cosim only
+        ("F12", {"nghdl"}),  # ghdl.cm deleted: NGHDL only
     ],
 )
 def test_faults_block_the_right_flows(tmp_path, fault, not_ready):
@@ -48,11 +60,30 @@ def test_faults_block_the_right_flows(tmp_path, fault, not_ready):
     assert {n for n, f in got.items() if not f.ready} == not_ready
 
 
-def test_reason_names_the_blocking_tools(tmp_path):
+def test_reason_names_the_blocking_tool_and_component(tmp_path):
+    # F8: apt's ngspice runs instead of eSim's build. A plain simulation still works
+    # (the oracle agrees); NGHDL and d_cosim need the code models apt's lacks.
     got = ready(machines.f8, tmp_path)
-    assert not got["simulation"].ready
-    assert got["simulation"].reason == "ngspice-nghdl is WRONG_VARIANT"
-    assert got["simulation"].blocked_by == ("ngspice-nghdl",)
+    assert got["simulation"].ready
+    assert got["nghdl"].blocked_by == ("ngspice-nghdl",)
+    assert got["nghdl"].reason.startswith("ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng)")
+    assert not got["dcosim"].ready and not got["ngveri"].ready  # ngveri: the config
+
+
+def test_a_venv_missing_hdlparse_blocks_only_ngveri(tmp_path):
+    # held-out HO5 (recorded): NgVeri imports hdlparse (ModelGeneration.py:51); the GUI does not
+    got = ready(lambda: world("full-24.04", "full-24.04+HO5"), tmp_path)
+    assert {n for n, f in got.items() if not f.ready} == {"ngveri"}
+    assert "python-pyqt6 is BROKEN (pip)" in got["ngveri"].reason
+
+
+def test_a_problem_that_cannot_be_placed_blocks_every_flow_of_the_tool():
+    from esimtm.classifier import Evidence, State, ToolState
+
+    state = ToolState("ngspice-nghdl", State.MISSING, "gone", Evidence())
+    assert flows.bad_components("ngspice-nghdl", state) is None
+    broken = ToolState("ghdl", State.BROKEN, "x", Evidence())
+    assert flows.bad_components("ghdl", broken) is None
 
 
 def test_status_text_and_json_show_flows(tmp_path):

@@ -172,10 +172,11 @@ def verdict(result: dict, noise: dict, broken: list[str], needs: dict, token: st
 
 def score() -> None:
     sys.path.insert(0, str(REPO / "src"))
+    from esimtm.flows import flow_tools
     from esimtm.manifest import load_manifest
 
-    needs = {f: (*tools, CONFIG_FLAG) if f in CONFIG_FLOWS else tools
-             for f, tools in load_manifest().flows.items()}  # fmt: skip
+    needs = {f: (*flow_tools(e), CONFIG_FLAG) if f in CONFIG_FLOWS else flow_tools(e)
+             for f, e in load_manifest().flows.items()}  # fmt: skip
     h0 = json.loads((RAW / "H0.run1.json").read_text())
     rows, tally = [], {label: {} for label, _, _ in ROWS}
     scored = breaking = 0

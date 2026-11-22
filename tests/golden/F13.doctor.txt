@@ -24,7 +24,7 @@ Flows (can you run it in eSim?):
   NgVeri (Verilator) models        ready
   NGHDL (GHDL) VHDL co-simulation  ready
   KiCad schematic to netlist       ready
-  eSim GUI                         NOT READY: python-pyqt6 is BROKEN
+  eSim GUI                         NOT READY: python-pyqt6 is BROKEN (qt)
 
 eSim's own doctor (src/maker/ToolchainCheck.py):
   13 checks, 0 failed.

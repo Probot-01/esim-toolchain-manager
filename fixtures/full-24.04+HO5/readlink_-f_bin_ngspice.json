@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/bin/ngspice"
+  ],
+  "rc": 0,
+  "stdout": "/home/esim/nghdl-simulator/install_dir/bin/ngspice\n",
+  "stderr": ""
+}

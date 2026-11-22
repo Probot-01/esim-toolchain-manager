@@ -166,6 +166,15 @@ VARIANTS: dict[str, dict] = {
         "shell": [],
         "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro"],
     },
+    # held-out fault HO5: hdlparse removed from the eSim venv (final audit, for the
+    # venv pip-import check). Only --extras is captured for it.
+    "full-24.04+HO5": {
+        "image": "full-24.04",
+        "setup": "bash /oracle/eval/faults/heldout/HO5.sh",
+        "commands": [],
+        "shell": [],
+        "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro"],
+    },
     # check-updates (Phase 9): KiCad's 10.0 PPA added next to the 9.0 one, so apt's
     # candidate is past the tested maximum (eval F7's KiCad 10). Needs network.
     # Captured with --policies only.
@@ -202,7 +211,8 @@ VERSION_ARGS = {
     "gcc": ["--version"],
 }
 VENV_PYTHON = f"{HOME}/.esim/env/bin/python3"
-IMPORT_CHECKS = ["PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci"]
+# the manifest import_checks, then its pip_import_checks
+IMPORT_CHECKS = ["PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci", "hdlparse"]
 SMOKE_DIR = "/tmp/esimtm-ghdl-smoke"
 SMOKE_VHDL = "entity t is end t;\\narchitecture a of t is begin end a;\\n"
 

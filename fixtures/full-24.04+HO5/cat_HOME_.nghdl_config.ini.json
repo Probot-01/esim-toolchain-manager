@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cat",
+    "/home/esim/.nghdl/config.ini"
+  ],
+  "rc": 0,
+  "stdout": "[NGHDL]\nNGHDL_HOME = /home/esim/nghdl-simulator\nDIGITAL_MODEL = %(NGHDL_HOME)s/src/xspice/icm\nRELEASE = %(NGHDL_HOME)s/release\n[SRC]\nSRC_HOME = /home/esim/eSim/nghdl\nLICENSE = %(SRC_HOME)s/LICENSE\n\n[COSIM]\nIVERILOG = /home/esim/nghdl-simulator/iverilog/bin/iverilog\nVVP = /home/esim/nghdl-simulator/iverilog/bin/vvp\nIVERILOG_LIB = /home/esim/nghdl-simulator/iverilog/lib\n",
+  "stderr": ""
+}

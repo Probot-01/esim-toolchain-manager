@@ -71,10 +71,10 @@ fi
 doctor_rc=null
 ngveri_tree_rc=null
 if [ -n "${ESIM_DOCTOR:-}" ]; then
-    # a downloaded tree has no ~/.esim/config.ini (the eSim installer writes it); status
-    # reports NgVeri blocked by it, and config apply writes it as install-eSim.sh does
-    echo "=== config apply"
-    python3 -m esimtm config apply --yes; echo "config apply exit $?"
+    # a downloaded tree has no ~/.esim/config.ini (the eSim installer writes it);
+    # esimtm install writes it as install-eSim.sh does: no separate step
+    echo "=== ~/.esim/config.ini after install"
+    grep -E "^eSim_HOME" "$HOME/.esim/config.ini" || echo "MISSING ~/.esim/config.ini eSim_HOME"
     echo "=== eSim doctor"
     (cd "$HOME/eSim/src/frontEnd" && "$HOME/.esim/env/bin/python3" Application.py --doctor); doctor_rc=$?
     echo "=== NgVeri pipeline on ~/eSim (eval/oracle_ngveri.py, direct)"

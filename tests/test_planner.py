@@ -245,3 +245,18 @@ def test_apt_package_sets_cover_every_apt_list_the_planner_sizes():
     assert ("make",) in sets and ("ghdl-llvm",) in sets and ("ghdl-gcc",) in sets
     assert any("python3-pyqt6.qtsvg" in s and "python3-full" not in s for s in sets)
     assert len(sets) == len(set(sets))
+
+
+def test_a_venv_missing_hdlparse_is_broken_and_repaired_with_its_pip_pin(tmp_path):
+    # held-out fault HO5, recorded: hdlparse uninstalled from the eSim venv. NgVeri imports
+    # it at module level (src/maker/ModelGeneration.py:51); install-eSim.sh pip-installs it.
+    fs, run = world("full-24.04", "full-24.04+HO5")
+    host = cli.Host(fs, run, ENV, platform_of("full-24.04"))
+    snap = cli.take_snapshot(M, host, with_doctor=False)
+    py = snap.states["python-pyqt6"]
+    assert py.state is State.BROKEN and "hdlparse" in py.reason
+    plan = plan_for(fs, run, tmp_path, "full", "full-24.04")
+    (action,) = plan.actions
+    pin = M.tools["python-pyqt6"].get("pip_module_pins")["hdlparse"]
+    assert action.tools == ("python-pyqt6",) and action.pip == (pin,)
+    assert action.packages == ()  # PyQt6 itself imports fine: no apt reinstall

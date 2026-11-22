@@ -63,14 +63,23 @@ full = ["kicad", "ngspice-nghdl", "ghdl", "verilator", "iverilog", "make", "gcc"
 # eSim flows and the tools each needs: the flow tags of eSim's doctor
 # (TC:41-57, each Check's `flows`), plus KiCad (KicadNetlister.py:285) and the GUI
 # (IE:869-884). `esimtm status` reports each flow as ready or not (plan C4).
+# An entry is a tool (any problem blocks the flow) or tool:component (only a problem
+# in that component does; esimtm/flows.py lists the components). Final audit: per
+# component, so that e.g. a damaged ivlng blocks d_cosim and not plain simulation.
 [flows]
-simulation = ["ngspice-nghdl"]                                   # TC:166
-verifier = ["iverilog"]                                          # TC:219, TC:230
-dcosim = ["ngspice-nghdl", "iverilog"]                           # TC:166, TC:194, TC:242
-ngveri = ["ngspice-nghdl", "verilator", "make", "gcc"]           # TC:166, TC:261, TC:271, TC:280
-nghdl = ["ngspice-nghdl", "ghdl", "make", "gcc"]                 # TC:166, TC:204, TC:307, TC:271, TC:280
+simulation = ["ngspice-nghdl:binary"]                            # TC:166
+verifier = ["iverilog:binary"]                                   # TC:219, TC:230
+dcosim = ["ngspice-nghdl:binary", "ngspice-nghdl:ivlng",
+          "iverilog:binary", "iverilog:libvvp"]                  # TC:166, TC:192, TC:194, TC:242, CC:316-338
+# NgVeri never runs ngspice: it runs verilator, then make and make install in
+# <RELEASE>/src/xspice/icm (src/maker/ModelGeneration.py:2066-2240); that RELEASE
+# tree is checked through ~/.nghdl/config.ini (esimtm.config). It imports hdlparse
+# in eSim's venv (ModelGeneration.py:51).
+ngveri = ["verilator", "make", "gcc", "python-pyqt6:pip"]        # TC:261, TC:271, TC:280
+nghdl = ["ngspice-nghdl:binary", "ngspice-nghdl:ghdl.cm",
+         "ghdl", "make", "gcc"]                                  # TC:166, TC:204, TC:307, TC:271, TC:280
 kicad = ["kicad"]                                                # src/kicadtoNgspice/KicadNetlister.py:285
-gui = ["python-pyqt6"]                                           # IE:869-884
+gui = ["python-pyqt6:qt"]                                        # IE:869-884
 
 # --------------------------------------------------------------------------
 [tools.ngspice-nghdl]
@@ -315,6 +324,12 @@ pip_pins = ["watchdog>=3.0",
             "https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf",
             "sandpiper-saas>=1.1.0,<2",
             "volare>=0.20.6,<0.21"]                     # IE:88-93 (each optional, failure only warns IE:862-866)
+# The pip packages eSim imports, checked in the venv (final audit; docs/check-changes.md).
+# hdlparse is imported at module level by src/maker/ModelGeneration.py:51, so NgVeri
+# cannot load without it (held-out fault HO5). watchdog is optional (try/except,
+# src/maker/DesignBus.py:45-58); sandpiper-saas and volare are run as commands, not imported.
+pip_import_checks = ["hdlparse"]
+pip_module_pins = { hdlparse = "https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf" }  # IE:87-90
 install_backend = "apt"                                 # IE:830-867 (apt + venv + pip pins), IE:869-884 (Qt)
 depends_on = []
 verify_checks = ["python"]                                     # use-emulating checks that exercise it (src/esimtm/verify)

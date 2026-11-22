@@ -120,7 +120,9 @@ FLOWS_BY_CODE = {
     ("nghdl", "MISSING"): NGHDL_FLOWS,
     ("nghdl", "UNPARSEABLE"): NGHDL_FLOWS,
     ("nghdl", "NGHDL_HOME_MISSING"): NGHDL_FLOWS,
-    ("nghdl", "NGHDL_HOME_STALE"): NGHDL_FLOWS,
+    # NGHDL_HOME set but holding no ngspice binary: NGHDL runs that ngspice; NgVeri only
+    # builds in RELEASE (ModelGeneration.py:2203-2240), checked as PATH_MISSING below
+    ("nghdl", "NGHDL_HOME_STALE"): ("nghdl",),
     ("nghdl", "INTERPOLATION"): NGHDL_FLOWS,
     ("nghdl", "KEY_MISSING"): NGHDL_FLOWS,
     ("nghdl", "PATH_MISSING"): NGHDL_FLOWS,
@@ -528,6 +530,48 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
     return out
 
 
+def _esim_changes(esim: ConfigFile, tree: str | None) -> list[Change]:
+    """What install-eSim.sh writes in ~/.esim/config.ini (IE:760-766), when the file or
+    its eSim_HOME is missing and the eSim tree is known."""
+    if not tree or esim.parse_error or esim.raw("eSim", "eSim_HOME") is not None:
+        return []
+    out = [Change("esim", "eSim", "eSim_HOME", None, tree, "eSim_HOME is not set; NgVeri needs it")]
+    for key, value in ESIM_WRITTEN.items():
+        if esim.raw("eSim", key) is None:
+            out.append(Change("esim", "eSim", key, None, value, "install-eSim.sh writes it"))
+    return out
+
+
+def esim_config_changes(
+    fs, home: str, snap: Snapshot, tree_hint: str | None = None
+) -> list[Change]:
+    """The ~/.esim/config.ini part of ``config apply``, for ``install``: the same changes,
+    with ``--esim-home`` as a last way to know the tree."""
+    files = read_configs(fs, home)
+    tree = esim_tree(fs, snap, files["nghdl"]) or (tree_hint if _tree_ok(fs, tree_hint) else None)
+    return _esim_changes(files["esim"], tree)
+
+
+def write_changes(fs, env: Mapping[str, str], changes: Sequence[Change], label: str):
+    """Snapshot both files, then write ``changes`` atomically, as ``config apply`` does.
+    Returns the snapshot; on a failed write the snapshot is restored and OSError raised."""
+    home = env.get("HOME") or "/root"
+    files = read_configs(fs, home)
+    saved = save_snapshot(fs, files, snapshots_dir(env), label)
+    try:
+        by_file: dict[str, list[Change]] = {}
+        for c in changes:
+            by_file.setdefault(c.file, []).append(c)
+        for name, items in by_file.items():
+            real = Path(fs.real_path(files[name].path))
+            real.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_bytes(real, render_file(files[name], items))
+    except OSError:
+        restore(fs, saved)
+        raise
+    return saved
+
+
 def esim_tree(fs, snap: Snapshot, nghdl: ConfigFile | None = None) -> str | None:
     """The eSim tree to write as [eSim] eSim_HOME: the one eSim's launcher runs, the
     one the locator found, or the tree eSim's nghdl installer recorded as its
@@ -616,17 +660,8 @@ def plan_changes(
             changes.append(Change(name, section, key, old, value, "asked for with --set"))
         chosen.add((section, key))
 
-    esim = files["esim"]
-    tree = esim_tree(fs, snap, files["nghdl"])
-    if tree and not esim.parse_error and esim.raw("eSim", "eSim_HOME") is None:
-        # what install-eSim.sh writes (IE:760-766), when the file or the key is missing
-        if ("eSim", "eSim_HOME") not in chosen:
-            changes.append(Change("esim", "eSim", "eSim_HOME", None, tree,
-                                  "eSim_HOME is not set; NgVeri needs it"))  # fmt: skip
-        for key, value in ESIM_WRITTEN.items():
-            if esim.raw("eSim", key) is None:
-                changes.append(Change("esim", "eSim", key, None, value,
-                                      "install-eSim.sh writes it"))  # fmt: skip
+    if ("eSim", "eSim_HOME") not in chosen:
+        changes += _esim_changes(files["esim"], esim_tree(fs, snap, files["nghdl"]))
 
     nghdl = files["nghdl"]
     if nghdl.parse_error:

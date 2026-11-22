@@ -43,4 +43,5 @@ verilator   verilator      pass       0.0s  verilated and built the counter arch
                                             NgVeri does
 icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
 kicad       kicad          pass       0.0s  exported a kicadxml netlist with R1
-python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
+                                            hdlparse

@@ -72,17 +72,17 @@
     },
     {
       "blocked_by": [
-        "ngspice-nghdl"
+        "python-pyqt6"
       ],
       "flow": "ngveri",
       "label": "NgVeri (Verilator) models",
       "ready": false,
-      "reason": "ngspice-nghdl is MISSING; config: ~/.esim/config.ini does not exist; config: ~/.nghdl/config.ini does not exist",
+      "reason": "python-pyqt6 is MISSING; config: ~/.esim/config.ini does not exist; config: ~/.nghdl/config.ini does not exist",
       "tools": [
-        "ngspice-nghdl",
         "verilator",
         "make",
-        "gcc"
+        "gcc",
+        "python-pyqt6"
       ]
     },
     {

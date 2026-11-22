@@ -3,6 +3,7 @@
   "exit_code": 0,
   "plan": {
     "actions": [],
+    "config_writes": [],
     "held": [],
     "needs_network": false,
     "needs_sudo": false,

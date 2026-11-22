@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "dpkg",
+    "-S",
+    "/usr/bin/kicad-cli"
+  ],
+  "rc": 0,
+  "stdout": "kicad: /usr/bin/kicad-cli\n",
+  "stderr": ""
+}

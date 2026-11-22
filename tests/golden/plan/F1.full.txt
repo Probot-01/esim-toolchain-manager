@@ -1,0 +1,8 @@
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo and network:
+  1. install ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     why: ngspice-nghdl not found (looked at:
+          /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install

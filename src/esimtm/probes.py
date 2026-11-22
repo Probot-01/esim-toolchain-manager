@@ -395,7 +395,8 @@ def probe_python(ctx: Context, tool: Tool) -> Observation:
     version = _run_version(ctx, tool, py if cand.exists else None)
     imports: dict[str, Result] = {}
     if cand.exists:
-        for module in tool.get("import_checks", ()):
+        # the GUI's PyQt6 modules, then the pip packages eSim imports (hdlparse: NgVeri)
+        for module in (*tool.get("import_checks", ()), *tool.get("pip_import_checks", ())):
             imports[module] = ctx.runner.run([py, "-c", f"import {module}"], timeout=IMPORT_TIMEOUT)
     return _observation(tool, tried, (), version, {"imports": MappingProxyType(imports)})
 

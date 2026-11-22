@@ -67,7 +67,8 @@ def test_full_24_04_resolves_like_esim():
     py = obs["python-pyqt6"]
     assert py.binary == f"{HOME}/.esim/env/bin/python3"
     assert all(r.ok for r in py.facts["imports"].values())
-    assert set(py.facts["imports"]) == {"PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci"}
+    # the GUI imports, then the pip packages eSim imports (hdlparse: NgVeri, ModelGeneration.py:51)
+    assert set(py.facts["imports"]) == {"PyQt6.QtWidgets", "PyQt6.QtSvg", "PyQt6.Qsci", "hdlparse"}
     assert ("dpkg", "-S", py.binary) not in run.calls  # a venv symlink's owner says nothing
 
 

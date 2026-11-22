@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import shlex
 import sys
 import time
@@ -46,8 +47,10 @@ COMMAND_TIMEOUT = 600.0
 
 
 def build_plan(manifest: Manifest, host: Host, snap: Snapshot, profile: str, esim_home) -> Plan:
+    from dataclasses import replace
+
     release = host.platform.os.version_id if host.platform.os else None
-    return make_plan(
+    plan = make_plan(
         manifest,
         snap.states,
         snap.observations,
@@ -58,6 +61,18 @@ def build_plan(manifest: Manifest, host: Host, snap: Snapshot, profile: str, esi
         host.runner,
         esim_home,
     )
+    writes = esim_writes(host, snap, esim_home)
+    return replace(plan, config_writes=tuple(c.describe() for c in writes)) if writes else plan
+
+
+def esim_writes(host: Host, snap: Snapshot, esim_home) -> list:
+    """The ~/.esim/config.ini changes install makes, the same ones `config apply` would."""
+    from esimtm import config
+
+    home = host.env.get("HOME") or "/root"
+    if host.fs.real_path(posixpath.join(home, config.FILES["esim"])) is None:
+        return []  # a described machine (tests): nothing on disk to write
+    return config.esim_config_changes(host.fs, home, snap, esim_home)
 
 
 def cmd_plan(args: argparse.Namespace, manifest: Manifest, host: Host, snap: Snapshot,
@@ -202,7 +217,7 @@ def cmd_install(
         emit_json({"schema_version": 1, "command": "install", "dry_run": True,
                    "plan": plan_json(plan), "exit_code": EXIT_OK})  # fmt: skip
         return EXIT_OK, None
-    if not plan.actions:
+    if not plan.actions and not plan.config_writes:
         print("\nNothing to install.", file=text)
         code = verdict(before)
         emit_json(_install_doc(plan, None, code, None, before))
@@ -227,6 +242,13 @@ def cmd_install(
         emit_json(_install_doc(plan, runner, EXIT_ROLLED_BACK, failure))
         return EXIT_ROLLED_BACK, None
 
+    if plan.config_writes:  # after the actions: eSim's tree and nghdl config now exist
+        failure = _write_esim_config(host, snapshot(), args.esim_home, text)
+        if failure:
+            print(f"\nesimtm: install failed: {failure}", file=text)
+            emit_json(_install_doc(plan, runner, EXIT_ROLLED_BACK, None))
+            return EXIT_ROLLED_BACK, None
+
     after = snapshot()
     from esimtm.cli import run_deep_checks  # the use-emulating checks, for the profile's tools
 
@@ -236,6 +258,29 @@ def cmd_install(
     if not args.json:
         out.write("\nAfter installing:\n\n" + render_after(after))
     return code, after
+
+
+def _write_esim_config(host: Host, snap: Snapshot, esim_home, text: TextIO) -> str | None:
+    """Write ~/.esim/config.ini like `config apply`; the error, or None."""
+    from esimtm import config
+
+    changes = esim_writes(host, snap, esim_home)
+    if not changes:
+        return None
+    try:
+        saved = config.write_changes(
+            host.fs, host.env, changes, "before install wrote ~/.esim/config.ini"
+        )
+    except OSError as exc:
+        return f"writing ~/.esim/config.ini failed ({exc}); it was restored"
+    print(f"\nWrote ~/.esim/config.ini (snapshot {saved.id};"
+          f" undo: esimtm config rollback {saved.id}):", file=text)  # fmt: skip
+    for c in changes:
+        print(f"  {c.describe()}", file=text)
+    ActionLog(log_dir(host.env)).write({"event": "config", "file": "esim",
+                                        "changes": [c.describe() for c in changes],
+                                        "snapshot": saved.id})  # fmt: skip
+    return None
 
 
 def _install_doc(plan, runner, code, failure, after=None) -> dict[str, Any]:

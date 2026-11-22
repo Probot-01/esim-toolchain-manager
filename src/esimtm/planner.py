@@ -148,6 +148,8 @@ class Plan:
     actions: tuple[Action, ...]  # automatic, in order
     held: tuple[Action, ...]  # manual or approval-needed: never run automatically
     notes: tuple[str, ...] = ()
+    # ~/.esim/config.ini keys install writes after the actions (config.esim_config_changes)
+    config_writes: tuple[str, ...] = ()
 
     @property
     def needs_update(self) -> bool:
@@ -358,7 +360,13 @@ def action_for(ctx: _Ctx, state: ToolState) -> Action | None:
             return _apt_action(ctx, tool, state, kind, apt_packages(tool, ctx.release), venv=venv,
                                pip=pins)  # fmt: skip
         qt = tuple((*pk.get("qt", ()), *pk.get("qscintilla", ())))
-        return _apt_action(ctx, tool, state, kind, qt)
+        obs = ctx.observations.get(tool.name)
+        failed = [m for m, r in (obs.facts.get("imports", {}) if obs else {}).items() if not r.ok]
+        pins_for = tool.get("pip_module_pins", {})
+        pins = tuple(dict.fromkeys(pins_for[m] for m in failed if m in pins_for))
+        if pins and all(m in pins_for for m in failed):  # only eSim's pip packages are missing
+            return _apt_action(ctx, tool, state, kind, (), venv=venv, pip=pins)
+        return _apt_action(ctx, tool, state, kind, qt, venv=venv if pins else None, pip=pins)
 
     pkgs = apt_packages(tool, ctx.release)
     if not pkgs:
@@ -479,7 +487,7 @@ def render_plan(plan: Plan, width: int = 100) -> str:
     title = f"Plan for profile {plan.profile!r}"
     title += f" on Ubuntu {plan.release}" if plan.release else ""
     lines = [title, f"Tools in the profile: {', '.join(plan.required)}", ""]
-    if not plan.actions and not plan.held:
+    if not plan.actions and not plan.held and not plan.config_writes:
         lines.append("Nothing to do: every tool in the profile is OK.")
         return "\n".join(lines) + "\n"
     if plan.actions:
@@ -503,6 +511,10 @@ def render_plan(plan: Plan, width: int = 100) -> str:
             lines += [f"     $ {step}" for step in a.steps()]
     else:
         lines.append("No automatic actions.")
+    if plan.config_writes:
+        lines += ["", "Then write ~/.esim/config.ini as eSim's installer does (snapshot first;"
+                  " NgVeri needs it):"]  # fmt: skip
+        lines += [f"  {w}" for w in plan.config_writes]
     if plan.held:
         lines += ["", "Needs you (esimtm will not do these on its own):"]
         for a in plan.held:
@@ -552,6 +564,7 @@ def plan_json(plan: Plan) -> dict:
         "refresh_package_lists": list(APT_UPDATE) if plan.needs_update else None,
         "actions": [action(a) for a in plan.actions],
         "held": [action(a) for a in plan.held],
+        "config_writes": list(plan.config_writes),
         "needs_sudo": plan.needs_sudo,
         "needs_network": plan.needs_network,
     }

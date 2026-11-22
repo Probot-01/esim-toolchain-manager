@@ -11,6 +11,7 @@ Tools are resolved the way src/maker/CosimConfig.py does:
   ngspice : $ESIM_NGSPICE -> [NGHDL] NGHDL_HOME/install_dir/bin/ngspice -> PATH
   iverilog: $ESIM_IVERILOG -> [COSIM] IVERILOG -> <running eSim>/library/bin/iverilog/bin -> PATH
   libdir  : $ESIM_IVERILOG_LIB -> [COSIM] IVERILOG_LIB -> <iverilog prefix>/lib
+            (the first two only if they are directories, as CosimConfig does)
   vvp dir : [COSIM] VVP -> next to iverilog
   loader  : LD_LIBRARY_PATH = ngspice dir : libdir : vvp dir (the test's LOADER_DIRS)
 Build: `iverilog -g2012 -o dccount dccount.v` (maker/hdl/icarus.run_iverilog).
@@ -100,10 +101,13 @@ def main():
     print(f"STEP resolve ok ngspice={ngspice} iverilog={iverilog}", flush=True)
 
     prefix = os.path.dirname(os.path.dirname(os.path.realpath(iverilog)))
-    libdir = (
-        os.environ.get("ESIM_IVERILOG_LIB")
-        or cfg("COSIM", "IVERILOG_LIB")
-        or os.path.join(prefix, "lib")
+    # CosimConfig.iverilog_libdir() (CC:319-338): an env or config value that is not
+    # a directory is skipped, not used. Before the final audit this took the config
+    # value as written, so a stale IVERILOG_LIB failed here although eSim (and its own
+    # test_dcosim_simulation.py) still ran: see docs/check-changes.md.
+    env_lib, cfg_lib = os.environ.get("ESIM_IVERILOG_LIB"), cfg("COSIM", "IVERILOG_LIB")
+    libdir = next(
+        (d for d in (env_lib, cfg_lib) if d and os.path.isdir(d)), os.path.join(prefix, "lib")
     )
     vvp = cfg("COSIM", "VVP") or os.path.join(os.path.dirname(iverilog), "vvp")
     real_ng = os.path.realpath(ngspice)

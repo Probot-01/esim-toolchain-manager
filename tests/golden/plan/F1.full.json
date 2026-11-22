@@ -1,0 +1,53 @@
+{
+  "command": "plan",
+  "exit_code": 0,
+  "plan": {
+    "actions": [
+      {
+        "after": [],
+        "automatic": true,
+        "backend": "delegate",
+        "commands": [
+          [
+            "./install-nghdl.sh",
+            "--install"
+          ]
+        ],
+        "config_edit": null,
+        "cwd": "/home/esim/eSim/nghdl",
+        "download": "unknown (eSim builds ngspice and Icarus from source)",
+        "fallback": [],
+        "kind": "install",
+        "needs_network": true,
+        "needs_sudo": true,
+        "packages": [],
+        "pip": [],
+        "ppa": null,
+        "purge": [],
+        "reason": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))",
+        "tools": [
+          "ngspice-nghdl"
+        ],
+        "venv": null
+      }
+    ],
+    "config_writes": [],
+    "held": [],
+    "needs_network": true,
+    "needs_sudo": true,
+    "profile": "full",
+    "refresh_package_lists": null,
+    "release": "24.04",
+    "required": [
+      "kicad",
+      "ngspice-nghdl",
+      "ghdl",
+      "verilator",
+      "iverilog",
+      "make",
+      "gcc",
+      "python-pyqt6"
+    ]
+  },
+  "schema_version": 1
+}

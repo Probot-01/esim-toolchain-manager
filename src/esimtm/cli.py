@@ -306,7 +306,9 @@ def _flows(snap: Snapshot) -> list:
     for f in snap.config_problems:
         for flow in FLOWS_BY_CODE[(f.file, f.code)]:
             blocked.setdefault(flow, []).append(_short_problem(f.message))
-    return flows_mod.readiness(snap.manifest.flows, snap.states, blocked)
+    return flows_mod.readiness(
+        snap.manifest.flows, snap.states, blocked, snap.observations, snap.checks
+    )
 
 
 def _flows_section(snap: Snapshot) -> list[str]:
@@ -523,6 +525,11 @@ def _cmd_log(args: argparse.Namespace, host: Host, out: TextIO) -> int:
                 detail = "started"
             kind = r.get("kind", "?")
             print(f"{r.get('ts', '?')}  step {r.get('n', '?')}  {kind} {tools}: {detail}", file=out)
+            continue
+        if r.get("event") == "config":  # install wrote ~/.esim/config.ini
+            what = "; ".join(r.get("changes", []))
+            print(f"{r.get('ts', '?')}  install wrote ~/.esim/config.ini: {what}"
+                  f"  snapshot {r.get('snapshot', '?')}", file=out)  # fmt: skip
             continue
         bad = [f"{t}={s}" for t, s in r.get("tools", {}).items() if s not in ("OK", "TOO_NEW")]
         detail = "all OK" if not bad else "problems: " + ", ".join(bad)

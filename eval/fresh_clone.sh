@@ -36,7 +36,6 @@ quiet make test
 shown esimtm status
 shown esimtm plan --profile analog --esim-home ~/eSim
 quiet esimtm install --profile analog --yes --esim-home ~/eSim
-shown esimtm config apply --yes
 shown esimtm status --deep
 shown esimtm log --tail 3
 '

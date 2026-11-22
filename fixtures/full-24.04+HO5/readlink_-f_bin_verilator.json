@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "readlink",
+    "-f",
+    "/bin/verilator"
+  ],
+  "rc": 0,
+  "stdout": "/usr/bin/verilator\n",
+  "stderr": ""
+}

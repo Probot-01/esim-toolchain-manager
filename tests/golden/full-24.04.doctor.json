@@ -175,10 +175,10 @@
       "ready": true,
       "reason": "all its tools are OK",
       "tools": [
-        "ngspice-nghdl",
         "verilator",
         "make",
-        "gcc"
+        "gcc",
+        "python-pyqt6"
       ]
     },
     {

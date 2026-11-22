@@ -116,6 +116,21 @@ def f11():
     return fs, run
 
 
+def f1():
+    """eval F1: eSim's ngspice binary and the /usr/bin/ngspice link to it removed."""
+    fs, run = world("full-24.04")
+    del fs.files[f"{NGHDL}/install_dir/bin/ngspice"]
+    fs.links.pop("/usr/bin/ngspice", None)
+    return fs, run
+
+
+def f12():
+    """eval F12: the ghdl.cm code model deleted."""
+    fs, run = world("full-24.04")
+    del fs.files[f"{NGHDL}/install_dir/lib/ngspice/ghdl.cm"]
+    return fs, run
+
+
 def f13():
     return world("full-24.04", "full-24.04+F13")
 
@@ -142,6 +157,7 @@ def with_esim_tree(fs):
 
 
 FAULTS = {
+    "F1": f1,
     "F2": f2,
     "F3": f3,
     "F4": f4,
@@ -149,6 +165,7 @@ FAULTS = {
     "F6": f6,
     "F8": f8,
     "F11": f11,
+    "F12": f12,
     "F13": f13,
     "F15": f15,
     "kicad10": kicad10,

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/usr/bin/kicad-cli",
+    "version"
+  ],
+  "rc": 0,
+  "stdout": "9.0.9\n",
+  "stderr": ""
+}
