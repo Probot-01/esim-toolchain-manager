@@ -484,7 +484,9 @@ the median of 5 runs was 0.83 s for `status` and 1.63 s for
 
 ```sh
 make test          # unit tests (no Docker, no network)
-make lint          # ruff
+make lint          # ruff, the same command as CI
+make ci            # the ubuntu CI job: pytest -q, then ruff
+make ci-clean      # the same job in clean python:3.11 and 3.12 containers (Docker)
 make cov           # branch coverage, htmlcov/
 ```
 

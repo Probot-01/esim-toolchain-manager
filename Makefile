@@ -29,7 +29,18 @@ gate7:
 video-demo:
 	bash eval/video_demo.sh
 
+# The same command as the ubuntu job in .github/workflows/ci.yml.
 lint:
 	.venv/bin/ruff check src tests tools eval
 
-.PHONY: venv test cov test-docker gate3 gate7 demo video-demo lint
+# The ubuntu CI job's two steps, as ci.yml runs them. Run before every push.
+ci:
+	.venv/bin/python -m pytest -q
+	.venv/bin/ruff check src tests tools eval
+
+# The ubuntu CI job in clean python:3.11 and 3.12 containers, on the files git
+# would commit (tracked and new, not ignored): catches what only this machine has.
+ci-clean:
+	bash tools/ci_clean.sh
+
+.PHONY: venv test cov test-docker gate3 gate7 demo video-demo lint ci ci-clean
