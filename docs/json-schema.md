@@ -172,3 +172,26 @@ The action log gets one record per config command: `command`, `argv`,
 `allow_untested`, `tools` (as above), `ran` (`{tool, pins}` per apt command
 run), `failed` (`{tool, message, command}` or null), `after` (tool name to
 state name) and `exit_code`.
+
+## On Windows (D21)
+
+The same documents and keys, with these differences:
+
+- `platform.os_id` is `"windows"`, `platform.version_id` is the Windows
+  version (`"10.0.26200"`), and `platform.support` is `"install"` on
+  Windows 10/11.
+- A flow the install cannot run by its own design has `ready: false`, an
+  empty `blocked_by`, and a `reason` that starts with
+  `"not available on this install: "`.
+- A check that does not apply on Windows (`verilator`), or that serves a flow
+  the install cannot run (`codemodels` on the official ngspice), has
+  `ran: false` and the reason in `message`.
+- `plan.actions[].backend` is `"download"` for a piece staged from eSim's
+  pinned files; `plan.release` is `"windows"`.
+- `config show` has `files[]` (`name`, `path`, `exists`, `entries[]` with
+  `section`, `key`, `value`), `findings[]` (`level`, `message`), `effective[]`
+  (one object per ESIM_* override: `name`, `scope` (`"user (HKCU)"` or
+  `"this process"`), `value`, `kind`, `ok`, `note`), and `snapshots[]`.
+- `check-updates` has `tools[]` with `tool`, `status` (`up-to-date`,
+  `update-available`, `not-installed` or `not-managed`), `installed`,
+  `available` (eSim's pinned version), `reason`, and an empty `packages`.

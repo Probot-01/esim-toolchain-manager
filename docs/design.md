@@ -7,7 +7,7 @@ wrong. It was written for FOSSEE eSim Task 5.
 
 This document describes the code on the `final` branch. Every module, command
 and number below can be checked in the repository. Decisions are recorded
-with their reasons in `docs/decisions.md` (D1-D20), and file:line citations
+with their reasons in `docs/decisions.md` (D1-D21), and file:line citations
 into eSim refer to the pinned checkout `d86c1891b4e1aced7ce84b910d6fba17025bd87c`
 (eSim 2.6). Abbreviations used for eSim sources: IE = `Ubuntu/install-eSim.sh`,
 IN = `nghdl/install-nghdl.sh`, TC = `src/maker/ToolchainCheck.py`,
@@ -30,6 +30,7 @@ Contents
 13. Testing
 14. Limitations
 15. Future work
+16. Windows
 
 ## 1. Task 5 requirements and how they are met
 
@@ -416,7 +417,7 @@ switches to a list under 80 columns; colour only on a terminal without
 | 1 | problems found (a tool, or a config problem that blocks a flow), updates available (`check-updates`), or a tool still not healthy after install or update |
 | 2 | usage error, invalid manifest |
 | 3 | a change failed or was interrupted (Ctrl-C); this run's config edits were rolled back |
-| 4 | refused: not an install target (including Windows and non-x86_64), root without `--allow-root`, no terminal without `--yes`, or declined |
+| 4 | refused: not an install target (non-x86_64, an unsupported OS), root without `--allow-root`, no terminal without `--yes`, no write access to eSim's Windows tree, or declined |
 
 ## 12. Evaluation
 
@@ -663,7 +664,7 @@ installer.
   therefore not unbiased; the earlier results are kept next to them.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image; 23.04 and 25.04 are detect-only; other systems, macOS
-  included, are read-only, and esimtm refuses to run on Windows.
+  included, are read-only. Windows 10/11 x64 is supported (section 16).
 - **The KiCad GUI is not exercised.** The KiCad check and the oracle use
   `kicad-cli` netlist export only; symbol libraries in the schematic editor
   are not tested (F14 breaks no tested flow for this reason).
@@ -680,8 +681,11 @@ installer.
   config fix was prompted by the mutation set (section 12.6).
 - **The oracle is single-shot per container**, and it reaches NgVeri and the
   GUI only through eSim's launcher (section 12.1).
-- **Windows and non-x86_64 refusals** are tested by unit tests only; no such
-  machine with Python 3.11 was available.
+- **The non-x86_64 refusal** is tested by unit tests only; no such machine
+  was available.
+- **Windows** (section 16): esimtm does not build eSim's custom ngspice, the
+  libvvp Icarus or MSYS2, and a real Windows install was tested only on CI
+  runners.
 
 ## 15. Future work
 
@@ -692,7 +696,35 @@ installer.
   each would test.
 - A held-out set written by someone who has not seen esimtm.
 - A GUI-level KiCad check (symbol libraries).
-- Windows: read-only detection first (D9).
+
+## 16. Windows (D21)
+
+eSim 2.6 on Windows is one bundled install tree, not a set of packages
+(`docs/windows-notes.md`, with citations). So the Windows support is a second
+*source* of facts and actions behind the same pipeline, not a second program.
+
+- **Shared:** the manifest's tools, profiles, flows and version rules; the
+  state model; the per-flow readiness; the use-emulating check inputs;
+  rendering, `--json`, exit codes and the action log; the planner's Plan
+  and Action types and the install runner.
+- **Windows-only modules:** `windows.py` locates eSim's tree (`--esim-home`,
+  `%ESIM_HOME%`, `~/.esim` `eSim_HOME`, `C:\FOSSEE\eSim`) and resolves each
+  tool as eSim's launcher and CosimConfig do on Windows (PATHEXT, `.exe`,
+  `ivlng.dll`, libvvp in `bin\`, MSYS_HOME). It classifies with the shared
+  version rules and reports the flows the install cannot run as not
+  available. `windows_verify.py` holds the checks (three Windows twins, the
+  portable ones reused). `windows_install.py` is the `download` backend:
+  eSim's pinned file, verified, staged, swapped in. `windows_config.py` holds
+  config and check-updates. `manifests/esim-2.6-windows.toml` and an
+  unchanged copy of eSim's `deps-manifest.json` hold the Windows data.
+- **Paths** are composed with `pathlib.PureWindowsPath`, and files and commands
+  go through the host's fs and runner. So the Windows code runs on Linux
+  against fake Windows machines (`tests/test_windows.py`), and on Linux the
+  Windows modules are never imported.
+- **Not done by esimtm on Windows:** compiling eSim's custom ngspice (d_cosim,
+  ghdl.cm) or the libvvp Icarus (about an hour in MSYS2,
+  `build-windows.ps1:168`), and installing MSYS2. eSim's installer does those.
+  Without them the flows they serve are reported as not available.
 
 ## Appendix: where things are
 
@@ -700,7 +732,7 @@ installer.
 |---|---|
 | `src/esimtm/` | the tool |
 | `manifests/esim-2.6.toml` | what eSim 2.6 needs, with citations |
-| `docs/decisions.md` | decisions D1-D20 |
+| `docs/decisions.md` | decisions D1-D21 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
 | `docs/guides/*.md` | developer guides: how each part works, a traced example, FAQ |
