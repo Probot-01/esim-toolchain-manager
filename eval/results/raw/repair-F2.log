@@ -1,0 +1,53 @@
+=== install 1
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+No automatic actions.
+
+Needs you (esimtm will not do these on its own):
+  - ghdl: WRONG_VARIANT: /usr/local/bin/ghdl is not from any package, so esimtm will not remove
+    it. Remove or rename it, then rerun. (/usr/local/bin/ghdl uses the mcode backend; NGHDL
+    needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode))
+
+Nothing to install.
+=== status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE          VERSION  PATH
+gcc            OK             13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK             9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK             4.3      /usr/bin/make
+               package make
+python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK             5.020    /usr/bin/verilator
+               package verilator
+ghdl           WRONG_VARIANT  4.1.0    /usr/local/bin/ghdl
+               /usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e
+               -Wl,...` fails with mcode)
+iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK             45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 7 OK, 1 with problems: ghdl WRONG_VARIANT.
+Run `esimtm doctor` for next steps.
+=== install 2
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+No automatic actions.
+
+Needs you (esimtm will not do these on its own):
+  - ghdl: WRONG_VARIANT: /usr/local/bin/ghdl is not from any package, so esimtm will not remove
+    it. Remove or rename it, then rerun. (/usr/local/bin/ghdl uses the mcode backend; NGHDL
+    needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode))
+
+Nothing to install.
+=== oracle
+{"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "fail", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "model build failed at STEP ghdl-e -Wl,ghdlserver.o rc=1: inverter_tb.vhdl ghdl:error: option -Wl is not available when ghdl is not configured with gcc or llvm", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}, "values": {"rc_v_out_25m": 4.581463, "rc_v_out_75m": 0.4149125, "diode_i_at_0v8": 0.0002929189, "diode_v_out_at_1v": 0.4721058}}
+RESULT {"install_rc": 1, "install_seconds": 0, "status_rc": 1, "second_rc": 1, "second_seconds": 1, "second_noop": true, "actions": [], "each_action_once": true, "action_seconds": {}, "after": {"gcc": "OK", "ghdl": "WRONG_VARIANT", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "dcosim": "pass", "kicad": "pass", "gui": "pass", "nghdl": "fail", "ngveri": "pass", "reasons": {"simulation": "4 values within 1% of H0", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)", "gui": "imports ok; esim ran offscreen for 12 s", "nghdl": "model build failed at STEP ghdl-e -Wl,ghdlserver.o rc=1: inverter_tb.vhdl ghdl:error: option -Wl is not available when ghdl is not configured with gcc or llvm", "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)"}}}

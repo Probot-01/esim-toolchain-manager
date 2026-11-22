@@ -1,0 +1,2643 @@
+{
+  "adapter_identical": {
+    "identical": 51,
+    "runs_compared": 51
+  },
+  "cases": {
+    "F1": {
+      "broken_flows": [
+        "simulation",
+        "nghdl",
+        "dcosim"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH",
+            "ngspice-nghdl": "ngspice not on PATH"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice: the package is not installed (which ngspice)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "[ngspice] ngspice (eSim/nghdl-simulator build): ngspice. fix: Install the eSim simulator: on Ubuntu re-run Ubuntu/install-eSim.sh (builds nghdl-simulator); on Windows reinstall eSim with the \"Full\" component set. | [codemodel_dir] ngspice code-model dir (lib/ngspice): <prefix>/lib/ngspice not found. fix: The resolved ngspice has no lib/ngspice code-model directory. XSPICE models (adc/dac bridges, d_cosim, ghdl) will not load. Reinstall the eSim simulator build. | [ivlng] ivlng adapter (d_cosim Verilog bridge): <codemodel dir>/ivlng*. fix: This ngspice build has no ivlng adapter. d_cosim needs the eSim/nghdl-simulator ngspice (>= 44, built with --enable-xspice). Reinstall the eSim simulator. | [ghdl_cm] ghdl.cm code model (NGHDL bridge): <codemodel dir>/ghdl.cm. fix: ghdl.cm missing: NGHDL VHDL models cannot load. Re-run the nghdl installer (Ubuntu) or reinstall eSim Full (Windows)."
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        }
+      }
+    },
+    "F10": {
+      "broken_flows": [
+        "ngveri"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH",
+            "verilator": "verilator not on PATH"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "[verilator] Verilator (Verilog -> C++ for NgVeri): PATH. fix: Verilator not found. Ubuntu: `sudo apt install verilator`. Windows: reinstall eSim with the HDL-toolchain component (MSYS2 mingw64 verilator)."
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "verilator not found (looked at: PATH (verilator))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        }
+      }
+    },
+    "F11": {
+      "broken_flows": [
+        "dcosim"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "check codemodels failed: loading /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng.so crashed with SIGBUS (the file is damaged or truncated) | also OK: found: /home/esim/nghdl-simulator/install_dir/bin/ngspice, 45"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file) | also BROKEN: check codemodels failed: loading /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng.so crashed with SIGBUS (the file is damaged or truncated)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file) | also BROKEN: check codemodels failed: loading /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng.so crashed with SIGBUS (the file is damaged or truncated)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file) | also BROKEN: check codemodels failed: loading /home/esim/nghdl-simulator/install_dir/lib/ngspice/ivlng.so crashed with SIGBUS (the file is damaged or truncated)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice: ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F12": {
+      "broken_flows": [
+        "nghdl"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "[ghdl_cm] ghdl.cm code model (NGHDL bridge): /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm. fix: ghdl.cm missing: NGHDL VHDL models cannot load. Re-run the nghdl installer (Ubuntu) or reinstall eSim Full (Windows)."
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice | also BROKEN: check codemodels failed: ngspice could not load /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: Error: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice | also BROKEN: check codemodels failed: ngspice could not load /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: Error: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice | also BROKEN: check codemodels failed: ngspice could not load /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: Error: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice | also BROKEN: check codemodels failed: ngspice could not load /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm: Error: Library /home/esim/nghdl-simulator/install_dir/lib/ngspice/ghdl.cm couldn't be loaded!"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim's ngspice build lacks ghdl.cm in /home/esim/nghdl-simulator/install_dir/lib/ngspice"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        }
+      }
+    },
+    "F13": {
+      "broken_flows": [
+        "gui"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "python-pyqt6": "check python failed: the venv cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg' | also OK: found: /home/esim/.esim/env/bin/python3, 3.12.3"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg' | also BROKEN: check python failed: the venv cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg' | also BROKEN: check python failed: the venv cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg' | also BROKEN: check python failed: the venv cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "python-pyqt6": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F14": {
+      "broken_flows": [],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "false alarm",
+          "runs": [
+            "false alarm",
+            "false alarm",
+            "false alarm"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        }
+      }
+    },
+    "F15": {
+      "broken_flows": [
+        "nghdl",
+        "ngveri"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH",
+            "make": "make not on PATH"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "[make] make (code-model builds): PATH. fix: Ubuntu: `sudo apt install make`. Windows: reinstall eSim with the HDL-toolchain component (provides MSYS2 mingw32-make)."
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))",
+            "verilator": "check verilator failed: make is not installed; NgVeri builds the verilated model with make | also OK: found: /usr/bin/verilator, 5.020, package verilator"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))",
+            "verilator": "check verilator failed: make is not installed; NgVeri builds the verilated model with make | also OK: found: /usr/bin/verilator, 5.020"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))",
+            "verilator": "check verilator failed: make is not installed; NgVeri builds the verilated model with make | also OK: found: /usr/bin/verilator, 5.020, package verilator"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))",
+            "verilator": "check verilator failed: make is not installed; NgVeri builds the verilated model with make | also OK: found: /usr/bin/verilator, 5.020, package verilator"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "make": "make not found (looked at: PATH (make))"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        }
+      }
+    },
+    "F2": {
+      "broken_flows": [
+        "nghdl"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also OK: found: /usr/local/bin/ghdl, 4.1.0"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode) | also SHADOWED: /usr/local/bin/ghdl (not from any package) comes first on PATH and hides /usr/bin/ghdl (package ghdl-common)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode) | also SHADOWED: /usr/local/bin/ghdl (not from any package) comes first on PATH and hides /usr/bin/ghdl (package ghdl-common)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/local/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode) | also SHADOWED: /usr/local/bin/ghdl (not from any package) comes first on PATH and hides /usr/bin/ghdl (package ghdl-common)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F3": {
+      "broken_flows": [
+        "nghdl"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also OK: found: /usr/bin/ghdl, 4.1.0, package ghdl-common"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL needs for ghdlserver.o | also WRONG_VARIANT: /usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...` fails with mcode)"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F4": {
+      "broken_flows": [
+        "nghdl"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "check ghdl failed: ghdl -a failed (rc 3): /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory | also OK: found: /usr/bin/ghdl, 4.1.0, package ghdl-common"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory | also BROKEN: check ghdl failed: ghdl -a failed (rc 3): /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory | also BROKEN: check ghdl failed: ghdl -a failed (rc 3): /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory | also BROKEN: check ghdl failed: ghdl -a failed (rc 3): /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ghdl": "/usr/bin/ghdl cannot compile a one-line VHDL entity: /usr/lib/ghdl/llvm/ghdl1-llvm: error while loading shared libraries: libLLVM-18.so.18.1: cannot open shared object file: No such file or directory"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F5": {
+      "broken_flows": [
+        "dcosim"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "[libvvp] libvvp (dlopen-ed by ngspice ivlng): /usr/lib/x86_64-linux-gnu/libvvp*. fix: libvvp missing: this iverilog was built without --enable-libvvp (apt/Bleyer builds are). d_cosim cannot run. Ubuntu: re-run install-eSim.sh. Windows: reinstall eSim."
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "check icarus failed: no libvvp shared library in /usr/lib/x86_64-linux-gnu: d_cosim needs Icarus built with --enable-libvvp | also WRONG_VARIANT: iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "check icarus failed: no libvvp shared library in /usr/lib/x86_64-linux-gnu: d_cosim needs Icarus built with --enable-libvvp | also WRONG_VARIANT: iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "check icarus failed: no libvvp shared library in /usr/lib/x86_64-linux-gnu: d_cosim needs Icarus built with --enable-libvvp | also WRONG_VARIANT: iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "check icarus failed: no libvvp shared library in /usr/lib/x86_64-linux-gnu: d_cosim needs Icarus built with --enable-libvvp | also WRONG_VARIANT: iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog at /usr/bin/iverilog has no libvvp in /usr/lib/x86_64-linux-gnu: it was built without --enable-libvvp (apt's is), so d_cosim cannot run"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        }
+      }
+    },
+    "F6": {
+      "broken_flows": [
+        "ngveri"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH",
+            "verilator": "verilator 4.038 is below the minimum 5"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "check verilator failed: verilator --cc failed (rc 1): %Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated) | also OK: found: /usr/local/bin/verilator, 4.038"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "check verilator failed: verilator --cc failed (rc 1): %Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated) | also OUTDATED: verilator 4.038 is below the minimum 5"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "check verilator failed: verilator --cc failed (rc 1): %Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated) | also SHADOWED: /usr/local/bin/verilator (not from any package) comes first on PATH and hides /usr/bin/verilator (package verilator) | also OUTDATED: verilator 4.038 is below the minimum 5"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "check verilator failed: verilator --cc failed (rc 1): %Error: Verilator 4.038 cannot build this model: eSim's NgVeri flags need Verilator 5 (emulated) | also SHADOWED: /usr/local/bin/verilator (not from any package) comes first on PATH and hides /usr/bin/verilator (package verilator) | also OUTDATED: verilator 4.038 is below the minimum 5"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "verilator": "/usr/local/bin/verilator (not from any package) comes first on PATH and hides /usr/bin/verilator (package verilator) | also OUTDATED: verilator 4.038 is below the minimum 5"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        }
+      }
+    },
+    "F7": {
+      "broken_flows": [],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "false alarm",
+          "runs": [
+            "false alarm",
+            "false alarm",
+            "false alarm"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        }
+      }
+    },
+    "F8": {
+      "broken_flows": [
+        "nghdl",
+        "dcosim",
+        "ngveri"
+      ],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH",
+            "ngspice-nghdl": "ngspice-nghdl 42 is below the minimum 44"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "missed",
+          "runs": [
+            "missed",
+            "missed",
+            "missed"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "[codemodel_dir] ngspice code-model dir (lib/ngspice): <prefix>/lib/ngspice not found. fix: The resolved ngspice has no lib/ngspice code-model directory. XSPICE models (adc/dac bridges, d_cosim, ghdl) will not load. Reinstall the eSim simulator build. | [ivlng] ivlng adapter (d_cosim Verilog bridge): <codemodel dir>/ivlng*. fix: This ngspice build has no ivlng adapter. d_cosim needs the eSim/nghdl-simulator ngspice (>= 44, built with --enable-xspice). Reinstall the eSim simulator. | [ghdl_cm] ghdl.cm code model (NGHDL bridge): <codemodel dir>/ghdl.cm. fix: ghdl.cm missing: NGHDL VHDL models cannot load. Re-run the nghdl installer (Ubuntu) or reinstall eSim Full (Windows). | [nghdl_release] nghdl release tree (icm build dir): <config [NGHDL] RELEASE unset>  home=?. fix: The nghdl-simulator build tree is missing, so NGHDL/NgVeri model builds cannot run make. Ubuntu: re-run install-eSim.sh. Windows: reinstall eSim with the HDL-toolchain component."
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "no code-model directory next to /usr/bin/ngspice | also BROKEN: check codemodels failed: no code-model directory next to /usr/bin/ngspice"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "check codemodels failed: no code-model directory next to /usr/bin/ngspice | also WRONG_VARIANT: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore NGHDL_HOME; no rebuild needed | also OUTDATED: ngspice-nghdl 42 is below the minimum 44"
+          },
+          "flaky": false,
+          "outcome": "caught",
+          "runs": [
+            "caught",
+            "caught",
+            "caught"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {
+            "ngspice-nghdl": "eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng"
+          },
+          "flaky": false,
+          "outcome": "vague",
+          "runs": [
+            "vague",
+            "vague",
+            "vague"
+          ]
+        }
+      }
+    },
+    "F9": {
+      "broken_flows": [],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "false alarm",
+          "runs": [
+            "false alarm",
+            "false alarm",
+            "false alarm"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        }
+      }
+    },
+    "H0": {
+      "broken_flows": [],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "false alarm",
+          "runs": [
+            "false alarm",
+            "false alarm",
+            "false alarm"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        }
+      }
+    },
+    "H1": {
+      "broken_flows": [],
+      "checkers": {
+        "B0": {
+          "crashed_runs": 0,
+          "flagged": {
+            "iverilog": "iverilog not on PATH"
+          },
+          "flaky": false,
+          "outcome": "false alarm",
+          "runs": [
+            "false alarm",
+            "false alarm",
+            "false alarm"
+          ]
+        },
+        "B1": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "B2": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-no-provenance": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "deep-with-adapter": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-deep": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "esimtm-status": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        },
+        "status-no-gaps": {
+          "crashed_runs": 0,
+          "flagged": {},
+          "flaky": false,
+          "outcome": "quiet",
+          "runs": [
+            "quiet",
+            "quiet",
+            "quiet"
+          ]
+        }
+      }
+    }
+  },
+  "checkers": {
+    "B0": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 4,
+        "false alarm": 5,
+        "missed": 1,
+        "quiet": 0,
+        "vague": 7
+      }
+    },
+    "B1": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 1,
+        "false alarm": 0,
+        "missed": 11,
+        "quiet": 5,
+        "vague": 0
+      }
+    },
+    "B2": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 5,
+        "false alarm": 0,
+        "missed": 6,
+        "quiet": 5,
+        "vague": 1
+      }
+    },
+    "deep-no-gaps": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 11,
+        "false alarm": 0,
+        "missed": 0,
+        "quiet": 5,
+        "vague": 1
+      }
+    },
+    "deep-no-provenance": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 11,
+        "false alarm": 0,
+        "missed": 0,
+        "quiet": 5,
+        "vague": 1
+      }
+    },
+    "deep-with-adapter": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 12,
+        "false alarm": 0,
+        "missed": 0,
+        "quiet": 5,
+        "vague": 0
+      }
+    },
+    "esimtm-deep": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 12,
+        "false alarm": 0,
+        "missed": 0,
+        "quiet": 5,
+        "vague": 0
+      }
+    },
+    "esimtm-status": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 12,
+        "false alarm": 0,
+        "missed": 0,
+        "quiet": 5,
+        "vague": 0
+      }
+    },
+    "status-no-gaps": {
+      "flaky_cases": [],
+      "tally": {
+        "caught": 5,
+        "false alarm": 0,
+        "missed": 6,
+        "quiet": 5,
+        "vague": 1
+      }
+    }
+  },
+  "repairs": {
+    "F1": {
+      "action_seconds": {
+        "ngspice-nghdl": 132.4
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ngspice-nghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 136,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F10": {
+      "action_seconds": {
+        "verilator": 7.0
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "verilator"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 9,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F11": {
+      "action_seconds": {
+        "ngspice-nghdl": 141.2
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ngspice-nghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 144,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 0,
+      "status_rc": 0
+    },
+    "F12": {
+      "action_seconds": {
+        "ngspice-nghdl": 121.4
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ngspice-nghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 124,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 0,
+      "status_rc": 0
+    },
+    "F13": {
+      "action_seconds": {
+        "python-pyqt6": 15.1
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "python-pyqt6"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 18,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F15": {
+      "action_seconds": {
+        "make": 5.1
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "make"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 8,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F2": {
+      "action_seconds": {},
+      "actions": [],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "WRONG_VARIANT",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 1,
+      "install_seconds": 0,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "fail",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "model build failed at STEP ghdl-e -Wl,ghdlserver.o rc=1: inverter_tb.vhdl ghdl:error: option -Wl is not available when ghdl is not configured with gcc or llvm",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 1,
+      "second_seconds": 1,
+      "status_rc": 1
+    },
+    "F3": {
+      "action_seconds": {
+        "ghdl": 9.4
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 13,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F4": {
+      "action_seconds": {
+        "ghdl": 9.3
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 13,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 0,
+      "status_rc": 0
+    },
+    "F5": {
+      "action_seconds": {
+        "iverilog": 122.6
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "iverilog"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 125,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F6": {
+      "action_seconds": {},
+      "actions": [],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "SHADOWED"
+      },
+      "each_action_once": true,
+      "install_rc": 1,
+      "install_seconds": 1,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "fail",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "STEP run_verilator fail | ",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 1,
+      "second_seconds": 1,
+      "status_rc": 1
+    },
+    "F8": {
+      "action_seconds": {
+        "ngspice-nghdl": 1.1
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ngspice-nghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "each_action_once": true,
+      "install_rc": 0,
+      "install_seconds": 4,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    }
+  },
+  "runs": 3,
+  "runtime": {
+    "status": {
+      "all_s": [
+        0.96,
+        0.65,
+        0.74,
+        0.62,
+        0.7
+      ],
+      "median_s": 0.7
+    },
+    "status --deep": {
+      "all_s": [
+        1.52,
+        1.52,
+        1.55,
+        1.55,
+        1.47
+      ],
+      "median_s": 1.52
+    }
+  }
+}
