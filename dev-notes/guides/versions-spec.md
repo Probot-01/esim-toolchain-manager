@@ -1,7 +1,7 @@
 # `esimtm.versions`: the rules
 
 The rules `src/esimtm/versions.py` implements (decision D14).
-`tests/test_versions.py` is the specification; `docs/guides/versions.md`
+`tests/test_versions.py` is the specification; `dev-notes/guides/versions.md`
 traces worked examples through the code.
 
 ```sh

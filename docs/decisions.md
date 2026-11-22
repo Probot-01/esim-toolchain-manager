@@ -119,7 +119,7 @@ New decisions get the next number; superseded ones stay, marked as such.
 - Modules are implemented first and walked through by the author at each
   checkpoint. This now covers `versions`, the planner and the CLI too.
 - `versions` is the first under this rule. Its developer guide is
-  `docs/guides/versions.md`.
+  `dev-notes/guides/versions.md`.
 
 ## D15 — Install profiles
 
@@ -160,7 +160,7 @@ New decisions get the next number; superseded ones stay, marked as such.
 - Files esimtm may not write are reported with the `chown` that fixes them;
   esimtm never uses sudo for config files, and refuses to run as root
   without `--allow-root`.
-- Walkthrough: `docs/guides/config.md`.
+- Walkthrough: `dev-notes/guides/config.md`.
 
 ## D17 — Update ceiling
 
@@ -174,7 +174,7 @@ New decisions get the next number; superseded ones stay, marked as such.
 - `--only-upgrade` with exact pins; never a downgrade. When a tool is not
   healthy afterwards, the downgrade command is printed, not run.
 - `--allow-untested` lifts the ceiling for one run.
-- Walkthrough: `docs/guides/updates.md`.
+- Walkthrough: `dev-notes/guides/updates.md`.
 
 ## eSim reference
 

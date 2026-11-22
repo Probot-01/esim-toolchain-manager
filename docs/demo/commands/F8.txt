@@ -1,0 +1,71 @@
+
+$ esimtm config show
+~/.esim/config.ini
+  [eSim]
+    eSim_HOME = /home/esim/eSim
+    LICENSE = %(eSim_HOME)s/LICENSE  ->  /home/esim/eSim/LICENSE
+    KicadLib = %(eSim_HOME)s/library/kicadLibrary  ->  /home/esim/eSim/library/kicadLibrary
+    IMAGES = %(eSim_HOME)s/images  ->  /home/esim/eSim/images
+    VERSION = %(eSim_HOME)s/VERSION  ->  /home/esim/eSim/VERSION
+    MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json  ->  /home/esim/eSim/library/ngspicetoModelica/Mapping.json
+
+~/.nghdl/config.ini
+  [NGHDL]
+    DIGITAL_MODEL = %(NGHDL_HOME)s/src/xspice/icm  ->  %(nghdl_home)s is not set in this section
+    RELEASE = %(NGHDL_HOME)s/release  ->  %(nghdl_home)s is not set in this section
+  [SRC]
+    SRC_HOME = /home/esim/eSim/nghdl
+    LICENSE = %(SRC_HOME)s/LICENSE  ->  /home/esim/eSim/nghdl/LICENSE
+  [COSIM]
+    IVERILOG = /home/esim/nghdl-simulator/iverilog/bin/iverilog
+    VVP = /home/esim/nghdl-simulator/iverilog/bin/vvp
+    IVERILOG_LIB = /home/esim/nghdl-simulator/iverilog/lib
+
+Paths eSim will use (its own lookup order):
+  gcc            /usr/bin/gcc  (path)
+  kicad          /usr/bin/kicad-cli  (path)
+  make           /usr/bin/make  (path)
+  python-pyqt6   ~/.esim/env/bin/python3  (venv)
+  verilator      /usr/bin/verilator  (path)
+  ghdl           /usr/bin/ghdl  (path)
+  iverilog       ~/nghdl-simulator/iverilog/bin/iverilog  (cosim:IVERILOG)
+  vvp            ~/nghdl-simulator/iverilog/bin/vvp  (cosim:VVP)
+  libdir         ~/nghdl-simulator/iverilog/lib  (has libvvp)
+  ngspice-nghdl  /usr/bin/ngspice  (path)
+
+Findings:
+  problem: ~/.nghdl/config.ini: [NGHDL] NGHDL_HOME is not set: eSim runs the first ngspice on PATH, not its NGHDL build (CosimConfig.ngspice_binary); DIGITAL_MODEL, RELEASE cannot be read either (they are written as %(NGHDL_HOME)s/...)
+    fix: esimtm config apply
+[exit 1]
+
+$ esimtm config apply --dry-run
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+[exit 0]
+
+$ esimtm config apply --yes
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+
+Snapshot 20261122T205358Z saved in ~/.esim-tm/snapshots/20261122T205358Z.
+Wrote ~/.nghdl/config.ini.
+ngspice-nghdl: WRONG_VARIANT -> SHADOWED
+Tools with problems remain; `esimtm doctor` gives the next steps.
+Undo with: esimtm config rollback 20261122T205358Z
+[exit 0]
+
+$ esimtm config rollback --list
+20261122T205358Z  before config apply  (~/.esim/config.ini, ~/.nghdl/config.ini)
+[exit 0]
+
+$ esimtm config rollback --yes
+Snapshot 20261122T205358Z (before config apply, 2026-11-22T20:53:58Z):
+  ~/.esim/config.ini: unchanged
+  ~/.nghdl/config.ini: restore
+~/.nghdl/config.ini: restored
+The current files were saved first as 20261122T205359Z (`esimtm config rollback 20261122T205359Z` undoes this).
+[exit 0]

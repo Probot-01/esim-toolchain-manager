@@ -23,7 +23,7 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | D-a | Design document | PASS | `docs/design.md`, reconciled with the code and results in this audit | |
 | D-b | Code | PASS | `make test`: 551 passed; `make test-docker`: 18 passed; `make lint`: clean; `make ci-clean` (the ubuntu CI job in clean python:3.11 and 3.12 containers): passed; `make cov`: 92% branch coverage of `src/esimtm` (the Windows-only paths, the real registry and 7-Zip extraction, cannot run on Linux) | |
 | D-c | Run instructions | PASS | README commands run in fresh 24.04 and 26.04 containers | `docs/demo/fresh-clone.txt`, `docs/demo/fresh-clone-26.04.txt` |
-| D-d | Video (optional) | PARTIAL | a script (`docs/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
+| D-d | Video (optional) | PARTIAL | a script (`dev-notes/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
 | S | Private repository shared with `Eyantra698Sumanto` | BLOCKED | needs the repository owner | the author does this; the submission email is sent |
 
 ## 2. Plan commitments

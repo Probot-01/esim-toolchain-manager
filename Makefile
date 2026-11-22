@@ -25,7 +25,7 @@ demo:
 gate7:
 	.venv/bin/python eval/gate7.py
 
-# A prepared container for the demo video (docs/video-script.md).
+# A prepared container for the demo video (dev-notes/video-script.md).
 video-demo:
 	bash eval/video_demo.sh
 

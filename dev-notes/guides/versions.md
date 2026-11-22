@@ -1,6 +1,6 @@
 # Walkthrough: `src/esimtm/versions.py`
 
-The rules are in `docs/guides/versions-spec.md`. This document follows the code
+The rules are in `dev-notes/guides/versions-spec.md`. This document follows the code
 through three examples, then answers frequent questions (FAQ)
 briefly.
 

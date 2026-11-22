@@ -749,7 +749,7 @@ eSim 2.6 on Windows is one bundled install tree, not a set of packages
 | `docs/decisions.md` | decisions D1-D21 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
-| `docs/guides/*.md` | developer guides: how each part works, a traced example, FAQ |
+| `dev-notes/guides/*.md` | developer guides: how each part works, a traced example, FAQ |
 | `docs/demo/` | real command output from the reference images |
 | `eval/` | oracle, faults, gates, baselines and the evaluation |
 | `fixtures/` | recorded command output from the reference images |

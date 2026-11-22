@@ -25,4 +25,4 @@ bash /esimtm/eval/faults/F3.sh > /tmp/fault.log 2>&1
 '
 echo "Ready: eSim 2.6 with eval fault F3 (mcode GHDL)."
 echo "Open a shell:   docker exec -it esimtm-demo bash"
-echo "Then run the commands in docs/video-script.md. Stop: docker rm -f esimtm-demo"
+echo "Then run the commands in dev-notes/video-script.md. Stop: docker rm -f esimtm-demo"

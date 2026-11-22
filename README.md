@@ -1,24 +1,614 @@
 # esimtm
 
-esimtm is an eSim-aware toolchain manager for [eSim](https://esim.fossee.in/)
-2.6 on Ubuntu and Windows. It checks, installs, repairs, configures and updates the
-external tools eSim needs: eSim's own ngspice build with its code models,
-KiCad, GHDL, Verilator, Icarus Verilog with libvvp, make, gcc and eSim's PyQt6
-environment. It was written for FOSSEE eSim Task 5.
+esimtm is a tool manager for [eSim](https://esim.fossee.in/) 2.6, the open
+circuit simulator from FOSSEE, on Ubuntu and Windows. It **checks** that the
+outside tools eSim needs are installed and right, **installs** or **repairs**
+the ones that are not, **updates** them safely, and **fixes eSim's config
+files**, and it can undo its config changes. It was written for FOSSEE eSim
+Task 5.
 
-## Why
+**Read next:** [How it works](#how-it-works-in-plain-words) ·
+[Your first 5 minutes](#your-first-5-minutes) ·
+[Common tasks](#common-tasks) · [Command reference](#command-reference) ·
+[Windows](#windows) · [Design document](docs/design.md) ·
+[All documentation](docs/README.md)
 
-eSim does not run "an ngspice" or "a GHDL"; it runs particular builds, found
-in a particular order. It uses its own NGHDL ngspice (with `ghdl.cm` and
-`ivlng`), which it locates through `~/.nghdl/config.ini`. It needs an Icarus
-built with `libvvp`, and a GHDL whose backend can link with `-Wl,` (never
-mcode). So a machine can pass `which` and `--version` checks and still fail
-the moment a user simulates. eSim 2.6 ships its own doctor
-(`esim --doctor`), but it misses several of these cases
-([`docs/doctor-gaps.md`](docs/doctor-gaps.md)).
+## The problem it solves
 
-esimtm judges every tool the way eSim finds and uses it, and the claim is
-measured: eSim's real flows, run headless, are the ground truth.
+eSim is not one program. To simulate a circuit it calls other programs:
+
+| Tool | What eSim uses it for |
+|---|---|
+| ngspice (eSim's own build, "NGHDL") | runs every simulation; its add-ons `ghdl.cm` and `ivlng` connect VHDL and Verilog |
+| KiCad | draws the schematic and turns it into a netlist |
+| GHDL | compiles VHDL models (NGHDL) |
+| Verilator | turns Verilog into C++ models (NgVeri) |
+| Icarus Verilog | runs Verilog with ngspice (d_cosim); it must be built with `libvvp` |
+| make, gcc | build those models |
+| Python with PyQt6 | eSim's own window |
+
+Each must be the **right build**, not just any version. A machine can have
+"a GHDL" and "an ngspice" and still fail the moment you simulate: the GHDL may
+be the wrong kind (mcode cannot link the way NGHDL needs), or eSim may pick up
+the system ngspice instead of its own because one line in
+`~/.nghdl/config.ini` is missing. eSim's own checker (`esim --doctor`) misses
+several of these cases ([`docs/doctor-gaps.md`](docs/doctor-gaps.md)).
+
+esimtm looks at each tool **the way eSim finds and uses it**, says exactly
+what is wrong, and fixes it, after showing you the plan.
+
+## How it works, in plain words
+
+```
+  esimtm status / install / update / config
+         |
+  1. FIND      where is eSim? which ngspice, GHDL, ... would eSim run?
+         |     (same search order as eSim; reads ~/.nghdl/config.ini too)
+  2. LOOK      ask each tool its version; who installed it (apt package or not)
+         |
+  3. TRY       (status --deep, verify) use each tool on a tiny job, as eSim does:
+         |     simulate an RC circuit, compile VHDL, build a Verilog model, export a netlist
+  4. JUDGE     one state per tool: OK, MISSING, OUTDATED, TOO_NEW, WRONG_VARIANT,
+         |     SHADOWED, BROKEN, UNKNOWN_VERSION; then "can you use this eSim feature?"
+  5. PLAN      install/repair: an ordered list of steps, with the exact commands
+         |
+  6. ASK       shows the plan and waits for "y" (or --yes); nothing changes before that
+         |
+  7. DO        apt, eSim's own installer script, or a config edit (backed up first)
+         |
+  8. CHECK     looks again and prints the new state
+         |
+  9. LOG       every command and step goes to ~/.esim-tm/actions.jsonl;
+               config changes can be undone with `esimtm config rollback`
+```
+
+A few words used below:
+
+- **Profile**: which tools you want. `analog` = KiCad + eSim's ngspice (with
+  what it needs to build); `digital` = analog + GHDL, Verilator, Icarus, make,
+  gcc; `full` = digital + eSim's Python environment.
+- **Flow**: an eSim feature, for example "NGHDL (GHDL) VHDL co-simulation".
+  `status` says which flows are ready and what blocks the others.
+- **Manifest** (`manifests/esim-2.6.toml`): the list of tools, versions and
+  packages eSim 2.6 needs. Each value cites the eSim file it comes from.
+
+The full design is in [`docs/design.md`](docs/design.md).
+
+## Your first 5 minutes
+
+On Ubuntu 24.04 (or 26.04). You need `sudo` rights. If eSim is already
+installed, esimtm finds it. If you only downloaded eSim (the source tree), say
+where it is with `--esim-home ~/eSim`, because eSim's own installer script in
+that tree builds ngspice and Icarus.
+
+**1. Get esimtm** (Python 3.11 or newer; nothing else to install to run it):
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git make python3 python3-venv
+git clone https://github.com/Probot-01/esim-toolchain-manager.git
+cd esim-toolchain-manager
+make venv                 # makes .venv with esimtm in it
+. .venv/bin/activate      # now the `esimtm` command works
+```
+
+**2. Look at your machine** (read-only):
+
+```sh
+esimtm status
+```
+
+On an empty Ubuntu 24.04 it says what is missing and which eSim features
+cannot work yet:
+
+```
+eSim: not found (its tools can still be checked)
+
+TOOL           STATE    VERSION  PATH           REASON
+gcc            MISSING  -        -              gcc not found (looked at: PATH (gcc))
+kicad          MISSING  -        -              kicad not found (looked at: PATH (kicad-cli), PATH
+                                                (kicad))
+make           OK       4.3      /usr/bin/make  package make
+...
+8 tools: 1 OK, 7 with problems: gcc MISSING, kicad MISSING, python-pyqt6 MISSING, ...
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is MISSING
+  KiCad schematic to netlist       NOT READY: kicad is MISSING
+  ...
+[exit 1]
+```
+
+**3. See what install would do** (read-only):
+
+```sh
+esimtm plan --profile analog --esim-home ~/eSim
+```
+
+```
+Plan for profile 'analog' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl
+
+5 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive ... apt-get ... update
+  1. install gcc [apt, sudo, network], download: 75.1 MB
+  2. install kicad [apt, sudo, network], download: unknown (from ppa:kicad/kicad-9.0-releases, added first)
+  ...
+  5. install iverilog, ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install
+```
+
+**4. Install** (shows the same plan and asks `Run these 5 action(s)? [y/N]` first; takes a
+few minutes, mostly KiCad and eSim's simulator build):
+
+```sh
+esimtm install --profile analog --esim-home ~/eSim
+```
+
+**5. Check that eSim's features now work**, by using each tool:
+
+```sh
+esimtm status --deep
+```
+
+```
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        NOT READY: python-pyqt6 is MISSING
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         NOT READY: python-pyqt6 is MISSING
+```
+
+NgVeri and the eSim window need eSim's Python environment, which is in the
+`full` profile: `esimtm install --profile full --esim-home ~/eSim` adds it.
+
+These steps were run exactly like this in fresh Ubuntu 24.04 and 26.04
+containers; the complete transcripts are
+[`docs/demo/fresh-clone.txt`](docs/demo/fresh-clone.txt) and
+[`docs/demo/fresh-clone-26.04.txt`](docs/demo/fresh-clone-26.04.txt). Without
+the venv you can also run it from the repository root as
+`PYTHONPATH=src python3 -m esimtm status`.
+
+## Common tasks
+
+Every command and output below is real; the full outputs are in
+[`docs/demo/commands/`](docs/demo/commands/), made by
+[`eval/readme_examples.sh`](eval/readme_examples.sh) in fresh containers.
+
+| I want to... | Run | Changes anything? |
+|---|---|---|
+| check my setup | `esimtm status` | no |
+| check it properly, by using each tool | `esimtm status --deep` | no |
+| know what to do about each problem | `esimtm doctor` | no |
+| install everything eSim needs | `esimtm install --profile full` | yes, after asking |
+| see the plan first | `esimtm plan --profile full` | no |
+| fix a broken tool | `esimtm install --profile full` (the same command repairs) | yes, after asking |
+| see eSim's config files and their problems | `esimtm config show` | no |
+| fix eSim's config | `esimtm config apply` | yes, snapshot first |
+| undo a config change | `esimtm config rollback` | yes |
+| look for safe updates | `esimtm check-updates` | no |
+| install those updates | `esimtm update` | yes, after asking |
+| see what was done | `esimtm log` | no |
+| move a stray file aside, and put it back | `esimtm install --profile full --quarantine-unowned`, `esimtm quarantine restore` | yes |
+
+### Fix a broken tool
+
+Here eSim lost one line of its config (`NGHDL_HOME` in `~/.nghdl/config.ini`),
+so it silently uses the system ngspice, which cannot run NGHDL or d_cosim.
+`esimtm status` explains it:
+
+```
+ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
+               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+               NGHDL_HOME; no rebuild needed
+...
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng); config: [NGHDL] NGHDL_HOME is not set
+```
+
+`esimtm install --profile full` restores the line (backing up the file first)
+and removes the system ngspice, so eSim's own build is found again:
+
+```
+[1/1] fix-path ngspice-nghdl
+    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T134342320966Z)
+    | The following packages will be REMOVED:
+    |   ngspice*
+...
+8 tools: 8 OK.
+```
+
+Full log: [`eval/audit/integration.log`](eval/audit/integration.log).
+
+Another example: eSim's Python environment lost one module (PyQt6.QtSvg).
+The plan reinstalls just that package
+([`docs/demo/commands/F13.txt`](docs/demo/commands/F13.txt)):
+
+```
+$ esimtm plan --profile full
+1 action(s), needs sudo and network:
+  0. refresh package lists: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 update
+  1. reinstall python-pyqt6 [apt, sudo, network], download: 32.1 kB
+     why: eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg:
+          ModuleNotFoundError: No module named 'PyQt6.QtSvg'
+```
+
+After `esimtm install --profile full --yes` all 8 tools are OK, and running
+install again prints `Nothing to install.`
+
+### Change eSim's config, and undo it
+
+```
+$ esimtm config apply --dry-run
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+
+$ esimtm config apply --yes
+...
+Snapshot 20261122T205358Z saved in ~/.esim-tm/snapshots/20261122T205358Z.
+Wrote ~/.nghdl/config.ini.
+ngspice-nghdl: WRONG_VARIANT -> SHADOWED
+Tools with problems remain; `esimtm doctor` gives the next steps.
+Undo with: esimtm config rollback 20261122T205358Z
+
+$ esimtm config rollback --list
+20261122T205358Z  before config apply  (~/.esim/config.ini, ~/.nghdl/config.ini)
+
+$ esimtm config rollback --yes
+Snapshot 20261122T205358Z (before config apply, 2026-11-22T20:53:58Z):
+  ~/.esim/config.ini: unchanged
+  ~/.nghdl/config.ini: restore
+~/.nghdl/config.ini: restored
+The current files were saved first as 20261122T205359Z (`esimtm config rollback 20261122T205359Z` undoes this).
+```
+
+`config apply` only edits the file. Here the system ngspice still comes first
+on PATH (SHADOWED), so `install` is still needed to remove it, as above.
+
+### See what was done
+
+```
+$ esimtm log --tail 3
+2026-11-22T20:53:40Z  exit 0  esimtm check-updates
+2026-11-22T20:53:50Z  exit 0  esimtm update --dry-run
+2026-11-22T20:53:51Z  exit 0  esimtm --json status  all OK
+```
+
+## Command reference
+
+General form: `esimtm [--json] [--manifest FILE] COMMAND [options]`.
+`esimtm --help` and `esimtm COMMAND --help` print the same options.
+
+| Option | Meaning |
+|---|---|
+| `--json` | print JSON instead of text ([`docs/json-schema.md`](docs/json-schema.md)); works with every command |
+| `--manifest FILE` | use another tool list instead of `manifests/esim-2.6.toml` |
+| `--version` | print the version |
+
+### `status`: what is installed, and is it right? (read-only)
+
+```
+esimtm status [--deep] [--gui]
+```
+
+- `--deep`: also use each tool the way eSim does (about 1.5 s): simulate an
+  RC circuit and compare with the exact answer, load `ghdl.cm` and `ivlng`,
+  compile and link VHDL with GHDL, build a Verilog model with Verilator and
+  make, run Icarus with libvvp, export a KiCad netlist, import eSim's PyQt6.
+- `--gui` (with `--deep`, Linux): also open a schematic in KiCad's editor on a
+  virtual screen and check eSim's symbol libraries are found. Needs
+  `sudo apt install xvfb x11-utils`; skipped without them.
+
+```
+$ esimtm status --deep
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE  VERSION  PATH
+gcc            OK     13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK     9.0.9    /usr/bin/kicad-cli
+...
+ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 8 OK.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  ...
+  eSim GUI                         ready
+
+Use-emulating checks:
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.1s  ghdl.cm loads in ngspice; ivlng.so loads
+ghdl        ghdl           pass       0.2s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+...
+[exit 0]
+```
+
+### `verify`: only the use-it checks (read-only)
+
+```
+esimtm verify [--profile analog|digital|full] [--gui]
+```
+
+```
+$ esimtm verify --profile analog
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
+
+3 of 3 checks passed.
+```
+
+### `doctor`: status, next to eSim's own doctor, with next steps (read-only)
+
+```
+esimtm doctor
+```
+
+```
+eSim's own doctor (src/maker/ToolchainCheck.py):
+  13 checks, 0 failed.
+
+  TOOL           ESIMTM          ESIM DOCTOR  AGREE
+  gcc            OK              OK           yes
+  kicad          OK              no check     -
+  ...
+```
+
+### `plan`: what install would do (read-only)
+
+```
+esimtm plan --profile analog|digital|full [--esim-home TREE] [--quarantine-unowned]
+```
+
+- `--profile`: which tools (see [profiles](#how-it-works-in-plain-words)).
+- `--esim-home TREE`: a downloaded eSim tree; its installer script builds
+  ngspice and Icarus. Not needed when eSim is installed.
+- `--quarantine-unowned`: see `install`.
+
+### `install`: install or repair (changes the system, after asking)
+
+```
+esimtm install --profile analog|digital|full [--esim-home TREE] [--yes] [--dry-run]
+               [--allow-root] [--quarantine-unowned]
+```
+
+- Prints the plan and asks `Run these N action(s)? [y/N]`. `--yes` skips the question (for
+  scripts); `--dry-run` prints the plan and stops.
+- Runs as your user and calls `sudo` for apt; it refuses to run as root
+  unless `--allow-root`.
+- Repairs too: a broken or wrong tool gets the step that fixes it (reinstall,
+  switch GHDL's kind, rebuild eSim's ngspice, fix a config path).
+- A file no package owns (a stray `/usr/local/bin/ghdl`) is never deleted; it
+  is listed under "Needs you". With `--quarantine-unowned` it is moved to
+  `~/.esim-tm/quarantine/` instead, so the packaged tool behind it is used:
+
+```
+$ esimtm install --profile full --yes --quarantine-unowned
+1 action(s), needs sudo:
+  1. quarantine ghdl [quarantine, sudo]
+     why: /usr/local/bin/ghdl belongs to no package and runs before /usr/bin/ghdl (package
+          ghdl-common): WRONG_VARIANT, /usr/local/bin/ghdl uses the mcode backend; NGHDL needs
+          llvm or gcc (`ghdl -e -Wl,...` fails with mcode)
+     $ sudo mv -- /usr/local/bin/ghdl '/home/esim/.esim-tm/quarantine/<time>/'
+
+[1/1] quarantine ghdl
+    | moved /usr/local/bin/ghdl to /home/esim/.esim-tm/quarantine/20261122T205417942595Z/ghdl (restore: esimtm quarantine restore 20261122T205417942595Z)
+...
+8 tools: 8 OK.
+```
+
+If a step fails or you press Ctrl-C, the config edits of this run are rolled
+back (exit 3). Running install again when all is well prints
+`Nothing to install.`
+
+### `quarantine`: list or put back moved files
+
+```
+esimtm quarantine list
+esimtm quarantine restore [ID] [--yes]       # default: the newest
+```
+
+```
+$ esimtm quarantine list
+20261122T205417942595Z  /usr/local/bin/ghdl  (ghdl, mode 755, 6200544 bytes)
+    why: /usr/local/bin/ghdl belongs to no package and runs before /usr/bin/ghdl ...
+
+$ esimtm quarantine restore --yes
+restored /usr/local/bin/ghdl (mode 755, uid 0:0)
+```
+
+### `config`: eSim's config files
+
+```
+esimtm config show                                         # read-only
+esimtm config apply [--set SECTION.KEY=VALUE] [--dry-run] [--yes]
+esimtm config rollback [ID] [--list] [--yes]               # default: the newest snapshot
+```
+
+- `show`: both files (`~/.esim/config.ini`, `~/.nghdl/config.ini`), every
+  value as eSim reads it, the problems found, and the path eSim will use for
+  each tool.
+- `apply`: repairs `~/.nghdl/config.ini` (for example a missing
+  `NGHDL_HOME`); `--set COSIM.VVP=/opt/iv/bin/vvp` sets a key yourself. A
+  snapshot is saved first.
+- `rollback`: puts a snapshot back, byte for byte (and snapshots the current
+  files first, so a rollback can be undone too).
+
+Example output: [Change eSim's config, and undo it](#change-esims-config-and-undo-it).
+
+### `check-updates` and `update`: newer versions, within what eSim 2.6 was tested with
+
+```
+esimtm check-updates [--refresh]                            # read-only
+esimtm update [--refresh] [--dry-run] [--yes] [--allow-untested]
+```
+
+- `--refresh` runs `sudo apt-get update` first.
+- `update` never goes past the newest version tested with eSim 2.6 (the
+  TESTED MAX column) unless you add `--allow-untested`.
+
+```
+$ esimtm check-updates
+TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+kicad          up-to-date   9.0.9      -          -       9.x
+verilator      up-to-date   5.020      -          -       5.032
+ghdl           up-to-date   4.1.0      -          -       5.0.1
+iverilog       not-managed  14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+...
+8 tools: 6 up-to-date, 2 not-managed.
+```
+
+### `log`: what esimtm did
+
+```
+esimtm log [--tail N]          # default: the last 10
+```
+
+Every command and every install step is in `~/.esim-tm/actions.jsonl`;
+`esimtm --json log` prints the entries as JSON.
+
+### JSON output
+
+Any command with `--json` prints one JSON document (keys described in
+[`docs/json-schema.md`](docs/json-schema.md)), for scripts and CI:
+
+```
+$ esimtm --json status | head -n 12
+{
+  "command": "status",
+  "config_problems": [],
+  "esim": {
+    "config_home": "/home/esim/eSim",
+    "home": "/home/esim/eSim",
+    ...
+```
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | all OK (TOO_NEW is only a warning), done, or nothing to do |
+| 1 | problems found (a tool, or a config problem that blocks a flow), updates available, or a tool still not healthy afterwards |
+| 2 | usage error or invalid manifest |
+| 3 | a change failed or was interrupted; this run's config edits were rolled back |
+| 4 | refused (unsupported platform, root without `--allow-root`, no terminal without `--yes`, declined) |
+
+### Files and environment
+
+| What | Where |
+|---|---|
+| action log (JSON Lines, every command and install step) | `~/.esim-tm/actions.jsonl` |
+| eSim installer output | `~/.esim-tm/logs/` |
+| config snapshots (`config rollback`) | `~/.esim-tm/snapshots/` |
+| quarantined files (`quarantine restore`) | `~/.esim-tm/quarantine/` |
+| `ESIMTM_HOME` | moves all of the above |
+| `NO_COLOR` | turns colour off (colour is used only on a terminal) |
+| `COLUMNS` | output width; under 80 columns the table becomes a list |
+
+esimtm reads eSim's `~/.esim/config.ini` and `~/.nghdl/config.ini`. It
+repairs the second, and writes the first only when it is missing or has no
+`eSim_HOME`, always after a snapshot. It never deletes a file that no package
+owns. It reads no other configuration and stores no secrets.
+
+## Requirements
+
+- Ubuntu 24.04 (main target) or 26.04, x86_64, or Windows 10/11 x64
+  (see [Windows](#windows)). Ubuntu 23.04 and 25.04 are detect-only. Other
+  Linux systems, macOS and non-x86_64 machines get read-only checks, and
+  install is refused there with a reason.
+- Python 3.11 or newer (24.04 has 3.12). esimtm uses only Python's standard
+  library; `make venv` also installs the test tools (`pytest`, `ruff`).
+- `sudo` rights for `install`, `update` and some repairs; esimtm asks first.
+- An eSim 2.6 tree to build ngspice and Icarus (they come from eSim's own
+  installer script): found automatically if eSim is installed, otherwise
+  `--esim-home ~/eSim`.
+
+## Windows
+
+eSim 2.6 on Windows is a single bundled installer: one tree, by default
+`C:\FOSSEE\eSim`, holding its own Python, its custom ngspice, the official
+ngspice, KiCad 9, Icarus and, as an optional "HDL toolchain" component, MSYS2
+with gcc, make, Verilator and GHDL. Every piece is pinned by URL and SHA-256 in
+eSim's `windows/deps-manifest.json`. esimtm works with that layout, which is
+described with citations in [`docs/windows-notes.md`](docs/windows-notes.md):
+
+- `status`, `doctor` and `verify` find each tool where eSim's launcher and
+  `CosimConfig` look. Flows that the install cannot run by its own design
+  are reported as not available, not as broken: d_cosim and NGHDL with the
+  official ngspice, d_cosim with an Icarus that has no libvvp, and NgVeri and
+  NGHDL without the HDL component.
+- `install` stages a missing or damaged piece from eSim's own pins. It
+  downloads over HTTPS, verifies the SHA-256 (and refuses a mismatch),
+  extracts the file as eSim's build script does, and swaps it in only once
+  the expected executable is there. It does not compile eSim's custom ngspice
+  or the libvvp Icarus, and it does not install MSYS2: those come from eSim's
+  own installer. Writing under `C:\FOSSEE` needs an administrator prompt;
+  without one, install refuses with exit 4.
+- `config` shows eSim's two config files and manages the user-level
+  `ESIM_*` overrides in `HKCU\Environment`, with a snapshot and `rollback`.
+  eSim rewrites the config files itself at every launch.
+- `check-updates` compares each tool with the version eSim 2.6 pins.
+
+In PowerShell (Python 3.11+ from python.org; Git and 7-Zip for `install`):
+
+```powershell
+git clone https://github.com/Probot-01/esim-toolchain-manager.git
+cd esim-toolchain-manager
+py -3.12 -m pip install --user -e .          # puts `esimtm` on your user PATH
+esimtm status                                 # an installed eSim (C:\FOSSEE\eSim) is found by itself
+$env:ESIM_HOME = "C:\path\to\eSim"            # or point every command at a downloaded eSim 2.6 tree
+esimtm status
+esimtm install --profile analog --esim-home C:\path\to\eSim   # in an administrator PowerShell
+esimtm verify --profile analog
+esimtm config show
+esimtm check-updates
+```
+
+The commands and options are the same as on Ubuntu, with these differences:
+
+| | Ubuntu | Windows |
+|---|---|---|
+| where tools come from | apt, and eSim's `install-nghdl.sh` for ngspice and Icarus | eSim's pinned downloads (`deps-manifest.json`), SHA-256 checked |
+| what `install` needs | `sudo` (it asks) | an administrator PowerShell to write under `C:\FOSSEE` (else exit 4), 7-Zip |
+| what `config apply/rollback` changes | `~/.nghdl/config.ini` | user `ESIM_*` variables in `HKCU\Environment` |
+| `update` | installs newer apt versions within the tested maximum | not available yet; `check-updates` compares with eSim's pins |
+| `--gui`, `--quarantine-unowned` | yes | not applicable |
+
+Real output from a Windows 11 machine without eSim:
+[`docs/demo/windows-host.txt`](docs/demo/windows-host.txt).
+
+Tested where: the read-only commands ran on a real Windows 11 host with no
+eSim installed ([`docs/demo/windows-host.txt`](docs/demo/windows-host.txt)).
+Windows behaviour is unit-tested on fake Windows machines
+(`tests/test_windows.py`, on every OS). A real install from nothing runs only
+on throwaway GitHub Actions `windows-latest` runners (`.github/workflows/ci.yml`):
+`install --profile analog` downloads, verifies and stages eSim's pinned KiCad
+and ngspice, then `status --deep`, `verify`, a second no-op install and a
+registry `config apply`/`rollback` run. See
+[`docs/verification.md`](docs/verification.md) for what that covers.
+
+**CI status:** green on every job (first at 6f5bd2b, and at a94ea32 on
+`final`): Ubuntu on Python 3.11-3.14, Windows unit tests on 3.11 and 3.12, and
+the real Windows install (`windows-integration`), as reported by the
+repository owner from the Actions tab. The repository is private, so there is
+no badge.
 
 ## Features
 
@@ -53,7 +643,7 @@ measured: eSim's real flows, run headless, are the ground truth.
 - **Python standard library only**: nothing to `pip install` to run it
   (Ubuntu 24.04 blocks system `pip install`, PEP 668).
 
-## How it works
+## Inside: the modules
 
 ```
 manifest (manifests/esim-2.6.toml)   what eSim 2.6 needs, each value citing eSim's code
@@ -83,268 +673,6 @@ and the decisions with their reasons are in [`docs/decisions.md`](docs/decisions
 Python 3.11+ (standard library only at run time; `pytest`, `pytest-cov` and
 `ruff` for development), Docker for the reference images and every system
 test, Bash for the oracle and fault scripts.
-
-## Requirements
-
-- Ubuntu 24.04 (main target) or 26.04, x86_64, or Windows 10/11 x64
-  (see [Windows](#windows) below). Ubuntu 23.04 and 25.04 are detect-only.
-  Other Linux systems, macOS and non-x86_64 machines get read-only checks,
-  and install is refused there with a reason.
-- Python 3.11 or newer (24.04 has 3.12). On an older Python, esimtm prints
-  that instead of a traceback.
-- `sudo` rights for `install`, `update` and some repairs; esimtm asks first.
-- Installing ngspice and Icarus needs an eSim 2.6 tree, because they are
-  built by eSim's own installer. An installed eSim is found automatically;
-  for a downloaded one, pass `--esim-home ~/eSim`.
-
-## Install and quick start
-
-On a fresh Ubuntu 24.04:
-
-```sh
-sudo apt-get update
-sudo apt-get install -y git make python3 python3-venv
-git clone https://github.com/Probot-01/esim-toolchain-manager.git
-cd esim-toolchain-manager
-make venv                      # .venv with esimtm and the test tools
-. .venv/bin/activate
-esimtm status                  # what is installed, and is it right for eSim?
-esimtm plan --profile analog --esim-home ~/eSim     # what install would do
-esimtm install --profile analog --esim-home ~/eSim  # do it (shows the plan, asks first)
-esimtm status --deep           # use each tool the way eSim does
-```
-
-After these steps these flows are ready: ngspice simulation, Verilog Verifier, d_cosim (Icarus) co-simulation, NGHDL (GHDL) VHDL co-simulation, KiCad schematic to netlist. Not ready: NgVeri (Verilator) models, eSim GUI, which need eSim's venv (`python-pyqt6`, with `hdlparse` for NgVeri). That venv belongs to the `full` profile, so `status --deep` exits 1 until `install --profile full` adds it.
-
-For a downloaded (not installed) eSim tree, `install` also writes
-`~/.esim/config.ini` as eSim's own installer would, because NgVeri needs it.
-The plan shows this, and the old file is snapshotted first.
-
-These exact steps ran in fresh containers, with an eSim 2.6 tree at
-`~/eSim`. The script passes `--yes` to `install`, because a container has no
-terminal to confirm on. The transcripts are
-[`docs/demo/fresh-clone.txt`](docs/demo/fresh-clone.txt) (Ubuntu 24.04) and
-[`docs/demo/fresh-clone-26.04.txt`](docs/demo/fresh-clone-26.04.txt), made by
-`eval/fresh_clone.sh`. Most of the few minutes is KiCad and eSim's simulator
-build.
-
-Without the venv, from the repository root:
-`PYTHONPATH=src python3 -m esimtm status`.
-
-## Windows
-
-eSim 2.6 on Windows is a single bundled installer: one tree, by default
-`C:\FOSSEE\eSim`, holding its own Python, its custom ngspice, the official
-ngspice, KiCad 9, Icarus and, as an optional "HDL toolchain" component, MSYS2
-with gcc, make, Verilator and GHDL. Every piece is pinned by URL and SHA-256 in
-eSim's `windows/deps-manifest.json`. esimtm works with that layout, which is
-described with citations in [`docs/windows-notes.md`](docs/windows-notes.md):
-
-- `status`, `doctor` and `verify` find each tool where eSim's launcher and
-  `CosimConfig` look. Flows that the install cannot run by its own design
-  are reported as not available, not as broken: d_cosim and NGHDL with the
-  official ngspice, d_cosim with an Icarus that has no libvvp, and NgVeri and
-  NGHDL without the HDL component.
-- `install` stages a missing or damaged piece from eSim's own pins. It
-  downloads over HTTPS, verifies the SHA-256 (and refuses a mismatch),
-  extracts the file as eSim's build script does, and swaps it in only once
-  the expected executable is there. It does not compile eSim's custom ngspice
-  or the libvvp Icarus, and it does not install MSYS2: those come from eSim's
-  own installer. Writing under `C:\FOSSEE` needs an administrator prompt;
-  without one, install refuses with exit 4.
-- `config` shows eSim's two config files and manages the user-level
-  `ESIM_*` overrides in `HKCU\Environment`, with a snapshot and `rollback`.
-  eSim rewrites the config files itself at every launch.
-- `check-updates` compares each tool with the version eSim 2.6 pins.
-
-```powershell
-git clone https://github.com/Probot-01/esim-toolchain-manager.git
-cd esim-toolchain-manager
-py -3.12 -m pip install --user -e .
-esimtm status                                          # an installed eSim is found by itself
-esimtm install --profile analog --esim-home C:\path\to\eSim   # a downloaded eSim 2.6 tree
-esimtm verify --profile analog
-```
-
-Tested where: the read-only commands ran on a real Windows 11 host with no
-eSim installed ([`docs/demo/windows-host.txt`](docs/demo/windows-host.txt)).
-Windows behaviour is unit-tested on fake Windows machines
-(`tests/test_windows.py`, on every OS). A real install from nothing runs only
-on throwaway GitHub Actions `windows-latest` runners (`.github/workflows/ci.yml`):
-`install --profile analog` downloads, verifies and stages eSim's pinned KiCad
-and ngspice, then `status --deep`, `verify`, a second no-op install and a
-registry `config apply`/`rollback` run. See
-[`docs/verification.md`](docs/verification.md) for what that covers.
-
-**CI status:** green at 6f5bd2b on every job: Ubuntu on Python 3.11-3.14,
-Windows unit tests on 3.11 and 3.12, and the real Windows install
-(`windows-integration`), as reported by the repository owner from the Actions
-tab. The repository is private, so there is no badge.
-
-## Usage
-
-| Command | What it does |
-|---|---|
-| `esimtm status` | every tool's state, version, path and reason, then per-flow readiness |
-| `esimtm status --deep` | the same, plus the use-emulating checks (`--gui`: also open a schematic in KiCad's editor under Xvfb) |
-| `esimtm doctor` | the same next to eSim's own doctor, with a next step for each problem |
-| `esimtm verify [--profile P] [--gui]` | only the use-emulating checks, one line each |
-| `esimtm plan --profile P` | the actions install would run, with the exact commands |
-| `esimtm install --profile P` | install or repair (`--dry-run`, `--yes`, `--esim-home TREE`, `--allow-root`, `--quarantine-unowned`) |
-| `esimtm quarantine list` / `restore [ID]` | files `--quarantine-unowned` moved aside; put one back, byte-identical |
-| `esimtm config show` | eSim's two config files, their problems, and the paths eSim will use |
-| `esimtm config apply` | repair `~/.nghdl/config.ini`, snapshot first (`--dry-run`, `--set SECTION.KEY=VALUE`) |
-| `esimtm config rollback [ID]` | restore a snapshot, the newest by default (`--list`) |
-| `esimtm check-updates [--refresh]` | newer apt versions, against the newest tested with eSim 2.6 |
-| `esimtm update` | install those, never past the tested maximum (`--allow-untested`, `--dry-run`) |
-| `esimtm log [--tail N]` | recent entries of the action log |
-| `esimtm --json COMMAND` | machine-readable output ([`docs/json-schema.md`](docs/json-schema.md)) |
-| `esimtm --manifest FILE COMMAND` | use another tool manifest |
-
-Profiles: `analog` = KiCad + eSim's ngspice; `digital` = analog + GHDL,
-Verilator, Icarus, make, gcc; `full` = digital + eSim's PyQt6 venv.
-
-**A file no package owns** (a stray `/usr/local/bin/ghdl`, an old Verilator in
-`/usr/local/bin`) is never deleted. By default install names it as a manual
-step. With `--quarantine-unowned` it moves it to
-`~/.esim-tm/quarantine/<time>/`, shown in the plan first, so the packaged tool
-behind it on PATH is the one eSim runs; `esimtm quarantine restore` puts it
-back with its mode and owner (D22).
-
-**The KiCad editor** is checked only with `--gui` (Linux, needs `xvfb-run` and
-`xwininfo`: `sudo apt install xvfb x11-utils`; skipped without them). It
-opens a schematic in eeschema under Xvfb, as eSim does, with a throwaway
-copy of your KiCad settings, and checks that eSim's symbol libraries resolve
-for the KiCad that runs (D23).
-
-### Example: a real repair
-
-This was captured in a fresh `esimtm/full-24.04` container (eSim 2.6
-installed by its own installer). The fault applied was eval fault F8:
-`NGHDL_HOME` was deleted from `~/.nghdl/config.ini`, so eSim silently falls
-back to apt's ngspice, which has no NGHDL code models. Full log:
-[`eval/audit/integration.log`](eval/audit/integration.log), made by
-`eval/audit/integration.sh`.
-
-```
-$ esimtm status
-esimtm 0.1.0, manifest for eSim 2.6
-Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
-eSim 2.6 (native, /home/esim/eSim)
-
-TOOL           STATE          VERSION  PATH
-gcc            OK             13.3.0   /usr/bin/gcc
-               package gcc-13-x86-64-linux-gnu
-kicad          OK             9.0.9    /usr/bin/kicad-cli
-               package kicad
-make           OK             4.3      /usr/bin/make
-               package make
-python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
-               eSim's venv, PyQt6 imports work
-verilator      OK             5.020    /usr/bin/verilator
-               package verilator
-ghdl           OK             4.1.0    /usr/bin/ghdl
-               package ghdl-common
-iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
-               eSim's Icarus build ([COSIM] IVERILOG)
-ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
-               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
-               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
-               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
-               NGHDL_HOME; no rebuild needed
-
-8 tools: 7 OK, 1 with problems: ngspice-nghdl WRONG_VARIANT.
-
-Flows (can you run it in eSim?):
-  ngspice simulation               ready
-  Verilog Verifier                 ready
-  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng)
-  NgVeri (Verilator) models        NOT READY: config: [NGHDL] NGHDL_HOME is not set
-  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT (ghdl.cm, ivlng); config: [NGHDL] NGHDL_HOME is not set
-  KiCad schematic to netlist       ready
-  eSim GUI                         ready
-eSim's config files: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
-Run `esimtm doctor` for next steps.
-[exit 1]
-```
-
-ngspice simulation stays ready: apt's ngspice can still run a plain simulation, and only NGHDL and d_cosim need the code models eSim's own build has. NgVeri is blocked by the config, not by ngspice.
-
-`esimtm install --profile full --yes` then restores `NGHDL_HOME` (a
-backed-up config edit) and removes apt's ngspice, so that eSim's own build is
-the one found:
-
-```
-$ esimtm install --profile full --yes
-[1/1] fix-path ngspice-nghdl
-    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T134342320966Z)
-    | Reading package lists...
-    | Building dependency tree...
-    | Reading state information...
-    | The following packages will be REMOVED:
-    |   ngspice*
-    | 0 upgraded, 0 newly installed, 1 to remove and 0 not upgraded.
-    | After this operation, 28.9 MB disk space will be freed.
-    | (Reading database ... [dpkg progress lines cut here])
-    | Removing ngspice (42+ds-3build1) ...
-
-After installing:
-
-  ...
-
-8 tools: 8 OK.
-[exit 0]
-```
-
-Afterwards `esimtm verify` uses every tool the way eSim does:
-
-```
-$ esimtm verify
-CHECK       TOOL           RESULT     TIME  MESSAGE
-ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
-                                            at 2 ms
-codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
-                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
-ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
-                                            ghdlserver.o
-verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
-                                            NgVeri does
-icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
-python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
-                                            hdlparse
-
-7 of 7 checks passed.
-[exit 0]
-```
-
-and eSim's real flows (the oracle) all pass: simulation pass, dcosim pass, kicad pass, gui pass, nghdl pass, ngveri pass.
-
-### Files and environment
-
-| What | Where |
-|---|---|
-| action log (JSON Lines, every command and install step) | `~/.esim-tm/actions.jsonl` |
-| eSim installer output | `~/.esim-tm/logs/` |
-| config snapshots (`config rollback`) | `~/.esim-tm/snapshots/` |
-| `ESIMTM_HOME` | moves all of the above |
-| `NO_COLOR` | turns colour off (colour is used only on a terminal) |
-| `COLUMNS` | output width; under 80 columns the table becomes a list |
-
-esimtm reads eSim's `~/.esim/config.ini` and `~/.nghdl/config.ini`. It
-repairs the second, and writes the first only when it is missing or has no
-`eSim_HOME`, always after a snapshot. It never deletes a file that no package
-owns. It reads no other configuration and stores no secrets.
-
-### Exit codes
-
-| Code | Meaning |
-|---|---|
-| 0 | all OK (TOO_NEW is only a warning), done, or nothing to do |
-| 1 | problems found (a tool, or a config problem that blocks a flow), updates available, or a tool still not healthy afterwards |
-| 2 | usage error or invalid manifest |
-| 3 | a change failed or was interrupted; this run's config edits were rolled back |
-| 4 | refused (unsupported platform, root without `--allow-root`, no terminal without `--yes`, declined) |
 
 ## Verified results
 
@@ -508,8 +836,12 @@ python3 eval/audit/functional.py # failure modes of the real CLI
 bash eval/audit/integration.sh   # every command in one session, judged by the oracle
 ```
 
-Developer guides, one per part, each with a traced example and an FAQ, are in
-[`docs/guides/`](docs/guides/).
+`bash eval/readme_examples.sh` reruns every Ubuntu example in this README in
+fresh containers and rewrites `docs/demo/commands/`.
+
+Walkthroughs of each part, written while building it, are in
+[`dev-notes/guides/`](dev-notes/guides/) (development notes, not part of the
+submitted documentation).
 
 ## Repository layout
 
@@ -521,7 +853,8 @@ Developer guides, one per part, each with a traced example and an FAQ, are in
 | `fixtures/` | command output recorded in the reference images |
 | `docker/` | the reference images (empty 24.04 and 26.04, analog-only, full eSim 2.6) |
 | `eval/` | the oracle (eSim's real flows), faults, baselines, gates, results, audit |
-| `docs/` | design, decisions, verification, doctor gaps, JSON schema, guides, demos |
+| `docs/` | the documentation: design, verification, decisions, doctor gaps, Windows notes, JSON schema, real demo output ([index](docs/README.md)) |
+| `dev-notes/` | development notes: walkthroughs and the video script (not part of the submission's documentation) |
 | `tools/` | fixture capture and a JSON observer |
 
 ## Future work
