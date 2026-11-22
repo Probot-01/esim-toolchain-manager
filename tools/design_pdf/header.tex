@@ -1,0 +1,28 @@
+% LaTeX preamble for the design document PDF: formal, black and white.
+\usepackage{url}
+\urlstyle{tt}
+\usepackage{fancyhdr}
+\usepackage{titling}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, topsep=3pt}
+\usepackage{booktabs}
+\usepackage{array}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\usepackage{etoolbox}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\AtBeginEnvironment{longtable}{\small}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small esimtm: Design Document}
+\fancyhead[R]{\small FOSSEE eSim, Screening Task 5}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small Page \thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\sloppy

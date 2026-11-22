@@ -10,7 +10,7 @@ Task 5.
 **Read next:** [How it works](#how-it-works-in-plain-words) ·
 [Your first 5 minutes](#your-first-5-minutes) ·
 [Common tasks](#common-tasks) · [Command reference](#command-reference) ·
-[Windows](#windows) · [Design document](docs/design.md) ·
+[Windows](#windows) · [Design document](docs/design.md) ([PDF](docs/design.pdf)) ·
 [All documentation](docs/README.md)
 
 ## The problem it solves
@@ -816,6 +816,7 @@ make lint          # ruff, the same command as CI
 make ci            # the ubuntu CI job: pytest -q, then ruff
 make ci-clean      # the same job in clean python:3.11 and 3.12 containers (Docker)
 make cov           # branch coverage, htmlcov/
+make pdf           # docs/design.pdf, the design document as a formal PDF (Docker)
 ```
 
 The system tests need Docker and the reference images, built with

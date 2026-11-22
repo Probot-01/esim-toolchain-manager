@@ -2,12 +2,12 @@
 
 esimtm is an eSim-aware toolchain manager. It checks, installs, repairs,
 configures and updates the external tools that [eSim](https://esim.fossee.in/)
-2.6 needs on Ubuntu, and it can show where eSim's own toolchain doctor is
+2.6 needs on Ubuntu and Windows, and it can show where eSim's own toolchain doctor is
 wrong. It was written for FOSSEE eSim Task 5.
 
 This document describes the code on the `final` branch. Every module, command
 and number below can be checked in the repository. Decisions are recorded
-with their reasons in `docs/decisions.md` (D1-D21), and file:line citations
+with their reasons in `docs/decisions.md` (D1-D23), and file:line citations
 into eSim refer to the pinned checkout `d86c1891b4e1aced7ce84b910d6fba17025bd87c`
 (eSim 2.6). Abbreviations used for eSim sources: IE = `Ubuntu/install-eSim.sh`,
 IN = `nghdl/install-nghdl.sh`, TC = `src/maker/ToolchainCheck.py`,
@@ -98,6 +98,7 @@ flowchart TD
     CLI --> LOG["log.py<br/>actions.jsonl"]
     CLI --> PLAT["platform.py<br/>OS, WSL, root"]
     INST --> PLAN["planner.py<br/>states to ordered actions"]
+    INST --> QUA["quarantine.py<br/>move aside, restore"]
     INST --> EXE["executors/<br/>apt, delegate, config_edit"]
     CFG --> EXE
     UPD --> EXE
@@ -279,14 +280,28 @@ BROKEN with the check's message (the earlier state stays in `also`);
 example "this GHDL (mcode backend) cannot link objects with -Wl, which NGHDL
 needs for ghdlserver.o" or "loading …/ivlng.so crashed with SIGBUS (the file
 is damaged or truncated)". All seven take about 1.5 s on a healthy machine (`status --deep`, probes
-included, 1.8 s median).
+included, 1.6 s median).
 
 **Gate 7 and the freeze.** Every check passes on the healthy images and on
 the three faults that break nothing, and on each of the 12 flow-breaking
 faults the matching check fails (`eval/gate7/results.md`). The code was then
 tagged `checks-frozen`, before any evaluation; every later change to checks,
-probes or classifier is listed in `docs/check-changes.md` (one so far: a
-no-behaviour-change refactor, confirmed by an identical Gate 7 rerun).
+probes or classifier is listed in `docs/check-changes.md`, each followed by a
+Gate 7 rerun with identical verdicts.
+
+**An optional KiCad editor check** (`--gui`, D23). The `kicad` check above
+uses only `kicad-cli`. With `status --deep --gui` or `verify --gui`, the
+`kicad-gui` check also opens a schematic in eeschema under Xvfb, as eSim opens
+one (`eeschema <file>`, `src/projManagement/Kicad.py:92`), with a throwaway
+copy of the user's KiCad settings, and checks that the `eSim_*` rows of the
+symbol library table resolve for the KiCad series that runs. On real machines
+it passes on the healthy image and fails on F7 (KiCad 10 has no library table)
+and F14 (an `eSim_Analog` row KiCad cannot find); it is skipped without
+`xvfb-run` and `xwininfo` (`eval/results/kicad-gui.md`). It is optional
+because the evaluation's flows do not use the schematic editor, so in the
+default set it would count F7 and F14 as false alarms. Both KiCad checks run
+`kicad-cli` with a throwaway `KICAD_CONFIG_HOME`, because every `kicad-cli`
+call rewrites `kicad_common.json` in the user's KiCad settings.
 
 ## 8. Profiles, planner and executors
 
@@ -311,7 +326,11 @@ WRONG_VARIANT becomes *switch-variant* (purge `ghdl-mcode`; rebuild eSim's
 ngspice or Icarus with eSim's installer); a lost `NGHDL_HOME` with the build
 intact becomes *fix-path*, a backed-up config edit; SHADOWED and
 UNKNOWN_VERSION become *manual* suggestions; TOO_NEW becomes
-*approval-needed* and is never acted on. Actions follow the manifest's
+*approval-needed* and is never acted on. A file that no package owns is never
+deleted: with `--quarantine-unowned` (D22, `quarantine.py`) the manual step
+for an unowned PATH binary in front of a packaged copy becomes a *quarantine*
+action that moves the file to `~/.esim-tm/quarantine/<time>/` with its mode,
+owner and SHA-256, and `esimtm quarantine restore` puts it back byte for byte. Actions follow the manifest's
 install order, and the two tools `install-nghdl.sh` builds share one run.
 Each action lists its backend, whether it needs sudo or the network, the
 download size (from `apt-get install --print-uris`, which needs no root),
@@ -515,8 +534,8 @@ eSim's doctor had both missed: the new venv lacked eSim's pip packages
 (sections 8 and 9; D18, D19), and `eval/install/results.md` has the run
 after the fixes.
 
-**Runtime** on a healthy machine (median of 5, final audit): `esimtm status`
-0.8 s, `esimtm status --deep` 1.8 s.
+**Runtime** on a healthy machine (median of 5, last full regression):
+`esimtm status` 0.8 s, `esimtm status --deep` 1.6 s.
 
 ### 12.4 Held-out faults
 
@@ -657,9 +676,10 @@ installer.
 
 ## 14. Limitations
 
-- **F2 and F6 stay manual by design.** esimtm never deletes a file no package
-  owns, so a stray `/usr/local/bin/ghdl` or Verilator 4 is reported with the
-  exact path to remove, not removed.
+- **F2 and F6 are manual unless asked.** esimtm never deletes a file no
+  package owns, so a stray `/usr/local/bin/ghdl` or Verilator 4 is reported
+  with the exact path to remove; only `--quarantine-unowned` moves it aside,
+  reversibly (D22).
 - **Only the pip packages eSim imports are checked** (hdlparse). watchdog is
   optional in eSim, and sandpiper-saas and volare are run as commands, so a
   venv without them is reported OK.
@@ -746,7 +766,7 @@ eSim 2.6 on Windows is one bundled install tree, not a set of packages
 |---|---|
 | `src/esimtm/` | the tool |
 | `manifests/esim-2.6.toml` | what eSim 2.6 needs, with citations |
-| `docs/decisions.md` | decisions D1-D21 |
+| `docs/decisions.md` | decisions D1-D23 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
 | `dev-notes/guides/*.md` | developer guides: how each part works, a traced example, FAQ |

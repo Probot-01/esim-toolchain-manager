@@ -43,4 +43,9 @@ ci:
 ci-clean:
 	bash tools/ci_clean.sh
 
-.PHONY: venv test cov test-docker gate3 gate7 demo video-demo lint ci ci-clean
+# docs/design.md as a formal black-and-white A4 PDF, docs/design.pdf (Docker:
+# pandoc/extra and minlag/mermaid-cli). Optional: make pdf DATE="23 November 2026"
+pdf:
+	bash tools/build_design_pdf.sh $(if $(DATE),"$(DATE)")
+
+.PHONY: venv test cov test-docker gate3 gate7 demo video-demo lint ci ci-clean pdf

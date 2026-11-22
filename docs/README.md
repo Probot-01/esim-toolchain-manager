@@ -2,7 +2,8 @@
 
 Read them in this order:
 
-1. [`design.md`](design.md): the design document. What eSim needs, the
+1. [`design.md`](design.md) (also as a formatted PDF:
+   [`design.pdf`](design.pdf), made by `make pdf`): the design document. What eSim needs, the
    architecture and every module, how checking, installing, updating and
    configuring work together, and the evaluation.
 2. [`verification.md`](verification.md): every requirement of the task, the
