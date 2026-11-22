@@ -38,7 +38,7 @@ Flows (can you run it in eSim?):
   NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set
   KiCad schematic to netlist       ready
   eSim GUI                         ready
-~/.nghdl/config.ini: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+eSim's config files: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
 Run `esimtm doctor` for next steps.
 ===== exit 1
 
@@ -78,7 +78,7 @@ Flows (can you run it in eSim?):
   NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set
   KiCad schematic to netlist       ready
   eSim GUI                         ready
-~/.nghdl/config.ini: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+eSim's config files: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
 
 eSim's own doctor (src/maker/ToolchainCheck.py):
   13 checks, 4 failed: codemodel_dir, ivlng, ghdl_cm, nghdl_release
@@ -128,7 +128,7 @@ Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc
      $ sudo ln -sf /home/esim/nghdl-simulator/install_dir/bin/ngspice /usr/bin/ngspice
 
 [1/1] fix-path ngspice-nghdl
-    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T103236314907Z)
+    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T110244666745Z)
     | Reading package lists...
     | Building dependency tree...
     | Reading state information...
@@ -178,14 +178,14 @@ Use-emulating checks:
 CHECK       TOOL           RESULT     TIME  MESSAGE
 ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
                                             at 2 ms
-codemodels  ngspice-nghdl  pass       0.1s  ghdl.cm loads in ngspice; ivlng.so loads
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.9s  verilated and built the counter archive with make, as
                                             NgVeri does
 icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.3s  exported a kicadxml netlist with R1
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
 python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
 ===== exit 0
 
@@ -231,10 +231,10 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.9s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
                                             NgVeri does
-icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.3s  exported a kicadxml netlist with R1
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
 python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
 ===== exit 0
 
@@ -246,10 +246,10 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.8s  verilated and built the counter archive with make, as
                                             NgVeri does
-icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.3s  exported a kicadxml netlist with R1
 python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
 
 7 of 7 checks passed.
@@ -306,18 +306,18 @@ Changes:
     [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
       because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
 
-Snapshot 20261122T103247Z saved in ~/.esim-tm/snapshots/20261122T103247Z.
+Snapshot 20261122T110258Z saved in ~/.esim-tm/snapshots/20261122T110258Z.
 Wrote ~/.nghdl/config.ini.
-Undo with: esimtm config rollback 20261122T103247Z
+Undo with: esimtm config rollback 20261122T110258Z
 ===== exit 0
 after apply: 1 NGHDL_HOME line(s)
 
 ===== $ esimtm config rollback --yes
-Snapshot 20261122T103247Z (before config apply, 2026-11-22T10:32:47Z):
+Snapshot 20261122T110258Z (before config apply, 2026-11-22T11:02:58Z):
   ~/.esim/config.ini: unchanged
   ~/.nghdl/config.ini: restore
 ~/.nghdl/config.ini: restored
-The current files were saved first as 20261122T103248Z (`esimtm config rollback 20261122T103248Z` undoes this).
+The current files were saved first as 20261122T110302Z (`esimtm config rollback 20261122T110302Z` undoes this).
 ===== exit 0
 rollback: byte-identical to the file before apply
 
@@ -327,21 +327,21 @@ Changes:
     [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
       because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
 
-Snapshot 20261122T103249Z saved in ~/.esim-tm/snapshots/20261122T103249Z.
+Snapshot 20261122T110303Z saved in ~/.esim-tm/snapshots/20261122T110303Z.
 Wrote ~/.nghdl/config.ini.
-Undo with: esimtm config rollback 20261122T103249Z
+Undo with: esimtm config rollback 20261122T110303Z
 ===== exit 0
 
 ===== $ esimtm check-updates --refresh
 Refreshing the package lists (sudo apt-get update)...
-    | Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
-    | Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
-    | Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
-    | Hit:4 https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu noble InRelease
+    | Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+    | Hit:2 https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu noble InRelease
+    | Hit:3 http://security.ubuntu.com/ubuntu noble-security InRelease
+    | Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
     | Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
     | Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1822 kB]
     | Get:7 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2184 kB]
-    | Fetched 4132 kB in 2s (1805 kB/s)
+    | Fetched 4132 kB in 3s (1599 kB/s)
     | Reading package lists...
 TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX
 gcc            up-to-date   13.3.0     -          -       -
@@ -401,14 +401,14 @@ Nothing to update.
 status: OK
 
 ===== $ esimtm log --tail 8
-2026-11-22T10:32:45Z  exit 0  esimtm config show
-2026-11-22T10:32:46Z  exit 0  esimtm config apply --dry-run
-2026-11-22T10:32:48Z  exit 0  esimtm config apply --yes  snapshot 20261122T103247Z
-2026-11-22T10:32:48Z  exit 0  esimtm config rollback --yes
-2026-11-22T10:32:50Z  exit 0  esimtm config apply --yes  snapshot 20261122T103249Z
-2026-11-22T10:33:03Z  exit 0  esimtm check-updates --refresh
-2026-11-22T10:33:14Z  exit 0  esimtm update --dry-run
-2026-11-22T10:33:16Z  exit 0  esimtm --json status --deep  all OK
+2026-11-22T11:02:54Z  exit 0  esimtm config show
+2026-11-22T11:02:56Z  exit 0  esimtm config apply --dry-run
+2026-11-22T11:03:01Z  exit 0  esimtm config apply --yes  snapshot 20261122T110258Z
+2026-11-22T11:03:02Z  exit 0  esimtm config rollback --yes
+2026-11-22T11:03:05Z  exit 0  esimtm config apply --yes  snapshot 20261122T110303Z
+2026-11-22T11:03:31Z  exit 0  esimtm check-updates --refresh
+2026-11-22T11:03:51Z  exit 0  esimtm update --dry-run
+2026-11-22T11:03:55Z  exit 0  esimtm --json status --deep  all OK
 ===== exit 0
 
 ===== oracle (after esimtm)

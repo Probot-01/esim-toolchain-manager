@@ -84,8 +84,8 @@ test, Bash for the oracle and fault scripts.
 
 - Ubuntu 24.04 (main target) or 26.04, x86_64. Ubuntu 23.04 and 25.04 are
   detect-only. Other Linux systems, and non-x86_64 machines, get read-only
-  checks, and install is refused there with a reason. Windows and macOS are
-  not supported: esimtm says so and exits 4.
+  checks, and install is refused there with a reason. macOS gets the same
+  read-only treatment. Windows is not supported: esimtm says so and exits 4.
 - Python 3.11 or newer (24.04 has 3.12). On an older Python, esimtm prints
   that instead of a traceback.
 - `sudo` rights for `install`, `update` and some repairs; esimtm asks first.
@@ -107,11 +107,16 @@ make venv                      # .venv with esimtm and the test tools
 esimtm status                  # what is installed, and is it right for eSim?
 esimtm plan --profile analog --esim-home ~/eSim     # what install would do
 esimtm install --profile analog --esim-home ~/eSim  # do it (shows the plan, asks first)
+esimtm config apply            # write eSim's ~/.esim/config.ini for a downloaded tree
 esimtm status --deep           # use each tool the way eSim does
 ```
 
+`config apply` is needed only when eSim was downloaded, not installed: its
+NgVeri needs `~/.esim/config.ini`, which eSim's own installer writes.
+
 These exact steps ran in fresh containers, with an eSim 2.6 tree at
-`~/eSim`. The transcripts are
+`~/eSim`. The script passes `--yes` to `install` and `config apply`, because a
+container has no terminal to confirm on. The transcripts are
 [`docs/demo/fresh-clone.txt`](docs/demo/fresh-clone.txt) (Ubuntu 24.04) and
 [`docs/demo/fresh-clone-26.04.txt`](docs/demo/fresh-clone-26.04.txt), made by
 `eval/fresh_clone.sh`. Most of the few minutes is KiCad and eSim's simulator
@@ -151,19 +156,100 @@ back to apt's ngspice, which has no NGHDL code models. Full log:
 [`eval/audit/integration.log`](eval/audit/integration.log), made by
 `eval/audit/integration.sh`.
 
-{{STATUS_F8}}
+```
+$ esimtm status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE          VERSION  PATH
+gcc            OK             13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK             9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK             4.3      /usr/bin/make
+               package make
+python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK             5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK             4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
+               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+               NGHDL_HOME; no rebuild needed
+
+8 tools: 7 OK, 1 with problems: ngspice-nghdl WRONG_VARIANT.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is WRONG_VARIANT
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is WRONG_VARIANT
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT; config: [NGHDL] NGHDL_HOME is not set
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+eSim's config files: 1 problem that blocks eSim flows; `esimtm config show` explains, `config apply` repairs what it can.
+Run `esimtm doctor` for next steps.
+[exit 1]
+```
+
+The NOT READY on ngspice simulation is one of the flow-level false alarms
+measured in the evaluation: apt's ngspice can still run a plain simulation,
+but esimtm judges flows per tool (see Limitations).
 
 `esimtm install --profile full --yes` then restores `NGHDL_HOME` (a
 backed-up config edit) and removes apt's ngspice, so that eSim's own build is
 the one found:
 
-{{INSTALL_F8}}
+```
+$ esimtm install --profile full --yes
+[1/1] fix-path ngspice-nghdl
+    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T110244666745Z)
+    | Reading package lists...
+    | Building dependency tree...
+    | Reading state information...
+    | The following packages will be REMOVED:
+    |   ngspice*
+    | 0 upgraded, 0 newly installed, 1 to remove and 0 not upgraded.
+    | After this operation, 28.9 MB disk space will be freed.
+    | (Reading database ... [dpkg progress lines cut here])
+    | Removing ngspice (42+ds-3build1) ...
+
+After installing:
+
+  ...
+
+8 tools: 8 OK.
+[exit 0]
+```
 
 Afterwards `esimtm verify` uses every tool the way eSim does:
 
-{{VERIFY_AFTER}}
+```
+$ esimtm verify
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.8s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.3s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
 
-and eSim's real flows (the oracle) all pass: {{ORACLE_AFTER}}.
+7 of 7 checks passed.
+[exit 0]
+```
+
+and eSim's real flows (the oracle) all pass: simulation pass, dcosim pass, kicad pass, gui pass, nghdl pass, ngveri pass.
 
 ### Files and environment
 
@@ -196,11 +282,105 @@ Every number below comes from code in `eval/` and the result files it writes;
 [`docs/verification.md`](docs/verification.md) lists each requirement with
 the command that checks it and the result. Counts are given, not percentages.
 
-{{RESULTS}}
+**Detection on the development set** (`eval/results/dev.md`). 17 cases: 12
+real eSim failure modes that break at least one flow, and 5 that break none
+(the healthy machine, a harmless extra ngspice, KiCad 10, a stale
+`eSim_HOME`, an old library-table row). Every checker ran 3 times on every
+case, each run in a fresh container, scored against the oracle. No case gave
+different results across runs.
+
+| Checker | Caught (of 12) | Vague | Missed | False alarms (of 5) |
+|---|---|---|---|---|
+| B0 naive: `which` + `--version` + minimum | 4 of 12 | 1 | 7 | 5 of 5 |
+| B1 the 2025 eSim Tool Manager's rules | 1 of 12 | 0 | 11 | 0 of 5 |
+| B2 eSim's own `esim --doctor` | 5 of 12 | 1 | 6 | 0 of 5 |
+| **esimtm `status --deep`** | **12 of 12** | **0** | **0** | **0 of 5** |
+| esimtm `status` (no use-emulating checks) | 12 of 12 | 0 | 0 | 0 of 5 |
+
+*Caught* means the culprit tool was flagged with the right cause; *vague*
+means something else was flagged. Ablations: without the doctor-gap rules
+11 of 12; without the gap rules and the checks
+5 of 12; without provenance
+11 of 12; with eSim's doctor fed in
+12 of 12.
+
+**Held-out faults** (6 faults built from public eSim bug reports after the
+checks were frozen; 4 can be scored): esimtm caught 3 of 4, with
+0 of 1 false alarms; eSim's doctor caught 3 of 4. The miss (HO5, a missing
+`hdlparse` in eSim's venv) is a real gap; see Limitations.
+
+**Generated config faults** (`eval/results/mutations.md`, plan H4, built
+during the final audit). 33 mutations of `~/.nghdl/config.ini`
+were generated mechanically from the real file (delete, misspell or
+re-point each key; delete or misspell each section; empty, missing or
+unparseable file). 27 of them break a flow and 6 break nothing. Before
+the audit, esimtm detected 9 of 27 and eSim's doctor 16
+(`eval/results/mutations-before-fix.md`). That led to the fix (config
+problems now block flows). After it, esimtm detects
+26 of 27, 20 of them naming the config key, with
+0 false alarms. Because the fix was prompted by this set, the
+after-fix count is not an unbiased measure.
+
+**Per-flow readiness vs the oracle** (17 cases x 3 runs x 6 flows): esimtm
+predicted 51 of the 51 broken flows as not ready and missed
+0, but also called 24 working flows not ready. eSim's doctor predicted 33
+broken flows, missed 18, and called 15 working flows not ready.
+
+**Repair.** `install --profile full --yes` repaired 10 of the 12
+flow-breaking faults (the oracle passes every flow afterwards). The other
+two, F2 and F6, are left as manual steps on purpose: the culprit is a file no
+package owns, which esimtm never deletes. Every second install planned nothing.
+
+**From nothing.** The `full` profile, next to a downloaded eSim 2.6 tree, on
+an empty Ubuntu 24.04 container: install exit 0 in 6 min 7 s, all 8 OK, rerun
+nothing to do. On 26.04: exit 0 in 6 min 21 s, all 8 OK. Then `esimtm config apply`
+(writes `~/.esim/config.ini`, which eSim's own installer would have written).
+Afterwards, on both releases: eSim's own doctor exits 0; the oracle's simulation, nghdl, dcosim, kicad flows pass; eSim's NgVeri pipeline, run on the tree, exits 0; the oracle's NgVeri and GUI flows are not judged here, because they find eSim only through the launcher that eSim's own installer creates.
+
+**Everything else.** 28 of 28 failure-mode scenarios of the real CLI
+pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
+cycle, an unwritable log directory, a corrupt log, corrupt and missing
+config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
+install, low disk space for eSim's build, and `--json` for every command.
+All of `make test` (471 tests) and `make test-docker` (18) pass, with 96%
+branch coverage. Gate 3 matched 88 of 88 written-down tool states, Gate 7
+was unchanged, and the version comparison agrees with real
+`dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
+the median of 5 runs was 0.8 s for `status` and 1.82 s for
+`status --deep`.
 
 ## Limitations
 
-{{LIMITATIONS}}
+- **F2 and F6 stay manual by design.** esimtm never deletes a file that no
+  package owns. So a stray `/usr/local/bin/ghdl` or Verilator 4 is reported
+  with the exact path to remove, and left in place.
+- **eSim's pip packages in an existing venv are not checked.** A new venv
+  gets them, but a venv that lost `hdlparse` is reported OK: that is the
+  held-out miss HO5. The venv check imports PyQt6 only, and it was frozen
+  before the held-out run.
+- **Flow readiness is per tool.** A defect in one part of a tool (a damaged
+  `ivlng.so`) marks every flow that uses the tool as not ready. That is
+  where the per-flow false alarms come from.
+- **One config mutation is still missed**: `[COSIM] IVERILOG_LIB` pointing
+  nowhere breaks d_cosim, through a path the cited eSim resolver does not
+  show. It was not traced further.
+- **After installing next to a downloaded eSim tree, run `esimtm config
+  apply`.** `install` does not write `~/.esim/config.ini`. `status` reports
+  NgVeri blocked until the file exists, and `config apply` writes it.
+- **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
+  empty image. 23.04 and 25.04 are detect-only, and other Linux systems are
+  read-only, as is macOS. Install is refused on non-x86_64, and esimtm
+  refuses to run on Windows. These refusals were checked by unit tests only,
+  because no such machine with Python 3.11 was available.
+- **The KiCad GUI is not exercised**: only `kicad-cli` netlist export.
+- **The checks are small**: each tool is used on a tiny input.
+- **Rollback covers config edits, not apt**: installed packages stay
+  installed after a failure, as with apt itself.
+- **Same-author evaluation**: the faults, the held-out set, the mutation
+  operators and the tool share an author. Some faults are emulated (F6's
+  Verilator 4 is a shim), and the held-out faults are reconstructions of
+  their reports. The oracle runs once per fresh container: a second NgVeri
+  build blocks on an eSim dialog.
 
 ## Development
 
@@ -245,7 +425,16 @@ Developer guides, one per part, each with a traced example and an FAQ, are in
 
 ## Future work
 
-{{FUTURE}}
+- Report the eSim doctor gaps upstream (`docs/doctor-gaps.md`), starting with G1:
+  a one-line fix that makes the doctor see an mcode GHDL.
+- Check eSim's pip packages in the venv (closes HO5), as a logged change to
+  the frozen checks with Gate 7 rerun.
+- Map code models to flows (`ivlng` to d_cosim, `ghdl.cm` to NGHDL), so a
+  damaged component blocks only the flows that use it.
+- Trace how d_cosim uses `IVERILOG_LIB`, and write `~/.esim/config.ini`
+  during `install` as well.
+- A held-out set written by someone who has not seen esimtm; a KiCad GUI
+  check; read-only Windows detection.
 
 ## Credits
 

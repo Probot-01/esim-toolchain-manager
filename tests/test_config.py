@@ -476,3 +476,15 @@ def test_no_esim_config_blocks_ngveri_and_apply_writes_it_as_install_esim_does(t
     assert "KicadLib = %(eSim_HOME)s/library/kicadLibrary" in written
     code, doc = m.json("status")
     assert code == 0 and doc["config_problems"] == []
+
+
+def test_a_downloaded_tree_without_launcher_is_found_through_src_home(tmp_path):
+    # esimtm install next to a downloaded eSim: no /usr/bin/esim, no ~/.esim/config.ini,
+    # but install-nghdl.sh recorded [SRC] SRC_HOME = <tree>/nghdl (IN:84, IN:441)
+    fs, run = world("full-24.04")
+    del fs.files[ESIM_CFG]
+    del fs.files["/usr/bin/esim"]
+    m = Machine(fs, run, tmp_path)
+    code, out = m.cli("config", "apply", "--yes")
+    assert code == 0, out
+    assert "eSim_HOME = /home/esim/eSim" in m.esim().decode()

@@ -312,7 +312,7 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
     esim, nghdl = files["esim"], files["nghdl"]
 
     # ~/.esim/config.ini
-    tree = esim_tree(fs, snap)
+    tree = esim_tree(fs, snap, nghdl)
     write_fix = (
         "esimtm config apply"
         if tree
@@ -528,10 +528,15 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
     return out
 
 
-def esim_tree(fs, snap: Snapshot) -> str | None:
-    """The eSim tree to write as [eSim] eSim_HOME: the one this machine runs or has."""
+def esim_tree(fs, snap: Snapshot, nghdl: ConfigFile | None = None) -> str | None:
+    """The eSim tree to write as [eSim] eSim_HOME: the one eSim's launcher runs, the
+    one the locator found, or the tree eSim's nghdl installer recorded as its
+    [SRC] SRC_HOME (= <tree>/nghdl, IN:84 and IN:441), for a downloaded tree with
+    no launcher."""
     loc = snap.location
-    for tree in (loc.launcher_home, loc.tree):
+    src = nghdl.value("SRC", "SRC_HOME") if nghdl else None
+    recorded = posixpath.dirname(src.rstrip("/")) if src else None
+    for tree in (loc.launcher_home, loc.tree, recorded):
         if _tree_ok(fs, tree):
             return tree
     return None
@@ -612,7 +617,7 @@ def plan_changes(
         chosen.add((section, key))
 
     esim = files["esim"]
-    tree = esim_tree(fs, snap)
+    tree = esim_tree(fs, snap, files["nghdl"])
     if tree and not esim.parse_error and esim.raw("eSim", "eSim_HOME") is None:
         # what install-eSim.sh writes (IE:760-766), when the file or the key is missing
         if ("eSim", "eSim_HOME") not in chosen:
