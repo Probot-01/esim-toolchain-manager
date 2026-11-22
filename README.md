@@ -408,7 +408,7 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (482 tests) and `make test-docker` (18) pass, with 96% branch
+`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
 unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine

@@ -643,8 +643,8 @@ nothing.
   `eval/audit/integration.sh` runs every command in one container on F8,
   with the oracle at the end; all six flows pass. Results:
   `docs/verification.md`.
-- **Numbers.** 482 tests pass (`make test`), plus 18 Docker tests
-  (`make test-docker`); branch coverage of `src/esimtm` is 96% (`make cov`).
+- **Numbers.** 501 tests pass (`make test`), plus 18 Docker tests
+  (`make test-docker`); branch coverage of `src/esimtm` is 92% (`make cov`; the Windows-only registry and 7-Zip paths cannot run on Linux).
 
 The reference images are `docker/*.Dockerfile`: empty Ubuntu 24.04 and
 26.04, an analog-only 24.04 and a full eSim 2.6 install made by eSim's own

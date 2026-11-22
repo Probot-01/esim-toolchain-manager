@@ -21,7 +21,7 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | R5 | UI with a log | PASS | every command with `--json` validated against `docs/json-schema.md` (`eval/audit/json_check.py`, scenario json-all); exit codes 0-4 each triggered for real (`functional.py`); `esimtm log` in the integration session | all JSON documents valid; exit 0, 1, 2, 3 and 4 each observed; every command and install step logged once |
 | R6 | Prototype shows at least install + version check | PASS | the README quick start, run in fresh containers (`eval/fresh_clone.sh`) | the README's install and status steps ran as written; transcripts in `docs/demo/` |
 | D-a | Design document | PASS | `docs/design.md`, reconciled with the code and results in this audit | |
-| D-b | Code | PASS | `make test`: 482 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 96% branch coverage of `src/esimtm` | |
+| D-b | Code | PASS | `make test`: 501 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 92% branch coverage of `src/esimtm` (the Windows-only paths, the real registry and 7-Zip extraction, cannot run on Linux) | |
 | D-c | Run instructions | PASS | README commands run in fresh 24.04 and 26.04 containers | `docs/demo/fresh-clone.txt`, `docs/demo/fresh-clone-26.04.txt` |
 | D-d | Video (optional) | PARTIAL | a script (`docs/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
 | S | Private repository shared with `Eyantra698Sumanto` | BLOCKED | needs the repository owner | the author does this; the submission email is sent |
@@ -151,7 +151,7 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (482 tests) and `make test-docker` (18) pass, with 96% branch
+`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
 unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
