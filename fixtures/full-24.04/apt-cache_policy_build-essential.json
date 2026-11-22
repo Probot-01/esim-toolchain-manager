@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "build-essential"
+  ],
+  "rc": 0,
+  "stdout": "build-essential:\n  Installed: 12.10ubuntu1\n  Candidate: 12.10ubuntu1\n  Version table:\n *** 12.10ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+  "stderr": ""
+}

@@ -7,6 +7,7 @@
     esimtm [--json] plan --profile {analog,digital,full} [--esim-home TREE]
     esimtm [--json] install --profile P [--yes] [--dry-run] [--allow-root] [--esim-home TREE]
     esimtm [--json] config {show,apply,rollback} ...   (esimtm.config)
+    esimtm [--json] check-updates | update [--allow-untested] ...   (esimtm.updates)
     esimtm --version
 
 ``status`` shows one row per tool: state, version, path and the reason.
@@ -431,6 +432,9 @@ def build_parser() -> argparse.ArgumentParser:
     from esimtm import config  # the config subcommands live with their code
 
     config.add_parser(sub)
+    from esimtm import updates  # check-updates and update live with their code
+
+    updates.add_parsers(sub)
     return parser
 
 
@@ -512,6 +516,14 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         return config.run(args, args_list, host, config_snapshot, out)
     if args.command in ("plan", "install"):
         return _cmd_plan_install(args, args_list, manifest, host, out)
+
+    if args.command in ("check-updates", "update"):
+        from esimtm import updates
+
+        def update_snapshot() -> Snapshot:
+            return take_snapshot(manifest, host, with_doctor=False)
+
+        return updates.run(args, args_list, manifest, host, update_snapshot, out)
 
     snap = take_snapshot(manifest, host, with_doctor=args.command == "doctor")
     if args.command == "verify":

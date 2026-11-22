@@ -1,0 +1,286 @@
+##### ghdl-old
+ghdl-common	4.1.0+dfsg-0ubuntu2
+ghdl-gcc	4.1.0+dfsg-0ubuntu2
+ghdl-llvm	4.1.0+dfsg-0ubuntu2
+=== esimtm check-updates ===
+TOOL           STATUS            INSTALLED  UPDATE TO              NEWEST  TESTED MAX
+gcc            up-to-date        13.3.0     -                      -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date        9.0.9      -                      -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date        4.3        -                      -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date        3.12.3     -                      -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date        5.020      -                      -       5.032
+               apt has nothing newer for verilator
+ghdl           update-available  4.1.0      4.1.0+dfsg-0ubuntu2.1  -       5.0.1
+               ghdl-llvm 4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1, ghdl-gcc
+               4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1
+iverilog       not-managed       14.0       -                      -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed       45         -                      -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-available, 2 not-managed.
+From the package lists of the last `apt-get update` (--refresh updates them first).
+Run `esimtm update` to install the updates within the tested maximum.
+exit=1
+=== esimtm update --dry-run ===
+TOOL           STATUS            INSTALLED  UPDATE TO              NEWEST  TESTED MAX
+gcc            up-to-date        13.3.0     -                      -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date        9.0.9      -                      -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date        4.3        -                      -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date        3.12.3     -                      -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date        5.020      -                      -       5.032
+               apt has nothing newer for verilator
+ghdl           update-available  4.1.0      4.1.0+dfsg-0ubuntu2.1  -       5.0.1
+               ghdl-llvm 4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1, ghdl-gcc
+               4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1
+iverilog       not-managed       14.0       -                      -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed       45         -                      -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-available, 2 not-managed.
+
+Will run:
+  sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --only-upgrade --no-install-recommends ghdl-llvm=4.1.0+dfsg-0ubuntu2.1 ghdl-gcc=4.1.0+dfsg-0ubuntu2.1
+exit=0
+=== esimtm update --yes ===
+TOOL           STATUS            INSTALLED  UPDATE TO              NEWEST  TESTED MAX
+gcc            up-to-date        13.3.0     -                      -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date        9.0.9      -                      -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date        4.3        -                      -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date        3.12.3     -                      -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date        5.020      -                      -       5.032
+               apt has nothing newer for verilator
+ghdl           update-available  4.1.0      4.1.0+dfsg-0ubuntu2.1  -       5.0.1
+               ghdl-llvm 4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1, ghdl-gcc
+               4.1.0+dfsg-0ubuntu2 -> 4.1.0+dfsg-0ubuntu2.1
+iverilog       not-managed       14.0       -                      -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed       45         -                      -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-available, 2 not-managed.
+
+Will run:
+  sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --only-upgrade --no-install-recommends ghdl-llvm=4.1.0+dfsg-0ubuntu2.1 ghdl-gcc=4.1.0+dfsg-0ubuntu2.1
+[1/1] update ghdl
+    | Reading package lists...
+    | Building dependency tree...
+    | Reading state information...
+    | The following additional packages will be installed:
+    |   ghdl-common libghdl-4-1-0
+    | The following packages will be upgraded:
+    |   ghdl-common ghdl-gcc ghdl-llvm libghdl-4-1-0
+    | 4 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+    | Need to get 19.5 MB of archives.
+    | After this operation, 22.1 MB of additional disk space will be used.
+    | Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 ghdl-llvm amd64 4.1.0+dfsg-0ubuntu2.1 [3308 kB]
+    | Get:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 ghdl-gcc amd64 4.1.0+dfsg-0ubuntu2.1 [14.4 MB]
+    | Get:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 ghdl-common amd64 4.1.0+dfsg-0ubuntu2.1 [167 kB]
+    | Get:4 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libghdl-4-1-0 amd64 4.1.0+dfsg-0ubuntu2.1 [1567 kB]
+    | debconf: delaying package configuration, since apt-utils is not installed
+    | Fetched 19.5 MB in 10s (1991 kB/s)
+    | (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 73012 files and directories currently installed.)
+    | Preparing to unpack .../ghdl-llvm_4.1.0+dfsg-0ubuntu2.1_amd64.deb ...
+    | Unpacking ghdl-llvm (4.1.0+dfsg-0ubuntu2.1) over (4.1.0+dfsg-0ubuntu2) ...
+    | Preparing to unpack .../ghdl-gcc_4.1.0+dfsg-0ubuntu2.1_amd64.deb ...
+    | Unpacking ghdl-gcc (4.1.0+dfsg-0ubuntu2.1) over (4.1.0+dfsg-0ubuntu2) ...
+    | Preparing to unpack .../ghdl-common_4.1.0+dfsg-0ubuntu2.1_amd64.deb ...
+    | Unpacking ghdl-common (4.1.0+dfsg-0ubuntu2.1) over (4.1.0+dfsg-0ubuntu2) ...
+    | Preparing to unpack .../libghdl-4-1-0_4.1.0+dfsg-0ubuntu2.1_amd64.deb ...
+    | Unpacking libghdl-4-1-0:amd64 (4.1.0+dfsg-0ubuntu2.1) over (4.1.0+dfsg-0ubuntu2) ...
+    | Setting up ghdl-common (4.1.0+dfsg-0ubuntu2.1) ...
+    | Setting up libghdl-4-1-0:amd64 (4.1.0+dfsg-0ubuntu2.1) ...
+    | Setting up ghdl-llvm (4.1.0+dfsg-0ubuntu2.1) ...
+    | Setting up ghdl-gcc (4.1.0+dfsg-0ubuntu2.1) ...
+    | Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+ghdl: OK 4.1.0
+exit=0
+ghdl-common	4.1.0+dfsg-0ubuntu2.1
+ghdl-gcc	4.1.0+dfsg-0ubuntu2.1
+ghdl-llvm	4.1.0+dfsg-0ubuntu2.1
+=== esimtm status ===
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE  VERSION  PATH
+gcc            OK     13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK     9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK     4.3      /usr/bin/make
+               package make
+python-pyqt6   OK     3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK     5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK     4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK     14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 8 OK.
+exit=0
+=== esimtm check-updates ===
+TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date   13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date   9.0.9      -          -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date   4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date   3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date   5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date   4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed  14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed  45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 6 up-to-date, 2 not-managed.
+From the package lists of the last `apt-get update` (--refresh updates them first).
+exit=0
+--- stderr
+debconf: delaying package configuration, since apt-utils is not installed
+##### kicad10
+=== esimtm check-updates ===
+TOOL           STATUS                INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date            13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          update-beyond-tested  9.0.9      -          10.0.8  9.x
+               apt offers 10.0.8~ubuntu24.04.1, past the tested maximum (below 10);
+               `esimtm update --allow-untested` would install it
+make           up-to-date            4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date            3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date            5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date            4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed           14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed           45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-beyond-tested, 2 not-managed.
+From the package lists of the last `apt-get update` (--refresh updates them first).
+exit=0
+=== esimtm update --yes ===
+TOOL           STATUS                INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date            13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          update-beyond-tested  9.0.9      -          10.0.8  9.x
+               apt offers 10.0.8~ubuntu24.04.1, past the tested maximum (below 10);
+               `esimtm update --allow-untested` would install it
+make           up-to-date            4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date            3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date            5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date            4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed           14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed           45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-beyond-tested, 2 not-managed.
+
+Nothing to update within the tested maximum.
+exit=0
+=== esimtm update --allow-untested --dry-run ===
+TOOL           STATUS            INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date        13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          update-available  9.0.9      10.0.8     10.0.8  9.x
+               kicad 9.0.9~ubuntu24.04.1 -> 10.0.8~ubuntu24.04.1, kicad-footprints
+               9.0.9~ubuntu24.04.1 -> 10.0.8~ubuntu24.04.1, kicad-libraries
+               9.0.9~ubuntu24.04.1 -> 10.0.8~ubuntu24.04.1, kicad-symbols
+               9.0.9~ubuntu24.04.1 -> 10.0.8~ubuntu24.04.1, kicad-templates 7.0.9-1
+               -> 10.0.8~ubuntu24.04.1
+make           up-to-date        4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date        3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date        5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date        4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed       14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed       45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 5 up-to-date, 1 update-available, 2 not-managed.
+
+Will run:
+  sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --only-upgrade --no-install-recommends 'kicad=10.0.8~ubuntu24.04.1' 'kicad-footprints=10.0.8~ubuntu24.04.1' 'kicad-libraries=10.0.8~ubuntu24.04.1' 'kicad-symbols=10.0.8~ubuntu24.04.1' 'kicad-templates=10.0.8~ubuntu24.04.1'
+exit=0
+kicad	9.0.9~ubuntu24.04.1
+--- stderr

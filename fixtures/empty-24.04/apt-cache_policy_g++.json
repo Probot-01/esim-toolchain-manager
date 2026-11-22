@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "g++"
+  ],
+  "rc": 0,
+  "stdout": "g++:\n  Installed: (none)\n  Candidate: 4:13.2.0-7ubuntu1\n  Version table:\n     4:13.2.0-7ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n",
+  "stderr": ""
+}

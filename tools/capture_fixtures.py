@@ -15,6 +15,7 @@ Usage (from the repo root, on a host with Docker):
     python3 tools/capture_fixtures.py full-24.04       # just one
     python3 tools/capture_fixtures.py --extras IMAGE   # add the Phase 3 probe commands
     python3 tools/capture_fixtures.py --plan-sizes IMAGE  # apt download sizes for plans
+    python3 tools/capture_fixtures.py --policies IMAGE    # apt-cache policy for check-updates
 
 Stdlib only.
 """
@@ -125,6 +126,14 @@ APT_NGSPICE_SHELL: list[tuple[str, list[str]]] = [
         ["bash", "-c", "ls -1 /usr/lib/x86_64-linux-gnu/ngspice /usr/lib/ngspice 2>&1"],
     ),
 ]
+GHDL_OLD = (
+    "sudo apt-get install -y -qq --allow-downgrades"
+    + "".join(
+        f" {p}=4.1.0+dfsg-0ubuntu2"
+        for p in ("ghdl-common", "libghdl-4-1-0", "ghdl-llvm", "ghdl-gcc")
+    )
+    + " > /dev/null"
+)
 VARIANTS: dict[str, dict] = {
     # Does apt's ngspice ship eSim's code models (ivlng, ghdl.cm)? Needs network for apt.
     "empty-24.04+apt-ngspice": {
@@ -156,6 +165,23 @@ VARIANTS: dict[str, dict] = {
         "commands": [],
         "shell": [],
         "mounts": ["-v", f"{REPO / 'eval'}:/oracle/eval:ro"],
+    },
+    # check-updates (Phase 9): KiCad's 10.0 PPA added next to the 9.0 one, so apt's
+    # candidate is past the tested maximum (eval F7's KiCad 10). Needs network.
+    # Captured with --policies only.
+    "full-24.04+kicad10-ppa": {
+        "image": "full-24.04",
+        "setup": "sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases > /dev/null 2>&1",
+        "commands": [],
+        "shell": [],
+    },
+    # check-updates (Phase 9): GHDL taken back to noble's release version, so the
+    # noble-updates build is a real update within the tested maximum. Needs network.
+    "full-24.04+ghdl-old": {
+        "image": "full-24.04",
+        "setup": GHDL_OLD,
+        "commands": [],
+        "shell": [],
     },
 }
 
@@ -253,7 +279,20 @@ def plan_sizes(image: str) -> list[tuple[str, list[str], None]]:
     return [(slug(a), a, None) for a in argvs]
 
 
-def capture(image: str, extras_only: bool = False, sizes_only: bool = False) -> int:
+def policies(image: str) -> list[tuple[str, list[str], None]]:
+    """``apt-cache policy`` for every package ``esimtm check-updates`` looks at."""
+    sys.path.insert(0, str(REPO / "src"))
+    from esimtm.manifest import load_manifest
+    from esimtm.updates import policy_packages
+
+    release = image.split("+")[0].split("-")[-1]
+    argvs = [["apt-cache", "policy", p] for p in policy_packages(load_manifest(), release)]
+    return [(slug(a), a, None) for a in argvs]
+
+
+def capture(
+    image: str, extras_only: bool = False, sizes_only: bool = False, policies_only: bool = False
+) -> int:
     variant = VARIANTS.get(image)
     base = variant["image"] if variant else image
     ref = f"esimtm/{base}:{ESIM_TAG}"
@@ -292,6 +331,8 @@ def capture(image: str, extras_only: bool = False, sizes_only: bool = False) -> 
             commands = extras(ex)
         if sizes_only:
             commands = plan_sizes(image)
+        if policies_only:
+            commands = policies(image)
         for name, argv, workdir in commands:
             res = ex(argv, workdir)
             record = {
@@ -326,11 +367,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="capture only apt-get --print-uris for the planner's package lists",
     )
+    ap.add_argument(
+        "--policies",
+        action="store_true",
+        help="capture only apt-cache policy for the packages check-updates looks at",
+    )
     args = ap.parse_args(argv)
     unknown = [i for i in args.images if i not in IMAGES and i not in VARIANTS]
     if unknown:
         ap.error(f"unknown image(s): {', '.join(unknown)}")
-    runs = (capture(img, args.extras, args.plan_sizes) for img in args.images or IMAGES)
+    runs = (
+        capture(img, args.extras, args.plan_sizes, args.policies) for img in args.images or IMAGES
+    )
     return max(runs, default=0)
 
 

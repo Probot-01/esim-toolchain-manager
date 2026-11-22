@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "kicad-templates"
+  ],
+  "rc": 0,
+  "stdout": "kicad-templates:\n  Installed: 7.0.9-1\n  Candidate: 7.0.9-1\n  Version table:\n *** 7.0.9-1 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n        100 /var/lib/dpkg/status\n",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "kicad-footprints"
+  ],
+  "rc": 0,
+  "stdout": "kicad-footprints:\n  Installed: (none)\n  Candidate: 7.0.11-1\n  Version table:\n     7.0.11-1 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n",
+  "stderr": ""
+}

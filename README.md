@@ -35,6 +35,8 @@ python3 -m esimtm config show       # eSim's two config files, problems, the pat
 python3 -m esimtm config apply      # repair ~/.nghdl/config.ini (snapshot first)
 python3 -m esimtm config rollback   # put the files back as the newest snapshot has them
 python3 -m esimtm --json status     # machine-readable (docs/json-schema.md)
+python3 -m esimtm check-updates     # newer apt versions, against the newest tested
+python3 -m esimtm update            # install those updates, never past the tested maximum
 ```
 
 Exit codes: 0 all OK, 1 problems found, 2 usage error. Example output from

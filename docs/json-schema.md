@@ -150,3 +150,25 @@ the files as they were just before restoring), `files[]` (`path`,
 The action log gets one record per config command: `command`, `argv`,
 `exit_code`, and for `apply` the `changes` and `snapshot`, for `rollback`
 `restored` and `saved`.
+
+## `check-updates` and `update`
+
+`esimtm --json check-updates` prints `{"schema_version": 1, "command":
+"check-updates", "refreshed", "tools": [...], "exit_code"}`. Each tool:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `tool` | string | manifest name |
+| `status` | string | `up-to-date`, `update-available`, `update-beyond-tested`, `not-managed`, `not-installed` |
+| `reason` | string | one sentence; for updates, each `package installed -> target` |
+| `tested_max` | string or null | from the manifest |
+| `installed` | string or null | the tool's version (as `status` reports it) |
+| `available` | string or null | the version `update` would install (upstream; the whole Debian version when only the packaging changed) |
+| `newest` | string or null | the newest version apt offers, when it is past the tested maximum |
+| `packages[]` | list of objects | `package`, `installed`, `candidate`, `target` (or null), `newest`, `beyond_tested` (Debian versions) |
+| `unknown_packages` | list of strings | packages apt does not know on this machine |
+
+`esimtm --json update ...` prints `command` `"update"`, `dry_run`,
+`allow_untested`, `tools` (as above), `ran` (`{tool, pins}` per apt command
+run), `failed` (`{tool, message, command}` or null), `after` (tool name to
+state name) and `exit_code`.

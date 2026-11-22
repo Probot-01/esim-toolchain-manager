@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "apt-cache",
+    "policy",
+    "python3-pyqt6.qtsvg"
+  ],
+  "rc": 0,
+  "stdout": "python3-pyqt6.qtsvg:\n  Installed: (none)\n  Candidate: 6.6.1-2build4\n  Version table:\n     6.6.1-2build4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n",
+  "stderr": ""
+}
