@@ -311,30 +311,52 @@ def test_a_failed_extract_leaves_the_old_target_untouched(tmp_path, monkeypatch)
     assert [p.name for p in target.parent.iterdir()] == ["python"]  # no stage left behind
 
 
-def test_install_refuses_without_write_access(tmp_path):
+def test_install_refuses_without_write_access(tmp_path, monkeypatch):
+    # os.access is faked: on Windows chmod cannot make a folder read-only
     ro = tmp_path / "ro"
     ro.mkdir()
-    ro.chmod(0o555)
+    monkeypatch.setattr(windows_install.os, "access", lambda path, mode: Path(path) != ro)
+    action = windows_install.Action(
+        windows_install.Kind.INSTALL, ("kicad",), "download", "r", cwd=str(ro / "tools" / "kicad")
+    )
+    plan = windows_install.Plan("analog", "windows", ("kicad",), (action,), ())
+    why = windows_install.refusal(plan, host_of(WinFS({}), FakeRunner()))
+    assert why and "admin" in why
+    monkeypatch.setattr(windows_install.os, "access", lambda path, mode: True)
+    assert windows_install.refusal(plan, host_of(WinFS({}), FakeRunner())) is None
+
+
+def test_batch_checks_run_the_official_ngspice_console_twin(tmp_path):
+    # the official build's ngspice.exe is the GUI one; ngspice_con.exe prints to stdout
+    from esimtm import windows_verify
+
+    con = f"{ROOT}\\tools\\ngspice\\bin\\ngspice_con.exe"
+    fs = full_install(remove=[f"{ROOT}\\tools\\nghdl"], add={NG_OFF: None, con: None})
+    runner = full_runner(ng=NG_OFF)
+    runner.add(Result((con, "--version"), 0, "** ngspice-45.2 : Circuit level simulation\n", ""))
+    snap = windows.take_snapshot(M, host_of(fs, runner, tmp=tmp_path))
+    assert snap.observations["ngspice-nghdl"].facts["console"] == con
+    assert windows_verify._console(snap.observations)["ngspice-nghdl"].binary == con
+
+
+def test_verify_does_not_count_a_check_that_does_not_apply_as_missing(tmp_path):
+    # the Compact install: codemodels does not apply (official ngspice), kicad and ngspice pass
+    from esimtm import windows_verify
+    from esimtm.verify import CheckResult
+
+    fs = full_install(remove=[f"{ROOT}\\tools\\nghdl"], add={NG_OFF: None})
+    host = host_of(fs, full_runner(ng=NG_OFF), tmp=tmp_path)
+    fake = [
+        CheckResult("ngspice", "ngspice-nghdl", True, "ok"),
+        CheckResult("codemodels", "ngspice-nghdl", False, "not available", ran=False),
+        CheckResult("kicad", "kicad", True, "ok"),
+    ]
+    orig = windows_verify.run_checks
+    windows_verify.run_checks = lambda *a, **k: fake
     try:
-        plan = windows_install.Plan(
-            "analog",
-            "windows",
-            ("kicad",),
-            (
-                windows_install.Action(
-                    windows_install.Kind.INSTALL,
-                    ("kicad",),
-                    "download",
-                    "r",
-                    cwd=str(ro / "tools" / "kicad"),
-                ),
-            ),
-            (),
-        )
-        why = windows_install.refusal(plan, host_of(WinFS({}), FakeRunner()))
-        assert why and "admin" in why
+        assert cli.main(["verify", "--profile", "analog"], host, io.StringIO()) == 0
     finally:
-        ro.chmod(0o755)
+        windows_verify.run_checks = orig
 
 
 # ------------------------------------------------------------------ config and updates

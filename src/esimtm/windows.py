@@ -173,6 +173,7 @@ def probe_ngspice(c: _Ctx) -> Observation:
         console = win(WinPath(obs.binary).parent, "ngspice_con.exe")  # the official build's
         exe = console if c.fs.is_file(console) else obs.binary  # console twin (ngspice.exe = GUI)
         version = c.version([exe, "--version"])
+        facts["console"] = exe  # what batch runs use: the official ngspice.exe is the GUI build
     return Observation(
         obs.tool,
         obs.binary,

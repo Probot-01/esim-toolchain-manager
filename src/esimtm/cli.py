@@ -700,7 +700,10 @@ def _cmd_verify(args, args_list, manifest: Manifest, host: Host, out: TextIO) ->
     else:
         results = verify.run_checks(snap.observations, host.runner, host.fs, tools, host.clock)
     failed = [r for r in results if r.ran and not r.ok]
-    missing = [r for r in results if not r.ran and args.profile]
+    # a check that did not run because its tool is missing; not one that does not apply
+    # (Windows: esimtm.windows_verify reports those with ran=False and a reason)
+    missing = [r for r in results if not r.ran and args.profile
+               and not snap.observations[r.tool].present]  # fmt: skip
     code = EXIT_PROBLEMS if failed or missing else EXIT_OK
     if args.json:
         doc = {"schema_version": SCHEMA_VERSION, "command": "verify", "profile": args.profile,

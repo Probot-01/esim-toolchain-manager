@@ -46,6 +46,22 @@ class NotApplicable(Exception):
     pass
 
 
+def _console(obs: Mapping[str, Observation]) -> Mapping[str, Observation]:
+    """The observations with ngspice's console twin as the binary: the official build's
+    ngspice.exe is the GUI one (it opens a window), ngspice_con.exe prints to stdout."""
+    from dataclasses import replace
+
+    ng = obs["ngspice-nghdl"]
+    console = ng.facts.get("console")
+    if not console or console == ng.binary:
+        return obs
+    return {**obs, "ngspice-nghdl": replace(ng, binary=console)}
+
+
+def check_ngspice_win(s: _Session, obs: Mapping[str, Observation], fs) -> str:
+    return check_ngspice(s, _console(obs), fs)
+
+
 def check_codemodels_win(s: _Session, obs: Mapping[str, Observation], fs) -> str:
     ng = obs["ngspice-nghdl"]
     cm_dir = ng.facts.get("code_model_dir")
@@ -59,7 +75,7 @@ def check_codemodels_win(s: _Session, obs: Mapping[str, Observation], fs) -> str
     (s.workdir / "cm.cir").write_text(
         f"* esimtm verify: load ghdl.cm\n.control\ncodemodel {ghdl_cm}\nquit\n.endc\n.end\n"
     )
-    res = s.run([ng.binary, "-b", "cm.cir"], "ngspice codemodel")
+    res = s.run([_console(obs)["ngspice-nghdl"].binary, "-b", "cm.cir"], "ngspice codemodel")
     bad = [ln.strip() for ln in res.output.splitlines() if any(e in ln for e in CM_ERRORS)]
     if bad:
         raise CheckFailed(f"ngspice could not load {ghdl_cm}: {bad[-1]}", res)
@@ -113,7 +129,7 @@ def check_verilator_na(s: _Session, obs: Mapping[str, Observation], fs) -> str:
 
 
 CHECKS: tuple[tuple[str, str, Callable], ...] = (
-    ("ngspice", "ngspice-nghdl", check_ngspice),
+    ("ngspice", "ngspice-nghdl", check_ngspice_win),
     ("codemodels", "ngspice-nghdl", check_codemodels_win),
     ("ghdl", "ghdl", check_ghdl),
     ("verilator", "verilator", check_verilator_na),
