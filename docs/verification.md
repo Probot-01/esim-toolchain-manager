@@ -14,14 +14,14 @@ here, with the reason; **FAIL** = does not meet the requirement.
 
 | # | Requirement | Status | How it was checked | Result |
 |---|---|---|---|---|
-| R1 | Install the external tools | PASS | `eval/install_matrix.py` (fresh containers): full profile from nothing on 24.04 and 26.04, analog from nothing, repairs | full from nothing: 24.04 exit 0 (6 min 7 s), 26.04 exit 0 (6 min 21 s), all 8 OK; repairs: 10 of 12 (F2, F6 manual by design); every rerun planned nothing |
+| R1 | Install the external tools | PASS | `eval/install_matrix.py` (fresh containers): full profile from nothing on 24.04 and 26.04, analog from nothing, repairs | full from nothing: 24.04 exit 0 (5 min 55 s), 26.04 exit 0 (6 min 11 s), all 8 OK, `~/.esim/config.ini` written by install; repairs: 10 of 12 (F2, F6 manual by design); every rerun planned nothing |
 | R2 | Update | PASS | `check-updates --refresh` and `update --dry-run` in the integration session (`eval/audit/integration.sh`); a real update with a newer and a too-new candidate in `eval/updates_real.py` (`docs/demo/updates.txt`); network loss (`functional.py` no-network-check-updates) | integration: exit 0, "6 up-to-date, 2 not-managed"; never past the tested maximum (unit tests and `updates_real.py`) |
 | R3 | Configuration | PASS | `config show/apply/rollback` in the integration session; ConfErr-style mutations (`eval/mutations.py`) | apply restored the deleted `NGHDL_HOME`; rollback was byte-identical to the file before apply; mutations: see section 4 |
-| R4 | Dependency check | PASS | detection evaluation, 3 runs x 17 cases (`eval/run_eval.sh`); held-out faults (`eval/eval_heldout.py`) | development set: esimtm caught 12 of 12, false alarms 0 of 5; eSim's doctor 5 of 12; held-out: esimtm 3 of 4, doctor 3 of 4 |
+| R4 | Dependency check | PASS | detection evaluation, 3 runs x 17 cases (`eval/run_eval.sh`); held-out faults (`eval/eval_heldout.py`) | development set: esimtm caught 12 of 12, false alarms 0 of 5; eSim's doctor 5 of 12; held-out: esimtm 3 of 4 at the held-out run, 4 of 4 after the check change (not a held-out number); doctor 3 of 4 |
 | R5 | UI with a log | PASS | every command with `--json` validated against `docs/json-schema.md` (`eval/audit/json_check.py`, scenario json-all); exit codes 0-4 each triggered for real (`functional.py`); `esimtm log` in the integration session | all JSON documents valid; exit 0, 1, 2, 3 and 4 each observed; every command and install step logged once |
 | R6 | Prototype shows at least install + version check | PASS | the README quick start, run in fresh containers (`eval/fresh_clone.sh`) | the README's install and status steps ran as written; transcripts in `docs/demo/` |
 | D-a | Design document | PASS | `docs/design.md`, reconciled with the code and results in this audit | |
-| D-b | Code | PASS | `make test`: 471 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 96% branch coverage of `src/esimtm` | |
+| D-b | Code | PASS | `make test`: 482 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 96% branch coverage of `src/esimtm` | |
 | D-c | Run instructions | PASS | README commands run in fresh 24.04 and 26.04 containers | `docs/demo/fresh-clone.txt`, `docs/demo/fresh-clone-26.04.txt` |
 | D-d | Video (optional) | PARTIAL | a script (`docs/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
 | S | Private repository shared with `Eyantra698Sumanto` | BLOCKED | needs the repository owner | the author does this; the submission email is sent |
@@ -33,14 +33,14 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | C1 | Probe-only state, nothing stored | PASS | fault F10 (Verilator removed after install) | esimtm caught F10; B1, which reads a state file written at install time, missed it |
 | C2 | Manifest keyed by eSim version and Ubuntu release, with a tested maximum | PASS | F7 (KiCad 10, breaks nothing); `check-updates` | F7: TOO_NEW warning, no false alarm; `update` never passes the tested maximum |
 | C3 | Plan-then-apply, dependency-ordered, dry-run | PASS | install matrix: second install of every run | every second install planned nothing; every action logged exactly once |
-| C4 | Per-flow readiness with the reason | PARTIAL | per-flow agreement with the oracle (`eval/results/dev.md`) | esimtm: 51 broken flows predicted, 0 missed, 24 false alarms over the working flows (per-tool granularity, section 7); eSim's doctor: 33 / 18 / 15 |
-| C5 | Use-emulating checks | PASS | Gate 7 (`make gate7`); ablation "no checks, no gap rules" | Gate 7: every matching check fails on its fault and passes on H0, H1 and the harmless faults, rerun unchanged in this audit; without checks and gap rules esimtm falls to 5 of 12 |
+| C4 | Per-flow readiness with the reason | PASS | per-flow agreement with the oracle (`eval/results/dev.md`), 17 cases x 3 runs x 6 flows | per component (final audit): 51 broken flows predicted, 0 missed, 0 false alarms (per tool it was 51 / 0 / 24); eSim's doctor: 30 / 21 / 9. The component map was made knowing the 24 cases |
+| C5 | Use-emulating checks | PASS | Gate 7 (`make gate7`), rerun after every logged check change; ablation "no checks, no gap rules" | every matching check fails on its fault and passes on H0, H1 and the harmless faults; verdicts unchanged by the final check change (`eval/results/before-check-change/gate7-results.md`); without checks and gap rules esimtm falls to 5 of 12 |
 | C6 | Fill eSim doctor gaps G1-G7 | PASS | `docs/doctor-gaps.md`, one fault per gap | each gap reproduced by a fault and reported by esimtm |
 | C7 | The evaluation: oracle, faults, baselines, ablations, held-out | PASS | sections 3 and 4 | |
 | H1 | Provenance and shadowing | PASS | F2 (`/usr/local/bin/ghdl`); ablation "no provenance" | F2 caught (WRONG_VARIANT, SHADOWED in `also`); without provenance 11 of 12 |
 | H2 | Config snapshot and rollback | PASS | byte-identical restore test with odd bytes (CRLF, no final newline, UTF-8, mode 0640); a real crash mid-write (`os._exit`); integration session | old file intact after the crash; rollback byte-identical |
 | H3 | `--json` and stable exit codes | PASS | json-all scenario (every command, real containers); golden JSON of `status` and `doctor` for 5 machines and of plans for 15 | valid for every command; exit codes as documented |
-| H4 | ConfErr-style config.ini mutations | PASS (built in this audit) | `eval/mutations.py`, 33 mutations generated from the real file | see section 4 |
+| H4 | ConfErr-style config.ini mutations | PASS (built in this audit) | `eval/mutations.py`, 33 mutations generated from the real file | 26 break a flow, 7 break nothing; esimtm detects 26 (20 naming the config key), 0 false alarms; see section 4 for the first runs |
 
 ## 3. Evaluation rules
 
@@ -53,7 +53,7 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | Counts, not percentages; 3 runs | PASS | `eval/results/dev.md` |
 | Checks frozen before the evaluation | PASS | `git diff checks-frozen HEAD -- src/esimtm/verify src/esimtm/probes.py src/esimtm/classifier.py`: only the refactor logged in `docs/check-changes.md`; Gate 7 rerun after every logged change |
 | Version comparison agrees with real dpkg | PASS | `eval/dpkg_differential.py`: the committed 5000 pairs regenerated byte-identical, and 5000 fresh pairs (seed 777) also agree 5000/5000 |
-| Numbers reproduce | PASS | `eval/run_eval.sh` and `eval/eval_heldout.py` rerun in full in this audit (51 + 6 fresh containers): the detection, per-flow and held-out tables came out identical |
+| Numbers reproduce | PASS | `eval/run_eval.sh` and `eval/eval_heldout.py` rerun in full after every change in the final audit: the detection table never changed; the per-flow and held-out tables changed only where a fix changed them, each explained in section 4 |
 
 ## 4. Results
 
@@ -75,60 +75,81 @@ different results across runs.
 *Caught* means the culprit tool was flagged with the right cause; *vague*
 means something else was flagged. Ablations: without the doctor-gap rules
 11 of 12; without the gap rules and the checks
-5 of 12; without provenance
-11 of 12; with eSim's doctor fed in
-12 of 12.
+5 of 12; without provenance 11 of 12; with eSim's
+doctor fed in 12 of 12. This table is identical before and after the
+final fixes.
+
+**Per-flow readiness vs the oracle** (17 cases x 3 runs x 6 flows). esimtm
+reports each flow as ready or not itself; the baselines report tools, so a
+flow counts as predicted broken for them when a tool it needs is flagged.
+
+| | broken, predicted broken | broken, predicted ready | ready, predicted broken | ready, predicted ready |
+|---|---|---|---|---|
+| esimtm, readiness per tool (before) | 51 | 0 | 24 | 231 |
+| **esimtm, readiness per component (now)** | **51** | **0** | **0** | **255** |
+| eSim's doctor | 30 | 21 | 9 | 246 |
+
+On the held-out faults (one run each, every flow the oracle judged): before
+the final fixes, 5 broken flows predicted, 2 missed and 1 false alarm; now 7,
+0 and 0. The final fixes were made after these faults were seen, so the "now"
+numbers are not held-out measurements.
 
 **Held-out faults** (6 faults built from public eSim bug reports after the
-checks were frozen; 4 can be scored): esimtm caught 3 of 4, with
-0 of 1 false alarms; eSim's doctor caught 3 of 4. The miss (HO5, a missing
-`hdlparse` in eSim's venv) is a real gap; see Limitations.
+checks were frozen; 4 can be scored). At the held-out run esimtm caught
+3 of 4, with 0 of 1 false alarms, and eSim's doctor 3 of 4; the miss was HO5,
+`hdlparse` missing from eSim's venv. The venv check was then extended to
+catch it (`docs/check-changes.md`): esimtm now catches 4 of 4. That second number
+is not a held-out measurement, because the fix was made after seeing HO5.
 
-**Generated config faults** (`eval/results/mutations.md`, plan H4, built
-during the final audit). 33 mutations of `~/.nghdl/config.ini`
-were generated mechanically from the real file (delete, misspell or
-re-point each key; delete or misspell each section; empty, missing or
-unparseable file). 27 of them break a flow and 6 break nothing. Before
-the audit, esimtm detected 9 of 27 and eSim's doctor 16
-(`eval/results/mutations-before-fix.md`). That led to the fix (config
-problems now block flows). After it, esimtm detects
-26 of 27, 20 of them naming the config key, with
-0 false alarms. Because the fix was prompted by this set, the
-after-fix count is not an unbiased measure.
+**Generated config faults** (`eval/results/mutations.md`, plan H4).
+33 mutations of `~/.nghdl/config.ini`, generated mechanically from the
+real file (delete, misspell or re-point each key; delete or misspell each
+section; empty, missing or unparseable file).
 
-**Per-flow readiness vs the oracle** (17 cases x 3 runs x 6 flows): esimtm
-predicted 51 of the 51 broken flows as not ready and missed
-0, but also called 24 working flows not ready. eSim's doctor predicted 33
-broken flows, missed 18, and called 15 working flows not ready.
+| | breaking | harmless | esimtm detected | of which names the config | false alarms | eSim's doctor |
+|---|---|---|---|---|---|---|
+| first run | 27 | 6 | 9 | 0 | 0 | 16 |
+| after the config fix | 27 | 6 | 26 | 20 | 0 | 16 |
+| now | 26 | 7 | 26 | 20 | 0 | 16 |
+
+The fixes were prompted by this set, so the later rows are not unbiased. The
+last change is in the oracle, not in esimtm. The one remaining "miss", a
+`[COSIM] IVERILOG_LIB` pointing nowhere, does not break d_cosim:
+eSim skips such a value (`CosimConfig.iverilog_libdir()`, CC:319-338), and
+eSim's own `test_dcosim_simulation.py` gives the same 7 passes with and
+without it. The oracle had used the value as written; it now resolves it as
+eSim does.
 
 **Repair.** `install --profile full --yes` repaired 10 of the 12
 flow-breaking faults (the oracle passes every flow afterwards). The other
 two, F2 and F6, are left as manual steps on purpose: the culprit is a file no
 package owns, which esimtm never deletes. Every second install planned nothing.
 
-**From nothing.** The `full` profile, next to a downloaded eSim 2.6 tree, on
-an empty Ubuntu 24.04 container: install exit 0 in 6 min 7 s, all 8 OK, rerun
-nothing to do. On 26.04: exit 0 in 6 min 21 s, all 8 OK. Then `esimtm config apply`
-(writes `~/.esim/config.ini`, which eSim's own installer would have written).
-Afterwards, on both releases: eSim's own doctor exits 0; the oracle's simulation, nghdl, dcosim, kicad flows pass; eSim's NgVeri pipeline, run on the tree, exits 0; the oracle's NgVeri and GUI flows are not judged here, because they find eSim only through the launcher that eSim's own installer creates.
+**From nothing.** The `full` profile, next to a downloaded eSim 2.6 tree, in
+an empty container: Ubuntu 24.04 install exit 0 in 5 min 55 s, all 8 OK; 26.04 exit 0
+in 6 min 11 s, all 8 OK; each rerun nothing to do. `install` wrote `~/.esim/config.ini` itself.
+Afterwards, on both releases, eSim's own doctor exits 0, the oracle's
+simulation, NGHDL, d_cosim and KiCad flows pass, and eSim's NgVeri pipeline,
+run on the tree, exits 0. The oracle's NgVeri and GUI flows are not judged
+there, because they find eSim only through the launcher eSim's own installer
+creates.
 
 **Everything else.** 28 of 28 failure-mode scenarios of the real CLI
 pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-All of `make test` (471 tests) and `make test-docker` (18) pass, with 96%
-branch coverage. Gate 3 matched 88 of 88 written-down tool states, Gate 7
-was unchanged, and the version comparison agrees with real
+`make test` (482 tests) and `make test-docker` (18) pass, with 96% branch
+coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
+unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
-the median of 5 runs was 0.8 s for `status` and 1.82 s for
+the median of 5 runs was 0.76 s for `status` and 1.66 s for
 `status --deep`.
 
 ## 5. Failure modes of the real CLI
 
 `python3 eval/audit/functional.py`: each scenario is a fresh container
-running one real command line; the full table is
-`eval/audit/functional.md`.
+running one real command line; the full table is `eval/audit/functional.md`.
 
 | Scenario | What | Expected exit | Got | Result |
 |---|---|---|---|---|
@@ -185,26 +206,13 @@ order a user would, on fault F8, with the oracle at the end. Log:
 | `esimtm --json status --deep | json_check.py status` | 0 |
 | `esimtm log --tail 8` | 0 |
 
-After `config apply`, `config rollback` restored a file byte-identical to the one before the apply. The `--json status --deep` document passed the schema check. The oracle at the end: simulation pass, dcosim pass, kicad pass, gui pass, nghdl pass, ngveri pass.
+After `config apply`, `config rollback` restored a file byte-identical to the one before the apply, and the `--json status --deep` document passed the schema check. The oracle at the end: simulation pass, dcosim pass, kicad pass, gui pass, nghdl pass, ngveri pass.
 
 ## 7. What could not be verified, and known shortfalls
 
 - **F2 and F6 stay manual by design.** esimtm never deletes a file that no
-  package owns. So a stray `/usr/local/bin/ghdl` or Verilator 4 is reported
+  package owns. A stray `/usr/local/bin/ghdl` or Verilator 4 is reported
   with the exact path to remove, and left in place.
-- **eSim's pip packages in an existing venv are not checked.** A new venv
-  gets them, but a venv that lost `hdlparse` is reported OK: that is the
-  held-out miss HO5. The venv check imports PyQt6 only, and it was frozen
-  before the held-out run.
-- **Flow readiness is per tool.** A defect in one part of a tool (a damaged
-  `ivlng.so`) marks every flow that uses the tool as not ready. That is
-  where the per-flow false alarms come from.
-- **One config mutation is still missed**: `[COSIM] IVERILOG_LIB` pointing
-  nowhere breaks d_cosim, through a path the cited eSim resolver does not
-  show. It was not traced further.
-- **After installing next to a downloaded eSim tree, run `esimtm config
-  apply`.** `install` does not write `~/.esim/config.ini`. `status` reports
-  NgVeri blocked until the file exists, and `config apply` writes it.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image. 23.04 and 25.04 are detect-only, and other Linux systems are
   read-only, as is macOS. Install is refused on non-x86_64, and esimtm
@@ -215,8 +223,13 @@ After `config apply`, `config rollback` restored a file byte-identical to the on
 - **Rollback covers config edits, not apt**: installed packages stay
   installed after a failure, as with apt itself.
 - **Same-author evaluation**: the faults, the held-out set, the mutation
-  operators and the tool share an author. Some faults are emulated (F6's
-  Verilator 4 is a shim), and the held-out faults are reconstructions of
-  their reports. The oracle runs once per fresh container: a second NgVeri
-  build blocks on an eSim dialog.
+  operators and the tool share an author. The final fixes were prompted by
+  the held-out and mutation results, so the numbers after them are not
+  unbiased measurements; the earlier results are kept next to them. Some
+  faults are emulated (F6's Verilator 4 is a shim), and the held-out faults
+  are reconstructions of their reports.
+- **The oracle runs once per fresh container** (a second NgVeri build blocks
+  on an eSim dialog), and it reaches NgVeri and the GUI only through eSim's
+  launcher.
 - **The optional video is not recorded**, and sharing the repository with the reviewer is the author's step.
+

@@ -209,7 +209,7 @@ the one found:
 ```
 $ esimtm install --profile full --yes
 [1/1] fix-path ngspice-nghdl
-    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T130420890462Z)
+    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T134342320966Z)
     | Reading package lists...
     | Building dependency tree...
     | Reading state information...
@@ -239,10 +239,10 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
                                             NgVeri does
-icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
 python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
                                             hdlparse
 
@@ -263,9 +263,10 @@ and eSim's real flows (the oracle) all pass: simulation pass, dcosim pass, kicad
 | `NO_COLOR` | turns colour off (colour is used only on a terminal) |
 | `COLUMNS` | output width; under 80 columns the table becomes a list |
 
-esimtm reads eSim's `~/.esim/config.ini` and `~/.nghdl/config.ini` and
-writes only the second, always after a snapshot. It never deletes a file
-that no package owns. It reads no other configuration and stores no secrets.
+esimtm reads eSim's `~/.esim/config.ini` and `~/.nghdl/config.ini`. It
+repairs the second, and writes the first only when it is missing or has no
+`eSim_HOME`, always after a snapshot. It never deletes a file that no package
+owns. It reads no other configuration and stores no secrets.
 
 ### Exit codes
 
@@ -315,8 +316,10 @@ flow counts as predicted broken for them when a tool it needs is flagged.
 | **esimtm, readiness per component (now)** | **51** | **0** | **0** | **255** |
 | eSim's doctor | 30 | 21 | 9 | 246 |
 
-On the held-out faults (one run each, every flow the oracle judged):
-before, 5 broken flows predicted, 2 missed, 1 false alarms; now 7, 0, 2.
+On the held-out faults (one run each, every flow the oracle judged): before
+the final fixes, 5 broken flows predicted, 2 missed and 1 false alarm; now 7,
+0 and 0. The final fixes were made after these faults were seen, so the "now"
+numbers are not held-out measurements.
 
 **Held-out faults** (6 faults built from public eSim bug reports after the
 checks were frozen; 4 can be scored). At the held-out run esimtm caught
@@ -367,7 +370,7 @@ install, low disk space for eSim's build, and `--json` for every command.
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
 unchanged by the check change. The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
-the median of 5 runs was 0.8 s for `status` and 1.65 s for
+the median of 5 runs was 0.76 s for `status` and 1.66 s for
 `status --deep`.
 
 ## Limitations

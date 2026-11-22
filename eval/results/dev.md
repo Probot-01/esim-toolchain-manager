@@ -93,18 +93,18 @@ esimtm status --deep, per flow:
 
 | Fault | install exit | time | profile tools after | rerun | oracle after |
 |---|---|---|---|---|---|
-| F1 | 0 | 187 s | all OK | nothing to do | all flows pass |
+| F1 | 0 | 121 s | all OK | nothing to do | all flows pass |
 | F2 | 1 | 1 s | ghdl WRONG_VARIANT | nothing to do | still broken: nghdl |
-| F3 | 0 | 11 s | all OK | nothing to do | all flows pass |
-| F4 | 0 | 13 s | all OK | nothing to do | all flows pass |
-| F5 | 0 | 166 s | all OK | nothing to do | all flows pass |
-| F6 | 1 | 2 s | verilator SHADOWED | nothing to do | still broken: ngveri |
-| F8 | 0 | 4 s | all OK | nothing to do | all flows pass |
-| F10 | 0 | 32 s | all OK | nothing to do | all flows pass |
-| F11 | 0 | 131 s | all OK | nothing to do | all flows pass |
-| F12 | 0 | 181 s | all OK | nothing to do | all flows pass |
-| F13 | 0 | 10 s | all OK | nothing to do | all flows pass |
-| F15 | 0 | 9 s | all OK | nothing to do | all flows pass |
+| F3 | 0 | 8 s | all OK | nothing to do | all flows pass |
+| F4 | 0 | 12 s | all OK | nothing to do | all flows pass |
+| F5 | 0 | 119 s | all OK | nothing to do | all flows pass |
+| F6 | 1 | 1 s | verilator SHADOWED | nothing to do | still broken: ngveri |
+| F8 | 0 | 3 s | all OK | nothing to do | all flows pass |
+| F10 | 0 | 12 s | all OK | nothing to do | all flows pass |
+| F11 | 0 | 129 s | all OK | nothing to do | all flows pass |
+| F12 | 0 | 122 s | all OK | nothing to do | all flows pass |
+| F13 | 0 | 9 s | all OK | nothing to do | all flows pass |
+| F15 | 0 | 12 s | all OK | nothing to do | all flows pass |
 
 F2 and F6 are not repaired on purpose: the culprit is a file no package owns
 (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it as a manual
@@ -113,8 +113,8 @@ broken until the user removes the file.
 
 ## Runtime (healthy full-24.04, 5 runs each)
 
-- `esimtm status`: median 0.8 s (runs: [0.86, 0.73, 0.87, 0.73, 0.8])
-- `esimtm status --deep`: median 1.65 s (runs: [2.06, 1.64, 1.58, 1.65, 1.67])
+- `esimtm status`: median 0.76 s (runs: [0.85, 0.76, 0.72, 0.83, 0.74])
+- `esimtm status --deep`: median 1.66 s (runs: [1.95, 1.72, 1.54, 1.66, 1.49])
 
 ## Held-out set
 

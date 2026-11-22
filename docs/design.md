@@ -575,6 +575,16 @@ an unbiased measure. The baselines' rows moved too (for example the doctor's
 33/18/15/240 before). Their flags are unchanged, but their tool-to-flow map
 follows the manifest, which no longer lists ngspice for NgVeri.
 
+On the held-out faults (one run each, every flow the oracle judged), esimtm
+went from 5 broken flows predicted, 2 missed and 1 false alarm to 7, 0 and 0.
+The first rerun after the component map still had 2 false alarms there, and
+both became fixes: in HO1 a moved NGHDL build is WRONG_VARIANT by provenance,
+but the deep checks show it simulates and loads both code models, so it now
+blocks no flow itself (the stale `NGHDL_HOME` is a config finding). In HO5
+the `python` check, which reuses the probe's imports, had been read as a
+PyQt6 problem. Being found on held-out faults, these numbers are not
+held-out measurements either.
+
 ### 12.6 Generated config faults (ConfErr-style, plan H4)
 
 `eval/mutations.py` generates mutations of `~/.nghdl/config.ini` from the
@@ -632,7 +642,7 @@ nothing.
   `eval/audit/integration.sh` runs every command in one container on F8,
   with the oracle at the end; all six flows pass. Results:
   `docs/verification.md`.
-- **Numbers.** 471 tests pass (`make test`), plus 18 Docker tests
+- **Numbers.** 482 tests pass (`make test`), plus 18 Docker tests
   (`make test-docker`); branch coverage of `src/esimtm` is 96% (`make cov`).
 
 The reference images are `docker/*.Dockerfile`: empty Ubuntu 24.04 and
