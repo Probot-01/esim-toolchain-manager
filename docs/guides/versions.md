@@ -1,8 +1,8 @@
 # Walkthrough: `src/esimtm/versions.py`
 
-The rules are in `docs/versions-guide.md`. This document follows the code
-through three examples, then lists questions you are likely to be asked,
-with short answers.
+The rules are in `docs/guides/versions-spec.md`. This document follows the code
+through three examples, then answers frequent questions (FAQ)
+briefly.
 
 ## What the module does, in one paragraph
 
@@ -96,7 +96,7 @@ compare `9.0.6` with `9.0.5` the same way Example 3 compares upstreams:
    is why Debian uses it for pre-releases: `1.0~rc1` is older than `1.0`,
    while `1.0a` and `1.0+x` are newer.
 
-## Five questions you are likely to be asked
+## FAQ
 
 1. **Why are there two compare functions?**
    They answer different questions. `debian_compare` must match dpkg

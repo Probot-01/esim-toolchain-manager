@@ -2,32 +2,37 @@
   "command": "plan",
   "exit_code": 0,
   "plan": {
-    "actions": [],
-    "held": [
+    "actions": [
       {
         "after": [],
-        "automatic": false,
-        "backend": "manual",
-        "commands": [],
+        "automatic": true,
+        "backend": "delegate",
+        "commands": [
+          [
+            "./install-nghdl.sh",
+            "--install"
+          ]
+        ],
         "config_edit": null,
-        "cwd": null,
-        "download": "none",
+        "cwd": "/home/esim/eSim/nghdl",
+        "download": "unknown (eSim builds ngspice and Icarus from source)",
         "fallback": [],
-        "kind": "manual",
-        "needs_network": false,
-        "needs_sudo": false,
+        "kind": "switch-variant",
+        "needs_network": true,
+        "needs_sudo": true,
         "packages": [],
         "ppa": null,
         "purge": [],
-        "reason": "WRONG_VARIANT: eSim's installer builds this, but no eSim tree was found (/home/esim/eSim/nghdl/install-nghdl.sh not found). Download eSim 2.6, then run `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.",
+        "reason": "iverilog at /usr/bin/iverilog has no libvvp in /usr/lib: it was built without --enable-libvvp (apt's is), so d_cosim cannot run",
         "tools": [
           "iverilog"
         ],
         "venv": null
       }
     ],
-    "needs_network": false,
-    "needs_sudo": false,
+    "held": [],
+    "needs_network": true,
+    "needs_sudo": true,
     "profile": "full",
     "refresh_package_lists": null,
     "release": "24.04",

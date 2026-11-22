@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/nghdl-simulator/release"
+  ],
+  "rc": 0,
+  "stdout": "Makefile\nconfig.log\nconfig.status\nlibtool\nman\nngspice.pc\nsrc\ntests\n",
+  "stderr": ""
+}

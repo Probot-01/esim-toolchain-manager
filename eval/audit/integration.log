@@ -1,0 +1,413 @@
+
+===== oracle (after fault F8, ngveri skipped)
+{'simulation': 'pass', 'dcosim': 'fail', 'kicad': 'pass', 'gui': 'pass', 'nghdl': 'fail'}
+
+===== $ esimtm status
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE          VERSION  PATH
+gcc            OK             13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK             9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK             4.3      /usr/bin/make
+               package make
+python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK             5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK             4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
+               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+               NGHDL_HOME; no rebuild needed
+
+8 tools: 7 OK, 1 with problems: ngspice-nghdl WRONG_VARIANT.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is WRONG_VARIANT
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is WRONG_VARIANT
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is WRONG_VARIANT
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+Run `esimtm doctor` for next steps.
+===== exit 1
+
+===== $ esimtm doctor
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE          VERSION  PATH
+gcc            OK             13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK             9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK             4.3      /usr/bin/make
+               package make
+python-pyqt6   OK             3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK             5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK             4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK             14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  WRONG_VARIANT  42       /usr/bin/ngspice
+               eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+               no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+               ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+               NGHDL_HOME; no rebuild needed
+
+8 tools: 7 OK, 1 with problems: ngspice-nghdl WRONG_VARIANT.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               NOT READY: ngspice-nghdl is WRONG_VARIANT
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   NOT READY: ngspice-nghdl is WRONG_VARIANT
+  NgVeri (Verilator) models        NOT READY: ngspice-nghdl is WRONG_VARIANT
+  NGHDL (GHDL) VHDL co-simulation  NOT READY: ngspice-nghdl is WRONG_VARIANT
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+
+eSim's own doctor (src/maker/ToolchainCheck.py):
+  13 checks, 4 failed: codemodel_dir, ivlng, ghdl_cm, nghdl_release
+
+  TOOL           ESIMTM          ESIM DOCTOR  AGREE
+  gcc            OK              OK           yes
+  kicad          OK              no check     -
+  make           OK              OK           yes
+  python-pyqt6   OK              no check     -
+  verilator      OK              OK           yes
+  ghdl           OK              OK           yes
+  iverilog       OK              OK           yes
+  ngspice-nghdl  WRONG_VARIANT   problem      yes
+
+Next steps:
+  - ngspice-nghdl: Add `NGHDL_HOME = <your nghdl-simulator dir>` under [NGHDL] in
+    ~/.nghdl/config.ini. No rebuild is needed.
+===== exit 1
+
+===== $ esimtm plan --profile full
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo:
+  1. fix-path ngspice-nghdl [config, sudo]
+     why: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+          no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+          ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+          NGHDL_HOME; no rebuild needed
+     $ edit /home/esim/.nghdl/config.ini: set [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (backed up first)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ngspice
+     $ sudo ln -sf /home/esim/nghdl-simulator/install_dir/bin/ngspice /usr/bin/ngspice
+===== exit 0
+
+===== $ esimtm install --profile full --yes
+Plan for profile 'full' on Ubuntu 24.04
+Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
+
+1 action(s), needs sudo:
+  1. fix-path ngspice-nghdl [config, sudo]
+     why: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build:
+          no ghdl.cm and no ivlng. eSim's build is still at /home/esim/nghdl-simulator, but
+          ~/.nghdl/config.ini has no [NGHDL] NGHDL_HOME, so eSim fell back to PATH. Restore
+          NGHDL_HOME; no rebuild needed
+     $ edit /home/esim/.nghdl/config.ini: set [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (backed up first)
+     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ngspice
+     $ sudo ln -sf /home/esim/nghdl-simulator/install_dir/bin/ngspice /usr/bin/ngspice
+
+[1/1] fix-path ngspice-nghdl
+    | edited /home/esim/.nghdl/config.ini (backup: /home/esim/.esim-tm/backups/config.ini.20261122T085547253932Z)
+    | Reading package lists...
+    | Building dependency tree...
+    | Reading state information...
+    | The following packages will be REMOVED:
+    |   ngspice*
+    | 0 upgraded, 0 newly installed, 1 to remove and 0 not upgraded.
+    | After this operation, 28.9 MB disk space will be freed.
+    | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 73757 files and directories currently installed.)
+    | Removing ngspice (42+ds-3build1) ...
+
+After installing:
+
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE  VERSION  PATH
+gcc            OK     13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK     9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK     4.3      /usr/bin/make
+               package make
+python-pyqt6   OK     3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK     5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK     4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK     14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 8 OK.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+
+Use-emulating checks:
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.1s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+===== exit 0
+
+===== $ esimtm status --deep
+esimtm 0.1.0, manifest for eSim 2.6
+Ubuntu 24.04.5 LTS, x86_64, support: install, WSL
+eSim 2.6 (native, /home/esim/eSim)
+
+TOOL           STATE  VERSION  PATH
+gcc            OK     13.3.0   /usr/bin/gcc
+               package gcc-13-x86-64-linux-gnu
+kicad          OK     9.0.9    /usr/bin/kicad-cli
+               package kicad
+make           OK     4.3      /usr/bin/make
+               package make
+python-pyqt6   OK     3.12.3   ~/.esim/env/bin/python3
+               eSim's venv, PyQt6 imports work
+verilator      OK     5.020    /usr/bin/verilator
+               package verilator
+ghdl           OK     4.1.0    /usr/bin/ghdl
+               package ghdl-common
+iverilog       OK     14.0     ~/nghdl-simulator/iverilog/bin/iverilog
+               eSim's Icarus build ([COSIM] IVERILOG)
+ngspice-nghdl  OK     45       ~/nghdl-simulator/install_dir/bin/ngspice
+               eSim's NGHDL build ([NGHDL] NGHDL_HOME)
+
+8 tools: 8 OK.
+
+Flows (can you run it in eSim?):
+  ngspice simulation               ready
+  Verilog Verifier                 ready
+  d_cosim (Icarus) co-simulation   ready
+  NgVeri (Verilator) models        ready
+  NGHDL (GHDL) VHDL co-simulation  ready
+  KiCad schematic to netlist       ready
+  eSim GUI                         ready
+
+Use-emulating checks:
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.5s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+===== exit 0
+
+===== $ esimtm verify
+CHECK       TOOL           RESULT     TIME  MESSAGE
+ngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V
+                                            at 2 ms
+codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads
+                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
+ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
+                                            ghdlserver.o
+verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
+                                            NgVeri does
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci
+
+7 of 7 checks passed.
+===== exit 0
+
+===== $ esimtm config show
+~/.esim/config.ini
+  [eSim]
+    eSim_HOME = /home/esim/eSim
+    LICENSE = %(eSim_HOME)s/LICENSE  ->  /home/esim/eSim/LICENSE
+    KicadLib = %(eSim_HOME)s/library/kicadLibrary  ->  /home/esim/eSim/library/kicadLibrary
+    IMAGES = %(eSim_HOME)s/images  ->  /home/esim/eSim/images
+    VERSION = %(eSim_HOME)s/VERSION  ->  /home/esim/eSim/VERSION
+    MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json  ->  /home/esim/eSim/library/ngspicetoModelica/Mapping.json
+
+~/.nghdl/config.ini
+  [NGHDL]
+    NGHDL_HOME = /home/esim/nghdl-simulator
+    DIGITAL_MODEL = %(NGHDL_HOME)s/src/xspice/icm  ->  /home/esim/nghdl-simulator/src/xspice/icm
+    RELEASE = %(NGHDL_HOME)s/release  ->  /home/esim/nghdl-simulator/release
+  [SRC]
+    SRC_HOME = /home/esim/eSim/nghdl
+    LICENSE = %(SRC_HOME)s/LICENSE  ->  /home/esim/eSim/nghdl/LICENSE
+  [COSIM]
+    IVERILOG = /home/esim/nghdl-simulator/iverilog/bin/iverilog
+    VVP = /home/esim/nghdl-simulator/iverilog/bin/vvp
+    IVERILOG_LIB = /home/esim/nghdl-simulator/iverilog/lib
+
+Paths eSim will use (its own lookup order):
+  gcc            /usr/bin/gcc  (path)
+  kicad          /usr/bin/kicad-cli  (path)
+  make           /usr/bin/make  (path)
+  python-pyqt6   ~/.esim/env/bin/python3  (venv)
+  verilator      /usr/bin/verilator  (path)
+  ghdl           /usr/bin/ghdl  (path)
+  iverilog       ~/nghdl-simulator/iverilog/bin/iverilog  (cosim:IVERILOG)
+  vvp            ~/nghdl-simulator/iverilog/bin/vvp  (cosim:VVP)
+  libdir         ~/nghdl-simulator/iverilog/lib  (has libvvp)
+  ngspice-nghdl  ~/nghdl-simulator/install_dir/bin/ngspice  (nghdl:NGHDL_HOME)
+
+No problems found in either file.
+===== exit 0
+
+===== $ esimtm config apply --dry-run
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+===== exit 0
+
+===== $ esimtm config apply --yes
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+
+Snapshot 20261122T085557Z saved in ~/.esim-tm/snapshots/20261122T085557Z.
+Wrote ~/.nghdl/config.ini.
+Undo with: esimtm config rollback 20261122T085557Z
+===== exit 0
+after apply: 1 NGHDL_HOME line(s)
+
+===== $ esimtm config rollback --yes
+Snapshot 20261122T085557Z (before config apply, 2026-11-22T08:55:57Z):
+  ~/.esim/config.ini: unchanged
+  ~/.nghdl/config.ini: restore
+~/.nghdl/config.ini: restored
+The current files were saved first as 20261122T085559Z (`esimtm config rollback 20261122T085559Z` undoes this).
+===== exit 0
+rollback: byte-identical to the file before apply
+
+===== $ esimtm config apply --yes
+Changes:
+  ~/.nghdl/config.ini
+    [NGHDL] NGHDL_HOME = /home/esim/nghdl-simulator (new key)
+      because NGHDL_HOME is not set; the build is at /home/esim/nghdl-simulator
+
+Snapshot 20261122T085600Z saved in ~/.esim-tm/snapshots/20261122T085600Z.
+Wrote ~/.nghdl/config.ini.
+Undo with: esimtm config rollback 20261122T085600Z
+===== exit 0
+
+===== $ esimtm check-updates --refresh
+Refreshing the package lists (sudo apt-get update)...
+    | Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+    | Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+    | Hit:3 https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu noble InRelease
+    | Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+    | Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1822 kB]
+    | Get:6 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2184 kB]
+    | Hit:7 http://security.ubuntu.com/ubuntu noble-security InRelease
+    | Fetched 4132 kB in 4s (1093 kB/s)
+    | Reading package lists...
+TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date   13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date   9.0.9      -          -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date   4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date   3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date   5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date   4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed  14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed  45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 6 up-to-date, 2 not-managed.
+===== exit 0
+
+===== $ esimtm update --dry-run
+TOOL           STATUS       INSTALLED  UPDATE TO  NEWEST  TESTED MAX
+gcc            up-to-date   13.3.0     -          -       -
+               apt has nothing newer for build-essential, g++
+kicad          up-to-date   9.0.9      -          -       9.x
+               apt has nothing newer for kicad, kicad-footprints, kicad-libraries,
+               kicad-symbols, kicad-templates
+make           up-to-date   4.3        -          -       -
+               apt has nothing newer for make
+python-pyqt6   up-to-date   3.12.3     -          -       -
+               apt has nothing newer for python3-pyqt6, python3-pyqt6.qtsvg,
+               pyqt6-dev-tools, python3-pyqt6.qsci
+verilator      up-to-date   5.020      -          -       5.032
+               apt has nothing newer for verilator
+ghdl           up-to-date   4.1.0      -          -       5.0.1
+               apt has nothing newer for ghdl-llvm, ghdl-gcc
+iverilog       not-managed  14.0       -          -       14.0
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+ngspice-nghdl  not-managed  45         -          -       45.x
+               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes
+               with a newer eSim (rerun `esimtm install` from that tree)
+
+8 tools: 6 up-to-date, 2 not-managed.
+
+Nothing to update.
+===== exit 0
+
+===== $ esimtm --json status --deep | json_check.py status
+===== exit 0
+status: OK
+
+===== $ esimtm log --tail 8
+2026-11-22T08:55:55Z  exit 0  esimtm config show
+2026-11-22T08:55:56Z  exit 0  esimtm config apply --dry-run
+2026-11-22T08:55:58Z  exit 0  esimtm config apply --yes  snapshot 20261122T085557Z
+2026-11-22T08:55:59Z  exit 0  esimtm config rollback --yes
+2026-11-22T08:56:01Z  exit 0  esimtm config apply --yes  snapshot 20261122T085600Z
+2026-11-22T08:56:21Z  exit 0  esimtm check-updates --refresh
+2026-11-22T08:56:35Z  exit 0  esimtm update --dry-run
+2026-11-22T08:56:37Z  exit 0  esimtm --json status --deep  all OK
+===== exit 0
+
+===== oracle (after esimtm)
+{'simulation': 'pass', 'dcosim': 'pass', 'kicad': 'pass', 'gui': 'pass', 'nghdl': 'pass', 'ngveri': 'pass'}

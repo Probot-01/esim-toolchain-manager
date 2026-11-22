@@ -530,7 +530,7 @@ installer.
 | `docs/decisions.md` | decisions D1-D17 |
 | `docs/doctor-gaps.md` | the doctor audit (G1-G7) |
 | `docs/json-schema.md` | the JSON output |
-| `docs/walkthrough-*.md` | how each part works, with a traced example |
+| `docs/guides/*.md` | developer guides: how each part works, a traced example, FAQ |
 | `docs/demo/` | real command output from the reference images |
 | `eval/` | oracle, faults, gates, baselines and the evaluation |
 | `fixtures/` | recorded command output from the reference images |

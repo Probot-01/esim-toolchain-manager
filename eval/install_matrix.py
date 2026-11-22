@@ -30,6 +30,18 @@ CASES = {
         "",
         "analog from nothing, then the oracle's simulation and kicad flows",
     ),
+    "empty-24.04-full-oracle": (
+        "empty-24.04",
+        "full",
+        "",
+        "full from nothing, then every oracle flow and eSim's own doctor",
+    ),
+    "empty-26.04-full-oracle": (
+        "empty-26.04",
+        "full",
+        "",
+        "full from nothing on 26.04 (beyond eSim 2.6's tested releases), every oracle flow",
+    ),
     "F3-repair": ("full-24.04", "full", "F3", "mcode GHDL switched back"),
     "F8-repair": ("full-24.04", "full", "F8", "lost NGHDL_HOME restored"),
     "F13-repair": ("full-24.04", "full", "F13", "missing QtSvg reinstalled"),
@@ -41,7 +53,10 @@ def run(case: str) -> None:
     OUT.mkdir(exist_ok=True)
     start = time.monotonic()
     env = dict(os.environ)
-    if case.endswith("-oracle"):
+    if case.endswith("-full-oracle"):
+        env["ORACLE_FLOWS"] = "simulation nghdl dcosim ngveri kicad gui"
+        env["ESIM_DOCTOR"] = "1"
+    elif case.endswith("-oracle"):
         env["ORACLE_FLOWS"] = "simulation kicad"
     with (OUT / f"{case}.log").open("w") as log:
         proc = subprocess.run(
@@ -97,6 +112,10 @@ def summarize() -> None:
             "-" if not flows
             else ", ".join(f"{k} {oracle[k]}" for k in flows)
         )  # fmt: skip
+        if r.get("doctor_rc") is not None:
+            oracle_text += f"; eSim doctor exit {r['doctor_rc']}"
+        if r.get("ngveri_on_tree_rc") is not None:
+            oracle_text += f"; NgVeri pipeline on ~/eSim exit {r['ngveri_on_tree_rc']}"
         minutes = f"{r['install_seconds'] // 60} min {r['install_seconds'] % 60} s"
         rows.append(
             f"| {case} | {what} | {r['install_rc']} | {minutes} | {after_text} | {rerun}"

@@ -68,7 +68,7 @@ four-way table there compares eSim's doctor, `status`, `status --deep` and
 the oracle. After the gate, the check code was frozen (git tag
 `checks-frozen`); any later change is recorded in `docs/check-changes.md`.
 
-## Five likely questions
+## FAQ
 
 1. **Why not just run eSim's real flows, like the oracle?**
    The oracle is the ground truth we measure against, and it uses eSim's own

@@ -1,5 +1,6 @@
 {
   "command": "status",
+  "config_problems": [],
   "esim": {
     "config_home": "/home/esim/eSim",
     "home": "/home/esim/eSim",

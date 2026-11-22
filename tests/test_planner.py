@@ -152,8 +152,13 @@ def test_fault_plans(tmp_path):
     assert f3.packages == ("ghdl-llvm",) and f3.fallback == ("ghdl-gcc",)
     (f4,) = plan("F4").actions
     assert f4.kind is Kind.REINSTALL and f4.packages == ("ghdl-gcc",)
-    f5 = plan("F5")  # no eSim tree in this machine's home: manual delegate
-    assert f5.held[0].tools == ("iverilog",) and "no eSim tree" in f5.held[0].reason
+    (f5,) = plan("F5").actions  # the image's eSim tree has install-nghdl.sh: rebuild Icarus
+    assert f5.kind is Kind.SWITCH_VARIANT and f5.backend == "delegate"
+    assert f5.tools == ("iverilog",)
+    fs, run = machines.FAULTS["F5"]()
+    del fs.files[f"{machines.TREE}/nghdl/install-nghdl.sh"]  # no installer: a manual step
+    f5_held = plan_for(fs, run, tmp_path, "full", "full-24.04")
+    assert f5_held.held[0].tools == ("iverilog",) and "no eSim tree" in f5_held.held[0].reason
     f6 = plan("F6")
     assert f6.actions == () and f6.held[0].tools == ("verilator",)
     assert "/usr/local/bin/verilator" in f6.held[0].reason
@@ -166,8 +171,8 @@ def test_fault_plans(tmp_path):
     )
     assert f8.after[0] == planner.apt_purge(("ngspice",))
     assert f8.after[1][-1] == "/usr/bin/ngspice" and f8.needs_sudo and not f8.needs_network
-    f11 = plan("F11")
-    assert f11.held[0].tools == ("ngspice-nghdl",)  # needs the eSim tree to rebuild
+    (f11,) = plan("F11").actions  # rebuilt from the image's eSim tree (held without it:
+    assert f11.backend == "delegate" and "ngspice-nghdl" in f11.tools  # see the next test)
     (f13,) = plan("F13").actions
     assert f13.kind is Kind.REINSTALL and "python3-pyqt6.qtsvg" in f13.packages
     assert f13.venv is None
@@ -177,8 +182,10 @@ def test_fault_plans(tmp_path):
 
 def test_fault_rebuilds_use_the_tree_when_found(tmp_path):
     fs, run = machines.f11()
+    # the image has ~/eSim/nghdl/install-nghdl.sh (fixture ls); without it, nothing to rebuild with
+    del fs.files[f"{machines.TREE}/nghdl/install-nghdl.sh"]
     plan = plan_for(fs, run, tmp_path, "full", "full-24.04", esim_home=None)
-    assert plan.held  # locator found /home/esim/eSim but the corpus has no nghdl script
+    assert plan.held
     machines.with_esim_tree(fs)
     plan = plan_for(fs, run, tmp_path, "full", "full-24.04")
     (action,) = plan.actions

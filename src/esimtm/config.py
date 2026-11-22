@@ -101,6 +101,31 @@ NGHDL_DERIVED = {"DIGITAL_MODEL": "src/xspice/icm", "RELEASE": "release"}
 # install-eSim.sh's keys derived from eSim_HOME (IE:762-766).
 ESIM_DERIVED = ("LICENSE", "KicadLib", "IMAGES", "VERSION", "MODELICA_MAP_JSON")
 NGSPICE_IN_BUILD = "install_dir/bin/ngspice"
+# Keys eSim's NGHDL and NgVeri read with ConfigParser.get and no fallback, so a
+# missing one stops them (NoOptionError): nghdl/src/model_generation.py:48-51,
+# nghdl/src/ngspice_ghdl.py:86-89, src/maker/ModelGeneration.py:378-381,
+# src/maker/NgVeri.py:78-81. NGHDL_HOME has its own findings below.
+REQUIRED_NGHDL_KEYS = (("NGHDL", "DIGITAL_MODEL"), ("NGHDL", "RELEASE"),
+                       ("SRC", "SRC_HOME"), ("SRC", "LICENSE"))  # fmt: skip
+# Directories those flows build in or copy from: DIGITAL_MODEL holds the code
+# models (model_generation.py:197), RELEASE is where `make install` runs
+# (ngspice_ghdl.py:836, ModelGeneration.py:2083), SRC_HOME has src/ghdlserver
+# (ngspice_ghdl.py:692). LICENSE is only printed, and a missing file is non-fatal
+# (ngspice_ghdl.py:90-95), so it is not checked as a path.
+NGHDL_BUILD_DIRS = (("NGHDL", "DIGITAL_MODEL"), ("NGHDL", "RELEASE"), ("SRC", "SRC_HOME"))
+# The eSim flows a problem in ~/.nghdl/config.ini blocks, by finding code. Tool
+# states come from probes; these are the flows that read the file directly.
+NGHDL_FLOWS = ("nghdl", "ngveri")
+FLOWS_BY_CODE = {
+    "MISSING": NGHDL_FLOWS,
+    "UNPARSEABLE": NGHDL_FLOWS,
+    "NGHDL_HOME_MISSING": NGHDL_FLOWS,
+    "NGHDL_HOME_STALE": NGHDL_FLOWS,
+    "INTERPOLATION": NGHDL_FLOWS,
+    "KEY_MISSING": NGHDL_FLOWS,
+    "PATH_MISSING": NGHDL_FLOWS,
+    "COSIM_NO_LIBVVP": ("dcosim",),
+}
 
 
 def _stamp() -> str:
@@ -394,6 +419,41 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
                         f"[{e.section}] {e.key} = {e.raw} cannot be read: {e.error}",
                     )
                 )
+        present = {(e.section, e.key.lower()) for e in nghdl.entries}
+        for section, key in REQUIRED_NGHDL_KEYS:
+            if (section, key.lower()) in present:
+                continue
+            rel = NGHDL_DERIVED.get(key)
+            if section == "SRC":
+                fixable = bool(src_home_for(fs, snap) or nghdl.value("SRC", "SRC_HOME"))
+            else:
+                fixable = bool(build and rel and fs.is_dir(posixpath.join(build, rel)))
+            out.append(
+                Finding(
+                    "nghdl",
+                    "KEY_MISSING",
+                    "problem",
+                    f"[{section}] {key} is not set: eSim's NGHDL and NgVeri read it with"
+                    " no fallback and stop (NoOptionError, nghdl/src/model_generation.py:48-51)",
+                    "esimtm config apply"
+                    if fixable
+                    else "add it as eSim's installer writes it"
+                    " (nghdl/install-nghdl.sh:436-443), or `esimtm config rollback`",
+                )
+            )
+        for section, key in NGHDL_BUILD_DIRS:
+            value = nghdl.value(section, key)
+            if value and not fs.is_dir(value):
+                out.append(
+                    Finding(
+                        "nghdl",
+                        "PATH_MISSING",
+                        "problem",
+                        f"[{section}] {key} = {value} is not a directory; eSim's NGHDL and"
+                        " NgVeri build there",
+                        "fix it by hand, or `esimtm config rollback`",
+                    )
+                )
         for key, kind in (("IVERILOG", "file"), ("VVP", "file"), ("IVERILOG_LIB", "dir")):
             value = nghdl.value("COSIM", key)
             if value and not (fs.is_file(value) if kind == "file" else fs.is_dir(value)):
@@ -435,6 +495,16 @@ def check(fs, home: str, files: Mapping[str, ConfigFile], snap: Snapshot) -> lis
                 )
             )
     return out
+
+
+def src_home_for(fs, snap: Snapshot) -> str | None:
+    """[SRC] SRC_HOME as install-nghdl.sh writes it: the eSim tree's nghdl/ directory
+    (`src_dir`, nghdl/install-nghdl.sh:441), if this machine has one."""
+    tree = snap.location.tree
+    if not tree:
+        return None
+    src = posixpath.join(tree, "nghdl")
+    return src if fs.is_dir(src) else None
 
 
 def _tree_ok(fs, tree: str | None) -> bool:
@@ -527,6 +597,17 @@ def plan_changes(
                     f"%(NGHDL_HOME)s/{rel}",
                     f"{key} is not set (install-nghdl.sh writes it)",
                 )
+
+    src = src_home_for(fs, snap)
+    if src and nghdl.raw("SRC", "SRC_HOME") is None:
+        want("SRC", "SRC_HOME", src, "SRC_HOME is not set (install-nghdl.sh writes it)")
+    if (src or nghdl.value("SRC", "SRC_HOME")) and nghdl.raw("SRC", "LICENSE") is None:
+        want(
+            "SRC",
+            "LICENSE",
+            "%(SRC_HOME)s/LICENSE",
+            "LICENSE is not set (install-nghdl.sh writes it)",
+        )
 
     prefix = icarus_prefix(fs, build)
     iv = snap.observations.get("iverilog")

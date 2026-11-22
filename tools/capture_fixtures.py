@@ -220,6 +220,10 @@ def extras(ex) -> list[tuple[str, list[str], str | None]]:
         (["ls", "-1", f"{NGHDL_HOME}/install_dir/lib/ngspice"], None),
         (["ls", "-1", f"{NGHDL_HOME}/iverilog/lib"], None),
         (["ls", "-1", f"{HOME}/eSim/src/frontEnd"], None),
+        # the directories ~/.nghdl/config.ini names, which esimtm.config checks exist
+        (["ls", "-1", f"{NGHDL_HOME}/src/xspice/icm"], None),
+        (["ls", "-1", f"{NGHDL_HOME}/release"], None),
+        (["ls", "-1", f"{HOME}/eSim/nghdl"], None),
     ]
     paths: list[str] = []
     firsts: dict[str, str] = {}

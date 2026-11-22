@@ -3,7 +3,7 @@
 
 Generates N seeded random version pairs, then asks the real
 `dpkg --compare-versions` for each one, in a single batch inside
-esimtm/empty-24.04:d86c189. The result is committed test data. The xfail
+esimtm/empty-24.04:d86c189. The result is committed test data. The
 test in tests/test_versions.py checks versions.debian_compare against it,
 so that test needs no Docker.
 

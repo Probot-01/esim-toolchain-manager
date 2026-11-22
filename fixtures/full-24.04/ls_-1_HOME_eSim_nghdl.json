@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/eSim/nghdl"
+  ],
+  "rc": 0,
+  "stdout": "CONTRIBUTION.md\nExample\nLICENSE\nREADME.md\ninstall-nghdl-scripts\ninstall-nghdl.sh\nnghdl-simulator-source.tar.xz\nsrc\n",
+  "stderr": ""
+}

@@ -1,9 +1,8 @@
 Plan for profile 'full' on Ubuntu 24.04
 Tools in the profile: kicad, ngspice-nghdl, ghdl, verilator, iverilog, make, gcc, python-pyqt6
 
-No automatic actions.
-
-Needs you (esimtm will not do these on its own):
-  - ngspice-nghdl: BROKEN: eSim's installer builds this, but no eSim tree was found
-    (/home/esim/eSim/nghdl/install-nghdl.sh not found). Download eSim 2.6, then run
-    `nghdl/install-nghdl.sh --install` in it, or pass --esim-home <tree>.
+1 action(s), needs sudo and network:
+  1. reinstall ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)
+     why: damaged code model(s) in /home/esim/nghdl-simulator/install_dir/lib/ngspice:
+          ivlng.so, ivlng.vpi (truncated: the ELF section table is past the end of the file)
+     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install

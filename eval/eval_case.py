@@ -32,6 +32,8 @@ from baselines import b0, b1, b2  # noqa: E402
 from esimtm import cli  # noqa: E402
 from esimtm.manifest import load_manifest  # noqa: E402
 
+CONFIG_FLAG = "nghdl-config"
+
 
 def esimtm_run(deep: bool, ablation=contextlib.nullcontext, doctor: bool = False):
     def run(manifest, release):
@@ -41,11 +43,17 @@ def esimtm_run(deep: bool, ablation=contextlib.nullcontext, doctor: bool = False
             if deep:
                 cli.run_deep_checks(snap, host)
         # the reason a user sees, with the other findings esimtm keeps next to it
-        return {
+        flagged = {
             t: s.reason + "".join(f" | also {v.state.name}: {v.reason}" for v in s.also)
             for t, s in snap.states.items()
             if not s.state.healthy
         }
+        # ~/.nghdl/config.ini problems that block a flow (status shows them per flow).
+        # Not a tool: eval/score.py treats it as any other flag (never the culprit), and
+        # eval/mutations.py counts it for the flows that read the file (nghdl, ngveri).
+        if snap.config_problems:
+            flagged[CONFIG_FLAG] = " | ".join(f.message for f in snap.config_problems)
+        return flagged
 
     return run
 

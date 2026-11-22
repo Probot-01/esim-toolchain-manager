@@ -406,3 +406,52 @@ def test_config_needs_an_action(capsys):
     with pytest.raises(SystemExit) as exc:
         cli.main(["config"])
     assert exc.value.code == 2
+
+
+# ------------------------------------------- config problems in status (eval H4)
+def _edit_nghdl(m, old: str, new: str) -> None:
+    text = m.nghdl().decode()
+    assert old in text
+    m.real[NGHDL_CFG].write_text(text.replace(old, new, 1))
+
+
+def test_status_reports_a_key_nghdl_reads_without_fallback(healthy):
+    # eSim's NGHDL and NgVeri stop with NoOptionError (model_generation.py:48-51)
+    _edit_nghdl(healthy, "SRC_HOME = /home/esim/eSim/nghdl\n", "")
+    code, doc = healthy.json("status")
+    assert code == 1
+    assert {p["code"] for p in doc["config_problems"]} >= {"KEY_MISSING"}
+    flows = {f["flow"]: f for f in doc["flows"]}
+    assert not flows["nghdl"]["ready"] and not flows["ngveri"]["ready"]
+    assert "config: [SRC] SRC_HOME is not set" in flows["nghdl"]["reason"]
+    assert flows["simulation"]["ready"] and flows["dcosim"]["ready"]  # they do not read [SRC]
+    code, text = healthy.cli("status")
+    assert "~/.nghdl/config.ini: " in text and "that block eSim flows" in text
+
+
+def test_status_reports_a_build_directory_that_does_not_exist(healthy):
+    _edit_nghdl(healthy, "RELEASE = %(NGHDL_HOME)s/release", "RELEASE = /nonexistent/release")
+    code, doc = healthy.json("status")
+    assert code == 1 and [p["code"] for p in doc["config_problems"]] == ["PATH_MISSING"]
+    assert "/nonexistent/release is not a directory" in doc["config_problems"][0]["message"]
+
+
+def test_a_missing_license_file_is_not_a_problem(healthy):
+    # eSim only prints LICENSE, and a missing file is non-fatal (ngspice_ghdl.py:90-95)
+    _edit_nghdl(healthy, "LICENSE = %(SRC_HOME)s/LICENSE", "LICENSE = /nonexistent/LICENSE")
+    code, doc = healthy.json("status")
+    assert code == 0 and doc["config_problems"] == []
+
+
+def test_apply_restores_the_src_section_as_install_nghdl_writes_it(healthy):
+    text = healthy.nghdl().decode()
+    start, end = text.index("[SRC]"), text.index("[COSIM]")
+    healthy.real[NGHDL_CFG].write_text(text[:start] + text[end:])
+    assert healthy.cli("status")[0] == 1
+    code, out = healthy.cli("config", "apply", "--yes")
+    assert code == 0, out
+    after = healthy.nghdl().decode()
+    assert "SRC_HOME = /home/esim/eSim/nghdl" in after
+    assert "LICENSE = %(SRC_HOME)s/LICENSE" in after
+    code, doc = healthy.json("status")
+    assert code == 0 and doc["config_problems"] == []

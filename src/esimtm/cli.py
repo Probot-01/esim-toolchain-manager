@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import textwrap
@@ -104,6 +105,8 @@ class Snapshot:
     notes: list[str] = field(default_factory=list)
     observations: dict[str, Observation] = field(default_factory=dict)
     checks: list = field(default_factory=list)  # verify.CheckResult, when run
+    # ~/.nghdl/config.ini problems that block a flow (esimtm.config findings)
+    config_problems: list = field(default_factory=list)
 
     @property
     def problems(self) -> list[ToolState]:
@@ -111,7 +114,7 @@ class Snapshot:
 
     @property
     def exit_code(self) -> int:
-        return EXIT_PROBLEMS if self.problems else EXIT_OK
+        return EXIT_PROBLEMS if self.problems or self.config_problems else EXIT_OK
 
 
 def take_snapshot(manifest: Manifest, host: Host, with_doctor: bool) -> Snapshot:
@@ -122,7 +125,28 @@ def take_snapshot(manifest: Manifest, host: Host, with_doctor: bool) -> Snapshot
     release = host.platform.os.version_id if host.platform.os else None
     findings = adapter.findings if adapter else None
     states = classifier.classify(manifest, observations, findings, release)
-    return Snapshot(manifest, host.platform, location, states, adapter, observations=observations)
+    snap = Snapshot(manifest, host.platform, location, states, adapter, observations=observations)
+    snap.config_problems = config_problems(host, snap)
+    return snap
+
+
+def config_problems(host: Host, snap: Snapshot) -> list:
+    """The ~/.nghdl/config.ini findings that block an eSim flow (esimtm.config.check)."""
+    from esimtm import config
+
+    home = host.env.get("HOME") or "/root"
+    try:
+        findings = config.check(host.fs, home, config.read_configs(host.fs, home), snap)
+    except OSError:
+        return []
+    return [f for f in findings if f.level == "problem" and f.file == "nghdl"
+            and f.code in config.FLOWS_BY_CODE]  # fmt: skip
+
+
+def _short_problem(message: str) -> str:
+    """The first clause of a config finding, for a flow line."""
+    first = re.split(r": | \(|; ", message, maxsplit=1)[0]
+    return re.sub(r"^(/home/[^/]+|/root)/", "~/", first)
 
 
 # ---------------------------------------------------------------------- text
@@ -276,19 +300,32 @@ def _checks_section(snap: Snapshot, width: int) -> list[str]:
 
 
 def _flows(snap: Snapshot) -> list:
-    return flows_mod.readiness(snap.manifest.flows, snap.states)
+    from esimtm.config import FLOWS_BY_CODE
+
+    blocked: dict[str, list[str]] = {}
+    for f in snap.config_problems:
+        for flow in FLOWS_BY_CODE[f.code]:
+            blocked.setdefault(flow, []).append(_short_problem(f.message))
+    return flows_mod.readiness(snap.manifest.flows, snap.states, blocked)
 
 
 def _flows_section(snap: Snapshot) -> list[str]:
     rendered = flows_mod.render(_flows(snap))
-    return ["", *rendered] if rendered else []
+    out = ["", *rendered] if rendered else []
+    if snap.config_problems:
+        n = len(snap.config_problems)
+        out.append(
+            f"~/.nghdl/config.ini: {n} problem{'s' if n != 1 else ''} that block eSim flows;"
+            " `esimtm config show` explains, `config apply` repairs what it can."
+        )
+    return out
 
 
 def render_status(snap: Snapshot, width: int, color: bool) -> str:
     lines = [*_header(snap), "", *render_tools(snap, width, color), "", _summary(snap)]
     lines += _flows_section(snap)
     lines += _checks_section(snap, width)
-    if snap.problems:
+    if snap.problems or snap.config_problems:
         lines.append("Run `esimtm doctor` for next steps.")
     return "\n".join(lines) + "\n"
 
@@ -378,6 +415,10 @@ def snapshot_json(snap: Snapshot, command: str, manifest_label: str) -> dict[str
             "problems": [s.tool for s in snap.problems],
         },
         "flows": flows_mod.to_json(_flows(snap)),
+        "config_problems": [
+            {"file": f.file, "code": f.code, "message": f.message, "fix": f.fix}
+            for f in snap.config_problems
+        ],
         "notes": list(snap.notes),
         "exit_code": snap.exit_code,
     }

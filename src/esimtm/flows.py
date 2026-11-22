@@ -39,16 +39,21 @@ class Flow:
     reason: str
 
 
-def readiness(flows: Mapping[str, tuple[str, ...]], states: Mapping[str, ToolState]) -> list[Flow]:
+def readiness(
+    flows: Mapping[str, tuple[str, ...]],
+    states: Mapping[str, ToolState],
+    config: Mapping[str, list[str]] | None = None,
+) -> list[Flow]:
+    """``config``: flow -> short descriptions of config-file problems that block it
+    (eSim's NGHDL and NgVeri read ~/.nghdl/config.ini directly; esimtm.config)."""
     out = []
     for name, tools in flows.items():
         bad = tuple(t for t in tools if not states[t].state.healthy)
-        reason = (
-            "all its tools are OK"
-            if not bad
-            else "; ".join(f"{t} is {states[t].state.name}" for t in bad)
-        )
-        out.append(Flow(name, LABELS.get(name, name), not bad, tuple(tools), bad, reason))
+        cfg = list((config or {}).get(name, ()))
+        parts = [f"{t} is {states[t].state.name}" for t in bad] + [f"config: {c}" for c in cfg]
+        reason = "; ".join(parts) if parts else "all its tools are OK"
+        ready = not bad and not cfg
+        out.append(Flow(name, LABELS.get(name, name), ready, tuple(tools), bad, reason))
     return out
 
 

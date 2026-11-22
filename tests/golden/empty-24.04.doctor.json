@@ -1,5 +1,13 @@
 {
   "command": "doctor",
+  "config_problems": [
+    {
+      "code": "MISSING",
+      "file": "nghdl",
+      "fix": "esimtm install --profile digital",
+      "message": "/home/esim/.nghdl/config.ini does not exist: eSim then runs the first ngspice on PATH and finds no NGHDL build"
+    }
+  ],
   "doctor": {
     "available": false,
     "disagreements": [],
@@ -66,7 +74,7 @@
       "flow": "ngveri",
       "label": "NgVeri (Verilator) models",
       "ready": false,
-      "reason": "ngspice-nghdl is MISSING; verilator is MISSING; make is MISSING; gcc is MISSING",
+      "reason": "ngspice-nghdl is MISSING; verilator is MISSING; make is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist",
       "tools": [
         "ngspice-nghdl",
         "verilator",
@@ -84,7 +92,7 @@
       "flow": "nghdl",
       "label": "NGHDL (GHDL) VHDL co-simulation",
       "ready": false,
-      "reason": "ngspice-nghdl is MISSING; ghdl is MISSING; make is MISSING; gcc is MISSING",
+      "reason": "ngspice-nghdl is MISSING; ghdl is MISSING; make is MISSING; gcc is MISSING; config: ~/.nghdl/config.ini does not exist",
       "tools": [
         "ngspice-nghdl",
         "ghdl",

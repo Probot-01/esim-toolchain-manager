@@ -81,7 +81,7 @@ apt's ngspice 42 over `/usr/bin/ngspice`. The golden output is
 - Every action's start and end go to `~/.esim-tm/actions.jsonl`. eSim's
   installer output goes to `~/.esim-tm/logs/<time>-install-nghdl.log`.
 
-## Five likely questions
+## FAQ
 
 1. **Why does `install --profile analog` on an empty machine also install
    GHDL and Verilator?**

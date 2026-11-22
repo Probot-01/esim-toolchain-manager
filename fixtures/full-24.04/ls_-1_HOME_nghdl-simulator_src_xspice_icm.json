@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/nghdl-simulator/src/xspice/icm"
+  ],
+  "rc": 0,
+  "stdout": "GNUmakefile.in\nNgveri\nREADME\nanalog\ndigital\ndlmain.c\ndlmain.h\nghdl\nmakedefs.in\nspice2poly\ntable\ntlines\nxtradev\nxtraevt\n",
+  "stderr": ""
+}

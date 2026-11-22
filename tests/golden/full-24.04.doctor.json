@@ -1,5 +1,6 @@
 {
   "command": "doctor",
+  "config_problems": [],
   "doctor": {
     "available": true,
     "disagreements": [],

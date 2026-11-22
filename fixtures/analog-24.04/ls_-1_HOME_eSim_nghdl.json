@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "ls",
+    "-1",
+    "/home/esim/eSim/nghdl"
+  ],
+  "rc": 2,
+  "stdout": "",
+  "stderr": "ls: cannot access '/home/esim/eSim/nghdl': No such file or directory\n"
+}

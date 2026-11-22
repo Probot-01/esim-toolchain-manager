@@ -11,6 +11,10 @@
 #   6. esimtm install --profile PROFILE --yes again   (must plan zero actions)
 #   7. esimtm --json log: each action must be logged exactly once
 #   8. for repair runs, eval/oracle.sh (the ground truth) on the flows the fault breaks
+#   9. with ESIM_DOCTOR=1, eSim's own doctor (Application.py --doctor, in eSim's venv),
+#      and the oracle's NgVeri pipeline pointed straight at the downloaded tree ~/eSim
+#      (the oracle itself finds eSim only through the /usr/bin/esim launcher, which
+#      eSim's own installer creates, not esimtm)
 # and prints one JSON summary line, prefixed "RESULT ". Everything else is the
 # full output, for the record.
 #
@@ -31,6 +35,7 @@ docker run --rm \
     -v "$DEBCACHE:/oracle/debs:ro" \
     -e PYTHONPATH=/esimtm/src -e PYTHONDONTWRITEBYTECODE=1 -e COLUMNS=100 \
     -e FAULT="$FAULT" -e PROFILE="$PROFILE" -e ORACLE_FLOWS="$ORACLE_FLOWS" \
+    -e ESIM_DOCTOR="${ESIM_DOCTOR:-}" \
     "esimtm/$IMAGE:d86c189" bash -c '
 set -u
 command -v python3 >/dev/null || { sudo apt-get update -qq >/dev/null \
@@ -63,9 +68,19 @@ if [ -n "$FAULT" ] || [ -n "$ORACLE_FLOWS" ]; then
     oracle=$(bash /oracle/eval/oracle.sh 2>/tmp/oracle.err) || true
     echo "$oracle"
 fi
-python3 - "$rc1" "$t1" "$rc_status" "$rc2" "$t2" "$second_noop" "$oracle" <<PY
+doctor_rc=null
+ngveri_tree_rc=null
+if [ -n "${ESIM_DOCTOR:-}" ]; then
+    echo "=== eSim doctor"
+    (cd "$HOME/eSim/src/frontEnd" && "$HOME/.esim/env/bin/python3" Application.py --doctor); doctor_rc=$?
+    echo "=== NgVeri pipeline on ~/eSim (eval/oracle_ngveri.py, direct)"
+    (cd /tmp && timeout 900 "$HOME/.esim/env/bin/python3" /oracle/eval/oracle_ngveri.py "$HOME/eSim" \
+        /oracle/eSim/library/SubcircuitLibrary/AN1186/d_flop.v > /tmp/ngveri.txt 2>&1); ngveri_tree_rc=$?
+    grep -E "^STEP" /tmp/ngveri.txt
+fi
+python3 - "$rc1" "$t1" "$rc_status" "$rc2" "$t2" "$second_noop" "$oracle" "$doctor_rc" "$ngveri_tree_rc" <<PY
 import json, sys, collections
-rc1, t1, rcs, rc2, t2, noop, oracle = sys.argv[1:]
+rc1, t1, rcs, rc2, t2, noop, oracle, doctor_rc, ngveri_tree_rc = sys.argv[1:]
 log = json.load(open("/tmp/log.json"))["entries"]
 starts = [tuple(r["tools"]) for r in log if r.get("event") == "action" and r.get("phase") == "start"]
 ends = [r for r in log if r.get("event") == "action" and r.get("phase") == "end"]
@@ -83,6 +98,8 @@ print("RESULT " + json.dumps({
     "action_seconds": {",".join(r["tools"]): r.get("seconds") for r in ends},
     "after": installs[0]["tools"] if installs else None,
     "oracle": {k: v for k, v in oracle.items() if k != "values"},
+    "doctor_rc": json.loads(doctor_rc),
+    "ngveri_on_tree_rc": json.loads(ngveri_tree_rc),
 }))
 PY
 '

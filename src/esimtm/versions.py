@@ -5,7 +5,7 @@ Three jobs:
   compare         order plain dotted versions as tools print them (ngspice-45.2, 5.020)
   debian_compare  order Debian package versions exactly like `dpkg --compare-versions`
 
-docs/versions-guide.md gives the rules and docs/walkthrough-versions.md
+docs/guides/versions-spec.md gives the rules and docs/guides/versions.md
 traces examples step by step. tests/test_versions.py is the specification,
 including 5,000 pairs checked against real dpkg.
 """

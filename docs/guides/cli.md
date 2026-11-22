@@ -60,7 +60,7 @@ cli.main(["status"])
 `NO` for ghdl, and the next step is to install ghdl-llvm or ghdl-gcc and
 purge ghdl-mcode.
 
-## Five likely questions
+## FAQ
 
 1. **Why not just run `which ghdl` and `ghdl --version`?**
    Because that is not what eSim runs. For ngspice, eSim uses

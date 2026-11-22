@@ -1,5 +1,5 @@
-"""Specification for esimtm.versions (see docs/versions-guide.md and
-docs/walkthrough-versions.md)."""
+"""Specification for esimtm.versions (see docs/guides/versions-spec.md and
+docs/guides/versions.md)."""
 
 import json
 import tomllib
