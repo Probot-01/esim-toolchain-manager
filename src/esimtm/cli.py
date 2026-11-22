@@ -604,6 +604,20 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         print(f"esimtm: invalid manifest: {exc}", file=sys.stderr)
         return EXIT_USAGE
 
+    if args.command == "config" and host.platform.windows:
+        from esimtm import windows_config
+
+        code = windows_config.run(args, args_list, host, out)
+        _log_event(host, {"argv": args_list, "command": f"config {args.config_command}",
+                          "exit_code": code})  # fmt: skip
+        return code
+    if args.command == "check-updates" and host.platform.windows:
+        from esimtm import windows_config
+
+        snap = take_snapshot(manifest, host, with_doctor=False)
+        code = windows_config.check_updates(args, host, snap, out)
+        _log_event(host, {"argv": args_list, "command": "check-updates", "exit_code": code})
+        return code
     if args.command == "config":
         from esimtm import config
 

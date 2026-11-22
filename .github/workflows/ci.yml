@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [final, windows-support, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: python -m ruff check src tests tools eval
+
+  windows-unit:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      # The tests that are meant to run anywhere: the Windows support (on fake
+      # Windows machines), the version comparison and the manifests. The rest of
+      # the suite tests the Linux path (fcntl, POSIX paths) and runs on ubuntu.
+      - run: python -m pytest -q -o addopts="" tests/test_windows.py tests/test_versions.py tests/test_manifest.py tests/test_flows.py
+
+  windows-integration:
+    # A real install on a throwaway runner: eSim 2.6's tree (the pinned commit) gets
+    # its analog tools from eSim's own pinned files, then everything is checked.
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      ESIMTM_HOME: ${{ runner.temp }}\esimtm-home
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: FOSSEE/eSim
+          ref: d86c1891b4e1aced7ce84b910d6fba17025bd87c
+          path: eSim
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: status before (problems expected)
+        run: |
+          esimtm status; "exit=$LASTEXITCODE"
+      - name: install --profile analog from nothing
+        run: |
+          esimtm install --profile analog --yes --esim-home "$env:GITHUB_WORKSPACE\eSim"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: status --deep and verify
+        env:
+          ESIM_HOME: ${{ github.workspace }}\eSim
+        run: |
+          esimtm status --deep; "status exit=$LASTEXITCODE"
+          esimtm verify --profile analog
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: a second install plans nothing
+        run: |
+          $out = esimtm install --profile analog --yes --esim-home "$env:GITHUB_WORKSPACE\eSim" | Out-String
+          $out
+          if ($out -notmatch "Nothing to install") { throw "second install was not a no-op" }
+      - name: config apply and rollback (a stale user override)
+        run: |
+          [Environment]::SetEnvironmentVariable("ESIM_NGSPICE", "C:\nowhere\ngspice.exe", "User")
+          esimtm config show; "show exit=$LASTEXITCODE"
+          esimtm config apply --yes
+          if ([Environment]::GetEnvironmentVariable("ESIM_NGSPICE", "User")) { throw "apply did not remove it" }
+          esimtm config rollback --yes
+          if ([Environment]::GetEnvironmentVariable("ESIM_NGSPICE", "User") -ne "C:\nowhere\ngspice.exe") { throw "rollback did not restore it" }
+          [Environment]::SetEnvironmentVariable("ESIM_NGSPICE", $null, "User")
+      - name: check-updates and log
+        run: |
+          esimtm check-updates; "exit=$LASTEXITCODE"
+          esimtm log --tail 10
