@@ -174,6 +174,14 @@ def _paint(text: str, color: str, on: bool) -> str:
     return f"\033[{_COLORS[color]}m{text}\033[0m" if on else text
 
 
+def _next_step(snap: Snapshot, state: ToolState) -> str:
+    if snap.platform.windows:
+        from esimtm import windows
+
+        return windows.next_step(state)
+    return next_step(state)
+
+
 def _header(snap: Snapshot) -> list[str]:
     osr = snap.platform.os
     where = (osr.pretty_name or f"{osr.id} {osr.version_id}") if osr else "unknown OS"
@@ -374,7 +382,7 @@ def render_doctor(snap: Snapshot, width: int, color: bool) -> str:
         lines += ["", "Next steps:"]
         for s in snap.problems:
             lines += _wrap(
-                f"{s.tool}: {next_step(s)}",
+                f"{s.tool}: {_next_step(snap, s)}",
                 max(width - 2, 30),
                 initial_indent="  - ",
                 subsequent_indent="    ",
@@ -423,7 +431,7 @@ def snapshot_json(snap: Snapshot, command: str, manifest_label: str) -> dict[str
                 "source": s.evidence.source,
                 "facts": dict(s.evidence.extra),
                 "also": [{"state": v.state.name, "reason": v.reason} for v in s.also],
-                "next_step": next_step(s),
+                "next_step": _next_step(snap, s),
                 "doctor_ok": s.doctor_ok,
             }
             for s in snap.states.values()

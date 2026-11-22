@@ -456,3 +456,30 @@ def take_snapshot(manifest: Manifest, host: Host, hint: str | None = None) -> Sn
             " ~/.esim/config.ini eSim_HOME and C:\\FOSSEE\\eSim)"
         )
     return snap
+
+
+HDL_TOOLS = ("gcc", "make", "verilator", "ghdl")
+
+
+def next_step(state: ToolState) -> str:
+    """What to do about a tool on Windows: eSim's own Windows layout, never apt."""
+    if state.tool in HDL_TOOLS:
+        return (
+            "Install eSim's HDL-toolchain (MSYS2) component with eSim's Windows installer;"
+            " it provides gcc, make, Verilator and GHDL."
+        )
+    if state.state is State.MISSING:
+        return (
+            "Run `esimtm install --profile full` (it stages eSim's own pinned file), or"
+            " install eSim with its Windows installer."
+        )
+    if state.state is State.BROKEN:
+        return (
+            "Reinstall it: `esimtm install --profile full` stages eSim's pinned file again,"
+            " or repair eSim with its Windows installer."
+        )
+    if state.state in (State.OUTDATED, State.UNKNOWN_VERSION):
+        return "Run `esimtm check-updates`, then `esimtm install`, which stages eSim's pin."
+    if state.state is State.TOO_NEW:
+        return "Newer than eSim 2.6 was tested with; it usually works (a warning only)."
+    return state.reason

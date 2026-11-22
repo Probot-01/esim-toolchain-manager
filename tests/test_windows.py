@@ -415,3 +415,12 @@ def test_windows_checks_mark_verilator_not_applicable_and_compact_codemodels_ski
     session = windows_verify._Session(FakeRunner(), tmp_path)
     with pytest.raises(windows_verify.NotApplicable, match="not available"):
         windows_verify.check_codemodels_win(session, snap.observations, fs)
+
+
+def test_doctor_advice_on_windows_is_never_apt(tmp_path):
+    out = io.StringIO()
+    host = host_of(WinFS({}), FakeRunner(), tmp=tmp_path)
+    cli.main(["doctor"], host, out)
+    text = out.getvalue()
+    assert "Next steps:" in text and "apt" not in text and "install-nghdl.sh" not in text
+    assert "HDL-toolchain (MSYS2) component" in text and "esimtm install --profile full" in text
