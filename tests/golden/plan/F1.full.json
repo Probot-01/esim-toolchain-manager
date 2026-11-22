@@ -24,7 +24,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "ngspice-nghdl not found (looked at: /home/esim/nghdl-simulator/install_dir/bin/ngspice, PATH (ngspice))",
         "tools": [
           "ngspice-nghdl"

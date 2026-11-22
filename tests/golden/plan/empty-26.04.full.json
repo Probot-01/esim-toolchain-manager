@@ -37,7 +37,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "gcc not found (looked at: PATH (gcc))",
         "tools": [
           "gcc"
@@ -84,7 +83,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "kicad not found (looked at: PATH (kicad-cli), PATH (kicad))",
         "tools": [
           "kicad"
@@ -123,7 +121,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "make not found (looked at: PATH (make))",
         "tools": [
           "make"
@@ -203,7 +200,6 @@
         ],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "python-pyqt6 not found (looked at: /home/esim/.esim/env/bin/python3)",
         "tools": [
           "python-pyqt6"
@@ -242,7 +238,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "verilator not found (looked at: PATH (verilator))",
         "tools": [
           "verilator"
@@ -283,7 +278,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "ghdl not found (looked at: PATH (ghdl))",
         "tools": [
           "ghdl"
@@ -311,7 +305,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "iverilog: iverilog not found (looked at: PATH (iverilog)); ngspice-nghdl: ngspice-nghdl not found (looked at: PATH (ngspice))",
         "tools": [
           "iverilog",

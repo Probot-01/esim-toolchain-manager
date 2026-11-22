@@ -486,15 +486,6 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     install.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     install.add_argument("--allow-root", action="store_true", help="allow running as root")
-    for p in (plan, install):
-        p.add_argument(
-            "--quarantine-unowned", action="store_true",
-            help="move an unowned file that shadows a packaged tool aside (reversible:"
-            " `esimtm quarantine restore`), instead of only suggesting it",
-        )  # fmt: skip
-    from esimtm import quarantine
-
-    quarantine.add_parser(sub)
     from esimtm import config  # the config subcommands live with their code
 
     config.add_parser(sub)
@@ -607,13 +598,6 @@ def main(argv: list[str] | None = None, host: Host | None = None, out: TextIO | 
         return config.run(args, args_list, host, config_snapshot, out)
     if args.command in ("plan", "install"):
         return _cmd_plan_install(args, args_list, manifest, host, out)
-    if args.command == "quarantine":
-        from esimtm import quarantine
-
-        code = quarantine.run(args, host, out)
-        _log_event(host, {"argv": args_list, "command": f"quarantine {args.quarantine_command}",
-                          "exit_code": code})  # fmt: skip
-        return code
 
     if args.command in ("check-updates", "update"):
         from esimtm import updates

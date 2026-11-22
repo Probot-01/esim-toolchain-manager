@@ -24,7 +24,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "iverilog at /usr/bin/iverilog has no libvvp in /usr/lib: it was built without --enable-libvvp (apt's is), so d_cosim cannot run",
         "tools": [
           "iverilog"

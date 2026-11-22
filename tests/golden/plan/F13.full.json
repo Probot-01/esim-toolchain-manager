@@ -41,7 +41,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "eSim's venv (/home/esim/.esim/env/bin/python3) cannot import PyQt6.QtSvg: ModuleNotFoundError: No module named 'PyQt6.QtSvg'",
         "tools": [
           "python-pyqt6"

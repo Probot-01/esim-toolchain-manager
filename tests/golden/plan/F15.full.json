@@ -35,7 +35,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "make not found (looked at: PATH (make))",
         "tools": [
           "make"

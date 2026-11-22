@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import posixpath
 import shlex
 import sys
@@ -47,10 +46,7 @@ EXIT_OK, EXIT_PROBLEMS, EXIT_ROLLED_BACK, EXIT_REFUSED = 0, 1, 3, 4
 COMMAND_TIMEOUT = 600.0
 
 
-def build_plan(
-    manifest: Manifest, host: Host, snap: Snapshot, profile: str, esim_home,
-    quarantine_unowned: bool = False,
-) -> Plan:  # fmt: skip
+def build_plan(manifest: Manifest, host: Host, snap: Snapshot, profile: str, esim_home) -> Plan:
     from dataclasses import replace
 
     release = host.platform.os.version_id if host.platform.os else None
@@ -66,34 +62,7 @@ def build_plan(
         esim_home,
     )
     writes = esim_writes(host, snap, esim_home)
-    if writes:
-        plan = replace(plan, config_writes=tuple(c.describe() for c in writes))
-    return with_quarantine(plan, host, snap) if quarantine_unowned else plan
-
-
-def with_quarantine(plan: Plan, host: Host, snap: Snapshot) -> Plan:
-    """--quarantine-unowned: the manual step for an unowned shadowing file becomes an
-    action that moves it aside (esimtm.quarantine), first, so eSim finds the packaged one."""
-    from dataclasses import replace
-
-    from esimtm import quarantine
-    from esimtm.planner import Kind
-
-    cands = {c.tool: c for c in quarantine.candidates(snap)}
-    held = [a for a in plan.held if a.kind is Kind.MANUAL and a.tools[0] in cands]
-    if not held:
-        return plan
-    qdir = quarantine.quarantine_dir(host.env)
-    moves = []
-    for a in held:
-        c = cands[a.tools[0]]
-        sudo = not os.access(posixpath.dirname(c.path), os.W_OK)
-        moves.append(Action(Kind.QUARANTINE, a.tools, "quarantine", c.why,
-                            commands=((*(("sudo",) if sudo else ()), "mv", "--", c.path,
-                                       f"{qdir}/<time>/"),),
-                            quarantine=c.path, needs_sudo=sudo))  # fmt: skip
-    rest = tuple(a for a in plan.held if a not in held)
-    return replace(plan, actions=(*moves, *plan.actions), held=rest)
+    return replace(plan, config_writes=tuple(c.describe() for c in writes)) if writes else plan
 
 
 def esim_writes(host: Host, snap: Snapshot, esim_home) -> list:
@@ -108,8 +77,7 @@ def esim_writes(host: Host, snap: Snapshot, esim_home) -> list:
 
 def cmd_plan(args: argparse.Namespace, manifest: Manifest, host: Host, snap: Snapshot,
              out: TextIO) -> int:  # fmt: skip
-    plan = build_plan(manifest, host, snap, args.profile, args.esim_home,
-                      getattr(args, "quarantine_unowned", False))  # fmt: skip
+    plan = build_plan(manifest, host, snap, args.profile, args.esim_home)
     if args.json:
         doc = {"schema_version": 1, "command": "plan", "plan": plan_json(plan), "exit_code": 0}
         print(json.dumps(doc, indent=2, sort_keys=True), file=out)
@@ -163,17 +131,7 @@ class PlanRunner:
             raise ExecError(f"exit code {res.rc}", argv, res)
 
     def _action(self, action: Action) -> None:
-        from esimtm.executors import ExecError
-
-        if action.backend == "quarantine":
-            from esimtm import quarantine
-
-            cand = quarantine.Candidate(action.tools[0], action.quarantine, "", "", action.reason)
-            try:
-                quarantine.move(self.host, cand, self.emit)
-            except quarantine.QuarantineError as exc:
-                raise ExecError(str(exc)) from None
-        elif action.backend == "apt":
+        if action.backend == "apt":
             self.apt.execute(action)
         elif action.backend == "delegate":
             self.delegate.execute(action)
@@ -241,8 +199,7 @@ def cmd_install(
         print(f"esimtm: {refusal}", file=sys.stderr)
         return EXIT_REFUSED, None
     before = snapshot()
-    plan = build_plan(manifest, host, before, args.profile, args.esim_home,
-                      getattr(args, "quarantine_unowned", False))  # fmt: skip
+    plan = build_plan(manifest, host, before, args.profile, args.esim_home)
     text = sys.stderr if args.json else out  # with --json, stdout carries only the JSON
     if not args.json:
         out.write(render_plan(plan, host.columns))

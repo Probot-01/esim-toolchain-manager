@@ -74,7 +74,6 @@ class Kind(enum.StrEnum):
     FIX_PATH = "fix-path"
     MANUAL = "manual"
     APPROVAL = "approval-needed"
-    QUARANTINE = "quarantine"  # opt-in: move an unowned shadowing file aside (esimtm.quarantine)
 
 
 @dataclass(frozen=True)
@@ -107,7 +106,6 @@ class Action:
     venv: str | None = None  # create this venv (system site packages) after the packages
     # then pip-install these into it, each optional: a failure only warns (IE:857-866)
     pip: tuple[str, ...] = ()
-    quarantine: str | None = None  # the unowned file a quarantine action moves
     needs_sudo: bool = False
     needs_network: bool = False
     download: str = "none"
@@ -554,7 +552,6 @@ def plan_json(plan: Plan) -> dict:
             ),  # fmt: skip
             "venv": a.venv,
             "pip": list(a.pip),
-            "quarantine": a.quarantine,
             "needs_sudo": a.needs_sudo,
             "needs_network": a.needs_network,
             "download": a.download,

@@ -21,7 +21,6 @@
         "pip": [],
         "ppa": null,
         "purge": [],
-        "quarantine": null,
         "reason": "SHADOWED: Remove or rename /usr/local/bin/verilator, or put /usr/bin ahead of it on PATH.",
         "tools": [
           "verilator"
