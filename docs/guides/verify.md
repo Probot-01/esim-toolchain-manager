@@ -17,13 +17,22 @@ Only a check that links the same way sees it.
 | ghdl | ghdl | `ghdl -a t.vhdl`, `gcc -c stub.c`, `ghdl -e -Wl,stub.o t` | nghdl/src/model_generation.py:1221 |
 | verilator | verilator | NgVeri's flags (`--cc --prefix ... -CFLAGS -fPIC`), then `make -f Vcounter.mk Vcounter__ALL.a` | src/maker/ModelGeneration.py:2099-2160 |
 | icarus | iverilog | `iverilog -o tb.vvp tb.v`; `env LD_LIBRARY_PATH=<libdir> vvp tb.vvp`; load libvvp | the Verifier and d_cosim (CosimConfig.py) |
-| kicad | kicad | `kicad-cli sch export netlist --format kicadxml` on a one-resistor schematic | src/kicadtoNgspice/KicadNetlister.py:285 |
+| kicad | kicad | `kicad-cli sch export netlist --format kicadxml` on a one-resistor schematic, with a throwaway `KICAD_CONFIG_HOME` (kicad-cli rewrites `kicad_common.json`) | src/kicadtoNgspice/KicadNetlister.py:285 |
 | python | python-pyqt6 | the venv imports PyQt6.QtWidgets, QtSvg, Qsci (already run by the probe) | the GUI's imports |
 
 Every input is ours (`src/esimtm/verify/data/`), never eSim's Examples or
 the oracle's: the checks must not be the same test as the ground truth.
 Each check runs in a fresh temporary directory, every command through the
 runner with a 30 s timeout. All seven take about 2 s in the reference image.
+
+**Optional, `--gui` (D23):** `kicad-gui` opens the one-resistor schematic in
+eeschema under `xvfb-run` (`verify/data/kicad_gui.sh`, as eSim runs
+`eeschema <file>`, src/projManagement/Kicad.py:92) with a throwaway copy of
+`~/.config/kicad`, waits up to 20 s for the editor window (read with
+`xwininfo`), and resolves the `eSim_*` rows of the symbol library table for
+the KiCad series that runs (`${KICADn_SYMBOL_DIR}` is the packaged symbol
+directory, as KiCad 9 itself reported for F14). Skipped without `xvfb-run`
+or `xwininfo`. Real runs: H0 pass, F7 and F14 fail (`eval/results/kicad-gui.md`).
 
 Two things learned while building them:
 - ngspice's `codemodel` command exits 0 even when the library cannot be

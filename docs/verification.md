@@ -14,14 +14,14 @@ here, with the reason; **FAIL** = does not meet the requirement.
 
 | # | Requirement | Status | How it was checked | Result |
 |---|---|---|---|---|
-| R1 | Install the external tools | PASS | `eval/install_matrix.py` (fresh containers): full profile from nothing on 24.04 and 26.04, analog from nothing, repairs | full from nothing: 24.04 exit 0 (5 min 55 s), 26.04 exit 0 (6 min 11 s), all 8 OK, `~/.esim/config.ini` written by install; repairs: 10 of 12 (F2, F6 manual by design); every rerun planned nothing |
+| R1 | Install the external tools | PASS | `eval/install_matrix.py` (fresh containers): full profile from nothing on 24.04 and 26.04, analog from nothing, repairs | full from nothing: 24.04 exit 0 (5 min 24 s), 26.04 exit 0 (5 min 47 s), all 8 OK, `~/.esim/config.ini` written by install; repairs: 10 of 12 by default (F2, F6 manual by design), 12 of 12 with `--quarantine-unowned`; every rerun planned nothing |
 | R2 | Update | PASS | `check-updates --refresh` and `update --dry-run` in the integration session (`eval/audit/integration.sh`); a real update with a newer and a too-new candidate in `eval/updates_real.py` (`docs/demo/updates.txt`); network loss (`functional.py` no-network-check-updates) | integration: exit 0, "6 up-to-date, 2 not-managed"; never past the tested maximum (unit tests and `updates_real.py`) |
 | R3 | Configuration | PASS | `config show/apply/rollback` in the integration session; ConfErr-style mutations (`eval/mutations.py`) | apply restored the deleted `NGHDL_HOME`; rollback was byte-identical to the file before apply; mutations: see section 4 |
 | R4 | Dependency check | PASS | detection evaluation, 3 runs x 17 cases (`eval/run_eval.sh`); held-out faults (`eval/eval_heldout.py`) | development set: esimtm caught 12 of 12, false alarms 0 of 5; eSim's doctor 5 of 12; held-out: esimtm 3 of 4 at the held-out run, 4 of 4 after the check change (not a held-out number); doctor 3 of 4 |
 | R5 | UI with a log | PASS | every command with `--json` validated against `docs/json-schema.md` (`eval/audit/json_check.py`, scenario json-all); exit codes 0-4 each triggered for real (`functional.py`); `esimtm log` in the integration session | all JSON documents valid; exit 0, 1, 2, 3 and 4 each observed; every command and install step logged once |
 | R6 | Prototype shows at least install + version check | PASS | the README quick start, run in fresh containers (`eval/fresh_clone.sh`) | the README's install and status steps ran as written; transcripts in `docs/demo/` |
 | D-a | Design document | PASS | `docs/design.md`, reconciled with the code and results in this audit | |
-| D-b | Code | PASS | `make test`: 501 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 92% branch coverage of `src/esimtm` (the Windows-only paths, the real registry and 7-Zip extraction, cannot run on Linux) | |
+| D-b | Code | PASS | `make test`: 551 passed; `make test-docker`: 18 passed; `make lint`: clean; `make cov`: 92% branch coverage of `src/esimtm` (the Windows-only paths, the real registry and 7-Zip extraction, cannot run on Linux) | |
 | D-c | Run instructions | PASS | README commands run in fresh 24.04 and 26.04 containers | `docs/demo/fresh-clone.txt`, `docs/demo/fresh-clone-26.04.txt` |
 | D-d | Video (optional) | PARTIAL | a script (`docs/video-script.md`) and a prepared container (`make video-demo`) exist | not recorded: recording is the author's step |
 | S | Private repository shared with `Eyantra698Sumanto` | BLOCKED | needs the repository owner | the author does this; the submission email is sent |
@@ -34,7 +34,7 @@ here, with the reason; **FAIL** = does not meet the requirement.
 | C2 | Manifest keyed by eSim version and Ubuntu release, with a tested maximum | PASS | F7 (KiCad 10, breaks nothing); `check-updates` | F7: TOO_NEW warning, no false alarm; `update` never passes the tested maximum |
 | C3 | Plan-then-apply, dependency-ordered, dry-run | PASS | install matrix: second install of every run | every second install planned nothing; every action logged exactly once |
 | C4 | Per-flow readiness with the reason | PASS | per-flow agreement with the oracle (`eval/results/dev.md`), 17 cases x 3 runs x 6 flows | per component (final audit): 51 broken flows predicted, 0 missed, 0 false alarms (per tool it was 51 / 0 / 24); eSim's doctor: 30 / 21 / 9. The component map was made knowing the 24 cases |
-| C5 | Use-emulating checks | PASS | Gate 7 (`make gate7`), rerun after every logged check change; ablation "no checks, no gap rules" | every matching check fails on its fault and passes on H0, H1 and the harmless faults; verdicts unchanged by the final check change (`eval/results/before-check-change/gate7-results.md`); without checks and gap rules esimtm falls to 5 of 12 |
+| C5 | Use-emulating checks | PASS | Gate 7 (`make gate7`), rerun after every logged check change; ablation "no checks, no gap rules" | every matching check fails on its fault and passes on H0, H1 and the harmless faults; verdicts unchanged by the probe change (`eval/results/before-check-change/gate7-results.md`) and by the kicad check's throwaway `KICAD_CONFIG_HOME` (`docs/check-changes.md`); without checks and gap rules esimtm falls to 5 of 12 |
 | C6 | Fill eSim doctor gaps G1-G7 | PASS | `docs/doctor-gaps.md`, one fault per gap | each gap reproduced by a fault and reported by esimtm |
 | C7 | The evaluation: oracle, faults, baselines, ablations, held-out | PASS | sections 3 and 4 | |
 | H1 | Provenance and shadowing | PASS | F2 (`/usr/local/bin/ghdl`); ablation "no provenance" | F2 caught (WRONG_VARIANT, SHADOWED in `also`); without provenance 11 of 12 |
@@ -63,6 +63,15 @@ from its log. The earlier red runs on that branch, and what each fixed, are in
 | `config apply/rollback` (HKCU\Environment) | PASS (CI) | unit tests with a fake registry; `windows-integration` sets a stale user override, applies, rolls back | green at 6f5bd2b |
 | CI on windows-latest (unit tests on Python 3.11 and 3.12; integration) | PASS | `.github/workflows/ci.yml` | green at 6f5bd2b, as reported by the owner |
 | A real install on a Windows machine other than a CI runner | not done | by rule: nothing is installed on the owner's Windows host | the CI runner is a fresh Windows Server image, not Windows 10/11 desktop |
+
+## 2b. Added after the audit (D22, D23)
+
+| What | Status | Where it was really tested | Result |
+|---|---|---|---|
+| `install --quarantine-unowned` (F2, F6) | PASS | `tests/test_quarantine.py` (28 tests: candidates, plans, move and restore byte-identical with mode, symlinks moved as links, refusals: package-owned, a link into a package, a directory, a missing file, a failed sudo move, restore over a new file, a file changed in quarantine, no terminal); real containers via `eval/run_eval.sh` | F2 and F6: install exit 0, the oracle passes every flow, the rerun plans nothing; after `quarantine restore` the fault's own closing checks pass again and `status --deep` reports ghdl / verilator BROKEN (`eval/results/dev.md`) |
+| Judging the restore by a second oracle run | not used | `eval/oracle_twice_control.sh` | the oracle run twice in one healthy container: the second run fails nghdl and ngveri (`eval/results/raw/oracle-twice-control.log`), so a restore is judged by the fault's own checks instead |
+| `--gui`: the optional `kicad-gui` check | PASS | `tests/test_kicad_gui.py` (10 tests); real containers via `eval/kicad_gui_real.sh` | H0 pass, F7 FAIL (KiCad 10 has no library table; first-run setup), F14 FAIL (eSim_Analog not found at `/usr/share/kicad/symbols`), skipped without Xvfb, the user's `~/.config/kicad` byte-identical (`eval/results/kicad-gui.md`) |
+| The checks leave the user's KiCad settings alone | PASS (fixed) | a real run before the fix | every `kicad-cli` call rewrote `~/.config/kicad/9.0/kicad_common.json`; both KiCad checks now use a throwaway `KICAD_CONFIG_HOME`; Gate 7 rerun, verdicts identical |
 
 ## 3. Evaluation rules
 
@@ -144,12 +153,15 @@ eSim does.
 
 **Repair.** `install --profile full --yes` repaired 10 of the 12
 flow-breaking faults (the oracle passes every flow afterwards). The other
-two, F2 and F6, are left as manual steps on purpose: the culprit is a file no
-package owns, which esimtm never deletes. Every second install planned nothing.
+two, F2 and F6, are left as manual steps by default: the culprit is a file no
+package owns, which esimtm never deletes. With `--quarantine-unowned` it moves
+that file aside and repairs them too, 12 of 12; after `quarantine restore` the
+fault is back (its own closing checks pass and `status --deep` reports the tool
+BROKEN again). Every second install planned nothing.
 
 **From nothing.** The `full` profile, next to a downloaded eSim 2.6 tree, in
-an empty container: Ubuntu 24.04 install exit 0 in 5 min 55 s, all 8 OK; 26.04 exit 0
-in 6 min 11 s, all 8 OK; each rerun nothing to do. `install` wrote `~/.esim/config.ini` itself.
+an empty container: Ubuntu 24.04 install exit 0 in 5 min 24 s, all 8 OK; 26.04 exit 0
+in 5 min 47 s, all 8 OK; each rerun nothing to do. `install` wrote `~/.esim/config.ini` itself.
 Afterwards, on both releases, eSim's own doctor exits 0, the oracle's
 simulation, NGHDL, d_cosim and KiCad flows pass, and eSim's NgVeri pipeline,
 run on the tree, exits 0. The oracle's NgVeri and GUI flows are not judged
@@ -161,11 +173,12 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
+`make test` (551 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
-unchanged by the check change. The version comparison agrees with real
+unchanged by every logged check change
+(`docs/check-changes.md`). The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
-the median of 5 runs was 0.76 s for `status` and 1.66 s for
+the median of 5 runs was 0.83 s for `status` and 1.63 s for
 `status --deep`.
 
 ## 5. Failure modes of the real CLI
@@ -246,7 +259,9 @@ After `config apply`, `config rollback` restored a file byte-identical to the on
   eSim's installer. The Verilator check is not run on Windows. A real Windows
   install was tested only on GitHub Actions runners, and the read-only
   commands on one Windows 11 host.
-- **The KiCad GUI is not exercised**: only `kicad-cli` netlist export.
+- **The KiCad editor is checked only on request** (`--gui`, D23): it opens a
+  schematic and resolves eSim's library files; KiCad's parse errors are not
+  visible to it (`eval/results/kicad-gui.md`).
 - **The checks are small**: each tool is used on a tiny input.
 - **Rollback covers config edits, not apt**: installed packages stay
   installed after a failure, as with apt itself.

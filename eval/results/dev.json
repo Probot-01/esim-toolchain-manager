@@ -2512,7 +2512,7 @@
   "repairs": {
     "F1": {
       "action_seconds": {
-        "ngspice-nghdl": 149.2
+        "ngspice-nghdl": 124.4
       },
       "actions": [
         {
@@ -2532,10 +2532,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 152,
+      "install_seconds": 127,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2553,14 +2555,15 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 0,
+      "second_seconds": 1,
       "status_rc": 0
     },
     "F10": {
       "action_seconds": {
-        "verilator": 28.1
+        "verilator": 9.2
       },
       "actions": [
         {
@@ -2580,10 +2583,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 31,
+      "install_seconds": 12,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2601,6 +2606,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
@@ -2608,7 +2614,7 @@
     },
     "F11": {
       "action_seconds": {
-        "ngspice-nghdl": 119.8
+        "ngspice-nghdl": 119.9
       },
       "actions": [
         {
@@ -2628,8 +2634,10 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
       "install_seconds": 122,
       "ngveri_on_tree_rc": null,
@@ -2649,6 +2657,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
@@ -2656,7 +2665,7 @@
     },
     "F12": {
       "action_seconds": {
-        "ngspice-nghdl": 173.0
+        "ngspice-nghdl": 122.9
       },
       "actions": [
         {
@@ -2676,10 +2685,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 175,
+      "install_seconds": 126,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2697,14 +2708,15 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
-      "second_seconds": 1,
+      "second_seconds": 0,
       "status_rc": 0
     },
     "F13": {
       "action_seconds": {
-        "python-pyqt6": 6.2
+        "python-pyqt6": 7.0
       },
       "actions": [
         {
@@ -2724,56 +2736,10 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
-      "install_rc": 0,
-      "install_seconds": 10,
-      "ngveri_on_tree_rc": null,
-      "oracle": {
-        "dcosim": "pass",
-        "gui": "pass",
-        "kicad": "pass",
-        "nghdl": "pass",
-        "ngveri": "pass",
-        "reasons": {
-          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
-          "gui": "imports ok; esim ran offscreen for 12 s",
-          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
-          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
-          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
-          "simulation": "4 values within 1% of H0"
-        },
-        "simulation": "pass"
-      },
-      "second_noop": true,
-      "second_rc": 0,
-      "second_seconds": 1,
-      "status_rc": 0
-    },
-    "F15": {
-      "action_seconds": {
-        "make": 8.2
-      },
-      "actions": [
-        {
-          "times_logged": 1,
-          "tools": [
-            "make"
-          ]
-        }
-      ],
-      "after": {
-        "gcc": "OK",
-        "ghdl": "OK",
-        "iverilog": "OK",
-        "kicad": "OK",
-        "make": "OK",
-        "ngspice-nghdl": "OK",
-        "python-pyqt6": "OK",
-        "verilator": "OK"
-      },
-      "doctor_rc": null,
-      "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
       "install_seconds": 11,
       "ngveri_on_tree_rc": null,
@@ -2793,9 +2759,61 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F15": {
+      "action_seconds": {
+        "make": 9.1
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "make"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "after_restore": {},
+      "doctor_rc": null,
+      "each_action_once": true,
+      "install_flags": "",
+      "install_rc": 0,
+      "install_seconds": 12,
+      "ngveri_on_tree_rc": null,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "restore_rc": null,
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 0,
       "status_rc": 0
     },
     "F2": {
@@ -2811,8 +2829,10 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 1,
       "install_seconds": 1,
       "ngveri_on_tree_rc": null,
@@ -2832,6 +2852,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 1,
       "second_seconds": 1,
@@ -2839,7 +2860,7 @@
     },
     "F3": {
       "action_seconds": {
-        "ghdl": 34.3
+        "ghdl": 10.7
       },
       "actions": [
         {
@@ -2859,10 +2880,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 37,
+      "install_seconds": 13,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2880,6 +2903,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
@@ -2887,7 +2911,7 @@
     },
     "F4": {
       "action_seconds": {
-        "ghdl": 35.5
+        "ghdl": 12.0
       },
       "actions": [
         {
@@ -2907,10 +2931,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 39,
+      "install_seconds": 15,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2928,6 +2954,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
@@ -2935,7 +2962,7 @@
     },
     "F5": {
       "action_seconds": {
-        "iverilog": 158.3
+        "iverilog": 118.3
       },
       "actions": [
         {
@@ -2955,10 +2982,12 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
-      "install_seconds": 161,
+      "install_seconds": 121,
       "ngveri_on_tree_rc": null,
       "oracle": {
         "dcosim": "pass",
@@ -2976,6 +3005,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
@@ -2994,8 +3024,10 @@
         "python-pyqt6": "OK",
         "verilator": "SHADOWED"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 1,
       "install_seconds": 1,
       "ngveri_on_tree_rc": null,
@@ -3015,6 +3047,7 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 1,
       "second_seconds": 1,
@@ -3022,7 +3055,7 @@
     },
     "F8": {
       "action_seconds": {
-        "ngspice-nghdl": 1.3
+        "ngspice-nghdl": 1.1
       },
       "actions": [
         {
@@ -3042,8 +3075,10 @@
         "python-pyqt6": "OK",
         "verilator": "OK"
       },
+      "after_restore": {},
       "doctor_rc": null,
       "each_action_once": true,
+      "install_flags": "",
       "install_rc": 0,
       "install_seconds": 4,
       "ngveri_on_tree_rc": null,
@@ -3063,9 +3098,138 @@
         },
         "simulation": "pass"
       },
+      "restore_rc": null,
       "second_noop": true,
       "second_rc": 0,
       "second_seconds": 1,
+      "status_rc": 0
+    }
+  },
+  "repairs_quarantine": {
+    "F2": {
+      "action_seconds": {
+        "ghdl": 0.0
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "ghdl"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "after_restore": {
+        "fault_checks_rc": 0,
+        "states": {
+          "gcc": "OK",
+          "ghdl": "BROKEN",
+          "iverilog": "OK",
+          "kicad": "OK",
+          "make": "OK",
+          "ngspice-nghdl": "BROKEN",
+          "python-pyqt6": "OK",
+          "verilator": "OK"
+        }
+      },
+      "doctor_rc": null,
+      "each_action_once": true,
+      "install_flags": "--quarantine-unowned",
+      "install_rc": 0,
+      "install_seconds": 2,
+      "ngveri_on_tree_rc": null,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "restore_rc": 0,
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 1,
+      "status_rc": 0
+    },
+    "F6": {
+      "action_seconds": {
+        "verilator": 0.0
+      },
+      "actions": [
+        {
+          "times_logged": 1,
+          "tools": [
+            "verilator"
+          ]
+        }
+      ],
+      "after": {
+        "gcc": "OK",
+        "ghdl": "OK",
+        "iverilog": "OK",
+        "kicad": "OK",
+        "make": "OK",
+        "ngspice-nghdl": "OK",
+        "python-pyqt6": "OK",
+        "verilator": "OK"
+      },
+      "after_restore": {
+        "fault_checks_rc": 0,
+        "states": {
+          "gcc": "OK",
+          "ghdl": "OK",
+          "iverilog": "OK",
+          "kicad": "OK",
+          "make": "OK",
+          "ngspice-nghdl": "BROKEN",
+          "python-pyqt6": "OK",
+          "verilator": "BROKEN"
+        }
+      },
+      "doctor_rc": null,
+      "each_action_once": true,
+      "install_flags": "--quarantine-unowned",
+      "install_rc": 0,
+      "install_seconds": 3,
+      "ngveri_on_tree_rc": null,
+      "oracle": {
+        "dcosim": "pass",
+        "gui": "pass",
+        "kicad": "pass",
+        "nghdl": "pass",
+        "ngveri": "pass",
+        "reasons": {
+          "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14",
+          "gui": "imports ok; esim ran offscreen for 12 s",
+          "kicad": "9.0.9: PFD.kicad_sch -> kicadxml netlist (10570 bytes)",
+          "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V",
+          "ngveri": "NgVeri pipeline built d_flop (verilator, make, ngspice make install)",
+          "simulation": "4 values within 1% of H0"
+        },
+        "simulation": "pass"
+      },
+      "restore_rc": 0,
+      "second_noop": true,
+      "second_rc": 0,
+      "second_seconds": 0,
       "status_rc": 0
     }
   },
@@ -3073,23 +3237,23 @@
   "runtime": {
     "status": {
       "all_s": [
-        0.95,
-        0.8,
         0.89,
-        0.81,
-        1.02
+        0.71,
+        0.83,
+        0.75,
+        1.11
       ],
-      "median_s": 0.89
+      "median_s": 0.83
     },
     "status --deep": {
       "all_s": [
-        1.73,
-        1.6,
-        1.61,
-        2.02,
-        1.86
+        1.63,
+        1.63,
+        1.58,
+        1.68,
+        1.58
       ],
-      "median_s": 1.73
+      "median_s": 1.63
     }
   }
 }

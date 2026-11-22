@@ -94,13 +94,14 @@ to stderr when `--json` is given.
 | `needs_sudo`, `needs_network` | bool | for the automatic actions as a whole |
 
 Each action: `kind` (`install`, `reinstall`, `switch-variant`, `fix-path`,
-`manual`, `approval-needed`), `tools`, `backend` (`apt`, `delegate`,
-`config`, `manual`), `automatic`, `reason`, `commands` (argv lists, in
+`manual`, `approval-needed`, `quarantine`), `tools`, `backend` (`apt`,
+`delegate`, `config`, `manual`, `quarantine`, `download` on Windows), `automatic`, `reason`, `commands` (argv lists, in
 order), `after` (argv lists run after a config edit), `cwd`, `packages`,
 `purge`, `fallback` (apt packages tried if the tool is still not OK
 afterwards), `ppa`, `config_edit` (`{path, section, key, value}` or null),
-`venv`, `needs_sudo`, `needs_network`, `download` (text, e.g. `"27.4 MB"`,
-`"nothing to download"` or `"unknown (...)"`).
+`venv`, `pip`, `quarantine` (the unowned file a `quarantine` action moves,
+else null; only with `--quarantine-unowned`), `needs_sudo`, `needs_network`,
+`download` (text, e.g. `"27.4 MB"`, `"nothing to download"` or `"unknown (...)"`).
 
 The action log also gets `{"event": "action", "phase": "start"|"end", ...}`
 records for every action `install` runs.
@@ -114,9 +115,22 @@ document, and a failed check makes its tool `BROKEN` (reason "check <name>
 failed: ...", the earlier state kept in `also`).
 
 Each check: `check` (`ngspice`, `codemodels`, `ghdl`, `verilator`, `icarus`,
-`kicad`, `python`), `tool`, `ok`, `ran` (false: the tool is not installed,
-nothing ran), `message`, `seconds`, `command` (the last argv run), `rc`,
-`tail` (the last lines of its output).
+`kicad`, `python`, and `kicad-gui` only with `--gui`), `tool`, `ok`, `ran`
+(false: the tool is not installed, or an optional check could not run here,
+e.g. `"skipped: needs xvfb-run and xwininfo ..."`; nothing ran), `message`,
+`seconds`, `command` (the last argv run), `rc`, `tail` (the last lines of its
+output).
+
+## `quarantine list`, `quarantine restore`
+
+`esimtm --json quarantine list` prints
+`{"schema_version": 1, "command": "quarantine list", "entries": [...], "exit_code": 0}`;
+`quarantine restore` prints `{..., "command": "quarantine restore", "restored": {...}}`.
+Each entry: `id` (the UTC time directory under `~/.esim-tm/quarantine/`),
+`tool`, `path` (where the file was), `mode`, `uid`, `gid`, `size`, `sha256`,
+`symlink` (moved as a link), `why`, `shadows` (the packaged copy behind it),
+`stored`, `moved`. The action log gets
+`{"event": "quarantine", "phase": "moved"|"restored", "id", "path", ...}`.
 
 ## `config show`, `config apply`, `config rollback`
 

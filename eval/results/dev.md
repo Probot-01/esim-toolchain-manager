@@ -93,28 +93,41 @@ esimtm status --deep, per flow:
 
 | Fault | install exit | time | profile tools after | rerun | oracle after |
 |---|---|---|---|---|---|
-| F1 | 0 | 152 s | all OK | nothing to do | all flows pass |
+| F1 | 0 | 127 s | all OK | nothing to do | all flows pass |
 | F2 | 1 | 1 s | ghdl WRONG_VARIANT | nothing to do | still broken: nghdl |
-| F3 | 0 | 37 s | all OK | nothing to do | all flows pass |
-| F4 | 0 | 39 s | all OK | nothing to do | all flows pass |
-| F5 | 0 | 161 s | all OK | nothing to do | all flows pass |
+| F3 | 0 | 13 s | all OK | nothing to do | all flows pass |
+| F4 | 0 | 15 s | all OK | nothing to do | all flows pass |
+| F5 | 0 | 121 s | all OK | nothing to do | all flows pass |
 | F6 | 1 | 1 s | verilator SHADOWED | nothing to do | still broken: ngveri |
 | F8 | 0 | 4 s | all OK | nothing to do | all flows pass |
-| F10 | 0 | 31 s | all OK | nothing to do | all flows pass |
+| F10 | 0 | 12 s | all OK | nothing to do | all flows pass |
 | F11 | 0 | 122 s | all OK | nothing to do | all flows pass |
-| F12 | 0 | 175 s | all OK | nothing to do | all flows pass |
-| F13 | 0 | 10 s | all OK | nothing to do | all flows pass |
-| F15 | 0 | 11 s | all OK | nothing to do | all flows pass |
+| F12 | 0 | 126 s | all OK | nothing to do | all flows pass |
+| F13 | 0 | 11 s | all OK | nothing to do | all flows pass |
+| F15 | 0 | 12 s | all OK | nothing to do | all flows pass |
 
-F2 and F6 are not repaired on purpose: the culprit is a file no package owns
-(`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it as a manual
-step and never deletes it (planner, D13), so install exits 1 and the flow stays
-broken until the user removes the file.
+Without the flag, F2 and F6 are not repaired on purpose: the culprit is a file no
+package owns (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm names it
+as a manual step and never deletes it (planner, D13), so install exits 1 and the
+flow stays broken until the user moves the file.
+
+## Repair with `--quarantine-unowned` (F2, F6), then `quarantine restore`
+
+| Fault | install exit | oracle after | rerun | restore exit | after restore |
+|---|---|---|---|---|---|
+| F2 | 0 | all flows pass | nothing to do | 0 | fault back: the fault's own checks exit 0, ghdl BROKEN |
+| F6 | 0 | all flows pass | nothing to do | 0 | fault back: the fault's own checks exit 0, verilator BROKEN |
+
+Repaired (the oracle passes every flow afterwards): 10 of 12 without the flag; 12 of 12 with `--quarantine-unowned`, which moves the unowned file aside instead of deleting it (`esimtm quarantine restore` puts it back byte-identical).
+
+After restore the fault is judged by the fault script's own closing checks
+and `status --deep`, not by a second oracle run: in one container a second
+oracle run fails nghdl and ngveri even on a healthy machine (control run).
 
 ## Runtime (healthy full-24.04, 5 runs each)
 
-- `esimtm status`: median 0.89 s (runs: [0.95, 0.8, 0.89, 0.81, 1.02])
-- `esimtm status --deep`: median 1.73 s (runs: [1.73, 1.6, 1.61, 2.02, 1.86])
+- `esimtm status`: median 0.83 s (runs: [0.89, 0.71, 0.83, 0.75, 1.11])
+- `esimtm status --deep`: median 1.63 s (runs: [1.63, 1.63, 1.58, 1.68, 1.58])
 
 ## Held-out set
 

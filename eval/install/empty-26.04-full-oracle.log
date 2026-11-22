@@ -51,9 +51,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
   [eSim] MODELICA_MAP_JSON = %(eSim_HOME)s/library/ngspicetoModelica/Mapping.json (new key)
 
 [1/7] install gcc
-    | Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
-    | Hit:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
-    | Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+    | Hit:1 http://security.ubuntu.com/ubuntu resolute-security InRelease
+    | Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+    | Hit:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
     | Hit:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
     | Reading package lists...
     | Reading package lists...
@@ -161,7 +161,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Get:58 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcrypt-dev amd64 1:4.5.1-1 [122 kB]
     | Get:59 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 build-essential amd64 12.12ubuntu2.26.04.2 [5158 B]
     | Preconfiguring packages ...
-    | Fetched 95.4 MB in 13s (7184 kB/s)
+    | Fetched 95.4 MB in 20s (4853 kB/s)
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9810 files and directories currently installed.)
     | Preparing to unpack .../perl-base_5.40.1-7ubuntu0.4_amd64.deb ...
     | Unpacking perl-base (5.40.1-7ubuntu0.4) over (5.40.1-7ubuntu0.3) ...
@@ -743,7 +743,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Get:210 http://archive.ubuntu.com/ubuntu resolute/universe amd64 kicad-symbols all 9.0.7-1 [2506 kB]
     | Get:211 http://archive.ubuntu.com/ubuntu resolute/universe amd64 kicad-templates all 9.0.0-1 [2352 kB]
     | Get:212 http://archive.ubuntu.com/ubuntu resolute/universe amd64 kicad-libraries all 9.0.8+dfsg-1 [25.6 kB]
-    | Fetched 196 MB in 45s (4299 kB/s)
+    | Fetched 196 MB in 1min 14s (2648 kB/s)
     | Selecting previously unselected package libsystemd-shared:amd64.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15974 files and directories currently installed.)
     | Preparing to unpack .../libsystemd-shared_259.9-0ubuntu0.1_amd64.deb ...
@@ -1843,7 +1843,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Get:124 http://archive.ubuntu.com/ubuntu resolute/main amd64 unzip amd64 6.0-29ubuntu1 [180 kB]
     | Get:125 http://archive.ubuntu.com/ubuntu resolute/universe amd64 xbitmaps all 1.1.1-2.2build1 [22.3 kB]
     | Get:126 http://archive.ubuntu.com/ubuntu resolute/universe amd64 xterm amd64 407-1ubuntu1 [927 kB]
-    | Fetched 121 MB in 41s (2931 kB/s)
+    | Fetched 121 MB in 30s (3976 kB/s)
     | Selecting previously unselected package python3-numpy-dev:amd64.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 38533 files and directories currently installed.)
     | Preparing to unpack .../000-python3-numpy-dev_1%3a2.3.5+ds-3ubuntu1_amd64.deb ...
@@ -2368,15 +2368,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Installing collected packages: watchdog
     | Successfully installed watchdog-7.1.1
     | Collecting https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf
-    |   Downloading https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf (60 kB)
+    |   Downloading https://github.com/hdl/pyhdlparser/tarball/e1153ace8ca1e25f9fb53350c41058ef8eb8dacf
+    |      - 60.3 kB 14.7 MB/s 0:00:00
     |   Preparing metadata (setup.py): started
     |   Preparing metadata (setup.py): finished with status 'done'
     | Building wheels for collected packages: hdlparse
     |   DEPRECATION: Building 'hdlparse' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'hdlparse'. Discussion can be found at https://github.com/pypa/pip/issues/6334
     |   Building wheel for hdlparse (setup.py): started
     |   Building wheel for hdlparse (setup.py): finished with status 'done'
-    |   Created wheel for hdlparse: filename=hdlparse-1.0.7-py3-none-any.whl size=12212 sha256=08077f2d5d59512afd6695f66d12299a38a27f72e9b592efaedccda51a4157f5
-    |   Stored in directory: /tmp/pip-ephem-wheel-cache-678wx0qz/wheels/0e/35/42/ae900b57472f6a85e6da793b0614c32f92aa680f6f07c94272
+    |   Created wheel for hdlparse: filename=hdlparse-1.0.7-py3-none-any.whl size=12212 sha256=3e4c5b7420591f2fc4fe833f6f1a4e0c0875b699234e71019c3b4896f62cacdf
+    |   Stored in directory: /tmp/pip-ephem-wheel-cache-mrdarwhu/wheels/0e/35/42/ae900b57472f6a85e6da793b0614c32f92aa680f6f07c94272
     | Successfully built hdlparse
     | Installing collected packages: hdlparse
     | Successfully installed hdlparse-1.0.7
@@ -2438,12 +2439,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
     | Downloading pcpp-1.30-py2.py3-none-any.whl (91 kB)
     | Downloading pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (819 kB)
-    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 819.5/819.5 kB 4.9 MB/s eta 0:00:00
+    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 819.5/819.5 kB 5.2 MB/s eta 0:00:00
     | Downloading rich-13.9.4-py3-none-any.whl (242 kB)
     | Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
-    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.2 MB/s eta 0:00:00
+    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 7.7 MB/s eta 0:00:00
     | Downloading zstandard-0.25.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (5.6 MB)
-    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 5.2 MB/s eta 0:00:00
+    |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 7.4 MB/s eta 0:00:00
     | Downloading h11-0.16.0-py3-none-any.whl (37 kB)
     | Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
     | Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
@@ -2482,7 +2483,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libjs-sphinxdoc all 8.2.3-12 [28.4 kB]
     | Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 sphinx-rtd-theme-common all 3.1.0+dfsg-1 [1015 kB]
     | Get:8 http://archive.ubuntu.com/ubuntu resolute/universe amd64 verilator amd64 5.032-1 [7551 kB]
-    | Fetched 12.7 MB in 3s (3918 kB/s)
+    | Fetched 12.7 MB in 6s (2007 kB/s)
     | Selecting previously unselected package fonts-lato.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 57661 files and directories currently installed.)
     | Preparing to unpack .../0-fonts-lato_2.015-1build1_all.deb ...
@@ -2537,7 +2538,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Get:4 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libllvm19 amd64 1:19.1.7-20ubuntu4 [28.5 MB]
     | Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg+really1.3.1-1ubuntu3.2 [895 kB]
     | Get:6 http://archive.ubuntu.com/ubuntu resolute/universe amd64 ghdl-llvm amd64 5.0.1+dfsg-1ubuntu1 [3578 kB]
-    | Fetched 34.6 MB in 8s (4267 kB/s)
+    | Fetched 34.6 MB in 9s (3833 kB/s)
     | Selecting previously unselected package gcc-14-base:amd64.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 58046 files and directories currently installed.)
     | Preparing to unpack .../0-gcc-14-base_14.3.0-14ubuntu1_amd64.deb ...
@@ -2650,7 +2651,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | debconf: unable to initialize frontend: Teletype
     | debconf: (This frontend requires a controlling tty.)
     | debconf: falling back to frontend: Noninteractive
-    | Fetched 6252 kB in 3s (2393 kB/s)
+    | Fetched 6252 kB in 3s (2296 kB/s)
     | Selecting previously unselected package m4.
     | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 58281 files and directories currently installed.)
     | Preparing to unpack .../00-m4_1.4.21-1_amd64.deb ...
@@ -3236,6 +3237,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | make[2]: Entering directory '/home/esim/nghdl-simulator/release/src/include/ngspice'
     | make  all-am
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/include/ngspice'
+    | make[3]: Nothing to be done for 'all-am'.
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/include/ngspice'
     | make[2]: Leaving directory '/home/esim/nghdl-simulator/release/src/include/ngspice'
     | Making all in include/cppduals/duals
@@ -3249,14 +3251,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       dup2.lo
     |   CC       dstring.lo
     |   CC       hash.lo
-    |   CC       mktemp.lo
     |   CC       ivars.lo
-    |   CC       printnum.lo
+    |   CC       mktemp.lo
     |   CC       string.lo
-    |   CC       misc_time.lo
+    |   CC       printnum.lo
     |   CC       tilde.lo
-    |   CC       wlist.lo
+    |   CC       misc_time.lo
     |   CC       util.lo
+    |   CC       wlist.lo
     |   CCLD     libmisc.la
     | make[2]: Leaving directory '/home/esim/nghdl-simulator/release/src/misc'
     | Making all in maths
@@ -3275,13 +3277,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       nicomcof.lo
     |   CC       niconv.lo
     |   CC       nidest.lo
-    |   CC       niinit.lo
     |   CC       niditer.lo
     |   CC       niinteg.lo
-    |   CC       niniter.lo
+    |   CC       niinit.lo
     |   CC       niiter.lo
-    |   CC       nipred.lo
+    |   CC       niniter.lo
     |   CC       nipzmeth.lo
+    |   CC       nipred.lo
     |   CC       nireinit.lo
     |   CC       nisenre.lo
     |   CCLD     libni.la
@@ -3293,8 +3295,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       spextra.lo
     |   CC       spfactor.lo
     |   CC       spoutput.lo
-    |   CC       sputils.lo
     |   CC       spsolve.lo
+    |   CC       sputils.lo
     |   CCLD     libsparse.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/maths/sparse'
     | Making all in poly
@@ -3310,12 +3312,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       atander.lo
     |   CC       cosderiv.lo
     |   CC       cubeder.lo
-    |   CC       divderiv.lo
     |   CC       expderiv.lo
+    |   CC       divderiv.lo
     |   CC       equalder.lo
-    |   CC       invderiv.lo
     |   CC       multder.lo
     |   CC       plusder.lo
+    |   CC       invderiv.lo
     |   CC       powderiv.lo
     |   CC       sqrtder.lo
     |   CC       timesder.lo
@@ -3354,30 +3356,30 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       libKLU_real_la-klu_dump.lo
     |   CC       libKLU_real_la-klu_extract.lo
     |   CC       libKLU_real_la-klu_factor.lo
+    |   CC       libKLU_real_la-klu_kernel.lo
     |   CC       libKLU_real_la-klu_free_numeric.lo
     |   CC       libKLU_real_la-klu_multiply.lo
-    |   CC       libKLU_real_la-klu_kernel.lo
     |   CC       libKLU_real_la-klu_refactor.lo
     |   CC       libKLU_real_la-klu_scale.lo
-    |   CC       libKLU_real_la-klu_solve.lo
     |   CC       libKLU_real_la-klu_sort.lo
+    |   CC       libKLU_real_la-klu_solve.lo
     |   CC       libKLU_real_la-klu_tsolve.lo
-    |   CC       libKLU_complex_la-klu.lo
     |   CC       libKLU_real_la-klu_utils.lo
+    |   CC       libKLU_complex_la-klu.lo
     |   CC       libKLU_complex_la-klu_diagnostics.lo
     |   CC       libKLU_complex_la-klu_dump.lo
     |   CC       libKLU_complex_la-klu_extract.lo
-    |   CC       libKLU_complex_la-klu_free_numeric.lo
     |   CC       libKLU_complex_la-klu_factor.lo
-    |   CC       libKLU_complex_la-klu_multiply.lo
+    |   CC       libKLU_complex_la-klu_free_numeric.lo
     |   CC       libKLU_complex_la-klu_kernel.lo
-    |   CC       libKLU_complex_la-klu_scale.lo
     |   CC       libKLU_complex_la-klu_refactor.lo
-    |   CC       libKLU_complex_la-klu_solve.lo
+    |   CC       libKLU_complex_la-klu_multiply.lo
+    |   CC       libKLU_complex_la-klu_scale.lo
     |   CC       libKLU_complex_la-klu_sort.lo
-    |   CC       libKLU_la-amd_1.lo
-    |   CC       libKLU_complex_la-klu_tsolve.lo
+    |   CC       libKLU_complex_la-klu_solve.lo
     |   CC       libKLU_complex_la-klu_utils.lo
+    |   CC       libKLU_complex_la-klu_tsolve.lo
+    |   CC       libKLU_la-amd_1.lo
     |   CC       libKLU_la-amd_2.lo
     |   CC       libKLU_la-amd_aat.lo
     |   CC       libKLU_la-amd_control.lo
@@ -3389,11 +3391,11 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       libKLU_la-amd_postorder.lo
     |   CC       libKLU_la-amd_post_tree.lo
     |   CC       libKLU_la-amd_preprocess.lo
-    |   CC       libKLU_la-btf_maxtrans.lo
     |   CC       libKLU_la-amd_valid.lo
+    |   CC       libKLU_la-btf_maxtrans.lo
     |   CC       libKLU_la-btf_order.lo
-    |   CC       libKLU_la-btf_strongcomp.lo
     |   CC       libKLU_la-colamd.lo
+    |   CC       libKLU_la-btf_strongcomp.lo
     |   CC       libKLU_la-colamd_global.lo
     |   CC       libKLU_la-klu_analyze.lo
     |   CC       libKLU_la-klu_analyze_given.lo
@@ -3420,12 +3422,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       clip.lo
     |   CC       gnuplot.lo
     |   CC       graf.lo
-    |   CC       grid.lo
     |   CC       graphdb.lo
+    |   CC       grid.lo
     |   CC       plot5.lo
     |   CC       pvec.lo
-    |   CC       plotcurv.lo
     |   CC       plotit.lo
+    |   CC       plotcurv.lo
     |   CC       x11.lo
     |   CCLD     libplotting.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/frontend/plotting'
@@ -3443,12 +3445,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/frontend/parser'
     |   CC       backq.lo
     |   CC       complete.lo
-    |   CC       cshpar.lo
     |   CC       glob.lo
+    |   CC       cshpar.lo
     |   CC       input.lo
-    |   CC       numparse.lo
     |   CC       lexical.lo
     |   CC       std.lo
+    |   CC       numparse.lo
     |   CC       unixcom.lo
     |   CCLD     libparser.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/frontend/parser'
@@ -3477,28 +3479,28 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       com_measure2.lo
     |   CC       commands.lo
     |   CC       com_ahelp.lo
+    |   CC       com_alias.lo
     |   CC       com_asciiplot.lo
     |   CC       com_cdump.lo
-    |   CC       com_alias.lo
-    |   CC       com_compose.lo
     |   CC       com_chdir.lo
+    |   CC       com_compose.lo
     |   CC       com_dl.lo
-    |   CC       com_dump.lo
     |   CC       com_display.lo
+    |   CC       com_dump.lo
     |   CC       com_echo.lo
     |   CC       com_ghelp.lo
     |   CC       com_fileio.lo
     |   CC       com_gnuplot.lo
-    |   CC       com_hardcopy.lo
     |   CC       com_help.lo
+    |   CC       com_hardcopy.lo
     |   CC       com_history.lo
     |   CC       com_let.lo
     |   CC       com_option.lo
     |   CC       com_plot.lo
     |   CC       com_rehash.lo
     |   CC       com_set.lo
-    |   CC       com_shell.lo
     |   CC       com_setscale.lo
+    |   CC       com_shell.lo
     |   CC       com_shift.lo
     |   CC       com_fft.lo
     |   CC       com_state.lo
@@ -3584,25 +3586,25 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       acsetp.lo
     |   CC       analysis.lo
     |   CC       cktacct.lo
-    |   CC       cktaskaq.lo
     |   CC       cktacdum.lo
-    |   CC       cktbkdum.lo
+    |   CC       cktaskaq.lo
     |   CC       cktasknq.lo
+    |   CC       cktbkdum.lo
     |   CC       cktclrbk.lo
     |   CC       cktdelt.lo
     |   CC       cktdest.lo
-    |   CC       cktdlti.lo
     |   CC       cktdisto.lo
+    |   CC       cktdlti.lo
     |   CC       cktdltm.lo
-    |   CC       cktdojob.lo
-    |   CC       cktdump.lo
     |   CC       cktdltn.lo
-    |   CC       cktncdump.lo
+    |   CC       cktdojob.lo
     |   CC       cktfbran.lo
+    |   CC       cktncdump.lo
+    |   CC       cktdump.lo
     |   CC       cktfnda.lo
     |   CC       cktfndm.lo
-    |   CC       cktftask.lo
     |   CC       cktfnode.lo
+    |   CC       cktftask.lo
     |   CC       cktgrnd.lo
     |   CC       ckti2nod.lo
     |   CC       cktic.lo
@@ -3611,8 +3613,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       cktmapn.lo
     |   CC       cktmask.lo
     |   CC       cktmcrt.lo
-    |   CC       cktmknod.lo
     |   CC       cktmkcur.lo
+    |   CC       cktmknod.lo
     |   CC       cktmkvol.lo
     |   CC       cktmpar.lo
     |   CC       cktnames.lo
@@ -3688,16 +3690,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       ifnewuid.lo
     |   CC       inp2b.lo
     |   CC       inp2c.lo
-    |   CC       inp2d.lo
     |   CC       inp2dot.lo
+    |   CC       inp2d.lo
     |   CC       inp2e.lo
-    |   CC       inp2g.lo
     |   CC       inp2f.lo
+    |   CC       inp2g.lo
+    |   CC       inp2i.lo
     |   CC       inp2h.lo
     |   CC       inp2j.lo
-    |   CC       inp2i.lo
-    |   CC       inp2k.lo
     |   CC       inp2l.lo
+    |   CC       inp2k.lo
     |   CC       inp2m.lo
     |   CC       inp2o.lo
     |   CC       inp2p.lo
@@ -3711,8 +3713,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       inp2y.lo
     |   CC       inp2z.lo
     |   CC       inpaname.lo
-    |   CC       inpcfix.lo
     |   CC       inpapnam.lo
+    |   CC       inpcfix.lo
     |   CC       inpdomod.lo
     |   CC       inpdoopt.lo
     |   CC       inpdpar.lo
@@ -3727,8 +3729,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       inpgtok.lo
     |   CC       inpgval.lo
     |   CC       inpkmods.lo
-    |   CC       inplist.lo
     |   CC       inplkmod.lo
+    |   CC       inplist.lo
     |   CC       inpmkmod.lo
     |   CC       inpmktmp.lo
     |   CC       inppas1.lo
@@ -3754,16 +3756,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       asrcacld.lo
     |   CC       asrcask.lo
     |   CC       asrcconv.lo
-    |   CC       asrcdel.lo
     |   CC       asrcdest.lo
-    |   CC       asrcinit.lo
+    |   CC       asrcdel.lo
     |   CC       asrcfbr.lo
+    |   CC       asrcinit.lo
     |   CC       asrcload.lo
     |   CC       asrcpar.lo
     |   CC       asrcpzld.lo
     |   CC       asrcset.lo
-    |   CC       asrctemp.lo
     |   CC       asrcbindCSC.lo
+    |   CC       asrctemp.lo
     |   CCLD     libasrc.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/asrc'
     | Making all in bjt
@@ -3771,23 +3773,23 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       bjt.lo
     |   CC       bjtacld.lo
     |   CC       bjtask.lo
-    |   CC       bjtdel.lo
     |   CC       bjtconv.lo
+    |   CC       bjtdel.lo
     |   CC       bjtdisto.lo
     |   CC       bjtgetic.lo
     |   CC       bjtdset.lo
     |   CC       bjtinit.lo
-    |   CC       bjtmask.lo
     |   CC       bjtload.lo
-    |   CC       bjtnoise.lo
+    |   CC       bjtmask.lo
     |   CC       bjtmpar.lo
     |   CC       bjtparam.lo
+    |   CC       bjtnoise.lo
     |   CC       bjtpzld.lo
     |   CC       bjtsacl.lo
     |   CC       bjtsetup.lo
     |   CC       bjtsload.lo
-    |   CC       bjtsprt.lo
     |   CC       bjtsoachk.lo
+    |   CC       bjtsprt.lo
     |   CC       bjtsset.lo
     |   CC       bjtsupd.lo
     |   CC       bjttemp.lo
@@ -3805,17 +3807,17 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b1dset.lo
     |   CC       b1eval.lo
     |   CC       b1getic.lo
-    |   CC       b1mask.lo
     |   CC       b1ld.lo
     |   CC       b1moscap.lo
-    |   CC       b1mpar.lo
+    |   CC       b1mask.lo
     |   CC       b1par.lo
+    |   CC       b1mpar.lo
     |   CC       b1noi.lo
-    |   CC       b1pzld.lo
     |   CC       b1set.lo
+    |   CC       b1pzld.lo
     |   CC       b1temp.lo
-    |   CC       bsim1init.lo
     |   CC       b1trunc.lo
+    |   CC       bsim1init.lo
     |   CC       b1bindCSC.lo
     |   CCLD     libbsim1.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim1'
@@ -3826,15 +3828,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b2ask.lo
     |   CC       b2cvtest.lo
     |   CC       b2eval.lo
-    |   CC       b2ld.lo
     |   CC       b2getic.lo
     |   CC       b2mask.lo
+    |   CC       b2ld.lo
     |   CC       b2moscap.lo
-    |   CC       b2mpar.lo
     |   CC       b2noi.lo
+    |   CC       b2mpar.lo
     |   CC       b2par.lo
-    |   CC       b2pzld.lo
     |   CC       b2set.lo
+    |   CC       b2pzld.lo
     |   CC       b2temp.lo
     |   CC       b2trunc.lo
     |   CC       bsim2init.lo
@@ -3847,21 +3849,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3acld.lo
     |   CC       b3ask.lo
     |   CC       b3check.lo
-    |   CC       b3ld.lo
     |   CC       b3cvtest.lo
-    |   CC       b3mask.lo
     |   CC       b3getic.lo
+    |   CC       b3ld.lo
+    |   CC       b3mask.lo
     |   CC       b3mdel.lo
-    |   CC       b3mpar.lo
     |   CC       b3noi.lo
+    |   CC       b3mpar.lo
     |   CC       b3par.lo
     |   CC       b3pzld.lo
     |   CC       b3set.lo
     |   CC       b3soachk.lo
     |   CC       b3temp.lo
     |   CC       b3trunc.lo
-    |   CC       bsim3init.lo
     |   CC       b3bindCSC.lo
+    |   CC       bsim3init.lo
     |   CCLD     libbsim3.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3'
     | Making all in bsimsoi
@@ -3872,13 +3874,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b4soicheck.lo
     |   CC       b4soicvtest.lo
     |   CC       b4soigetic.lo
-    |   CC       b4soild.lo
     |   CC       b4soimask.lo
+    |   CC       b4soild.lo
     |   CC       b4soimdel.lo
     |   CC       b4soimpar.lo
-    |   CC       b4soipar.lo
     |   CC       b4soinoi.lo
     |   CC       b4soipzld.lo
+    |   CC       b4soipar.lo
     |   CC       b4soiset.lo
     |   CC       b4soisoachk.lo
     |   CC       b4soitemp.lo
@@ -3893,19 +3895,19 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b4acld.lo
     |   CC       b4ask.lo
     |   CC       b4check.lo
-    |   CC       b4geo.lo
     |   CC       b4cvtest.lo
+    |   CC       b4geo.lo
+    |   CC       b4getic.lo
     |   CC       b4ld.lo
     |   CC       b4mask.lo
-    |   CC       b4getic.lo
     |   CC       b4mpar.lo
     |   CC       b4mdel.lo
-    |   CC       b4par.lo
     |   CC       b4noi.lo
     |   CC       b4pzld.lo
-    |   CC       b4set.lo
+    |   CC       b4par.lo
     |   CC       b4soachk.lo
     |   CC       b4temp.lo
+    |   CC       b4set.lo
     |   CC       b4trunc.lo
     |   CC       bsim4init.lo
     |   CC       b4bindCSC.lo
@@ -3917,19 +3919,19 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b4v5acld.lo
     |   CC       b4v5ask.lo
     |   CC       b4v5check.lo
+    |   CC       b4v5cvtest.lo
     |   CC       b4v5geo.lo
     |   CC       b4v5getic.lo
-    |   CC       b4v5cvtest.lo
-    |   CC       b4v5mask.lo
     |   CC       b4v5ld.lo
+    |   CC       b4v5mask.lo
     |   CC       b4v5mdel.lo
-    |   CC       b4v5mpar.lo
     |   CC       b4v5noi.lo
-    |   CC       b4v5pzld.lo
+    |   CC       b4v5mpar.lo
     |   CC       b4v5par.lo
+    |   CC       b4v5pzld.lo
     |   CC       b4v5set.lo
-    |   CC       b4v5soachk.lo
     |   CC       b4v5temp.lo
+    |   CC       b4v5soachk.lo
     |   CC       b4v5trunc.lo
     |   CC       bsim4v5init.lo
     |   CC       b4v5bindCSC.lo
@@ -3942,44 +3944,44 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b4v6ask.lo
     |   CC       b4v6check.lo
     |   CC       b4v6cvtest.lo
-    |   CC       b4v6getic.lo
     |   CC       b4v6geo.lo
-    |   CC       b4v6ld.lo
+    |   CC       b4v6getic.lo
     |   CC       b4v6mdel.lo
-    |   CC       b4v6mask.lo
+    |   CC       b4v6ld.lo
     |   CC       b4v6mpar.lo
+    |   CC       b4v6mask.lo
     |   CC       b4v6noi.lo
     |   CC       b4v6par.lo
     |   CC       b4v6pzld.lo
     |   CC       b4v6set.lo
     |   CC       b4v6soachk.lo
-    |   CC       b4v6trunc.lo
-    |   CC       bsim4v6init.lo
-    |   CC       b4v6bindCSC.lo
     |   CC       b4v6temp.lo
+    |   CC       bsim4v6init.lo
+    |   CC       b4v6trunc.lo
+    |   CC       b4v6bindCSC.lo
     |   CCLD     libbsim4v6.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4v6'
     | Making all in bsim4v7
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4v7'
-    |   CC       b4v7acld.lo
     |   CC       b4v7.lo
+    |   CC       b4v7acld.lo
     |   CC       b4v7ask.lo
     |   CC       b4v7check.lo
     |   CC       b4v7cvtest.lo
-    |   CC       b4v7getic.lo
     |   CC       b4v7geo.lo
-    |   CC       b4v7mask.lo
+    |   CC       b4v7getic.lo
     |   CC       b4v7ld.lo
+    |   CC       b4v7mask.lo
     |   CC       b4v7mpar.lo
     |   CC       b4v7mdel.lo
     |   CC       b4v7noi.lo
     |   CC       b4v7par.lo
     |   CC       b4v7pzld.lo
     |   CC       b4v7set.lo
-    |   CC       b4v7temp.lo
     |   CC       b4v7soachk.lo
-    |   CC       bsim4v7init.lo
+    |   CC       b4v7temp.lo
     |   CC       b4v7trunc.lo
+    |   CC       bsim4v7init.lo
     |   CC       b4v7bindCSC.lo
     |   CCLD     libbsim4v7.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim4v7'
@@ -3990,14 +3992,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3v0ask.lo
     |   CC       b3v0cvtest.lo
     |   CC       b3v0getic.lo
-    |   CC       b3v0mpar.lo
     |   CC       b3v0ld.lo
-    |   CC       b3v0noi.lo
     |   CC       b3v0mask.lo
+    |   CC       b3v0noi.lo
     |   CC       b3v0par.lo
+    |   CC       b3v0mpar.lo
     |   CC       b3v0pzld.lo
-    |   CC       b3v0temp.lo
     |   CC       b3v0set.lo
+    |   CC       b3v0temp.lo
     |   CC       b3v0trunc.lo
     |   CC       bsim3v0init.lo
     |   CC       b3v0bindCSC.lo
@@ -4007,21 +4009,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3v1'
     |   CC       b3v1.lo
     |   CC       b3v1acld.lo
-    |   CC       b3v1check.lo
     |   CC       b3v1ask.lo
+    |   CC       b3v1check.lo
     |   CC       b3v1cvtest.lo
-    |   CC       b3v1ld.lo
     |   CC       b3v1getic.lo
+    |   CC       b3v1ld.lo
     |   CC       b3v1mask.lo
-    |   CC       b3v1mpar.lo
     |   CC       b3v1noi.lo
+    |   CC       b3v1mpar.lo
     |   CC       b3v1par.lo
     |   CC       b3v1pzld.lo
     |   CC       b3v1set.lo
     |   CC       b3v1temp.lo
     |   CC       b3v1trunc.lo
-    |   CC       b3v1bindCSC.lo
     |   CC       bsim3v1init.lo
+    |   CC       b3v1bindCSC.lo
     |   CCLD     libbsim3v1.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3v1'
     | Making all in bsim3v32
@@ -4033,16 +4035,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3v32cvtest.lo
     |   CC       b3v32ld.lo
     |   CC       b3v32getic.lo
-    |   CC       b3v32mdel.lo
     |   CC       b3v32mask.lo
     |   CC       b3v32mpar.lo
-    |   CC       b3v32noi.lo
+    |   CC       b3v32mdel.lo
     |   CC       b3v32par.lo
+    |   CC       b3v32noi.lo
     |   CC       b3v32pzld.lo
     |   CC       b3v32set.lo
     |   CC       b3v32soachk.lo
-    |   CC       b3v32temp.lo
     |   CC       b3v32trunc.lo
+    |   CC       b3v32temp.lo
     |   CC       bsim3v32init.lo
     |   CC       b3v32bindCSC.lo
     |   CCLD     libbsim3v32.la
@@ -4054,16 +4056,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3soipdask.lo
     |   CC       b3soipdcheck.lo
     |   CC       b3soipdcvtest.lo
+    |   CC       b3soipdld.lo
     |   CC       b3soipdgetic.lo
     |   CC       b3soipdmask.lo
-    |   CC       b3soipdld.lo
     |   CC       b3soipdmpar.lo
     |   CC       b3soipdnoi.lo
     |   CC       b3soipdpar.lo
     |   CC       b3soipdpzld.lo
     |   CC       b3soipdset.lo
-    |   CC       b3soipdtemp.lo
     |   CC       b3soipdtrunc.lo
+    |   CC       b3soipdtemp.lo
     |   CC       b3soipdinit.lo
     |   CC       b3soipdbindCSC.lo
     |   CCLD     libbsim3soipd.la
@@ -4077,13 +4079,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3soifdcvtest.lo
     |   CC       b3soifdld.lo
     |   CC       b3soifdgetic.lo
-    |   CC       b3soifdmpar.lo
     |   CC       b3soifdmask.lo
+    |   CC       b3soifdmpar.lo
     |   CC       b3soifdnoi.lo
     |   CC       b3soifdpar.lo
     |   CC       b3soifdpzld.lo
-    |   CC       b3soifdtemp.lo
     |   CC       b3soifdset.lo
+    |   CC       b3soifdtemp.lo
     |   CC       b3soifdtrunc.lo
     |   CC       b3soifdinit.lo
     |   CC       b3soifdbindCSC.lo
@@ -4096,40 +4098,40 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       b3soiddask.lo
     |   CC       b3soiddcheck.lo
     |   CC       b3soiddcvtest.lo
-    |   CC       b3soiddld.lo
     |   CC       b3soiddgetic.lo
+    |   CC       b3soiddld.lo
     |   CC       b3soiddmask.lo
     |   CC       b3soiddmpar.lo
     |   CC       b3soiddnoi.lo
     |   CC       b3soiddpar.lo
     |   CC       b3soiddpzld.lo
-    |   CC       b3soiddset.lo
     |   CC       b3soiddtemp.lo
+    |   CC       b3soiddset.lo
     |   CC       b3soiddtrunc.lo
-    |   CC       b3soiddbindCSC.lo
     |   CC       b3soiddinit.lo
+    |   CC       b3soiddbindCSC.lo
     |   CCLD     libbsim3soidd.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/bsim3soi_dd'
     | Making all in cap
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cap'
     |   CC       cap.lo
     |   CC       capacld.lo
-    |   CC       capinit.lo
     |   CC       capask.lo
     |   CC       capgetic.lo
-    |   CC       capmask.lo
+    |   CC       capinit.lo
     |   CC       capload.lo
-    |   CC       capmpar.lo
+    |   CC       capmask.lo
     |   CC       capparam.lo
+    |   CC       capmpar.lo
+    |   CC       capsacl.lo
     |   CC       cappzld.lo
     |   CC       capsetup.lo
-    |   CC       capsacl.lo
     |   CC       capsload.lo
     |   CC       capsoachk.lo
-    |   CC       capsprt.lo
     |   CC       capsset.lo
-    |   CC       capsupd.lo
+    |   CC       capsprt.lo
     |   CC       captemp.lo
+    |   CC       capsupd.lo
     |   CC       captrunc.lo
     |   CC       capbindCSC.lo
     |   CCLD     libcap.la
@@ -4144,10 +4146,10 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       cccspzld.lo
     |   CC       cccsset.lo
     |   CC       cccssacl.lo
-    |   CC       cccssld.lo
     |   CC       cccssprt.lo
-    |   CC       cccsbindCSC.lo
+    |   CC       cccssld.lo
     |   CC       cccssset.lo
+    |   CC       cccsbindCSC.lo
     |   CCLD     libcccs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cccs'
     | Making all in ccvs
@@ -4157,11 +4159,11 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       ccvsfbr.lo
     |   CC       ccvsinit.lo
     |   CC       ccvsload.lo
-    |   CC       ccvspar.lo
     |   CC       ccvspzld.lo
+    |   CC       ccvspar.lo
     |   CC       ccvssacl.lo
-    |   CC       ccvssld.lo
     |   CC       ccvsset.lo
+    |   CC       ccvssld.lo
     |   CC       ccvssprt.lo
     |   CC       ccvssset.lo
     |   CC       ccvsbindCSC.lo
@@ -4172,14 +4174,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       cpl.lo
     |   CC       cplask.lo
     |   CC       cplmask.lo
+    |   CC       cplparam.lo
     |   CC       cplload.lo
     |   CC       cplmpar.lo
-    |   CC       cplparam.lo
-    |   CC       cplhash.lo
-    |   CC       cplmdel.lo
     |   CC       cplsetup.lo
+    |   CC       cplhash.lo
     |   CC       cpldelete.lo
     |   CC       cplinit.lo
+    |   CC       cplmdel.lo
     |   CC       cplbindCSC.lo
     |   CCLD     libcpl.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/cpl'
@@ -4190,14 +4192,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       cswask.lo
     |   CC       cswinit.lo
     |   CC       cswload.lo
-    |   CC       cswmask.lo
     |   CC       cswmpar.lo
-    |   CC       cswparam.lo
     |   CC       cswnoise.lo
-    |   CC       cswpzld.lo
+    |   CC       cswmask.lo
+    |   CC       cswparam.lo
     |   CC       cswsetup.lo
-    |   CC       cswtrunc.lo
+    |   CC       cswpzld.lo
     |   CC       cswbindCSC.lo
+    |   CC       cswtrunc.lo
     |   CCLD     libcsw.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/csw'
     | Making all in dio
@@ -4205,18 +4207,18 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       dio.lo
     |   CC       dioacld.lo
     |   CC       dioask.lo
-    |   CC       diodisto.lo
     |   CC       dioconv.lo
-    |   CC       diogetic.lo
     |   CC       diodset.lo
-    |   CC       dioload.lo
+    |   CC       diodisto.lo
+    |   CC       diogetic.lo
     |   CC       dioinit.lo
-    |   CC       diompar.lo
+    |   CC       dioload.lo
     |   CC       diomask.lo
     |   CC       dionoise.lo
+    |   CC       diompar.lo
     |   CC       dioparam.lo
-    |   CC       diosacl.lo
     |   CC       diopzld.lo
+    |   CC       diosacl.lo
     |   CC       diosetup.lo
     |   CC       diosload.lo
     |   CC       diosoachk.lo
@@ -4235,15 +4237,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       indask.lo
     |   CC       indinit.lo
     |   CC       indload.lo
-    |   CC       indmpar.lo
     |   CC       indmask.lo
-    |   CC       indparam.lo
-    |   CC       indsacl.lo
+    |   CC       indmpar.lo
     |   CC       indpzld.lo
+    |   CC       indsacl.lo
+    |   CC       indparam.lo
     |   CC       indsetup.lo
     |   CC       indsload.lo
-    |   CC       indsprt.lo
     |   CC       indsset.lo
+    |   CC       indsprt.lo
     |   CC       indsupd.lo
     |   CC       indtemp.lo
     |   CC       indtrunc.lo
@@ -4264,11 +4266,11 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       isrc.lo
     |   CC       isrcacct.lo
     |   CC       isrcacld.lo
+    |   CC       isrcask.lo
     |   CC       isrcdel.lo
     |   CC       isrcinit.lo
-    |   CC       isrcask.lo
-    |   CC       isrcpar.lo
     |   CC       isrcload.lo
+    |   CC       isrcpar.lo
     |   CC       isrctemp.lo
     |   CCLD     libisrc.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/isrc'
@@ -4279,14 +4281,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hfetask.lo
     |   CC       hfetgetic.lo
     |   CC       hfetinit.lo
-    |   CC       hfetmask.lo
     |   CC       hfetload.lo
-    |   CC       hfetparam.lo
+    |   CC       hfetmask.lo
     |   CC       hfetmpar.lo
+    |   CC       hfetparam.lo
     |   CC       hfetpzl.lo
     |   CC       hfettemp.lo
-    |   CC       hfettrunc.lo
     |   CC       hfetsetup.lo
+    |   CC       hfettrunc.lo
     |   CC       hfetbindCSC.lo
     |   CCLD     libhfet.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hfet1'
@@ -4298,14 +4300,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hfet2getic.lo
     |   CC       hfet2init.lo
     |   CC       hfet2load.lo
-    |   CC       hfet2mpar.lo
     |   CC       hfet2mask.lo
+    |   CC       hfet2mpar.lo
     |   CC       hfet2param.lo
+    |   CC       hfet2setup.lo
     |   CC       hfet2pzl.lo
     |   CC       hfet2temp.lo
-    |   CC       hfet2setup.lo
-    |   CC       hfet2bindCSC.lo
     |   CC       hfet2trunc.lo
+    |   CC       hfet2bindCSC.lo
     |   CCLD     libhfet2.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/hfet2'
     | Making all in hicum2
@@ -4315,14 +4317,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hicum2ask.lo
     |   CC       hicum2conv.lo
     |   CC       hicum2getic.lo
-    |   CXX      hicumL2.lo
     |   CC       hicum2init.lo
     |   CXX      hicumL2temp.lo
-    |   CC       hicum2mpar.lo
+    |   CXX      hicumL2.lo
     |   CC       hicum2mask.lo
     |   CC       hicum2noise.lo
-    |   CC       hicum2pzld.lo
+    |   CC       hicum2mpar.lo
     |   CC       hicum2param.lo
+    |   CC       hicum2pzld.lo
     |   CC       hicum2setup.lo
     |   CC       hicum2soachk.lo
     |   CC       hicum2trunc.lo
@@ -4337,17 +4339,17 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hsm2cvtest.lo
     |   CC       hsm2eval.lo
     |   CC       hsm2getic.lo
-    |   CC       hsm2ld.lo
     |   CC       hsm2init.lo
+    |   CC       hsm2ld.lo
     |   CC       hsm2mask.lo
     |   CC       hsm2mdel.lo
     |   CC       hsm2mpar.lo
     |   CC       hsm2noi.lo
-    |   CC       hsm2par.lo
     |   CC       hsm2pzld.lo
+    |   CC       hsm2par.lo
     |   CC       hsm2set.lo
-    |   CC       hsm2soachk.lo
     |   CC       hsm2temp.lo
+    |   CC       hsm2soachk.lo
     |   CC       hsm2trunc.lo
     |   CC       hsm2bindCSC.lo
     |   CCLD     libhisim2.la
@@ -4360,10 +4362,10 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hsmhvcvtest.lo
     |   CC       hsmhveval.lo
     |   CC       hsmhvgetic.lo
-    |   CC       hsmhvinit.lo
     |   CC       hsmhvld.lo
-    |   CC       hsmhvmpar.lo
     |   CC       hsmhvmask.lo
+    |   CC       hsmhvinit.lo
+    |   CC       hsmhvmpar.lo
     |   CC       hsmhvnoi.lo
     |   CC       hsmhvpar.lo
     |   CC       hsmhvpzld.lo
@@ -4379,21 +4381,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       hsmhv2.lo
     |   CC       hsmhv2acld.lo
     |   CC       hsmhv2ask.lo
-    |   CC       hsmhv2cvtest.lo
     |   CC       hsmhv2eval.lo
+    |   CC       hsmhv2cvtest.lo
     |   CC       hsmhv2eval_dio.lo
-    |   CC       hsmhv2getic.lo
     |   CC       hsmhv2eval_rdrift.lo
+    |   CC       hsmhv2getic.lo
     |   CC       hsmhv2init.lo
     |   CC       hsmhv2ld.lo
+    |   CC       hsmhv2mpar.lo
     |   CC       hsmhv2mask.lo
     |   CC       hsmhv2noi.lo
-    |   CC       hsmhv2mpar.lo
     |   CC       hsmhv2par.lo
-    |   CC       hsmhv2set.lo
     |   CC       hsmhv2pzld.lo
-    |   CC       hsmhv2temp.lo
+    |   CC       hsmhv2set.lo
     |   CC       hsmhv2soachk.lo
+    |   CC       hsmhv2temp.lo
     |   CC       hsmhv2trunc.lo
     |   CC       hsmhv2bindCSC.lo
     |   CCLD     libhisimhv2.la
@@ -4404,16 +4406,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       jfetacld.lo
     |   CC       jfetask.lo
     |   CC       jfetdist.lo
-    |   CC       jfetic.lo
     |   CC       jfetdset.lo
+    |   CC       jfetic.lo
     |   CC       jfetinit.lo
     |   CC       jfetload.lo
     |   CC       jfetmask.lo
-    |   CC       jfetmpar.lo
     |   CC       jfetnoi.lo
+    |   CC       jfetmpar.lo
+    |   CC       jfetpzld.lo
     |   CC       jfetpar.lo
     |   CC       jfetset.lo
-    |   CC       jfetpzld.lo
     |   CC       jfettemp.lo
     |   CC       jfettrun.lo
     |   CC       jfetbindCSC.lo
@@ -4422,17 +4424,17 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Making all in jfet2
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/jfet2'
     |   CC       jfet2.lo
-    |   CC       jfet2ask.lo
     |   CC       jfet2acld.lo
+    |   CC       jfet2ask.lo
     |   CC       jfet2ic.lo
-    |   CC       jfet2load.lo
     |   CC       jfet2init.lo
+    |   CC       jfet2load.lo
     |   CC       jfet2mask.lo
     |   CC       jfet2mpar.lo
     |   CC       jfet2noi.lo
     |   CC       jfet2par.lo
-    |   CC       jfet2temp.lo
     |   CC       jfet2set.lo
+    |   CC       jfet2temp.lo
     |   CC       jfet2trun.lo
     |   CC       psmodel.lo
     |   CC       jfet2bindCSC.lo
@@ -4444,14 +4446,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       ltraacct.lo
     |   CC       ltraacld.lo
     |   CC       ltraask.lo
-    |   CC       ltraload.lo
-    |   CC       ltramask.lo
     |   CC       ltrainit.lo
-    |   CC       ltrampar.lo
+    |   CC       ltraload.lo
     |   CC       ltramisc.lo
+    |   CC       ltramask.lo
     |   CC       ltrapar.lo
-    |   CC       ltraset.lo
+    |   CC       ltrampar.lo
     |   CC       ltratemp.lo
+    |   CC       ltraset.lo
     |   CC       ltratrun.lo
     |   CC       ltrabindCSC.lo
     |   CCLD     libltra.la
@@ -4462,16 +4464,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mesacl.lo
     |   CC       mesask.lo
     |   CC       mesdisto.lo
-    |   CC       mesgetic.lo
     |   CC       mesdset.lo
-    |   CC       mesload.lo
+    |   CC       mesgetic.lo
     |   CC       mesinit.lo
+    |   CC       mesload.lo
     |   CC       mesmask.lo
     |   CC       mesmpar.lo
     |   CC       mesnoise.lo
-    |   CC       mespzld.lo
     |   CC       mesparam.lo
     |   CC       messetup.lo
+    |   CC       mespzld.lo
     |   CC       mestemp.lo
     |   CC       mestrunc.lo
     |   CC       mesbindCSC.lo
@@ -4484,13 +4486,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mesaask.lo
     |   CC       mesagetic.lo
     |   CC       mesainit.lo
-    |   CC       mesamask.lo
     |   CC       mesaload.lo
+    |   CC       mesamask.lo
     |   CC       mesamparam.lo
     |   CC       mesaparam.lo
+    |   CC       mesasetup.lo
     |   CC       mesapzl.lo
     |   CC       mesatemp.lo
-    |   CC       mesasetup.lo
     |   CC       mesatrunc.lo
     |   CC       mesabindCSC.lo
     |   CCLD     libmesa.la
@@ -4503,13 +4505,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mos1conv.lo
     |   CC       mos1del.lo
     |   CC       mos1dist.lo
-    |   CC       mos1ic.lo
     |   CC       mos1dset.lo
+    |   CC       mos1ic.lo
     |   CC       mos1init.lo
-    |   CC       mos1mask.lo
     |   CC       mos1load.lo
-    |   CC       mos1noi.lo
+    |   CC       mos1mask.lo
     |   CC       mos1mpar.lo
+    |   CC       mos1noi.lo
     |   CC       mos1par.lo
     |   CC       mos1pzld.lo
     |   CC       mos1sacl.lo
@@ -4530,21 +4532,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mos2ask.lo
     |   CC       mos2conv.lo
     |   CC       mos2del.lo
-    |   CC       mos2dist.lo
     |   CC       mos2dset.lo
-    |   CC       mos2init.lo
+    |   CC       mos2dist.lo
     |   CC       mos2ic.lo
+    |   CC       mos2init.lo
+    |   CC       mos2mask.lo
     |   CC       mos2load.lo
     |   CC       mos2mpar.lo
-    |   CC       mos2mask.lo
-    |   CC       mos2par.lo
     |   CC       mos2noi.lo
+    |   CC       mos2par.lo
     |   CC       mos2pzld.lo
     |   CC       mos2sacl.lo
+    |   CC       mos2set.lo
     |   CC       mos2sld.lo
     |   CC       mos2sprt.lo
     |   CC       mos2sset.lo
-    |   CC       mos2set.lo
     |   CC       mos2supd.lo
     |   CC       mos2temp.lo
     |   CC       mos2trun.lo
@@ -4560,8 +4562,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mos3del.lo
     |   CC       mos3dist.lo
     |   CC       mos3dset.lo
-    |   CC       mos3ic.lo
     |   CC       mos3init.lo
+    |   CC       mos3ic.lo
     |   CC       mos3load.lo
     |   CC       mos3mask.lo
     |   CC       mos3mpar.lo
@@ -4586,9 +4588,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mos6conv.lo
     |   CC       mos6del.lo
     |   CC       mos6ic.lo
-    |   CC       mos6load.lo
-    |   CC       mos6init.lo
     |   CC       mos6mask.lo
+    |   CC       mos6init.lo
+    |   CC       mos6load.lo
     |   CC       mos6mpar.lo
     |   CC       mos6set.lo
     |   CC       mos6par.lo
@@ -4603,21 +4605,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mos9acld.lo
     |   CC       mos9ask.lo
     |   CC       mos9conv.lo
+    |   CC       mos9del.lo
     |   CC       mos9dist.lo
     |   CC       mos9dset.lo
-    |   CC       mos9del.lo
     |   CC       mos9ic.lo
-    |   CC       mos9load.lo
     |   CC       mos9init.lo
     |   CC       mos9mask.lo
+    |   CC       mos9load.lo
     |   CC       mos9mpar.lo
-    |   CC       mos9par.lo
     |   CC       mos9noi.lo
+    |   CC       mos9par.lo
     |   CC       mos9pzld.lo
-    |   CC       mos9set.lo
     |   CC       mos9sacl.lo
-    |   CC       mos9sprt.lo
+    |   CC       mos9set.lo
     |   CC       mos9sld.lo
+    |   CC       mos9sprt.lo
     |   CC       mos9sset.lo
     |   CC       mos9supd.lo
     |   CC       mos9temp.lo
@@ -4634,14 +4636,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       resmask.lo
     |   CC       resmpar.lo
     |   CC       resparam.lo
-    |   CC       respzld.lo
     |   CC       resnoise.lo
     |   CC       ressacl.lo
-    |   CC       ressoachk.lo
+    |   CC       respzld.lo
     |   CC       ressetup.lo
+    |   CC       ressoachk.lo
+    |   CC       ressprt.lo
     |   CC       ressload.lo
     |   CC       ressset.lo
-    |   CC       ressprt.lo
     |   CC       restemp.lo
     |   CC       resbindCSC.lo
     |   CCLD     libres.la
@@ -4655,15 +4657,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       soi3conv.lo
     |   CC       soi3init.lo
     |   CC       soi3ic.lo
-    |   CC       soi3mask.lo
     |   CC       soi3load.lo
+    |   CC       soi3mask.lo
     |   CC       soi3mpar.lo
     |   CC       soi3nois.lo
-    |   CC       soi3set.lo
     |   CC       soi3par.lo
+    |   CC       soi3set.lo
     |   CC       soi3temp.lo
-    |   CC       soi3trun.lo
     |   CC       soi3bindCSC.lo
+    |   CC       soi3trun.lo
     |   CCLD     libsoi3.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/soi3'
     | Making all in sw
@@ -4674,13 +4676,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       swinit.lo
     |   CC       swload.lo
     |   CC       swmask.lo
-    |   CC       swmparam.lo
     |   CC       swnoise.lo
     |   CC       swparam.lo
+    |   CC       swmparam.lo
     |   CC       swpzload.lo
     |   CC       swsetup.lo
-    |   CC       swtrunc.lo
     |   CC       swbindCSC.lo
+    |   CC       swtrunc.lo
     |   CCLD     libsw.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/sw'
     | Making all in tra
@@ -4689,12 +4691,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       traacct.lo
     |   CC       traacld.lo
     |   CC       traask.lo
-    |   CC       traload.lo
     |   CC       trainit.lo
+    |   CC       traload.lo
     |   CC       traparam.lo
     |   CC       trasetup.lo
-    |   CC       tratrunc.lo
     |   CC       tratemp.lo
+    |   CC       tratrunc.lo
     |   CC       trabindCSC.lo
     |   CCLD     libtra.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/tra'
@@ -4705,9 +4707,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       txlask.lo
     |   CC       txlfbr.lo
     |   CC       txlload.lo
+    |   CC       txlparam.lo
     |   CC       txlmask.lo
     |   CC       txlmpar.lo
-    |   CC       txlparam.lo
     |   CC       txlsetup.lo
     |   CC       txlbindCSC.lo
     |   CC       txlinit.lo
@@ -4735,10 +4737,10 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       vbicload.lo
     |   CC       vbicmask.lo
     |   CC       vbicmpar.lo
-    |   CC       vbicparam.lo
     |   CC       vbicnoise.lo
-    |   CC       vbicsetup.lo
     |   CC       vbicpzld.lo
+    |   CC       vbicparam.lo
+    |   CC       vbicsetup.lo
     |   CC       vbicsoachk.lo
     |   CC       vbictemp.lo
     |   CC       vbictrunc.lo
@@ -4753,12 +4755,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       vccsload.lo
     |   CC       vccspar.lo
     |   CC       vccspzld.lo
-    |   CC       vccssacl.lo
     |   CC       vccsset.lo
+    |   CC       vccssacl.lo
     |   CC       vccssld.lo
-    |   CC       vccssset.lo
     |   CC       vccssprt.lo
     |   CC       vccsbindCSC.lo
+    |   CC       vccssset.lo
     |   CCLD     libvccs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/vccs'
     | Making all in vcvs
@@ -4766,16 +4768,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       vcvs.lo
     |   CC       vcvsask.lo
     |   CC       vcvsfbr.lo
-    |   CC       vcvsload.lo
     |   CC       vcvsinit.lo
-    |   CC       vcvspzld.lo
-    |   CC       vcvssacl.lo
+    |   CC       vcvsload.lo
     |   CC       vcvspar.lo
+    |   CC       vcvspzld.lo
     |   CC       vcvsset.lo
     |   CC       vcvssld.lo
-    |   CC       vcvssprt.lo
+    |   CC       vcvssacl.lo
     |   CC       vcvssset.lo
     |   CC       vcvsbindCSC.lo
+    |   CC       vcvssprt.lo
     |   CCLD     libvcvs.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/vcvs'
     | Making all in vdmos
@@ -4785,15 +4787,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       vdmosask.lo
     |   CC       vdmosconv.lo
     |   CC       vdmosdist.lo
-    |   CC       vdmosic.lo
     |   CC       vdmosdset.lo
     |   CC       vdmosinit.lo
-    |   CC       vdmosmask.lo
     |   CC       vdmosload.lo
+    |   CC       vdmosic.lo
+    |   CC       vdmosmask.lo
     |   CC       vdmosmpar.lo
     |   CC       vdmosnoi.lo
-    |   CC       vdmospar.lo
     |   CC       vdmospzld.lo
+    |   CC       vdmospar.lo
     |   CC       vdmosset.lo
     |   CC       vdmossoachk.lo
     |   CC       vdmostemp.lo
@@ -4809,13 +4811,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       vsrcask.lo
     |   CC       vsrcdel.lo
     |   CC       vsrcfbr.lo
-    |   CC       vsrcload.lo
     |   CC       vsrcinit.lo
     |   CC       vsrcpar.lo
-    |   CC       vsrcpzs.lo
+    |   CC       vsrcload.lo
     |   CC       vsrcpzld.lo
-    |   CC       vsrcset.lo
+    |   CC       vsrcpzs.lo
     |   CC       vsrctemp.lo
+    |   CC       vsrcset.lo
     |   CC       vsrcbindCSC.lo
     |   CCLD     libvsrc.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices/vsrc'
@@ -4827,9 +4829,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       cktbindnode.lo
     |   CC       cktcrte.lo
     |   CC       cktfinddev.lo
+    |   CC       cktsoachk.lo
     |   CC       cktinit.lo
     |   CC       limit.lo
-    |   CC       cktsoachk.lo
     |   CCLD     libdev.la
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices'
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/spicelib/devices'
@@ -4848,12 +4850,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       mifmpara.lo
     |   CC       mifsetup.lo
     |   CC       mifutil.lo
-    |   CC       mifask.lo
     |   CC       mifmask.lo
+    |   CC       mifask.lo
     |   CC       miftrunc.lo
     |   CC       mifconvt.lo
-    |   CC       mifdelete.lo
     |   CC       mifmdelete.lo
+    |   CC       mifdelete.lo
     |   CC       mifdestr.lo
     |   CC       mif.lo
     |   CC       mifbindCSC.lo
@@ -4880,11 +4882,11 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       evtcall_hybrids.lo
     |   CC       evtdump.lo
     |   CC       evtiter.lo
-    |   CC       evtop.lo
-    |   CC       evtnext_time.lo
     |   CC       evtprint.lo
-    |   CC       evtsetup.lo
+    |   CC       evtnext_time.lo
+    |   CC       evtop.lo
     |   CC       evtdest.lo
+    |   CC       evtsetup.lo
     |   CC       evtbackup.lo
     |   CC       evtdeque.lo
     |   CC       evtinit.lo
@@ -4900,10 +4902,10 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | Making all in ipc
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/ipc'
     |   CC       ipcaegis.lo
+    |   CC       ipc.lo
     |   CC       ipcsockets.lo
     |   CC       ipcstdio.lo
     |   CC       ipctiein.lo
-    |   CC       ipc.lo
     |   CCLD     libipcxsp.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/ipc'
     | Making all in idn
@@ -4920,12 +4922,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       pp_ifs.o
     |   CC       pp_lst.o
     |   CC       pp_mod.o
-    |   CC       writ_ifs.o
     |   CC       read_ifs.o
     |   CC       util.o
+    |   CC       writ_ifs.o
     |   CC       ifs_lex.o
-    |   CC       ifs_yacc.o
     |   CC       mod_lex.o
+    |   CC       ifs_yacc.o
     |   CC       mod_yacc.o
     |   CCLD     cmpp
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/cmpp'
@@ -5126,6 +5128,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
+    | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
+    | /usr/bin/mkdir -p analog  analog/climit analog/divide analog/d_dt analog/gain analog/hyst analog/ilimit analog/int analog/limit analog/mult analog/multi_input_pwl analog/oneshot analog/pwl analog/sine analog/slew analog/square analog/summer analog/xfer analog/s_xfer analog/triangle analog/file_source analog/delay analog/pwlts analog/.deps analog/climit/.deps analog/divide/.deps analog/d_dt/.deps analog/gain/.deps analog/hyst/.deps analog/ilimit/.deps analog/int/.deps analog/limit/.deps analog/mult/.deps analog/multi_input_pwl/.deps analog/oneshot/.deps analog/pwl/.deps analog/sine/.deps analog/slew/.deps analog/square/.deps analog/summer/.deps analog/xfer/.deps analog/s_xfer/.deps analog/triangle/.deps analog/file_source/.deps analog/delay/.deps analog/pwlts/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/analog CMPP_ODIR=analog ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/analog/climit CMPP_ODIR=analog/climit ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/analog/divide CMPP_ODIR=analog/divide ../../../src/xspice/cmpp/cmpp -mod
@@ -5225,6 +5229,13 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
+    | /usr/bin/mkdir -p xtradev  xtradev/aswitch xtradev/capacitor xtradev/cmeter xtradev/core xtradev/inductor xtradev/lcouple xtradev/lmeter xtradev/potentiometer xtradev/zener xtradev/memristor xtradev/sidiode xtradev/pswitch xtradev/seegenerator xtradev/.deps xtradev/aswitch/.deps xtradev/capacitor/.deps xtradev/cmeter/.deps xtradev/core/.deps xtradev/inductor/.deps xtradev/lcouple/.deps xtradev/lmeter/.deps xtradev/potentiometer/.deps xtradev/zener/.deps xtradev/memristor/.deps xtradev/sidiode/.deps xtradev/pswitch/.deps xtradev/seegenerator/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev CMPP_ODIR=xtradev ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev/aswitch CMPP_ODIR=xtradev/aswitch ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/xtradev/capacitor CMPP_ODIR=xtradev/capacitor ../../../src/xspice/cmpp/cmpp -mod
@@ -5293,6 +5304,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
+    | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
+    | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
+    | /usr/bin/mkdir -p xtraevt xtraevt/int xtraevt/real xtraevt/d_to_real xtraevt/real_delay xtraevt/real_gain xtraevt/real_to_v xtraevt/.deps xtraevt/int/.deps xtraevt/real/.deps xtraevt/d_to_real/.deps xtraevt/real_delay/.deps xtraevt/real_gain/.deps xtraevt/real_to_v/.deps
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt CMPP_ODIR=xtraevt ../../../src/xspice/cmpp/cmpp -lst
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt/d_to_real CMPP_ODIR=xtraevt/d_to_real ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/xtraevt/real_delay CMPP_ODIR=xtraevt/real_delay ../../../src/xspice/cmpp/cmpp -mod
@@ -5327,15 +5341,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | CMPP_IDIR=../../../../src/xspice/icm/table/table3D CMPP_ODIR=table/table3D ../../../src/xspice/cmpp/cmpp -mod
     | CMPP_IDIR=../../../../src/xspice/icm/table/table2D CMPP_ODIR=table/table2D ../../../src/xspice/cmpp/cmpp -ifs
     | CMPP_IDIR=../../../../src/xspice/icm/table/table3D CMPP_ODIR=table/table3D ../../../src/xspice/cmpp/cmpp -ifs
-    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/ifspec.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/ifspec.o -c table/table2D/ifspec.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/.deps/dlmain.pp  -o table/dlmain.o -c ../../../../src/xspice/icm/dlmain.c
+    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/ifspec.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/ifspec.o -c table/table2D/ifspec.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table2D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table2D -I../../../../src/xspice/icm/../tlines -o table/table2D/cfunc.o -c table/table2D/cfunc.c
-    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table3D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table3D -I../../../../src/xspice/icm/../tlines -o table/table3D/cfunc.o -c table/table3D/cfunc.c
     | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table3D/.deps/ifspec.pp -I../../../../src/xspice/icm/table/table3D -I../../../../src/xspice/icm/../tlines -o table/table3D/ifspec.o -c table/table3D/ifspec.c
+    | gcc -I../../../src/include -I../../../../src/include -Itable -I../../../../src/xspice/icm/table -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -MD -MF table/table3D/.deps/cfunc.pp -I../../../../src/xspice/icm/table/table3D -I../../../../src/xspice/icm/../tlines -o table/table3D/cfunc.o -c table/table3D/cfunc.c
     | gcc -std=gnu11 -fopenmp -fPIC -Wshadow -fvisibility=hidden -shared -Wl,--whole-archive table/dlmain.o dstring.o tline_common.o msline_common.o table/table2D/cfunc.o table/table3D/cfunc.o table/table2D/ifspec.o table/table3D/ifspec.o -Wl,--no-whole-archive -lm -ldl -lstdc++ -o table/table.cm
     | make[4]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
     | make[4]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/icm'
-    | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
     | /usr/bin/mkdir -p tlines  tlines/mlin tlines/tline tlines/cpline tlines/cpmlin tlines/msopen tlines/.deps tlines/mlin/.deps tlines/tline/.deps tlines/cpline/.deps tlines/cpmlin/.deps tlines/msopen/.deps
@@ -5389,8 +5402,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/verilog'
     |   CC       ivlng_la-icarus_shim.lo
     |   CC       ivlngvpi_la-vpi.lo
-    |   CCLD     ivlngvpi.la
     |   CCLD     ivlng.la
+    |   CCLD     ivlngvpi.la
     | make[3]: Leaving directory '/home/esim/nghdl-simulator/release/src/xspice/verilog'
     | Making all in vhdl
     | make[3]: Entering directory '/home/esim/nghdl-simulator/release/src/xspice/vhdl'
@@ -5408,9 +5421,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     |   CC       osdiparam.lo
     |   CC       osdiregistry.lo
     |   CC       osdinoise.lo
+    |   CC       osdisetup.lo
     |   CC       osditrunc.lo
     |   CC       osdipzld.lo
-    |   CC       osdisetup.lo
     |   CC       osdicallbacks.lo
     |   CCLD     libosdi.la
     | make[2]: Leaving directory '/home/esim/nghdl-simulator/release/src/osdi'
@@ -6595,21 +6608,21 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netparray.cc -o netparray.o
     | mv netparray.d dep/netparray.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netqueue.cc -o netqueue.o
-    | mv netclass.d dep/netclass.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netscalar.cc -o netscalar.o
     | mv netqueue.d dep/netqueue.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netscalar.cc -o netscalar.o
+    | mv netclass.d dep/netclass.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netstruct.cc -o netstruct.o
     | mv netscalar.d dep/netscalar.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c netvector.cc -o netvector.o
-    | mv netenum.d dep/netenum.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_event.cc -o net_event.o
     | mv net_design.d dep/net_design.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_event.cc -o net_event.o
+    | mv netenum.d dep/netenum.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_expr.cc -o net_expr.o
     | mv netlist.d dep/netlist.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func.cc -o net_func.o
-    | mv netvector.d dep/netvector.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func_eval.cc -o net_func_eval.o
     | mv netstruct.d dep/netstruct.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_func_eval.cc -o net_func_eval.o
+    | mv netvector.d dep/netvector.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_link.cc -o net_link.o
     | mv net_func.d dep/net_func.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_modulo.cc -o net_modulo.o
@@ -6617,9 +6630,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_nex_input.cc -o net_nex_input.o
     | mv net_event.d dep/net_event.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_nex_output.cc -o net_nex_output.o
-    | mv net_link.d dep/net_link.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_proc.cc -o net_proc.o
     | mv net_modulo.d dep/net_modulo.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_proc.cc -o net_proc.o
+    | mv net_link.d dep/net_link.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_scope.cc -o net_scope.o
     | mv net_nex_output.d dep/net_nex_output.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c net_tran.cc -o net_tran.o
@@ -6649,9 +6662,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_package.cc -o pform_package.o
     | mv pform_disciplines.d dep/pform_disciplines.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_pclass.cc -o pform_pclass.o
-    | mv pform_package.d dep/pform_package.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_types.cc -o pform_types.o
     | mv pform_pclass.d dep/pform_pclass.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c pform_types.cc -o pform_types.o
+    | mv pform_package.d dep/pform_package.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c symbol_search.cc -o symbol_search.o
     | mv pform_types.d dep/pform_types.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sync.cc -o sync.o
@@ -6665,23 +6678,23 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vpi_modules.cc -o vpi_modules.o
     | mv verireal.d dep/verireal.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c target.cc -o target.o
-    | mv verinum.d dep/verinum.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Attrib.cc -o Attrib.o
     | mv vpi_modules.d dep/vpi_modules.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c HName.cc -o HName.o
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Attrib.cc -o Attrib.o
     | mv Attrib.d dep/Attrib.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c HName.cc -o HName.o
+    | mv verinum.d dep/verinum.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Module.cc -o Module.o
-    | mv pform.d dep/pform.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PClass.cc -o PClass.o
     | mv HName.d dep/HName.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PClass.cc -o PClass.o
+    | mv pform.d dep/pform.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PDelays.cc -o PDelays.o
     | mv PClass.d dep/PClass.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PEvent.cc -o PEvent.o
     | mv PEvent.d dep/PEvent.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PExpr.cc -o PExpr.o
-    | mv PDelays.d dep/PDelays.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PFunction.cc -o PFunction.o
     | mv target.d dep/target.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PFunction.cc -o PFunction.o
+    | mv PDelays.d dep/PDelays.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PGate.cc -o PGate.o
     | mv Module.d dep/Module.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PGenerate.cc -o PGenerate.o
@@ -6699,9 +6712,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PTimingCheck.cc -o PTimingCheck.o
     | mv PSpec.d dep/PSpec.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PTask.cc -o PTask.o
-    | mv PExpr.d dep/PExpr.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PUdp.cc -o PUdp.o
     | mv PPackage.d dep/PPackage.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PUdp.cc -o PUdp.o
+    | mv PExpr.d dep/PExpr.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c PWire.cc -o PWire.o
     | mv PUdp.d dep/PUdp.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c Statement.cc -o Statement.o
@@ -6724,9 +6737,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | mv cprop.d dep/cprop.d
     | bison --verbose -t -p syn_ -o syn-rules.cc syn-rules.y
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c t-dll.cc -o t-dll.o
-    | mv nodangle.d dep/nodangle.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c t-dll-api.cc -o t-dll-api.o
     | mv synth.d dep/synth.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c t-dll-api.cc -o t-dll-api.o
+    | mv nodangle.d dep/nodangle.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c t-dll-expr.cc -o t-dll-expr.o
     | mv Statement.d dep/Statement.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c t-dll-proc.cc -o t-dll-proc.o
@@ -6740,9 +6753,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c design_dump.cc -o design_dump.o
     | mv t-dll.d dep/t-dll.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c discipline.cc -o discipline.o
-    | mv async.d dep/async.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c dup_expr.cc -o dup_expr.o
     | mv discipline.d dep/discipline.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c dup_expr.cc -o dup_expr.o
+    | mv async.d dep/async.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elaborate.cc -o elaborate.o
     | mv synth2.d dep/synth2.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_expr.cc -o elab_expr.o
@@ -6762,9 +6775,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c elab_type.cc -o elab_type.o
     | mv elab_scope.d dep/elab_scope.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c emit.cc -o emit.o
-    | mv emit.d dep/emit.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c eval_attrib.cc -o eval_attrib.o
     | mv elab_type.d dep/elab_type.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c eval_attrib.cc -o eval_attrib.o
+    | mv emit.d dep/emit.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c eval_tree.cc -o eval_tree.o
     | mv elab_sig.d dep/elab_sig.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expr_synth.cc -o expr_synth.o
@@ -6774,9 +6787,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor.cc -o lexor.o
     | mv expr_synth.d dep/expr_synth.d
     | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor_keyword.cc -o lexor_keyword.o
-    | mv elab_expr.d dep/elab_expr.d
-    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c syn-rules.cc -o syn-rules.o
     | mv eval_tree.d dep/eval_tree.d
+    | g++ -std=c++11 -DHAVE_CONFIG_H -I. -Ilibmisc  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c syn-rules.cc -o syn-rules.o
+    | mv elab_expr.d dep/elab_expr.d
     | mv lexor_keyword.d dep/lexor_keyword.d
     | mv lexor.d dep/lexor.d
     | mv syn-rules.d dep/syn-rules.d
@@ -6801,8 +6814,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec.cc -o architec.o
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c compiler.cc -o compiler.o
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity.cc -o entity.o
-    | mv compiler.d dep/compiler.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c std_funcs.cc -o std_funcs.o
+    | mv compiler.d dep/compiler.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c std_types.cc -o std_types.o
     | mv main.d dep/main.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression.cc -o expression.o
@@ -6830,9 +6843,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_evaluate.cc -o expression_evaluate.o
     | mv architec_elaborate.d dep/architec_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_elaborate.cc -o sequential_elaborate.o
-    | mv entity_elaborate.d dep/entity_elaborate.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_elaborate.cc -o vtype_elaborate.o
     | mv scope.d dep/scope.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_elaborate.cc -o vtype_elaborate.o
+    | mv entity_elaborate.d dep/entity_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_stream.cc -o entity_stream.o
     | mv expression_evaluate.d dep/expression_evaluate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_stream.cc -o expression_stream.o
@@ -6844,15 +6857,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lexor_keyword.cc -o lexor_keyword.o
     | mv expression_stream.d dep/expression_stream.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse.cc -o parse.o
-    | mv expression_elaborate.d dep/expression_elaborate.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse_misc.cc -o parse_misc.o
     | mv vtype_stream.d dep/vtype_stream.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c parse_misc.cc -o parse_misc.o
+    | mv expression_elaborate.d dep/expression_elaborate.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c library.cc -o library.o
     | mv lexor_keyword.d dep/lexor_keyword.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlreal.cc -o vhdlreal.o
-    | mv lexor.d dep/lexor.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlint.cc -o vhdlint.o
     | mv vhdlreal.d dep/vhdlreal.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdlint.cc -o vhdlint.o
+    | mv lexor.d dep/lexor.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_emit.cc -o architec_emit.o
     | mv parse_misc.d dep/parse_misc.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c entity_emit.cc -o entity_emit.o
@@ -6860,15 +6873,15 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_emit.cc -o expression_emit.o
     | mv entity_emit.d dep/entity_emit.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c package_emit.cc -o package_emit.o
-    | mv library.d dep/library.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_emit.cc -o sequential_emit.o
     | mv architec_emit.d dep/architec_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_emit.cc -o sequential_emit.o
+    | mv library.d dep/library.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c subprogram_emit.cc -o subprogram_emit.o
     | mv package_emit.d dep/package_emit.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vtype_emit.cc -o vtype_emit.o
-    | mv expression_emit.d dep/expression_emit.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c debug.cc -o debug.o
     | mv subprogram_emit.d dep/subprogram_emit.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c debug.cc -o debug.o
+    | mv expression_emit.d dep/expression_emit.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c architec_debug.cc -o architec_debug.o
     | mv vtype_emit.d dep/vtype_emit.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c expression_debug.cc -o expression_debug.o
@@ -6876,12 +6889,12 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c sequential_debug.cc -o sequential_debug.o
     | mv architec_debug.d dep/architec_debug.d
     | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/StringHeap.cc -o StringHeap.o
-    | mv StringHeap.d dep/StringHeap.d
-    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/LineInfo.cc -o LineInfo.o
     | mv expression_debug.d dep/expression_debug.d
+    | g++ -std=c++11 -I. -I.. -I../libmisc  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c ../libmisc/LineInfo.cc -o LineInfo.o
+    | mv StringHeap.d dep/StringHeap.d
     | mv debug.d dep/debug.d
-    | mv sequential_debug.d dep/sequential_debug.d
     | mv LineInfo.d dep/LineInfo.d
+    | mv sequential_debug.d dep/sequential_debug.d
     | mv parse.d dep/parse.d
     | g++ -std=c++11 -o vhdlpp  main.o architec.o compiler.o entity.o std_funcs.o std_types.o expression.o package.o scope.o sequential.o subprogram.o vsignal.o vtype.o vtype_match.o architec_elaborate.o entity_elaborate.o expression_elaborate.o expression_evaluate.o sequential_elaborate.o vtype_elaborate.o entity_stream.o expression_stream.o vtype_stream.o lexor.o lexor_keyword.o parse.o parse_misc.o library.o vhdlreal.o vhdlint.o architec_emit.o entity_emit.o expression_emit.o package_emit.o sequential_emit.o subprogram_emit.o vtype_emit.o debug.o architec_debug.o expression_debug.o sequential_debug.o StringHeap.o LineInfo.o -lm -lz -lpthread -lreadline -ltermcap  
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/vhdlpp'
@@ -6899,9 +6912,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | parse.cc:3242: warning: suspicious sequence in the output: m4_type [-Wother]
     | parse.cc:3248: warning: suspicious sequence in the output: m4_type [-Wother]
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c array_common.cc -o array_common.o
-    | mv main.d dep/main.d
     | mv parse_misc.d dep/parse_misc.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c array.cc -o array.o
+    | mv main.d dep/main.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c bufif.cc -o bufif.o
     | mv lib_main.d dep/lib_main.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c compile.cc -o compile.o
@@ -6919,9 +6932,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c file_line.cc -o file_line.o
     | mv extend.d dep/extend.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c latch.cc -o latch.o
-    | mv file_line.d dep/file_line.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c npmos.cc -o npmos.o
     | mv enum_type.d dep/enum_type.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c npmos.cc -o npmos.o
+    | mv file_line.d dep/file_line.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c part.cc -o part.o
     | mv array.d dep/array.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c permaheap.cc -o permaheap.o
@@ -6929,9 +6942,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c reduce.cc -o reduce.o
     | mv latch.d dep/latch.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c resolv.cc -o resolv.o
-    | mv npmos.d dep/npmos.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c sfunc.cc -o sfunc.o
     | mv class_type.d dep/class_type.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c sfunc.cc -o sfunc.o
+    | mv npmos.d dep/npmos.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c stop.cc -o stop.o
     | mv reduce.d dep/reduce.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c substitute.cc -o substitute.o
@@ -6943,11 +6956,11 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c codes.cc -o codes.o
     | mv symbols.d dep/symbols.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vthread.cc -o vthread.o
-    | mv codes.d dep/codes.d
+    | mv resolv.d dep/resolv.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c schedule.cc -o schedule.o
     | mv substitute.d dep/substitute.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c statistics.cc -o statistics.o
-    | mv resolv.d dep/resolv.d
+    | mv codes.d dep/codes.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c tables.cc -o tables.o
     | mv statistics.d dep/statistics.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c udp.cc -o udp.o
@@ -6967,9 +6980,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c event.cc -o event.o
     | mv vvp_net_sig.d dep/vvp_net_sig.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c logic.cc -o logic.o
-    | mv vvp_net.d dep/vvp_net.d
     | mv event.d dep/event.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c delay.cc -o delay.o
+    | mv vvp_net.d dep/vvp_net.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c words.cc -o words.o
     | mv words.d dep/words.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c island_tran.cc -o island_tran.o
@@ -6984,48 +6997,48 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | mv vpi_bit.d dep/vpi_bit.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_const.cc -o vpi_const.o
     | mv vpi_callback.d dep/vpi_callback.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_darray.cc -o vpi_darray.o
     | mv vpi_cobject.d dep/vpi_cobject.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_darray.cc -o vpi_darray.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_event.cc -o vpi_event.o
     | mv vpi_const.d dep/vpi_const.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_iter.cc -o vpi_iter.o
     | mv vpi_event.d dep/vpi_event.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_mcd.cc -o vpi_mcd.o
+    | mv vpi_iter.d dep/vpi_iter.d
     | mv vpi_darray.d dep/vpi_darray.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_priv.cc -o vpi_priv.o
-    | mv vpi_iter.d dep/vpi_iter.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_scope.cc -o vpi_scope.o
-    | mv vpi_mcd.d dep/vpi_mcd.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_real.cc -o vpi_real.o
     | mv vvp_darray.d dep/vvp_darray.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_real.cc -o vpi_real.o
+    | mv vpi_mcd.d dep/vpi_mcd.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_signal.cc -o vpi_signal.o
     | mv vpi_real.d dep/vpi_real.d
-    | mv vthread.d dep/vthread.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_string.cc -o vpi_string.o
+    | mv vthread.d dep/vthread.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_tasks.cc -o vpi_tasks.o
-    | mv vpi_priv.d dep/vpi_priv.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_time.cc -o vpi_time.o
     | mv vpi_scope.d dep/vpi_scope.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_time.cc -o vpi_time.o
+    | mv vpi_priv.d dep/vpi_priv.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpi_vthr_vector.cc -o vpi_vthr_vector.o
     | mv vpi_string.d dep/vpi_string.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_bin.cc -o vpip_bin.o
     | mv vpi_signal.d dep/vpi_signal.d
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_hex.cc -o vpip_hex.o
     | mv vpi_time.d dep/vpi_time.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_oct.cc -o vpip_oct.o
-    | mv vpi_tasks.d dep/vpi_tasks.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_to_dec.cc -o vpip_to_dec.o
     | mv vpip_bin.d dep/vpip_bin.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_format.cc -o vpip_format.o
-    | mv vpip_format.d dep/vpip_format.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vvp_vpi.cc -o vvp_vpi.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_oct.cc -o vpip_oct.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_to_dec.cc -o vpip_to_dec.o
     | mv vpi_vthr_vector.d dep/vpi_vthr_vector.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c parse.cc -o parse.o
-    | mv vvp_vpi.d dep/vvp_vpi.d
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c lexor.cc -o lexor.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vpip_format.cc -o vpip_format.o
+    | mv vpi_tasks.d dep/vpi_tasks.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c vvp_vpi.cc -o vvp_vpi.o
     | mv vpip_hex.d dep/vpip_hex.d
-    | mv vpip_oct.d dep/vpip_oct.d
+    | mv vpip_format.d dep/vpip_format.d
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c parse.cc -o parse.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -DIVL_SUFFIX='""' -DMODULE_DIR1='"/home/esim/nghdl-simulator/iverilog/lib/ivl"'  -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -fPIC -MD -c lexor.cc -o lexor.o
+    | mv vvp_vpi.d dep/vvp_vpi.d
     | mv vpip_to_dec.d dep/vpip_to_dec.d
+    | mv vpip_oct.d dep/vpip_oct.d
     | mv parse.d dep/parse.d
     | mv lexor.d dep/lexor.d
     | g++ -std=c++11 -rdynamic -shared   -Wl,-soname,libvvp.so.1 -o libvvp.so.1.14.0 lib_main.o parse.o parse_misc.o lexor.o arith.o array_common.o array.o bufif.o compile.o concat.o dff.o class_type.o enum_type.o extend.o file_line.o latch.o npmos.o part.o permaheap.o reduce.o resolv.o sfunc.o stop.o substitute.o symbols.o ufunc.o codes.o vthread.o schedule.o statistics.o tables.o udp.o vvp_island.o vvp_net.o vvp_net_sig.o vvp_object.o vvp_cobject.o vvp_darray.o event.o logic.o delay.o words.o island_tran.o vpi_modules.o vpi_bit.o vpi_callback.o vpi_cobject.o vpi_const.o vpi_darray.o vpi_event.o vpi_iter.o vpi_mcd.o vpi_priv.o vpi_scope.o vpi_real.o vpi_signal.o vpi_string.o vpi_tasks.o vpi_time.o vpi_vthr_vector.o vpip_bin.o vpip_hex.o vpip_oct.o vpip_to_dec.o vpip_format.o vvp_vpi.o -lm -lz -lpthread -lreadline -ltermcap   -ldl
@@ -7046,8 +7059,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | a - libvpi.o
     | ranlib libvpi.a
     | bison --verbose -t -p tblmod -d -o table_mod_parse.c table_mod_parse.y
-    | flex -t table_mod_lexor.lex > table_mod_lexor.c
     | mv stringheap.d dep
+    | flex -t table_mod_lexor.lex > table_mod_lexor.c
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_lxt2.c -o sys_lxt2.o
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c lxt2_write.c -o lxt2_write.o
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_fst.c -o sys_fst.o
@@ -7067,37 +7080,37 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2005_math.c -o v2005_math.o
     | mv lxt2_write.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_table.c -o v2009_table.o
-    | mv v2009_table.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_array.c -o v2009_array.o
     | mv v2005_math.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_array.c -o v2009_array.o
+    | mv v2009_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_bitvec.c -o v2009_bitvec.o
     | mv v2009_array.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_enum.c -o v2009_enum.o
     | mv v2009_bitvec.d dep
-    | mv v2009_enum.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c v2009_string.c -o v2009_string.o
+    | mv v2009_enum.d dep
+    | mv v2009_string.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vhdl_table.c -o vhdl_table.o
-    | mv vhdl_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vhdl_textio.c -o vhdl_textio.o
     | mv vcd_priv2.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vpi_debug.c -o vpi_debug.o
-    | mv v2009_string.d dep
+    | mv vhdl_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_table.c -o sys_table.o
-    | mv vpi_debug.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_convert.c -o sys_convert.o
     | sys_table.c: In function 'sys_lxt_or_vcd_register':
     | sys_table.c:73:23: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
     |    73 |             char*cp = strchr(dumper,'=');
     |       |                       ^~~~~~
+    | mv vpi_debug.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_convert.c -o sys_convert.o
     | mv sys_table.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_countdrivers.c -o sys_countdrivers.o
     | mv sys_convert.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_darray.c -o sys_darray.o
     | mv sys_countdrivers.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_deposit.c -o sys_deposit.o
-    | mv sys_darray.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_display.c -o sys_display.o
     | mv sys_deposit.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_display.c -o sys_display.o
+    | mv sys_darray.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_fileio.c -o sys_fileio.o
     | mv vhdl_textio.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_finish.c -o sys_finish.o
@@ -7106,14 +7119,14 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | mv sys_icarus.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_plusargs.c -o sys_plusargs.o
     | mv sys_plusargs.d dep
-    | mv sys_fileio.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_queue.c -o sys_queue.o
+    | mv sys_fileio.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_random.c -o sys_random.o
     | mv sys_random.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_random_mti.c -o sys_random_mti.o
-    | mv sys_random_mti.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_readmem.c -o sys_readmem.o
     | mv sys_queue.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_readmem.c -o sys_readmem.o
+    | mv sys_random_mti.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_readmem_lex.c -o sys_readmem_lex.o
     | mv sys_readmem.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_scanf.c -o sys_scanf.o
@@ -7125,29 +7138,29 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_vcd.c -o sys_vcd.o
     | mv sys_sdf.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_vcdoff.c -o sys_vcdoff.o
-    | mv fstapi.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vcd_priv.c -o vcd_priv.o
     | mv sys_vcdoff.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c vcd_priv.c -o vcd_priv.o
+    | mv fstapi.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c mt19937int.c -o mt19937int.o
-    | mv mt19937int.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_priv.c -o sys_priv.o
     | mv vcd_priv.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sdf_parse.c -o sdf_parse.o
-    | mv sys_vcd.d dep
-    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sdf_lexor.c -o sdf_lexor.o
+    | mv mt19937int.d dep
     | mv sys_scanf.d dep
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sys_priv.c -o sys_priv.o
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sdf_parse.c -o sdf_parse.o
+    | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c sdf_lexor.c -o sdf_lexor.o
+    | mv sys_vcd.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod_parse.c -o table_mod_parse.o
     | mv sys_priv.d dep
     | gcc -I. -I.. -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64  -DHAVE_CONFIG_H -DICARUS_VPI_CONST=const -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c table_mod_lexor.c -o table_mod_lexor.o
     | mv table_mod_parse.d dep
     | gcc -shared -o va_math.vpi va_math.o -L.  -lvpi 
-    | mv sdf_parse.d dep
     | gcc -shared -o v2005_math.vpi sys_clog2.o v2005_math.o -L.  -lvpi 
     | gcc -shared -o v2009.vpi v2009_table.o v2009_array.o v2009_bitvec.o v2009_enum.o v2009_string.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
-    | gcc -shared -o vhdl_sys.vpi vhdl_table.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
     | mv sdf_lexor.d dep
+    | gcc -shared -o vhdl_sys.vpi vhdl_table.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
     | gcc -shared -o vhdl_textio.vpi vhdl_textio.o sys_priv.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
     | gcc -shared -o vpi_debug.vpi vpi_debug.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
+    | mv sdf_parse.d dep
     | mv table_mod_lexor.d dep
     | mv lz4.d dep
     | g++ -std=c++11 -shared -o system.vpi sys_table.o sys_convert.o sys_countdrivers.o sys_darray.o sys_deposit.o sys_display.o sys_fileio.o sys_finish.o sys_icarus.o sys_plusargs.o sys_queue.o sys_random.o sys_random_mti.o sys_readmem.o sys_readmem_lex.o sys_scanf.o sys_sdf.o sys_time.o sys_vcd.o sys_vcdoff.o vcd_priv.o mt19937int.o sys_priv.o sdf_parse.o sdf_lexor.o stringheap.o vams_simparam.o table_mod.o table_mod_parse.o table_mod_lexor.o sys_lxt2.o lxt2_write.o sys_fst.o fstapi.o fastlz.o lz4.o vcd_priv2.o -L.  -lvpi -lm -lz -lpthread -lreadline -ltermcap 
@@ -7168,8 +7181,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | mv classes.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c statement.c -o statement.o
     | mv enumerate.d dep
-    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c switches.c -o switches.o
     | mv constant.d dep
+    | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c switches.c -o switches.o
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c types.c -o types.o
     | mv types.d dep
     | mv switches.d dep
@@ -7195,9 +7208,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_switch.c -o draw_switch.o
     | mv draw_mux.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_ufunc.c -o draw_ufunc.o
-    | mv draw_substitute.d dep
     | mv vvp.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c draw_vpi.c -o draw_vpi.o
+    | mv draw_substitute.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_condit.c -o eval_condit.o
     | mv draw_switch.d dep
     | gcc -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c eval_expr.c -o eval_expr.o
@@ -7233,9 +7246,9 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdl_element.cc -o vhdl_element.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdl_type.cc -o vhdl_type.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c vhdl_syntax.cc -o vhdl_syntax.o
+    | mv vhdl.d dep
     | mv vhdl_element.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c scope.cc -o scope.o
-    | mv vhdl.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c process.cc -o process.o
     | mv vhdl_type.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c stmt.cc -o stmt.o
@@ -7249,10 +7262,10 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c cast.cc -o cast.o
     | mv vhdl_syntax.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c logic.cc -o logic.o
-    | mv scope.d dep
     | mv support.d dep
-    | mv cast.d dep
+    | mv scope.d dep
     | mv stmt.d dep
+    | mv cast.d dep
     | mv logic.d dep
     | g++ -std=c++11 -shared  -o vhdl.tgt vhdl.o state.o vhdl_element.o vhdl_type.o vhdl_syntax.o scope.o process.o stmt.o expr.o lpm.o support.o cast.o logic.o 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/tgt-vhdl'
@@ -7274,8 +7287,8 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | mv expr.d dep
     | mv udp.d dep
     | mv scope.d dep
-    | mv stmt.d dep
     | mv logic_lpm.d dep
+    | mv stmt.d dep
     | gcc -shared  -o vlog95.tgt vlog95.o event.o expr.o logic_lpm.o misc.o numbers.o scope.o stmt.o udp.o -lm 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/tgt-vlog95'
     | make[1]: Entering directory '/home/esim/nghdl-simulator-iverilog-build/tgt-pcb'
@@ -7306,27 +7319,27 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm.cc -o lpm.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_add.cc -o lpm_add.o
     | mv constants.d dep
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_cmp_eq.cc -o lpm_cmp_eq.o
-    | mv lpm.d dep
-    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_cmp_gt.cc -o lpm_cmp_gt.o
     | mv logic_gate.d dep
+    | mv lpm.d dep
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_cmp_eq.cc -o lpm_cmp_eq.o
+    | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_cmp_gt.cc -o lpm_cmp_gt.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_ff.cc -o lpm_ff.o
     | mv lpm_add.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_mux.cc -o lpm_mux.o
+    | mv blif.d dep
     | mv lpm_cmp_eq.d dep
     | mv lpm_cmp_gt.d dep
     | mv lpm_ff.d dep
-    | mv blif.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_part_vp.cc -o lpm_part_vp.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_re_logic.cc -o lpm_re_logic.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_shift.cc -o lpm_shift.o
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c lpm_sign_ext.cc -o lpm_sign_ext.o
     | mv lpm_mux.d dep
     | g++ -std=c++11 -I. -I..  -DHAVE_CONFIG_H -fPIC -Wall -Wextra -Wshadow   -g -O2 -std=c++11 -MD -c nex_data.cc -o nex_data.o
-    | mv lpm_sign_ext.d dep
-    | mv lpm_shift.d dep
     | mv lpm_part_vp.d dep
     | mv lpm_re_logic.d dep
+    | mv lpm_shift.d dep
+    | mv lpm_sign_ext.d dep
     | mv nex_data.d dep
     | g++ -std=c++11 -shared  -o blif.tgt blif.o constants.o logic_gate.o lpm.o lpm_add.o lpm_cmp_eq.o lpm_cmp_gt.o lpm_ff.o lpm_mux.o lpm_part_vp.o lpm_re_logic.o lpm_shift.o lpm_sign_ext.o nex_data.o 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/tgt-blif'
@@ -7346,16 +7359,16 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | bison --verbose -t -p cf -d -o cfparse.c cfparse.y
     | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c -DIVL_ROOT='"/home/esim/nghdl-simulator/iverilog/lib/ivl"' -DIVL_SUFFIX='""' -DIVL_INC='"/home/esim/nghdl-simulator/iverilog/include"' -DIVL_LIB='"/home/esim/nghdl-simulator/iverilog/lib"' -DDLLIB='"-ldl"' -DIVL_INCLUDE_INSTALL_DIR="\"\"" ./main.c
     | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c substit.c -o substit.o
-    | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c cflexor.c -o cflexor.o
-    | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c cfparse.c -o cfparse.o
     | ./main.c: In function 'find_ivl_root':
     | ./main.c:1138:9: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
     |  1138 |       s = strrchr(ivl_lib_prefix, sep);
     |       |         ^
+    | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c cflexor.c -o cflexor.o
+    | gcc -I. -I..  -DHAVE_CONFIG_H -Wall -Wextra -Wshadow -Wstrict-prototypes  -g -O2 -MD -c cfparse.c -o cfparse.o
     | mv substit.d dep
     | mv cfparse.d dep
-    | mv cflexor.d dep
     | mv main.d dep
+    | mv cflexor.d dep
     | gcc  main.o substit.o cflexor.o cfparse.o -o iverilog 
     | make[1]: Leaving directory '/home/esim/nghdl-simulator-iverilog-build/driver'
     | make[1]: Entering directory '/home/esim/nghdl-simulator-iverilog-build/ivtest'
@@ -7557,7 +7570,7 @@ Then write ~/.esim/config.ini as eSim's installer does (snapshot first; NgVeri n
     | 
     | >>> NGHDL installed successfully on Ubuntu 26.04
 
-Wrote ~/.esim/config.ini (snapshot 20261122T123400Z; undo: esimtm config rollback 20261122T123400Z):
+Wrote ~/.esim/config.ini (snapshot 20261122T203732Z; undo: esimtm config rollback 20261122T203732Z):
   [eSim] eSim_HOME = /home/esim/eSim (new key)
   [eSim] LICENSE = %(eSim_HOME)s/LICENSE (new key)
   [eSim] KicadLib = %(eSim_HOME)s/library/kicadLibrary (new key)
@@ -7608,10 +7621,10 @@ codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so l
                                             (/home/esim/nghdl-simulator/install_dir/lib/ngspice)
 ghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links
                                             ghdlserver.o
-verilator   verilator      pass       0.9s  verilated and built the counter archive with make, as
+verilator   verilator      pass       0.6s  verilated and built the counter archive with make, as
                                             NgVeri does
-icarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads
-kicad       kicad          pass       0.2s  exported a kicadxml netlist with R1
+icarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads
+kicad       kicad          pass       0.1s  exported a kicadxml netlist with R1
 python      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci,
                                             hdlparse
 === status
@@ -7718,4 +7731,4 @@ STEP make_verilator ok
 STEP copy_verilator ok
 STEP runMake ok
 STEP runMakeInstall ok
-RESULT {"install_rc": 0, "install_seconds": 371, "status_rc": 0, "second_rc": 0, "second_seconds": 1, "second_noop": true, "actions": [{"tools": ["gcc"], "times_logged": 1}, {"tools": ["kicad"], "times_logged": 1}, {"tools": ["make"], "times_logged": 1}, {"tools": ["python-pyqt6"], "times_logged": 1}, {"tools": ["verilator"], "times_logged": 1}, {"tools": ["ghdl"], "times_logged": 1}, {"tools": ["iverilog", "ngspice-nghdl"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"gcc": 22.2, "kicad": 78.1, "make": 1.0, "python-pyqt6": 83.0, "verilator": 6.1, "ghdl": 12.4, "iverilog,ngspice-nghdl": 157.7}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "nghdl": "pass", "dcosim": "pass", "ngveri": "fail", "kicad": "pass", "gui": "fail", "reasons": {"simulation": "4 values within 1% of H0", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "ngveri": "no runnable eSim tree behind /usr/bin/esim ('')", "kicad": "9.0.8: PFD.kicad_sch -> kicadxml netlist (10183 bytes)", "gui": "launcher /usr/bin/esim missing or unreadable"}}, "doctor_rc": 0, "ngveri_on_tree_rc": 0}
+RESULT {"install_rc": 0, "install_seconds": 347, "status_rc": 0, "second_rc": 0, "second_seconds": 0, "second_noop": true, "actions": [{"tools": ["gcc"], "times_logged": 1}, {"tools": ["kicad"], "times_logged": 1}, {"tools": ["make"], "times_logged": 1}, {"tools": ["python-pyqt6"], "times_logged": 1}, {"tools": ["verilator"], "times_logged": 1}, {"tools": ["ghdl"], "times_logged": 1}, {"tools": ["iverilog", "ngspice-nghdl"], "times_logged": 1}], "each_action_once": true, "action_seconds": {"gcc": 27.4, "kicad": 99.1, "make": 0.8, "python-pyqt6": 65.6, "verilator": 8.3, "ghdl": 11.8, "iverilog,ngspice-nghdl": 125.7}, "after": {"gcc": "OK", "ghdl": "OK", "iverilog": "OK", "kicad": "OK", "make": "OK", "ngspice-nghdl": "OK", "python-pyqt6": "OK", "verilator": "OK"}, "oracle": {"simulation": "pass", "nghdl": "pass", "dcosim": "pass", "ngveri": "fail", "kicad": "pass", "gui": "fail", "reasons": {"simulation": "4 values within 1% of H0", "nghdl": "ghdl.cm loads; model built (ghdl -e -Wl,ghdlserver.o, make install); VHDL inverter simulated: out=0.000000e+00 V / 5.000000e+00 V", "dcosim": "iverilog + ivlng: COUNTS 2 4 6 8 10 12 14", "ngveri": "no runnable eSim tree behind /usr/bin/esim ('')", "kicad": "9.0.8: PFD.kicad_sch -> kicadxml netlist (10183 bytes)", "gui": "launcher /usr/bin/esim missing or unreadable"}}, "doctor_rc": 0, "ngveri_on_tree_rc": 0, "install_flags": "", "restore_rc": null, "after_restore": {}}

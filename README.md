@@ -33,12 +33,16 @@ measured: eSim's real flows, run headless, are the ground truth.
   simulation checked against the exact answer, `ghdl.cm` and `ivlng` loaded
   in ngspice, the NGHDL `-Wl,` link, a Verilator build, an Icarus run with
   libvvp, a KiCad netlist export, the GUI imports. About 1.5 s in total.
+  Optionally (`--gui`), open a schematic in KiCad's editor under Xvfb and
+  check eSim's symbol libraries resolve.
 - **Compare with eSim's own doctor** (`doctor`), side by side, with a next
   step for every problem.
 - **Install or repair** a profile (`analog`, `digital`, `full`) from a
   dependency-ordered plan that is shown first. It uses apt and eSim's own
   `install-nghdl.sh`; Ctrl-C or a failed step rolls back this run's config
-  edits.
+  edits. An unowned file shadowing a tool is never deleted; on request
+  (`--quarantine-unowned`) it is moved aside, and `quarantine restore` puts
+  it back.
 - **Configure** eSim's paths: show both config files and the paths eSim will
   resolve, repair `~/.nghdl/config.ini`, and roll back any change from a
   snapshot.
@@ -182,11 +186,12 @@ tab. The repository is private, so there is no badge.
 | Command | What it does |
 |---|---|
 | `esimtm status` | every tool's state, version, path and reason, then per-flow readiness |
-| `esimtm status --deep` | the same, plus the use-emulating checks |
+| `esimtm status --deep` | the same, plus the use-emulating checks (`--gui`: also open a schematic in KiCad's editor under Xvfb) |
 | `esimtm doctor` | the same next to eSim's own doctor, with a next step for each problem |
-| `esimtm verify [--profile P]` | only the use-emulating checks, one line each |
+| `esimtm verify [--profile P] [--gui]` | only the use-emulating checks, one line each |
 | `esimtm plan --profile P` | the actions install would run, with the exact commands |
-| `esimtm install --profile P` | install or repair (`--dry-run`, `--yes`, `--esim-home TREE`, `--allow-root`) |
+| `esimtm install --profile P` | install or repair (`--dry-run`, `--yes`, `--esim-home TREE`, `--allow-root`, `--quarantine-unowned`) |
+| `esimtm quarantine list` / `restore [ID]` | files `--quarantine-unowned` moved aside; put one back, byte-identical |
 | `esimtm config show` | eSim's two config files, their problems, and the paths eSim will use |
 | `esimtm config apply` | repair `~/.nghdl/config.ini`, snapshot first (`--dry-run`, `--set SECTION.KEY=VALUE`) |
 | `esimtm config rollback [ID]` | restore a snapshot, the newest by default (`--list`) |
@@ -198,6 +203,19 @@ tab. The repository is private, so there is no badge.
 
 Profiles: `analog` = KiCad + eSim's ngspice; `digital` = analog + GHDL,
 Verilator, Icarus, make, gcc; `full` = digital + eSim's PyQt6 venv.
+
+**A file no package owns** (a stray `/usr/local/bin/ghdl`, an old Verilator in
+`/usr/local/bin`) is never deleted. By default install names it as a manual
+step. With `--quarantine-unowned` it moves it to
+`~/.esim-tm/quarantine/<time>/`, shown in the plan first, so the packaged tool
+behind it on PATH is the one eSim runs; `esimtm quarantine restore` puts it
+back with its mode and owner (D22).
+
+**The KiCad editor** is checked only with `--gui` (Linux, needs `xvfb-run` and
+`xwininfo`: `sudo apt install xvfb x11-utils`; skipped without them). It
+opens a schematic in eeschema under Xvfb, as eSim does, with a throwaway
+copy of your KiCad settings, and checks that eSim's symbol libraries resolve
+for the KiCad that runs (D23).
 
 ### Example: a real repair
 
@@ -399,12 +417,15 @@ eSim does.
 
 **Repair.** `install --profile full --yes` repaired 10 of the 12
 flow-breaking faults (the oracle passes every flow afterwards). The other
-two, F2 and F6, are left as manual steps on purpose: the culprit is a file no
-package owns, which esimtm never deletes. Every second install planned nothing.
+two, F2 and F6, are left as manual steps by default: the culprit is a file no
+package owns, which esimtm never deletes. With `--quarantine-unowned` it moves
+that file aside and repairs them too, 12 of 12; after `quarantine restore` the
+fault is back (its own closing checks pass and `status --deep` reports the tool
+BROKEN again). Every second install planned nothing.
 
 **From nothing.** The `full` profile, next to a downloaded eSim 2.6 tree, in
-an empty container: Ubuntu 24.04 install exit 0 in 5 min 55 s, all 8 OK; 26.04 exit 0
-in 6 min 11 s, all 8 OK; each rerun nothing to do. `install` wrote `~/.esim/config.ini` itself.
+an empty container: Ubuntu 24.04 install exit 0 in 5 min 24 s, all 8 OK; 26.04 exit 0
+in 5 min 47 s, all 8 OK; each rerun nothing to do. `install` wrote `~/.esim/config.ini` itself.
 Afterwards, on both releases, eSim's own doctor exits 0, the oracle's
 simulation, NGHDL, d_cosim and KiCad flows pass, and eSim's NgVeri pipeline,
 run on the tree, exits 0. The oracle's NgVeri and GUI flows are not judged
@@ -416,18 +437,20 @@ pass (`eval/audit/functional.md`): bad and missing manifests, a dependency
 cycle, an unwritable log directory, a corrupt log, corrupt and missing
 config files, no terminal, root, a held dpkg lock, no network, Ctrl-C during
 install, low disk space for eSim's build, and `--json` for every command.
-`make test` (501 tests) and `make test-docker` (18) pass, with 92% branch
+`make test` (551 tests) and `make test-docker` (18) pass, with 92% branch
 coverage. Gate 3 matched 88 of 88 written-down tool states; Gate 7 verdicts are
-unchanged by the check change. The version comparison agrees with real
+unchanged by every logged check change
+(`docs/check-changes.md`). The version comparison agrees with real
 `dpkg --compare-versions` on 5000 + 5000 random pairs. On a healthy machine
-the median of 5 runs was 0.76 s for `status` and 1.66 s for
+the median of 5 runs was 0.83 s for `status` and 1.63 s for
 `status --deep`.
 
 ## Limitations
 
-- **F2 and F6 stay manual by design.** esimtm never deletes a file that no
+- **F2 and F6 are manual unless asked.** esimtm never deletes a file that no
   package owns. A stray `/usr/local/bin/ghdl` or Verilator 4 is reported
-  with the exact path to remove, and left in place.
+  with the exact path to remove; `--quarantine-unowned` moves it aside
+  instead, reversibly.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image. 23.04 and 25.04 are detect-only, and other Linux systems are
   read-only, as is macOS. Install is refused on non-x86_64 (a unit test only:
@@ -439,7 +462,11 @@ the median of 5 runs was 0.76 s for `status` and 1.66 s for
   eSim's installer. The Verilator check is not run on Windows. A real Windows
   install was tested only on GitHub Actions runners, and the read-only
   commands on one Windows 11 host.
-- **The KiCad GUI is not exercised**: only `kicad-cli` netlist export.
+- **The KiCad editor is checked only on request** (`--gui`), and only for
+  opening a schematic and finding eSim's library files: KiCad's own dialogs
+  cannot be read, so libraries KiCad fails to parse are not reported. On a
+  healthy eSim 2.6 install KiCad 9 already fails to parse some of eSim's
+  legacy `.lib` libraries (`eval/results/kicad-gui.md`).
 - **The checks are small**: each tool is used on a tiny input.
 - **Rollback covers config edits, not apt**: installed packages stay
   installed after a failure, as with apt itself.
@@ -470,7 +497,8 @@ make test-docker                 # tests that run the real code in containers
 make gate3                       # real probes in 4 images and 7 faults vs a written-down table
 make gate7                       # the use-emulating checks on every development fault
 make demo                        # real CLI output into docs/demo/
-eval/run_eval.sh                 # detection: every checker x every fault x 3 runs
+eval/run_eval.sh                 # detection: every checker x every fault x 3 runs, and repairs
+bash eval/kicad_gui_real.sh      # the optional kicad-gui check on H0, F7, F14
 python3 eval/eval_heldout.py     # the held-out faults
 python3 eval/mutations.py run    # the config.ini mutation set
 python3 eval/install_matrix.py   # installs from nothing and repairs
@@ -499,7 +527,8 @@ Developer guides, one per part, each with a traced example and an FAQ, are in
 - Report the eSim doctor gaps upstream (`docs/doctor-gaps.md`), starting with G1:
   a one-line fix that makes the doctor see an mcode GHDL.
 - A held-out set written by someone who has not seen esimtm.
-- A KiCad GUI check, and read-only Windows detection.
+- Parse KiCad symbol libraries in the `--gui` check (today it finds the files,
+  but cannot see KiCad's parse errors).
 
 ## Credits
 

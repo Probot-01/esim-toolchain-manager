@@ -492,9 +492,14 @@ a fresh container, then the oracle, then a second install:
 - **10 of 12 repaired**: the oracle passes every flow afterwards. Most take
   4-40 s; F1, F5, F11 and F12 take about 2 minutes because eSim's
   simulator is rebuilt.
-- **F2 and F6 are not repaired, by design**: the culprit is a file no
+- **F2 and F6 are not repaired by default**: the culprit is a file no
   package owns (`/usr/local/bin/ghdl`, `/usr/local/bin/verilator`). esimtm
-  names it as a manual step and leaves it; install exits 1.
+  names it as a manual step and leaves it; install exits 1. With
+  `--quarantine-unowned` (D22) both are repaired, 12 of 12: the file is moved
+  to `~/.esim-tm/quarantine/`, and after `quarantine restore` the fault is back
+  (judged by the fault's own closing checks and `status --deep`, because a
+  second oracle run in one container fails even when healthy:
+  `eval/results/raw/oracle-twice-control.log`).
 - **Every second install planned nothing** and every action was logged once.
 
 From an empty machine (`eval/install/results.md`): the analog profile in
@@ -643,7 +648,7 @@ nothing.
   `eval/audit/integration.sh` runs every command in one container on F8,
   with the oracle at the end; all six flows pass. Results:
   `docs/verification.md`.
-- **Numbers.** 501 tests pass (`make test`), plus 18 Docker tests
+- **Numbers.** 551 tests pass (`make test`), plus 18 Docker tests
   (`make test-docker`); branch coverage of `src/esimtm` is 92% (`make cov`; the Windows-only registry and 7-Zip paths cannot run on Linux).
 
 The reference images are `docker/*.Dockerfile`: empty Ubuntu 24.04 and
@@ -665,9 +670,11 @@ installer.
 - **Ubuntu 24.04 is the main target.** 26.04 is installed and tested from an
   empty image; 23.04 and 25.04 are detect-only; other systems, macOS
   included, are read-only. Windows 10/11 x64 is supported (section 16).
-- **The KiCad GUI is not exercised.** The KiCad check and the oracle use
-  `kicad-cli` netlist export only; symbol libraries in the schematic editor
-  are not tested (F14 breaks no tested flow for this reason).
+- **The KiCad editor is checked only with `--gui`** (D23). The default KiCad
+  check and the oracle use `kicad-cli` netlist export only, so F7 and F14
+  break no tested flow; the optional `kicad-gui` check catches both
+  (`eval/results/kicad-gui.md`). It cannot read KiCad's dialogs, so a
+  library KiCad fails to parse is not reported.
 - **The checks are small.** They use each tool on a tiny input; a fault that
   only appears on large designs would pass them.
 - **Rollback covers config edits**, not apt: packages installed before a
@@ -695,7 +702,7 @@ installer.
   eSim user. G3-G7 have small, separate fixes, and esimtm's checks show what
   each would test.
 - A held-out set written by someone who has not seen esimtm.
-- A GUI-level KiCad check (symbol libraries).
+- Parse the symbol libraries in the `kicad-gui` check (it resolves files only).
 
 ## 16. Windows (D21)
 

@@ -20,6 +20,7 @@ config edits, and finishes by looking at the machine again.
 | WRONG_VARIANT | switch-variant | purge `ghdl-mcode`, install `ghdl-llvm` (fallback `ghdl-gcc`); apt iverilog gets eSim's Icarus build |
 | WRONG_VARIANT, but the build is fine and only `NGHDL_HOME` is gone | fix-path | a backed-up edit of `~/.nghdl/config.ini` |
 | SHADOWED, UNKNOWN_VERSION | manual | a suggestion. esimtm never deletes a file no package owns |
+| an unowned PATH file in front of a packaged copy, with `--quarantine-unowned` | quarantine | `mv -- /usr/local/bin/ghdl ~/.esim-tm/quarantine/<time>/` (with sudo when the directory is not writable); `esimtm quarantine restore` undoes it (D22) |
 | TOO_NEW | approval-needed | "TOO_NEW: needs your approval to downgrade" |
 
 This table is `planner.action_for`. Manual and approval items are shown

@@ -256,3 +256,41 @@ git -C ~/refs/eSim checkout d86c1891b4e1aced7ce84b910d6fba17025bd87c
   them.
 - Real Windows installs are tested only on throwaway GitHub Actions
   runners; nothing is installed on the developer's own Windows machine.
+
+## D22 — Unowned shadowing files: suggest by default, quarantine on request
+
+- Status: accepted, 2026-11-23
+- Default unchanged (D13): a file no package owns is never deleted. F2's
+  `/usr/local/bin/ghdl` and F6's `/usr/local/bin/verilator` stay manual steps.
+- With `install --quarantine-unowned`, such a file is *moved* to
+  `~/.esim-tm/quarantine/<UTC time>/` with `quarantine.json` (path, mode,
+  owner, size, SHA-256, why), and `esimtm quarantine restore` puts it back
+  byte-identical. A file is a candidate only if it is the PATH binary eSim
+  would run for a managed tool, dpkg owns neither it nor its real path
+  (checked again right before the move), and a package-owned copy comes
+  later on PATH. A symlink is moved as a link, never followed. Every refusal
+  leaves the file where it was.
+- Why opt-in: moving a file the user put there is their call; the plan shows
+  the move and its restore command before anything happens.
+- Verified in real containers: with the flag F2 and F6 are repaired (install
+  exit 0, the oracle passes every flow); after restore the fault is back.
+
+## D23 — An optional KiCad GUI check
+
+- Status: accepted, 2026-11-23
+- `status --deep --gui` / `verify --gui` add `kicad-gui`: eeschema opens a
+  schematic under Xvfb, as eSim opens one (`eeschema <file>`,
+  `src/projManagement/Kicad.py:92`), with a throwaway copy of the user's KiCad
+  settings, and the `eSim_*` rows of the symbol library table must resolve
+  for the KiCad series that runs. Linux only; skipped when `xvfb-run` or
+  `xwininfo` is missing.
+- Why optional: it needs Xvfb, takes 3-20 s, and it looks at what only the
+  schematic editor uses, which none of the evaluation's flows exercise. In
+  the default checks it would turn F7 and F14, which break no tested flow,
+  into false alarms by the evaluation's rules.
+- What it cannot see: the text of KiCad's dialogs. On a healthy eSim install
+  KiCad 9 reports some of eSim's legacy `.lib` libraries (eSim_PSpice, eval,
+  marker) as unloadable when the
+  symbol chooser opens (`docs/demo/kicad-gui-H0-symbol-chooser.png`); the check
+  only resolves files and does not parse libraries, so it neither reports nor
+  hides that.
