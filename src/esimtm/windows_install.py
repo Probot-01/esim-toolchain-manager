@@ -199,9 +199,14 @@ def _download(url: str, part: Path, opener, sleep) -> None:
 
     last: Exception | None = None
     for attempt in range(RETRIES):
+        # the local file first: a write-side error is not a network error and is not retried
+        try:
+            fh = part.open("wb")
+        except OSError as exc:
+            raise InstallError(f"cannot write {part}: {exc.strerror or exc}") from None
         req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
         try:
-            with opener(req, timeout=DOWNLOAD_TIMEOUT) as resp, part.open("wb") as fh:
+            with fh, opener(req, timeout=DOWNLOAD_TIMEOUT) as resp:
                 shutil.copyfileobj(resp, fh, CHUNK)
             return
         except urllib.error.HTTPError as exc:

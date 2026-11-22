@@ -189,7 +189,7 @@ def test_a_compact_install_marks_cosim_flows_not_available_not_broken(tmp_path):
     got = {f.name: f for f in cli._flows(snap)}
     assert got["simulation"].ready and got["verifier"].ready and got["kicad"].ready
     assert not got["dcosim"].ready and "not available on this install" in got["dcosim"].reason
-    assert "no ivlng" in got["dcosim"].reason
+    assert "official ngspice" in got["dcosim"].reason
     assert "HDL-toolchain" in got["ngveri"].reason
 
 
@@ -537,3 +537,45 @@ def test_the_kicad_mirrors_are_https_and_cited_in_the_manifest():
     dep = windows_install.load()["_deps"]["kicad_installer"]
     assert dep.mirrors and all(m.startswith("https://") for m in dep.mirrors)
     assert all("9.0.3" in m for m in dep.mirrors)
+
+
+def test_an_unwritable_destination_fails_at_once_without_any_request(tmp_path):
+    # a local write error is not a network error: no request, no retry, a clean message
+    http, slept = Http(b"x", b"x", b"x"), []
+    part = tmp_path / "no-such-dir" / "k.exe.part"
+    with pytest.raises(windows_install.InstallError, match="cannot write"):
+        windows_install._download("https://a.example/x", part, http, slept.append)
+    assert http.requests == [] and slept == []
+
+
+def test_the_official_ngspice_is_ok_and_its_codemodels_check_does_not_apply(tmp_path):
+    # the CI install: official ngspice 45.2 staged in tools\ngspice. Its archive carries an
+    # ivlng file but no ghdl.cm; it is eSim's plain-simulation fallback, not a broken tool
+    from esimtm import windows_verify
+
+    lib = f"{ROOT}\\tools\\ngspice\\lib\\ngspice"
+    fs = full_install(
+        remove=[f"{ROOT}\\tools\\nghdl"],
+        add={NG_OFF: None, f"{lib}\\analog.cm": None, f"{lib}\\ivlng.dll": None},
+    )
+    host = host_of(fs, full_runner(ng=NG_OFF), tmp=tmp_path)
+    snap = windows.take_snapshot(M, host)
+    assert snap.states["ngspice-nghdl"].state is State.OK
+    session = windows_verify._Session(FakeRunner(), tmp_path)
+    with pytest.raises(windows_verify.NotApplicable, match="official ngspice"):
+        windows_verify.check_codemodels_win(session, snap.observations, fs)
+    got = {f.name: f for f in cli._flows(snap)}
+    assert got["simulation"].ready and got["kicad"].ready
+    for name in ("dcosim", "nghdl"):  # not available, and not also "ngspice is BROKEN"
+        assert "not available on this install" in got[name].reason
+        assert "BROKEN" not in got[name].reason and got[name].blocked_by == ()
+
+
+def test_eSims_custom_build_without_ghdl_cm_still_fails_the_codemodels_check(tmp_path):
+    from esimtm import windows_verify
+
+    fs = full_install(remove=[f"{ROOT}\\tools\\nghdl\\install_dir\\lib\\ngspice\\ghdl.cm"])
+    snap = windows.take_snapshot(M, host_of(fs, full_runner(), tmp=tmp_path))
+    session = windows_verify._Session(FakeRunner(), tmp_path)
+    with pytest.raises(windows_verify.CheckFailed, match="no ghdl.cm"):
+        windows_verify.check_codemodels_win(session, snap.observations, fs)

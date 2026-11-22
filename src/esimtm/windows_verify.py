@@ -66,11 +66,17 @@ def check_codemodels_win(s: _Session, obs: Mapping[str, Observation], fs) -> str
     ng = obs["ngspice-nghdl"]
     cm_dir = ng.facts.get("code_model_dir")
     models = [m.lower() for m in ng.facts.get("code_models", ())]
-    if not cm_dir or ("ghdl.cm" not in models and not any(m.startswith("ivlng") for m in models)):
+    if not ng.facts.get("custom_build"):
+        # the official ngspice (eSim's fallback) is not meant to have ghdl.cm or ivlng,
+        # whatever files its archive happens to carry: not applicable, not a failure
         raise NotApplicable(
-            f"{ng.binary} has no ghdl.cm and no ivlng (the official ngspice): NGHDL and d_cosim"
-            " are not available on this install"
+            f"{ng.binary} is the official ngspice: ghdl.cm and ivlng come only with eSim's"
+            " custom build, so NGHDL and d_cosim are not available on this install"
         )
+    if not cm_dir:
+        raise CheckFailed(f"no code-model directory next to {ng.binary}")
+    if "ghdl.cm" not in models:  # only load what exists; a missing one is the failure
+        raise CheckFailed(f"eSim's custom ngspice has no ghdl.cm in {cm_dir} (NGHDL needs it)")
     ghdl_cm = str(WinPath(cm_dir, "ghdl.cm"))
     (s.workdir / "cm.cir").write_text(
         f"* esimtm verify: load ghdl.cm\n.control\ncodemodel {ghdl_cm}\nquit\n.endc\n.end\n"

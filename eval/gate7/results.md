@@ -12,23 +12,23 @@ Written by `eval/gate7.py`. Doctor = eSim's `esim --doctor` in Phase 1
 
 | Case | ngspice | codemodels | ghdl | verilator | icarus | kicad | python | --deep time |
 |---|---|---|---|---|---|---|---|---|
-| H0 | pass | pass | pass | pass | pass | pass | pass | 2.1 s |
-| H1 | pass | pass | pass | pass | pass | pass | pass | 2.0 s |
-| F1 | **-** | **-** | pass | pass | pass | pass | pass | 1.8 s |
-| F2 | pass | pass | **FAIL** | pass | pass | pass | pass | 1.8 s |
-| F3 | pass | pass | **FAIL** | pass | pass | pass | pass | 1.6 s |
+| H0 | pass | pass | pass | pass | pass | pass | pass | 2.5 s |
+| H1 | pass | pass | pass | pass | pass | pass | pass | 1.9 s |
+| F1 | **-** | **-** | pass | pass | pass | pass | pass | 1.6 s |
+| F2 | pass | pass | **FAIL** | pass | pass | pass | pass | 1.5 s |
+| F3 | pass | pass | **FAIL** | pass | pass | pass | pass | 1.5 s |
 | F4 | pass | pass | **FAIL** | pass | pass | pass | pass | 1.6 s |
-| F5 | pass | pass | pass | pass | **FAIL** | pass | pass | 1.8 s |
+| F5 | pass | pass | pass | pass | **FAIL** | pass | pass | 1.6 s |
 | F6 | pass | pass | pass | **FAIL** | pass | pass | pass | 1.4 s |
-| F7 | pass | pass | pass | pass | pass | pass | pass | 2.3 s |
-| F8 | pass | **FAIL** | pass | pass | pass | pass | pass | 2.1 s |
-| F9 | pass | pass | pass | pass | pass | pass | pass | 1.8 s |
-| F10 | pass | pass | pass | **-** | pass | pass | pass | 1.4 s |
-| F11 | pass | **FAIL** | pass | pass | pass | pass | pass | 1.9 s |
-| F12 | pass | **FAIL** | pass | pass | pass | pass | pass | 2.0 s |
-| F13 | pass | pass | pass | pass | pass | pass | **FAIL** | 1.8 s |
-| F14 | pass | pass | pass | pass | pass | pass | pass | 1.9 s |
-| F15 | pass | pass | pass | **FAIL** | pass | pass | pass | 1.2 s |
+| F7 | pass | pass | pass | pass | pass | pass | pass | 2.4 s |
+| F8 | pass | **FAIL** | pass | pass | pass | pass | pass | 1.8 s |
+| F9 | pass | pass | pass | pass | pass | pass | pass | 2.2 s |
+| F10 | pass | pass | pass | **-** | pass | pass | pass | 1.1 s |
+| F11 | pass | **FAIL** | pass | pass | pass | pass | pass | 1.8 s |
+| F12 | pass | **FAIL** | pass | pass | pass | pass | pass | 1.7 s |
+| F13 | pass | pass | pass | pass | pass | pass | **FAIL** | 1.6 s |
+| F14 | pass | pass | pass | pass | pass | pass | pass | 1.7 s |
+| F15 | pass | pass | pass | **FAIL** | pass | pass | pass | 1.1 s |
 
 ## Four verdicts per case
 

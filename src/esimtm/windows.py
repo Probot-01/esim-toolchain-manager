@@ -421,13 +421,19 @@ def unavailable(observations: Mapping[str, Observation]) -> dict[str, str]:
     ng = observations.get("ngspice-nghdl")
     if ng is not None and ng.present:
         models = [m.lower() for m in ng.facts.get("code_models", ())]
-        if not any(m.startswith("ivlng") for m in models):
-            out["dcosim"] = (
-                "this ngspice has no ivlng (the official build, eSim's Compact or"
-                " -SkipSimBuild layout, build-windows.ps1:304-312)"
+        if not ng.facts.get("custom_build"):
+            # by provenance, not by file names: only eSim's custom build (tools\\nghdl) is
+            # meant to carry d_cosim's ivlng and ghdl.cm (build-windows.ps1:28-33)
+            out["dcosim"] = out["nghdl"] = (
+                "this is the official ngspice (tools\\ngspice), eSim's plain-simulation"
+                " fallback; d_cosim and NGHDL need eSim's custom build from eSim's installer"
+                " (build-windows.ps1:291-312)"
             )
-        if "ghdl.cm" not in models:
-            out["nghdl"] = "this ngspice has no ghdl.cm (the official build)"
+        else:
+            if not any(m.startswith("ivlng") for m in models):
+                out["dcosim"] = "eSim's custom ngspice has no ivlng (an incomplete build)"
+            if "ghdl.cm" not in models:
+                out["nghdl"] = "eSim's custom ngspice has no ghdl.cm (an incomplete build)"
     iv = observations.get("iverilog")
     if iv is not None and iv.present and not iv.facts.get("libvvp"):
         out.setdefault(
