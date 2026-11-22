@@ -105,7 +105,8 @@ def build() -> dict:
         per = {}
         for name in eval_matrix.CHECKER_LABELS:
             r = data["checkers"][name]
-            verdict = score.outcome(case, broken, r) if truth_ok else "no ground truth"
+            h0 = json.loads((RAW / "H0.run1.json").read_text())[name]  # dev-set H0 noise
+            verdict = score.outcome(case, broken, r, h0) if truth_ok else "no ground truth"
             per[name] = {"outcome": verdict, "flagged": r["flagged"],
                          "crashed": r["error"] is not None}  # fmt: skip
         if not truth_ok:

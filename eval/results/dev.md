@@ -12,7 +12,7 @@ The development set: 12 faults that break at least one flow (F1, F2, F3, F4, F5,
 
 | Checker | caught (of 12) | vague | missed | false alarms (of 5) | flaky cases |
 |---|---|---|---|---|---|
-| B0 naive (which + --version + min) | 4 of 12 | 7 | 1 | 5 of 5 | none |
+| B0 naive (which + --version + min) | 4 of 12 | 1 | 7 | 5 of 5 | none |
 | B1 2025 tool (approximation) | 1 of 12 | 0 | 11 | 0 of 5 | none |
 | B2 eSim's doctor | 5 of 12 | 1 | 6 | 0 of 5 | none |
 | esimtm status --deep (full) | 12 of 12 | 0 | 0 | 0 of 5 | none |
@@ -26,6 +26,34 @@ The doctor adapter never changes a state, by design (it is shown next to
 esimtm's verdict). Measured: the full system's flagged tools and reasons were
 identical with and without the adapter in 51 of 51 runs.
 
+## Per-flow agreement with the oracle
+
+A checker predicts a flow broken when it flags a tool the flow needs (manifest
+`[flows]`). Counted over every case, run and oracle flow (17 cases x 3 runs x 6 flows):
+
+| Checker | broken, predicted broken | broken, predicted ready (missed) | ready, predicted broken (false alarm) | ready, predicted ready |
+|---|---|---|---|---|
+| B0 naive (which + --version + min) | 33 | 18 | 45 | 210 |
+| B1 2025 tool (approximation) | 9 | 42 | 3 | 252 |
+| B2 eSim's doctor | 33 | 18 | 15 | 240 |
+| esimtm status --deep (full) | 51 | 0 | 24 | 231 |
+| esimtm status (no checks) | 51 | 0 | 24 | 231 |
+| full, no gap rules | 51 | 0 | 24 | 231 |
+| no checks, no gap rules | 33 | 18 | 15 | 240 |
+| full, no provenance | 51 | 0 | 24 | 231 |
+| full, with the doctor adapter | 51 | 0 | 24 | 231 |
+
+esimtm status --deep, per flow:
+
+| Flow | broken, predicted broken | missed | false alarm | ready, predicted ready |
+|---|---|---|---|---|
+| simulation | 3 | 0 | 9 | 39 |
+| nghdl | 21 | 0 | 3 | 27 |
+| dcosim | 12 | 0 | 3 | 36 |
+| ngveri | 12 | 0 | 9 | 30 |
+| kicad | 0 | 0 | 0 | 51 |
+| gui | 3 | 0 | 0 | 48 |
+
 ## Per case
 
 | Case | Oracle breaks | B0 | B1 | B2 | esimtm-deep | esimtm-status | deep-no-gaps | status-no-gaps | deep-no-provenance | deep-with-adapter |
@@ -33,18 +61,18 @@ identical with and without the adapter in 51 of 51 runs.
 | H0 | nothing | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | H1 | nothing | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | F1 | simulation, nghdl, dcosim | caught | caught | caught | caught | caught | caught | caught | caught | caught |
-| F2 | nghdl | vague | missed | missed | caught | caught | caught | missed | caught | caught |
-| F3 | nghdl | vague | missed | missed | caught | caught | caught | missed | caught | caught |
-| F4 | nghdl | vague | missed | missed | caught | caught | caught | missed | caught | caught |
+| F2 | nghdl | missed | missed | missed | caught | caught | caught | missed | caught | caught |
+| F3 | nghdl | missed | missed | missed | caught | caught | caught | missed | caught | caught |
+| F4 | nghdl | missed | missed | missed | caught | caught | caught | missed | caught | caught |
 | F5 | dcosim | missed | missed | caught | caught | caught | caught | caught | caught | caught |
 | F6 | ngveri | caught | missed | missed | caught | caught | caught | missed | caught | caught |
 | F7 | nothing | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | F8 | nghdl, dcosim, ngveri | vague | missed | vague | caught | caught | vague | vague | vague | caught |
 | F9 | nothing | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | F10 | ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
-| F11 | dcosim | vague | missed | missed | caught | caught | caught | missed | caught | caught |
-| F12 | nghdl | vague | missed | caught | caught | caught | caught | caught | caught | caught |
-| F13 | gui | vague | missed | missed | caught | caught | caught | missed | caught | caught |
+| F11 | dcosim | missed | missed | missed | caught | caught | caught | missed | caught | caught |
+| F12 | nghdl | missed | missed | caught | caught | caught | caught | caught | caught | caught |
+| F13 | gui | missed | missed | missed | caught | caught | caught | missed | caught | caught |
 | F14 | nothing | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | F15 | nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
 
@@ -52,9 +80,6 @@ identical with and without the adapter in 51 of 51 runs.
 
 - **H0, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 - **H1, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
-- **F2, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
-- **F3, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
-- **F4, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
 - **F7, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 - **F8, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH; ngspice-nghdl: ngspice-nghdl 42 is below the minimum 44
 - **F8, B2 eSim's doctor** (vague): ngspice-nghdl: [codemodel_dir] ngspice code-model dir (lib/ngspice): <prefix>/lib/ngspice not found. fix: The resolved ngspice has no lib/ngspice code-mode
@@ -62,9 +87,6 @@ identical with and without the adapter in 51 of 51 runs.
 - **F8, no checks, no gap rules** (vague): ngspice-nghdl: eSim would run apt's ngspice (/usr/bin/ngspice, version 42), not eSim's NGHDL build: no ghdl.cm and no ivlng
 - **F8, full, no provenance** (vague): ngspice-nghdl: no code-model directory next to /usr/bin/ngspice | also BROKEN: check codemodels failed: no code-model directory next to /usr/bin/ngspice
 - **F9, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
-- **F11, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
-- **F12, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
-- **F13, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
 - **F14, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH
 
 ## Repair (esimtm install --profile full --yes, then the oracle)
@@ -108,11 +130,11 @@ esimtm, and is reported apart from the development set for that reason.
 
 | Fault | Report | Oracle breaks | B0 naive (which + --version + min) | B1 2025 tool (approximation) | B2 eSim's doctor | esimtm status --deep (full) | esimtm status (no checks) | full, no gap rules | no checks, no gap rules | full, no provenance | full, with the doctor adapter |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| HO1: eSim reinstalled in a new location, but ~/.nghdl/config.ini still names the old tree. | https://github.com/FOSSEE/eSim/issues/229 | dcosim, nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
+| HO1: eSim reinstalled in a new location, but ~/.nghdl/config.ini still names the old tree. | https://github.com/FOSSEE/eSim/issues/229 | dcosim, nghdl, ngveri | missed | missed | caught | caught | caught | caught | caught | caught | caught |
 | HO2: `ngspice` is not on PATH (the /usr/bin/ngspice link is gone); the build and the config stay. | https://forums.spoken-tutorial.org/question/1896/bash-ngspice-command-not-found/ | nothing | false alarm | false alarm | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 | HO3: The user cannot write to the temporary directory, so compilers cannot write their temp files. | https://github.com/FOSSEE/eSim/issues/261 | oracle could not run | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth | no ground truth |
 | HO4: No gcc on PATH (the gcc package removed; make and the rest of the toolchain stay). | https://github.com/FOSSEE/eSim/issues/648 | nghdl, ngveri | caught | missed | caught | caught | caught | caught | caught | caught | caught |
-| HO5: hdlparse (eSim's Verilog port parser) missing from eSim's venv. | https://github.com/FOSSEE/eSim/pull/584 | ngveri | vague | missed | missed | missed | missed | missed | missed | missed | missed |
+| HO5: hdlparse (eSim's Verilog port parser) missing from eSim's venv. | https://github.com/FOSSEE/eSim/pull/584 | ngveri | missed | missed | missed | missed | missed | missed | missed | missed | missed |
 | HO6: GHDL is not installed at all (the NGHDL install stopped before its GHDL step). | https://forums.fossee.in/question/1462/ | nghdl | caught | missed | caught | caught | caught | caught | caught | caught | caught |
 
 HO2 broke no oracle flow; they stay in the table, where any flag counts as a false alarm.
@@ -123,7 +145,7 @@ Totals over the 4 held-out faults that break a flow:
 
 | Checker | caught | vague | missed | false alarms |
 |---|---|---|---|---|
-| B0 naive (which + --version + min) | 3 of 4 | 1 | 0 | 1 of 1 |
+| B0 naive (which + --version + min) | 2 of 4 | 0 | 2 | 1 of 1 |
 | B1 2025 tool (approximation) | 0 of 4 | 0 | 4 | 1 of 1 |
 | B2 eSim's doctor | 3 of 4 | 0 | 1 | 0 of 1 |
 | esimtm status --deep (full) | 3 of 4 | 0 | 1 | 0 of 1 |
@@ -137,7 +159,7 @@ Totals over the 4 held-out faults that break a flow:
 
 - **HO1, esimtm status --deep (full)** (caught): iverilog: iverilog not found (looked at: /home/esim/nghdl-simulator/iverilog/bin/iverilog, /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog)); ngspice-nghdl: eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45), not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not in
 - **HO1, B2 eSim's doctor** (caught): iverilog: [iverilog] iverilog (Icarus Verilog compiler): env/config/bundled/PATH. fix: Icarus Verilog not found. Ubuntu: re-run install-eSim.sh (it builds iverilog with l; ngspice-nghdl: [nghdl_release] nghdl release tree (icm build dir): /home/esim/nghdl-simulator/release/src/xspice/icm. fix: The nghdl-simulator build tree is missing, so NGHDL/
-- **HO1, B0 naive (which + --version + min)** (caught): iverilog: iverilog not on PATH
+- **HO1, B0 naive (which + --version + min)** (missed): iverilog: iverilog not on PATH
 - **HO2, esimtm status --deep (full)** (quiet): nothing flagged
 - **HO2, B2 eSim's doctor** (quiet): nothing flagged
 - **HO2, B0 naive (which + --version + min)** (false alarm): iverilog: iverilog not on PATH; ngspice-nghdl: ngspice not on PATH
@@ -149,7 +171,7 @@ Totals over the 4 held-out faults that break a flow:
 - **HO4, B0 naive (which + --version + min)** (caught): gcc: gcc not on PATH; iverilog: iverilog not on PATH
 - **HO5, esimtm status --deep (full)** (missed): nothing flagged
 - **HO5, B2 eSim's doctor** (missed): nothing flagged
-- **HO5, B0 naive (which + --version + min)** (vague): iverilog: iverilog not on PATH
+- **HO5, B0 naive (which + --version + min)** (missed): iverilog: iverilog not on PATH
 - **HO6, esimtm status --deep (full)** (caught): ghdl: ghdl not found (looked at: PATH (ghdl))
 - **HO6, B2 eSim's doctor** (caught): ghdl: [ghdl] GHDL (VHDL compiler, llvm/gcc backend): PATH. fix: GHDL not found. Ubuntu: `sudo apt install ghdl-llvm` (NEVER the plain `ghdl` meta-package - it pulls t
 - **HO6, B0 naive (which + --version + min)** (caught): ghdl: ghdl not on PATH; iverilog: iverilog not on PATH

@@ -265,11 +265,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -383,11 +383,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -505,11 +505,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -857,11 +857,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -975,11 +975,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -1093,11 +1093,11 @@
             "iverilog": "iverilog not on PATH"
           },
           "flaky": false,
-          "outcome": "vague",
+          "outcome": "missed",
           "runs": [
-            "vague",
-            "vague",
-            "vague"
+            "missed",
+            "missed",
+            "missed"
           ]
         },
         "B1": {
@@ -1995,9 +1995,9 @@
       "tally": {
         "caught": 4,
         "false alarm": 5,
-        "missed": 1,
+        "missed": 7,
         "quiet": 0,
-        "vague": 7
+        "vague": 1
       }
     },
     "B1": {
@@ -2078,6 +2078,422 @@
         "missed": 6,
         "quiet": 5,
         "vague": 1
+      }
+    }
+  },
+  "flows": {
+    "B0": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 3,
+          "fp": 39,
+          "tn": 0,
+          "tp": 9
+        },
+        "gui": {
+          "fn": 3,
+          "fp": 0,
+          "tn": 48,
+          "tp": 0
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 12,
+          "fp": 0,
+          "tn": 30,
+          "tp": 9
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 45,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 18,
+        "fp": 45,
+        "tn": 210,
+        "tp": 33
+      }
+    },
+    "B1": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 9,
+          "fp": 0,
+          "tn": 39,
+          "tp": 3
+        },
+        "gui": {
+          "fn": 3,
+          "fp": 0,
+          "tn": 48,
+          "tp": 0
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 18,
+          "fp": 0,
+          "tn": 30,
+          "tp": 3
+        },
+        "ngveri": {
+          "fn": 12,
+          "fp": 3,
+          "tn": 36,
+          "tp": 0
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 42,
+        "fp": 3,
+        "tn": 252,
+        "tp": 9
+      }
+    },
+    "B2": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 3,
+          "fp": 3,
+          "tn": 36,
+          "tp": 9
+        },
+        "gui": {
+          "fn": 3,
+          "fp": 0,
+          "tn": 48,
+          "tp": 0
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 9,
+          "fp": 0,
+          "tn": 30,
+          "tp": 12
+        },
+        "ngveri": {
+          "fn": 3,
+          "fp": 6,
+          "tn": 33,
+          "tp": 9
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 6,
+          "tn": 42,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 18,
+        "fp": 15,
+        "tn": 240,
+        "tp": 33
+      }
+    },
+    "deep-no-gaps": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "gui": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 27,
+          "tp": 21
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 30,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 39,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 0,
+        "fp": 24,
+        "tn": 231,
+        "tp": 51
+      }
+    },
+    "deep-no-provenance": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "gui": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 27,
+          "tp": 21
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 30,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 39,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 0,
+        "fp": 24,
+        "tn": 231,
+        "tp": 51
+      }
+    },
+    "deep-with-adapter": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "gui": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 27,
+          "tp": 21
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 30,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 39,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 0,
+        "fp": 24,
+        "tn": 231,
+        "tp": 51
+      }
+    },
+    "esimtm-deep": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "gui": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 27,
+          "tp": 21
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 30,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 39,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 0,
+        "fp": 24,
+        "tn": 231,
+        "tp": 51
+      }
+    },
+    "esimtm-status": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 36,
+          "tp": 12
+        },
+        "gui": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 48,
+          "tp": 3
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 27,
+          "tp": 21
+        },
+        "ngveri": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 30,
+          "tp": 12
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 9,
+          "tn": 39,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 0,
+        "fp": 24,
+        "tn": 231,
+        "tp": 51
+      }
+    },
+    "status-no-gaps": {
+      "per_flow": {
+        "dcosim": {
+          "fn": 3,
+          "fp": 3,
+          "tn": 36,
+          "tp": 9
+        },
+        "gui": {
+          "fn": 3,
+          "fp": 0,
+          "tn": 48,
+          "tp": 0
+        },
+        "kicad": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 51,
+          "tp": 0
+        },
+        "nghdl": {
+          "fn": 9,
+          "fp": 0,
+          "tn": 30,
+          "tp": 12
+        },
+        "ngveri": {
+          "fn": 3,
+          "fp": 6,
+          "tn": 33,
+          "tp": 9
+        },
+        "simulation": {
+          "fn": 0,
+          "fp": 6,
+          "tn": 42,
+          "tp": 3
+        }
+      },
+      "total": {
+        "fn": 18,
+        "fp": 15,
+        "tn": 240,
+        "tp": 33
       }
     }
   },

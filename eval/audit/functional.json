@@ -1,0 +1,282 @@
+[
+  {
+    "name": "status-healthy",
+    "what": "status on a working eSim 2.6",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.9,
+    "problems": [],
+    "tail": "               eSim's NGHDL build ([NGHDL] NGHDL_HOME)\n\n8 tools: 8 OK.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 ready\n  d_cosim (Icarus) co-simulation   ready\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  ready\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready"
+  },
+  {
+    "name": "status-broken",
+    "what": "status on fault F3 (mcode GHDL)",
+    "expected": "1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 5.0,
+    "problems": [],
+    "tail": "\n8 tools: 7 OK, 1 with problems: ghdl WRONG_VARIANT.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 ready\n  d_cosim (Icarus) co-simulation   ready\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  NOT READY: ghdl is WRONG_VARIANT\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready\nRun `esimtm doctor` for next steps."
+  },
+  {
+    "name": "bad-profile",
+    "what": "plan with an unknown profile",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.7,
+    "problems": [],
+    "tail": "usage: esimtm plan [-h] --profile {analog,digital,full} [--esim-home TREE]\nesimtm plan: error: argument --profile: invalid choice: 'bogus' (choose from 'analog', 'digital', 'full')"
+  },
+  {
+    "name": "unknown-command",
+    "what": "an unknown subcommand",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.8,
+    "problems": [],
+    "tail": "usage: esimtm [-h] [--version] [--json] [--manifest PATH] COMMAND ...\nesimtm: error: argument COMMAND: invalid choice: 'frobnicate' (choose from 'status', 'verify', 'doctor', 'log', 'plan', 'install', 'config', 'check-updates', 'update')"
+  },
+  {
+    "name": "missing-manifest",
+    "what": "--manifest pointing nowhere",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.8,
+    "problems": [],
+    "tail": "esimtm: invalid manifest: cannot read /nope.toml: No such file or directory"
+  },
+  {
+    "name": "corrupt-manifest",
+    "what": "--manifest with broken TOML",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.6,
+    "problems": [],
+    "tail": "esimtm: invalid manifest: /tmp/m.toml is not valid TOML: Invalid value (at end of document)"
+  },
+  {
+    "name": "cycle-manifest",
+    "what": "--manifest with a dependency cycle",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.6,
+    "problems": [],
+    "tail": "esimtm: invalid manifest: tools.a.depends_on: dependency cycle among ['a', 'b']"
+  },
+  {
+    "name": "unwritable-log",
+    "what": "ESIMTM_HOME that cannot be written",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.3,
+    "problems": [],
+    "tail": "               eSim's NGHDL build ([NGHDL] NGHDL_HOME)\n\n8 tools: 8 OK.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 ready\n  d_cosim (Icarus) co-simulation   ready\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  ready\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready"
+  },
+  {
+    "name": "corrupt-log",
+    "what": "actions.jsonl with a garbage line",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.6,
+    "problems": [],
+    "tail": "T  exit 0  esimtm status  all OK"
+  },
+  {
+    "name": "log-bad-tail",
+    "what": "log --tail 0",
+    "expected": "2",
+    "rc": 2,
+    "ok": true,
+    "seconds": 0.6,
+    "problems": [],
+    "tail": "esimtm: --tail must be at least 1"
+  },
+  {
+    "name": "corrupt-nghdl-config",
+    "what": "status with ~/.nghdl/config.ini made garbage",
+    "expected": "0/1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 1.1,
+    "problems": [],
+    "tail": "\n8 tools: 7 OK, 1 with problems: iverilog MISSING.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 NOT READY: iverilog is MISSING\n  d_cosim (Icarus) co-simulation   NOT READY: iverilog is MISSING\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  ready\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready\nRun `esimtm doctor` for next steps."
+  },
+  {
+    "name": "corrupt-nghdl-config-show",
+    "what": "config show with ~/.nghdl/config.ini made garbage",
+    "expected": "1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 1.1,
+    "problems": [],
+    "tail": "  gcc            /usr/bin/gcc  (path)\n  kicad          /usr/bin/kicad-cli  (path)\n  make           /usr/bin/make  (path)\n  python-pyqt6   ~/.esim/env/bin/python3  (venv)\n  verilator      /usr/bin/verilator  (path)\n  ghdl           /usr/bin/ghdl  (path)\n  iverilog       not found\n  ngspice-nghdl  /usr/bin/ngspice  (path)\n\nFindings:\n  problem: ~/.nghdl/config.ini: /home/esim/.nghdl/config.ini does not parse (File contains no section headers.); every lookup eSim makes in it falls back\n    fix: fix it by hand, or `esimtm config rollback`"
+  },
+  {
+    "name": "missing-nghdl-config",
+    "what": "status with ~/.nghdl/config.ini deleted",
+    "expected": "1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 1.1,
+    "problems": [],
+    "tail": "\n8 tools: 7 OK, 1 with problems: iverilog MISSING.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 NOT READY: iverilog is MISSING\n  d_cosim (Icarus) co-simulation   NOT READY: iverilog is MISSING\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  ready\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready\nRun `esimtm doctor` for next steps."
+  },
+  {
+    "name": "missing-nghdl-config-apply",
+    "what": "config apply --yes with ~/.nghdl/config.ini deleted",
+    "expected": "0/1",
+    "rc": 0,
+    "ok": true,
+    "seconds": 2.4,
+    "problems": [],
+    "tail": "               eSim's NGHDL build ([NGHDL] NGHDL_HOME)\n\n8 tools: 8 OK.\n\nFlows (can you run it in eSim?):\n  ngspice simulation               ready\n  Verilog Verifier                 ready\n  d_cosim (Icarus) co-simulation   ready\n  NgVeri (Verilator) models        ready\n  NGHDL (GHDL) VHDL co-simulation  ready\n  KiCad schematic to netlist       ready\n  eSim GUI                         ready"
+  },
+  {
+    "name": "no-tty-no-yes",
+    "what": "install without a terminal and without --yes",
+    "expected": "4",
+    "rc": 4,
+    "ok": true,
+    "seconds": 3.9,
+    "problems": [],
+    "tail": "esimtm: no terminal to confirm on: rerun with --yes to install without asking"
+  },
+  {
+    "name": "root-refused",
+    "what": "install as root",
+    "expected": "4",
+    "rc": 4,
+    "ok": true,
+    "seconds": 4.0,
+    "problems": [],
+    "tail": "esimtm: refusing to run as root: eSim's files belong in your own home directory (run as your user; esimtm calls sudo where needed), or pass --allow-root"
+  },
+  {
+    "name": "root-allowed-dry-run",
+    "what": "install --allow-root --dry-run as root",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 5.2,
+    "problems": [],
+    "tail": "  1. switch-variant ghdl [apt, sudo, network], download: nothing to download\n     why: /usr/bin/ghdl uses the mcode backend; NGHDL needs llvm or gcc (`ghdl -e -Wl,...`\n          fails with mcode)\n     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ghdl ghdl-mcode\n     $ sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-llvm\n     $ if still not OK: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends ghdl-gcc\n  2. switch-variant iverilog, ngspice-nghdl [delegate, sudo, network], download: unknown (eSim builds ngspice and Icarus from source)\n     why: iverilog: iverilog not found (looked at:\n          /home/esim/eSim/library/bin/iverilog/bin/iverilog, PATH (iverilog)); ngspice-nghdl:\n          eSim would run an ngspice that is not eSim's build (/usr/bin/ngspice, version 45),\n          not eSim's NGHDL build: no ghdl.cm and no ivlng. eSim's NGHDL build is not installed\n     $ (in /home/esim/eSim/nghdl) ./install-nghdl.sh --install"
+  },
+  {
+    "name": "repair-f3",
+    "what": "install repairs F3",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 13.8,
+    "problems": [],
+    "tail": "CHECK       TOOL           RESULT     TIME  MESSAGE\nngspice     ngspice-nghdl  pass       0.0s  RC step response within 1%: 3.1606 V at 1 ms, 4.3233 V\n                                            at 2 ms\ncodemodels  ngspice-nghdl  pass       0.1s  ghdl.cm loads in ngspice; ivlng.so loads\n                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)\nghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links\n                                            ghdlserver.o\nverilator   verilator      pass       0.7s  verilated and built the counter archive with make, as\n                                            NgVeri does\nicarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads\nkicad       kicad          pass       0.2s  exported a kicadxml netlist with R1\npython      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci"
+  },
+  {
+    "name": "dpkg-lock-held",
+    "what": "install while another process holds the dpkg lock",
+    "expected": "3",
+    "rc": 3,
+    "ok": true,
+    "seconds": 128.4,
+    "problems": [],
+    "tail": "    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 53 (python3)...\n    | E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?\n\nesimtm: install failed: another apt or dpkg process still held the package lock after 120 s; wait for it to finish (or reboot), then rerun\n  failing command: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 purge -y ghdl ghdl-mcode\n  Nothing after this step was run."
+  },
+  {
+    "name": "no-network-install",
+    "what": "install with no network (needs a download)",
+    "expected": "3",
+    "rc": 3,
+    "ok": true,
+    "seconds": 17.5,
+    "problems": [],
+    "tail": "    | After this operation, 163 kB of additional disk space will be used.\n    | Ign:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pyqt6.qtsvg amd64 6.6.1-2build4\n    | Ign:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pyqt6.qtsvg amd64 6.6.1-2build4\n    | Ign:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pyqt6.qtsvg amd64 6.6.1-2build4\n    | Err:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pyqt6.qtsvg amd64 6.6.1-2build4\n    |   Temporary failure resolving 'archive.ubuntu.com'\n    | E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/p/pyqt6/python3-pyqt6.qtsvg_6.6.1-2build4_amd64.deb  Temporary failure resolving 'archive.ubuntu.com'\n    | E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n\nesimtm: install failed: exit code 100: E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n  failing command: sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends python3-pyqt6 python3-pyqt6.qtsvg pyqt6-dev-tools python3-pyqt6.qsci\n  Nothing after this step was run."
+  },
+  {
+    "name": "no-network-check-updates",
+    "what": "check-updates --refresh with no network",
+    "expected": "0/1/3",
+    "rc": 0,
+    "ok": true,
+    "seconds": 16.9,
+    "problems": [],
+    "tail": "verilator      up-to-date   5.020      -          -       5.032\n               apt has nothing newer for verilator\nghdl           up-to-date   4.1.0      -          -       5.0.1\n               apt has nothing newer for ghdl-llvm, ghdl-gcc\niverilog       not-managed  14.0       -          -       14.0\n               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes\n               with a newer eSim (rerun `esimtm install` from that tree)\nngspice-nghdl  not-managed  45         -          -       45.x\n               built from source by eSim's nghdl/install-nghdl.sh; a newer one comes\n               with a newer eSim (rerun `esimtm install` from that tree)\n\n8 tools: 6 up-to-date, 2 not-managed."
+  },
+  {
+    "name": "ctrl-c-rollback",
+    "what": "Ctrl-C while install waits on apt, after a config edit (F8)",
+    "expected": "0/1/3/130",
+    "rc": 0,
+    "ok": true,
+    "seconds": 18.7,
+    "problems": [],
+    "tail": "    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n    | Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 47 (python3)...\n\nesimtm: install failed: interrupted (Ctrl-C) during this step\n  rolled back: /home/esim/.nghdl/config.ini\n  Nothing after this step was run.\nno-apt-left"
+  },
+  {
+    "name": "low-disk-delegate",
+    "what": "eSim's installer refused when HOME has under 2 GB free",
+    "expected": "3",
+    "rc": 3,
+    "ok": true,
+    "seconds": 130.0,
+    "problems": [],
+    "tail": "(Reading database ... 90%\n(Reading database ... 95%\n(Reading database ... 100%\n(Reading database ... 48511 files and directories currently installed.)\n    | Preparing to unpack .../ghdl-gcc_4.1.0+dfsg-0ubuntu2.1_amd64.deb ...\n    | Unpacking ghdl-gcc (4.1.0+dfsg-0ubuntu2.1) ...\n    | Setting up ghdl-gcc (4.1.0+dfsg-0ubuntu2.1) ...\n[6/6] install iverilog, ngspice-nghdl\n\nesimtm: install failed: only 1.3 GB free in /home/esim; eSim's simulator build needs 2 GB\n  Nothing after this step was run.\ndebconf: delaying package configuration, since apt-utils is not installed"
+  },
+  {
+    "name": "verify-healthy",
+    "what": "verify on a working install",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 2.9,
+    "problems": [],
+    "tail": "                                            at 2 ms\ncodemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads\n                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)\nghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links\n                                            ghdlserver.o\nverilator   verilator      pass       0.6s  verilated and built the counter archive with make, as\n                                            NgVeri does\nicarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads\nkicad       kicad          pass       0.2s  exported a kicadxml netlist with R1\npython      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci\n\n7 of 7 checks passed."
+  },
+  {
+    "name": "verify-broken",
+    "what": "verify on F13",
+    "expected": "1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 2.9,
+    "problems": [],
+    "tail": "codemodels  ngspice-nghdl  pass       0.0s  ghdl.cm loads in ngspice; ivlng.so loads\n                                            (/home/esim/nghdl-simulator/install_dir/lib/ngspice)\nghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links\n                                            ghdlserver.o\nverilator   verilator      pass       0.6s  verilated and built the counter archive with make, as\n                                            NgVeri does\nicarus      iverilog       pass       0.1s  testbench ran under vvp; libvvp.so loads\nkicad       kicad          pass       0.2s  exported a kicadxml netlist with R1\npython      python-pyqt6   FAIL       0.0s  the venv cannot import PyQt6.QtSvg: ModuleNotFoundError:\n                                            No module named 'PyQt6.QtSvg'\n\n6 of 7 checks passed."
+  },
+  {
+    "name": "deep-broken",
+    "what": "status --deep on F11 (truncated ivlng)",
+    "expected": "1",
+    "rc": 1,
+    "ok": true,
+    "seconds": 2.5,
+    "problems": [],
+    "tail": "                                            at 2 ms\ncodemodels  ngspice-nghdl  FAIL       0.1s  loading /home/esim/nghdl-\n                                            simulator/install_dir/lib/ngspice/ivlng.so crashed with\n                                            SIGBUS (the file is damaged or truncated)\nghdl        ghdl           pass       0.1s  analysed and elaborated with -Wl,stub.o, as NGHDL links\n                                            ghdlserver.o\nverilator   verilator      pass       0.6s  verilated and built the counter archive with make, as\n                                            NgVeri does\nicarus      iverilog       pass       0.0s  testbench ran under vvp; libvvp.so loads\nkicad       kicad          pass       0.2s  exported a kicadxml netlist with R1\npython      python-pyqt6   pass       0.0s  imports PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.Qsci\nRun `esimtm doctor` for next steps."
+  },
+  {
+    "name": "arch-note",
+    "what": "status reports the platform",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.2,
+    "problems": [],
+    "tail": "x86_64"
+  },
+  {
+    "name": "json-all",
+    "what": "--json output of every command against docs/json-schema.md",
+    "expected": "0",
+    "rc": 0,
+    "ok": true,
+    "seconds": 33.0,
+    "problems": [],
+    "tail": "install: OK\nverify: OK\nlog: OK\nconfig-show: OK\nNothing to change.\nconfig-apply: OK\nNo snapshots in /tmp/esimtm-log/snapshots.\nconfig-rollback: OK\ncheck-updates: OK\n\nNothing to update.\nupdate: OK"
+  }
+]

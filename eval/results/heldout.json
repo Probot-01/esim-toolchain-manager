@@ -11,7 +11,7 @@
         "flagged": {
           "iverilog": "iverilog not on PATH"
         },
-        "outcome": "caught"
+        "outcome": "missed"
       },
       "B1": {
         "crashed": false,
@@ -324,7 +324,7 @@
         "flagged": {
           "iverilog": "iverilog not on PATH"
         },
-        "outcome": "vague"
+        "outcome": "missed"
       },
       "B1": {
         "crashed": false,

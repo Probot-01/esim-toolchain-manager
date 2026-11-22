@@ -118,7 +118,8 @@ def build(runs: int) -> dict:
                 if not path.exists():
                     continue
                 r = json.loads(path.read_text())[name]
-                outs.append(score.outcome(case, t[case], r))
+                h0 = json.loads((RAW / f"H0.run{run}.json").read_text())[name]
+                outs.append(score.outcome(case, t[case], r, h0))
                 errors.append(r["error"] is not None)
                 reasons.append(r["flagged"])
             final, flaky = score.summarize(outs) if outs else ("not run", False)
@@ -149,7 +150,41 @@ def build(runs: int) -> dict:
             k: {"median_s": round(statistics.median(v), 2), "all_s": [round(x, 2) for x in v]}
             for k, v in times.items()
         }
+    results["flows"] = flow_agreement(runs)
     return results
+
+
+ORACLE_FLOWS = ("simulation", "nghdl", "dcosim", "ngveri", "kicad", "gui")
+
+
+def flow_agreement(runs: int) -> dict:
+    """Per-flow agreement with the oracle (plan C4): a checker predicts a flow broken when
+    it flags any tool the flow needs (manifest [flows]); compared with the oracle's verdict
+    for that flow, over every case and run."""
+    sys.path.insert(0, str(REPO / "src"))
+    from esimtm.manifest import load_manifest
+
+    needs = load_manifest().flows
+    raw_truth = json.loads((HERE / "oracle_truth.json").read_text())["truth"]
+    out = {}
+    for name in CHECKER_LABELS:
+        tally = {"tp": 0, "fp": 0, "fn": 0, "tn": 0}
+        per_flow = {f: dict(tally) for f in ORACLE_FLOWS}
+        for case in CASES:
+            for run in range(1, runs + 1):
+                path = RAW / f"{case}.run{run}.json"
+                if not path.exists():
+                    continue
+                r = json.loads(path.read_text())[name]
+                flagged = set() if r["error"] else set(r["flagged"])
+                for flow in ORACLE_FLOWS:
+                    predicted = bool(flagged & set(needs[flow]))
+                    actual = raw_truth[case][flow] != "pass"
+                    key = ("tp" if actual else "fp") if predicted else ("fn" if actual else "tn")
+                    tally[key] += 1
+                    per_flow[flow][key] += 1
+        out[name] = {"total": tally, "per_flow": per_flow}
+    return out
 
 
 def write_md(res: dict) -> str:
@@ -189,6 +224,30 @@ def write_md(res: dict) -> str:
         f"identical with and without the adapter in {a.get('identical')} of"
         f" {a.get('runs_compared')} runs.",
     ]
+    fl = res.get("flows", {})
+    if fl:
+        lines += [
+            "",
+            "## Per-flow agreement with the oracle",
+            "",
+            "A checker predicts a flow broken when it flags a tool the flow needs (manifest",
+            "`[flows]`). Counted over every case, run and oracle flow"
+            f" ({len(CASES)} cases x {res['runs']} runs x 6 flows):",
+            "",
+            "| Checker | broken, predicted broken | broken, predicted ready (missed) |"
+            " ready, predicted broken (false alarm) | ready, predicted ready |",
+            "|---|---|---|---|---|",
+        ]
+        for name, label in CHECKER_LABELS.items():
+            t = fl[name]["total"]
+            lines.append(f"| {label} | {t['tp']} | {t['fn']} | {t['fp']} | {t['tn']} |")
+        full = fl["esimtm-deep"]["per_flow"]
+        lines += ["", "esimtm status --deep, per flow:", "",
+                  "| Flow | broken, predicted broken | missed | false alarm"
+                  " | ready, predicted ready |",
+                  "|---|---|---|---|---|"]  # fmt: skip
+        for flow, t in full.items():
+            lines.append(f"| {flow} | {t['tp']} | {t['fn']} | {t['fp']} | {t['tn']} |")
     lines += ["", "## Per case", "", head, "|---|---|" + "---|" * len(CHECKER_LABELS)]
     for case in CASES:
         c = res["cases"][case]

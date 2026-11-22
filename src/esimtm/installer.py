@@ -137,7 +137,10 @@ class PlanRunner:
                       "tools": list(action.tools), "backend": action.backend}  # fmt: skip
             self.log.write({**record, "phase": "start", "steps": action.steps()})
             try:
-                self._action(action)
+                try:
+                    self._action(action)
+                except KeyboardInterrupt:  # Ctrl-C: stop like a failed step, and roll back
+                    raise ExecError("interrupted (Ctrl-C) during this step") from None
             except ExecError as exc:
                 restored = self.editor.rollback()
                 self.log.write({**record, "phase": "end", "ok": False, "error": exc.message,

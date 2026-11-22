@@ -287,3 +287,26 @@ def test_log_shows_install_steps(tmp_path):
     out = io.StringIO()
     cli.main(["log", "--tail", "1"], host, out)
     assert "step 2  install make: FAILED: boom" in out.getvalue()
+
+
+def test_ctrl_c_during_a_step_rolls_back_and_exits_3(tmp_path, monkeypatch):
+    """Found by the audit: Ctrl-C during an install used to escape with a traceback and
+    left this run's config edits in place."""
+    cfg = tmp_path / "config.ini"
+    cfg.write_text("[NGHDL]\nRELEASE = r\n")
+    purge = apt_purge(("ngspice",))
+    plan = Plan("full", "24.04", ("ngspice-nghdl",), (
+        Action(Kind.FIX_PATH, ("ngspice-nghdl",), "config", "r",
+               edit=ConfigEdit(str(cfg), "NGHDL", "NGHDL_HOME", "/b"), after=(purge,)),
+    ), ())  # fmt: skip
+    monkeypatch.setattr(installer, "build_plan", lambda *a: plan)
+
+    class Interrupted(FakeRunner):
+        def stream(self, argv, on_line, timeout=None, env=None, cwd=None):
+            raise KeyboardInterrupt
+
+    fs, run = world("full-24.04")
+    code, text = install(make_host(fs, Interrupted(run._results), tmp_path), "--profile", "full",
+                         "--yes")  # fmt: skip
+    assert code == 3 and "interrupted (Ctrl-C)" in text and f"rolled back: {cfg}" in text
+    assert cfg.read_text() == "[NGHDL]\nRELEASE = r\n"
